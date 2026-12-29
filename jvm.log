@@ -1,0 +1,19 @@
+[0.002s] Using G1
+[0.277s] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 19M->10M(252M) 4.488ms
+[0.277s] Safepoint "G1CollectForAllocation", Time since last: 254267698 ns, Reaching safepoint: 2289 ns, Cleanup: 32902 ns, At safepoint: 4536813 ns, Total: 4572004 ns
+[0.498s] GC(1) Pause Young (Normal) (G1 Evacuation Pause) 24M->15M(252M) 5.687ms
+[0.498s] Safepoint "G1CollectForAllocation", Time since last: 214952406 ns, Reaching safepoint: 85252 ns, Cleanup: 81344 ns, At safepoint: 5726089 ns, Total: 5892685 ns
+[1.145s] GC(2) Pause Young (Normal) (G1 Evacuation Pause) 57M->27M(252M) 9.130ms
+[1.145s] Safepoint "G1CollectForAllocation", Time since last: 638565899 ns, Reaching safepoint: 3174 ns, Cleanup: 77012 ns, At safepoint: 9161772 ns, Total: 9241958 ns
+[1.337s] GC(3) Pause Young (Normal) (G1 Evacuation Pause) 56M->29M(252M) 4.921ms
+[1.337s] Safepoint "G1CollectForAllocation", Time since last: 186843667 ns, Reaching safepoint: 2968 ns, Cleanup: 44073 ns, At safepoint: 4950516 ns, Total: 4997557 ns
+[2.224s] GC(4) Pause Young (Concurrent Start) (Metadata GC Threshold) 52M->41M(252M) 4.535ms
+[2.224s] Safepoint "CollectForMetadataAllocation", Time since last: 881910813 ns, Reaching safepoint: 4849 ns, Cleanup: 88879 ns, At safepoint: 4594164 ns, Total: 4687892 ns
+[2.224s] GC(5) Concurrent Mark Cycle
+[2.231s] Safepoint "CollectForMetadataAllocation", Time since last: 7083747 ns, Reaching safepoint: 37885 ns, Cleanup: 11190 ns, At safepoint: 42343 ns, Total: 91418 ns
+[2.250s] GC(5) Pause Remark 42M->39M(140M) 2.811ms
+[2.250s] Safepoint "G1PauseRemark", Time since last: 15878376 ns, Reaching safepoint: 77562 ns, Cleanup: 7817 ns, At safepoint: 2839172 ns, Total: 2924551 ns
+[2.302s] GC(5) Pause Cleanup 41M->41M(140M) 0.061ms
+[2.302s] Safepoint "G1PauseCleanup", Time since last: 11837819 ns, Reaching safepoint: 40222542 ns, Cleanup: 9551 ns, At safepoint: 81226 ns, Total: 40313319 ns
+[2.303s] GC(5) Concurrent Mark Cycle 79.521ms
+[3.302s] Safepoint "Cleanup", Time since last: 1000077927 ns, Reaching safepoint: 87902 ns, Cleanup: 28598 ns, At safepoint: 10715 ns, Total: 127215 ns

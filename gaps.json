@@ -1,0 +1,2365 @@
+{
+ "app": {
+  "package": "com.kunzisoft.keepass.libre",
+  "label": "KeePassDX",
+  "version": "4.6.3",
+  "version_code": "46300",
+  "min_sdk": "19",
+  "target_sdk": "36",
+  "name": "FeatKeePassDX"
+ },
+ "when": "2026-12-29 20:26 UTC",
+ "run": "https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52606174684",
+ "commit": "ea1452c1e1",
+ "route": "droid (Android-lite)",
+ "coverage_percent": 99.2,
+ "called_missing": [],
+ "called_missing_before_ai": null,
+ "ai_filled_called": [],
+ "reached_not_called": [
+  {
+   "member": "android.app.slice.Slice.getItems()",
+   "desc": "()Ljava/util/List;",
+   "callers": [
+    "androidx.activity.ComponentDialog$$ExternalSyntheticApiModelOutline0.m",
+    "androidx.credentials.provider.PasswordCredentialEntry$Api28Impl.fromSlice",
+    "androidx.credentials.provider.CreateEntry$Api28Impl.fromSlice",
+    "androidx.credentials.provider.PublicKeyCredentialEntry$Api28Impl.fromSlice"
+   ]
+  },
+  {
+   "member": "android.app.slice.Slice$Builder.<init>",
+   "desc": "(Landroid/app/slice/Slice$Builder;)V",
+   "callers": [
+    "androidx.autofill.inline.v1.InlineSuggestionUi$Content$Builder.build",
+    "androidx.credentials.provider.AuthenticationAction$Companion.toSlice",
+    "androidx.credentials.provider.PasswordCredentialEntry$Api28Impl.toSlice",
+    "androidx.credentials.provider.Action$Companion.toSlice"
+   ]
+  },
+  {
+   "member": "android.app.slice.Slice$Builder.<init>",
+   "desc": "(Landroid/net/Uri;Landroid/app/slice/SliceSpec;)V",
+   "callers": [
+    "androidx.autofill.inline.common.SlicedContent$Builder.<init>",
+    "androidx.credentials.provider.AuthenticationAction$Companion.toSlice",
+    "androidx.credentials.provider.PasswordCredentialEntry$Api28Impl.toSlice",
+    "androidx.credentials.provider.Action$Companion.toSlice"
+   ]
+  },
+  {
+   "member": "android.app.slice.Slice$Builder.addAction()",
+   "desc": "(Landroid/app/PendingIntent;Landroid/app/slice/Slice;Ljava/lang/String;)Landroid/app/slice/Slice$Builder;",
+   "callers": [
+    "androidx.activity.ComponentDialog$$ExternalSyntheticApiModelOutline0.m",
+    "androidx.credentials.provider.PasswordCredentialEntry$Api28Impl.toSlice",
+    "androidx.credentials.provider.CreateEntry$Api28Impl.toSlice",
+    "androidx.credentials.provider.PublicKeyCredentialEntry$Api28Impl.toSlice"
+   ]
+  },
+  {
+   "member": "android.app.slice.Slice$Builder.addHints()",
+   "desc": "(Ljava/util/List;)Landroid/app/slice/Slice$Builder;",
+   "callers": [
+    "androidx.activity.ComponentDialog$$ExternalSyntheticApiModelOutline0.m",
+    "androidx.credentials.provider.PasswordCredentialEntry$Api28Impl.toSlice",
+    "androidx.credentials.provider.CreateEntry$Api28Impl.toSlice",
+    "androidx.credentials.provider.PublicKeyCredentialEntry$Api28Impl.toSlice"
+   ]
+  },
+  {
+   "member": "android.app.slice.Slice$Builder.addIcon()",
+   "desc": "(Landroid/graphics/drawable/Icon;Ljava/lang/String;Ljava/util/List;)Landroid/app/slice/Slice$Builder;",
+   "callers": [
+    "androidx.activity.ComponentDialog$$ExternalSyntheticApiModelOutline0.m",
+    "androidx.credentials.provider.PasswordCredentialEntry$Api28Impl.toSlice",
+    "androidx.credentials.provider.CreateEntry$Api28Impl.toSlice",
+    "androidx.credentials.provider.PublicKeyCredentialEntry$Api28Impl.toSlice"
+   ]
+  },
+  {
+   "member": "android.app.slice.Slice$Builder.addLong()",
+   "desc": "(JLjava/lang/String;Ljava/util/List;)Landroid/app/slice/Slice$Builder;",
+   "callers": [
+    "androidx.credentials.provider.PasswordCredentialEntry$Api28Impl.toSlice",
+    "androidx.credentials.provider.CreateEntry$Api28Impl.toSlice",
+    "androidx.credentials.provider.PublicKeyCredentialEntry$Api28Impl.toSlice",
+    "androidx.credentials.provider.CustomCredentialEntry$Api28Impl.toSlice"
+   ]
+  },
+  {
+   "member": "android.app.slice.Slice$Builder.addText()",
+   "desc": "(Ljava/lang/CharSequence;Ljava/lang/String;Ljava/util/List;)Landroid/app/slice/Slice$Builder;",
+   "callers": [
+    "androidx.activity.ComponentDialog$$ExternalSyntheticApiModelOutline0.m",
+    "androidx.credentials.provider.PasswordCredentialEntry$Api28Impl.toSlice",
+    "androidx.credentials.provider.CreateEntry$Api28Impl.toSlice",
+    "androidx.credentials.provider.PublicKeyCredentialEntry$Api28Impl.toSlice"
+   ]
+  },
+  {
+   "member": "android.app.slice.Slice$Builder.build()",
+   "desc": "()Landroid/app/slice/Slice;",
+   "callers": [
+    "androidx.activity.ComponentDialog$$ExternalSyntheticApiModelOutline0.m",
+    "androidx.credentials.provider.PasswordCredentialEntry$Api28Impl.toSlice",
+    "androidx.credentials.provider.CreateEntry$Api28Impl.toSlice",
+    "androidx.credentials.provider.PublicKeyCredentialEntry$Api28Impl.toSlice"
+   ]
+  },
+  {
+   "member": "android.app.slice.SliceItem.getAction()",
+   "desc": "()Landroid/app/PendingIntent;",
+   "callers": [
+    "androidx.activity.ComponentDialog$$ExternalSyntheticApiModelOutline0.m",
+    "androidx.credentials.provider.PasswordCredentialEntry$Api28Impl.fromSlice",
+    "androidx.credentials.provider.CreateEntry$Api28Impl.fromSlice",
+    "androidx.credentials.provider.PublicKeyCredentialEntry$Api28Impl.fromSlice"
+   ]
+  },
+  {
+   "member": "android.app.slice.SliceItem.getIcon()",
+   "desc": "()Landroid/graphics/drawable/Icon;",
+   "callers": [
+    "androidx.activity.ComponentDialog$$ExternalSyntheticApiModelOutline0.m",
+    "androidx.credentials.provider.PasswordCredentialEntry$Api28Impl.fromSlice",
+    "androidx.credentials.provider.CreateEntry$Api28Impl.fromSlice",
+    "androidx.credentials.provider.PublicKeyCredentialEntry$Api28Impl.fromSlice"
+   ]
+  },
+  {
+   "member": "android.app.slice.SliceItem.getLong()",
+   "desc": "()J",
+   "callers": [
+    "androidx.credentials.provider.PasswordCredentialEntry$Api28Impl.fromSlice",
+    "androidx.credentials.provider.CreateEntry$Api28Impl.fromSlice",
+    "androidx.credentials.provider.PublicKeyCredentialEntry$Api28Impl.fromSlice",
+    "androidx.credentials.provider.CustomCredentialEntry$Api28Impl.fromSlice"
+   ]
+  },
+  {
+   "member": "android.app.slice.SliceItem.getText()",
+   "desc": "()Ljava/lang/CharSequence;",
+   "callers": [
+    "androidx.activity.ComponentDialog$$ExternalSyntheticApiModelOutline0.m",
+    "androidx.credentials.provider.PasswordCredentialEntry$Api28Impl.fromSlice",
+    "androidx.credentials.provider.CreateEntry$Api28Impl.fromSlice",
+    "androidx.credentials.provider.PublicKeyCredentialEntry$Api28Impl.fromSlice"
+   ]
+  },
+  {
+   "member": "android.app.slice.SliceItem.hasHint()",
+   "desc": "(Ljava/lang/String;)Z",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m",
+    "androidx.credentials.provider.PasswordCredentialEntry$Api28Impl.fromSlice",
+    "androidx.credentials.provider.CreateEntry$Api28Impl.fromSlice",
+    "androidx.credentials.provider.PublicKeyCredentialEntry$Api28Impl.fromSlice"
+   ]
+  },
+  {
+   "member": "android.app.slice.SliceSpec.<init>",
+   "desc": "(Ljava/lang/String;I)V",
+   "callers": [
+    "androidx.autofill.inline.common.SlicedContent$Builder.<init>",
+    "androidx.credentials.provider.AuthenticationAction$Companion.toSlice",
+    "androidx.credentials.provider.PasswordCredentialEntry$Api28Impl.toSlice",
+    "androidx.credentials.provider.Action$Companion.toSlice"
+   ]
+  },
+  {
+   "member": "android.graphics.Region.<init>",
+   "desc": "(Landroid/graphics/Region;)V",
+   "callers": [
+    "androidx.core.graphics.RegionKt.and",
+    "androidx.core.graphics.RegionKt.minus",
+    "androidx.core.graphics.RegionKt.or",
+    "androidx.core.graphics.RegionKt.plus"
+   ]
+  },
+  {
+   "member": "android.app.Activity.requestDragAndDropPermissions()",
+   "desc": "(Landroid/view/DragEvent;)Landroid/view/DragAndDropPermissions;",
+   "callers": [
+    "androidx.appcompat.widget.AppCompatReceiveContentHelper$OnDropApi24Impl.onDropForTextView",
+    "androidx.appcompat.widget.AppCompatReceiveContentHelper$OnDropApi24Impl.onDropForView",
+    "androidx.core.view.DragAndDropPermissionsCompat$Api24Impl.requestDragAndDropPermissions"
+   ]
+  },
+  {
+   "member": "android.app.slice.Slice$Builder.addInt()",
+   "desc": "(ILjava/lang/String;Ljava/util/List;)Landroid/app/slice/Slice$Builder;",
+   "callers": [
+    "androidx.credentials.provider.PasswordCredentialEntry$Api28Impl.toSlice",
+    "androidx.credentials.provider.PublicKeyCredentialEntry$Api28Impl.toSlice",
+    "androidx.credentials.provider.CustomCredentialEntry$Api28Impl.toSlice"
+   ]
+  },
+  {
+   "member": "android.content.ClipData.newIntent()",
+   "desc": "(Ljava/lang/CharSequence;Landroid/content/Intent;)Landroid/content/ClipData;",
+   "callers": [
+    "androidx.core.app.RemoteInput.addDataResultToIntent",
+    "androidx.core.app.RemoteInput.addResultsToIntent",
+    "androidx.core.app.RemoteInput.setResultsSource"
+   ]
+  },
+  {
+   "member": "android.graphics.RegionIterator.next()",
+   "desc": "(Landroid/graphics/Rect;)Z",
+   "callers": [
+    "androidx.core.graphics.RegionKt$iterator$1.<init>",
+    "androidx.core.graphics.RegionKt$iterator$1.next",
+    "androidx.core.graphics.RegionKt.forEach"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Drawable.createFromXmlInner()",
+   "desc": "(Landroid/content/res/Resources;Lorg/xmlpull/v1/XmlPullParser;Landroid/util/AttributeSet;)Landroid/graphics/drawable/Drawable;",
+   "callers": [
+    "androidx.appcompat.graphics.drawable.StateListDrawableCompat.inflateChildElements",
+    "androidx.appcompat.graphics.drawable.AnimatedStateListDrawableCompat.parseItem",
+    "androidx.appcompat.graphics.drawable.AnimatedStateListDrawableCompat.parseTransition"
+   ]
+  },
+  {
+   "member": "android.location.GpsStatus.getSatellites()",
+   "desc": "()Ljava/lang/Iterable;",
+   "callers": [
+    "androidx.core.location.GpsStatusWrapper.<init>",
+    "androidx.core.location.GpsStatusWrapper.getSatellite",
+    "androidx.core.location.GpsStatusWrapper.getSatelliteCount"
+   ]
+  },
+  {
+   "member": "android.media.RemoteControlClient.setPlaybackState()",
+   "desc": "(I)V",
+   "callers": [
+    "android.support.v4.media.session.MediaSessionCompat$MediaSessionImplBase.setPlaybackState",
+    "android.support.v4.media.session.MediaSessionCompat$MediaSessionImplBase.setRccState",
+    "android.support.v4.media.session.MediaSessionCompat$MediaSessionImplBase.updateMbrAndRcc"
+   ]
+  },
+  {
+   "member": "android.service.autofill.InlinePresentation.<init>",
+   "desc": "(Landroid/app/slice/Slice;Landroid/widget/inline/InlinePresentationSpec;Z)V",
+   "callers": [
+    "com.kunzisoft.keepass.credentialprovider.autofill.KeeAutofillService.showUIForEntrySelection",
+    "com.kunzisoft.keepass.credentialprovider.autofill.AutofillHelper.buildInlinePresentationForEntry",
+    "com.kunzisoft.keepass.credentialprovider.autofill.AutofillHelper.buildInlinePresentationForManualSelection"
+   ]
+  },
+  {
+   "member": "android.view.ViewParent.requestSendAccessibilityEvent()",
+   "desc": "(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)Z",
+   "callers": [
+    "androidx.customview.widget.ExploreByTouchHelper.invalidateVirtualView",
+    "androidx.customview.widget.ExploreByTouchHelper.sendEventForVirtualView",
+    "androidx.core.view.ViewParentCompat.requestSendAccessibilityEvent"
+   ]
+  },
+  {
+   "member": "android.app.Fragment.getTargetFragment()",
+   "desc": "()Landroid/app/Fragment;",
+   "callers": [
+    "androidx.preference.PreferenceDialogFragment.getPreference",
+    "androidx.preference.PreferenceDialogFragment.onCreate"
+   ]
+  },
+  {
+   "member": "android.app.slice.Slice.getSpec()",
+   "desc": "()Landroid/app/slice/SliceSpec;",
+   "callers": [
+    "androidx.activity.ComponentDialog$$ExternalSyntheticApiModelOutline0.m",
+    "androidx.credentials.provider.CustomCredentialEntry$Api28Impl.fromSlice"
+   ]
+  },
+  {
+   "member": "android.app.slice.SliceSpec.getType()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "androidx.activity.ComponentDialog$$ExternalSyntheticApiModelOutline0.m",
+    "androidx.credentials.provider.CustomCredentialEntry$Api28Impl.fromSlice"
+   ]
+  },
+  {
+   "member": "android.content.ClipData$Item.getHtmlText()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "androidx.core.content.IntentSanitizer$Api16Impl$Api31Impl.checkOtherMembers",
+    "androidx.core.content.IntentSanitizer$Api16Impl.checkOtherMembers"
+   ]
+  },
+  {
+   "member": "android.content.Context.checkCallingOrSelfUriPermission()",
+   "desc": "(Landroid/net/Uri;I)I",
+   "callers": [
+    "androidx.documentfile.provider.DocumentsContractApi19.canRead",
+    "androidx.documentfile.provider.DocumentsContractApi19.canWrite"
+   ]
+  },
+  {
+   "member": "android.content.Intent.getParcelableArrayExtra()",
+   "desc": "(Ljava/lang/String;Ljava/lang/Class;)[Ljava/lang/Object;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m",
+    "androidx.core.content.IntentCompat$Api33Impl.getParcelableArrayExtra"
+   ]
+  },
+  {
+   "member": "android.content.res.Resources.parseBundleExtra()",
+   "desc": "(Ljava/lang/String;Landroid/util/AttributeSet;Landroid/os/Bundle;)V",
+   "callers": [
+    "androidx.appcompat.widget.ResourcesWrapper.parseBundleExtra",
+    "androidx.preference.PreferenceInflater.rInflate"
+   ]
+  },
+  {
+   "member": "android.credentials.CreateCredentialException.<init>",
+   "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+   "callers": [
+    "androidx.credentials.provider.CredentialProviderService$onBeginCreateCredential$outcome$1.onError",
+    "androidx.credentials.provider.PendingIntentHandler$Companion.setCreateCredentialException"
+   ]
+  },
+  {
+   "member": "android.credentials.GetCredentialException.<init>",
+   "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+   "callers": [
+    "androidx.credentials.provider.CredentialProviderService$onBeginGetCredential$outcome$1.onError",
+    "androidx.credentials.provider.PendingIntentHandler$Companion.setGetCredentialException"
+   ]
+  },
+  {
+   "member": "android.graphics.Color.convert()",
+   "desc": "(Landroid/graphics/ColorSpace;)Landroid/graphics/Color;",
+   "callers": [
+    "androidx.core.os.BundleKt$$ExternalSyntheticApiModelOutline0.m",
+    "androidx.core.graphics.ColorUtils$Api26Impl.compositeColors"
+   ]
+  },
+  {
+   "member": "android.graphics.RegionIterator.<init>",
+   "desc": "(Landroid/graphics/Region;)V",
+   "callers": [
+    "androidx.core.graphics.RegionKt$iterator$1.<init>",
+    "androidx.core.graphics.RegionKt.forEach"
+   ]
+  },
+  {
+   "member": "android.location.GpsSatellite.getPrn()",
+   "desc": "()I",
+   "callers": [
+    "androidx.core.location.GpsStatusWrapper.getConstellationType",
+    "androidx.core.location.GpsStatusWrapper.getSvid"
+   ]
+  },
+  {
+   "member": "android.media.RemoteControlClient$MetadataEditor.putLong()",
+   "desc": "(IJ)Landroid/media/RemoteControlClient$MetadataEditor;",
+   "callers": [
+    "android.support.v4.media.session.MediaSessionCompat$MediaSessionImplBase.buildRccMetadata",
+    "android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi19.buildRccMetadata"
+   ]
+  },
+  {
+   "member": "android.os.Parcel.readSerializable()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/Class;)Ljava/lang/Object;",
+   "callers": [
+    "androidx.core.os.ParcelCompat$Api33Impl.readSerializable",
+    "kotlin.io.path.PathTreeWalk$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.os.ParcelFileDescriptor.fromDatagramSocket()",
+   "desc": "(Ljava/net/DatagramSocket;)Landroid/os/ParcelFileDescriptor;",
+   "callers": [
+    "androidx.core.net.TrafficStatsCompat.tagDatagramSocket",
+    "androidx.core.net.TrafficStatsCompat.untagDatagramSocket"
+   ]
+  },
+  {
+   "member": "android.service.autofill.Dataset$Builder.<init>",
+   "desc": "(Landroid/service/autofill/Presentations;)V",
+   "callers": [
+    "com.kunzisoft.keepass.credentialprovider.autofill.AutofillHelper.buildDatasetForEntry",
+    "com.kunzisoft.keepass.credentialprovider.autofill.AutofillHelper.buildResponse"
+   ]
+  },
+  {
+   "member": "android.service.autofill.Dataset$Builder.<init>",
+   "desc": "(Landroid/widget/RemoteViews;)V",
+   "callers": [
+    "com.kunzisoft.keepass.credentialprovider.autofill.AutofillHelper.buildDatasetForEntry",
+    "com.kunzisoft.keepass.credentialprovider.autofill.AutofillHelper.buildResponse"
+   ]
+  },
+  {
+   "member": "android.service.credentials.Action.<init>",
+   "desc": "(Landroid/app/slice/Slice;)V",
+   "callers": [
+    "androidx.credentials.provider.utils.BeginGetCredentialUtil$Companion.populateActionEntries",
+    "androidx.credentials.provider.utils.BeginGetCredentialUtil$Companion.populateAuthenticationEntries"
+   ]
+  },
+  {
+   "member": "android.service.credentials.BeginGetCredentialOption.<init>",
+   "desc": "(Ljava/lang/String;Ljava/lang/String;Landroid/os/Bundle;)V",
+   "callers": [
+    "androidx.credentials.provider.utils.BeginGetCredentialUtil$Companion.convertToJetpackBeginOption",
+    "androidx.credentials.provider.utils.BeginGetCredentialUtil$Companion.populateCredentialEntries"
+   ]
+  },
+  {
+   "member": "android.service.credentials.CallingAppInfo.<init>",
+   "desc": "(Ljava/lang/String;Landroid/content/pm/SigningInfo;Ljava/lang/String;)V",
+   "callers": [
+    "androidx.credentials.provider.utils.BeginCreateCredentialUtil$Companion.convertToFrameworkRequest",
+    "androidx.credentials.provider.utils.BeginGetCredentialUtil$Companion.convertToFrameworkRequest"
+   ]
+  },
+  {
+   "member": "android.service.credentials.RemoteEntry.<init>",
+   "desc": "(Landroid/app/slice/Slice;)V",
+   "callers": [
+    "androidx.credentials.provider.utils.BeginCreateCredentialUtil$Companion.populateRemoteEntry",
+    "androidx.credentials.provider.utils.BeginGetCredentialUtil$Companion.populateRemoteEntry"
+   ]
+  },
+  {
+   "member": "android.view.KeyEvent.getKeyData()",
+   "desc": "(Landroid/view/KeyCharacterMap$KeyData;)Z",
+   "callers": [
+    "androidx.appcompat.view.menu.MenuBuilder.findItemWithShortcutForKey",
+    "androidx.appcompat.view.menu.MenuBuilder.findItemsWithShortcutForKey"
+   ]
+  },
+  {
+   "member": "android.view.Window.removeOnFrameMetricsAvailableListener()",
+   "desc": "(Landroid/view/Window$OnFrameMetricsAvailableListener;)V",
+   "callers": [
+    "androidx.core.app.FrameMetricsAggregator$FrameMetricsApi24Impl.remove",
+    "androidx.core.app.FrameMetricsAggregator$FrameMetricsApi24Impl.stop"
+   ]
+  },
+  {
+   "member": "android.widget.TextView.getTextClassifier()",
+   "desc": "()Landroid/view/textclassifier/TextClassifier;",
+   "callers": [
+    "androidx.appcompat.widget.AppCompatTextView.access$501",
+    "androidx.appcompat.widget.AppCompatEditText.access$001"
+   ]
+  },
+  {
+   "member": "android.widget.TextView.setTextClassifier()",
+   "desc": "(Landroid/view/textclassifier/TextClassifier;)V",
+   "callers": [
+    "androidx.appcompat.widget.AppCompatTextView.access$901",
+    "androidx.appcompat.widget.AppCompatEditText.access$101"
+   ]
+  },
+  {
+   "member": "dalvik.system.DexFile.loadDex()",
+   "desc": "(Ljava/lang/String;Ljava/lang/String;I)Ldalvik/system/DexFile;",
+   "callers": [
+    "androidx.multidex.MultiDex$V4.install",
+    "androidx.multidex.MultiDex$V14.makeDexElements"
+   ]
+  },
+  {
+   "member": "android.accessibilityservice.AccessibilityServiceInfo.getCapabilities()",
+   "desc": "()I",
+   "callers": [
+    "androidx.core.accessibilityservice.AccessibilityServiceInfoCompat.getCapabilities"
+   ]
+  },
+  {
+   "member": "android.accessibilityservice.AccessibilityServiceInfo.loadDescription()",
+   "desc": "(Landroid/content/pm/PackageManager;)Ljava/lang/String;",
+   "callers": [
+    "androidx.core.accessibilityservice.AccessibilityServiceInfoCompat.loadDescription"
+   ]
+  },
+  {
+   "member": "android.app.Activity.getMediaController()",
+   "desc": "()Landroid/media/session/MediaController;",
+   "callers": [
+    "android.support.v4.media.MediaMetadataCompat$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.app.Activity.isLaunchedFromBubble()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.core.app.ActivityCompat$Api31Impl.isLaunchedFromBubble"
+   ]
+  },
+  {
+   "member": "android.app.Activity.onMultiWindowModeChanged()",
+   "desc": "(ZLandroid/content/res/Configuration;)V",
+   "callers": [
+    "androidx.activity.ComponentActivity.onMultiWindowModeChanged"
+   ]
+  },
+  {
+   "member": "android.app.Activity.setEnterSharedElementCallback()",
+   "desc": "(Landroid/app/SharedElementCallback;)V",
+   "callers": [
+    "androidx.core.app.ActivityCompat$Api21Impl.setEnterSharedElementCallback"
+   ]
+  },
+  {
+   "member": "android.app.Activity.setExitSharedElementCallback()",
+   "desc": "(Landroid/app/SharedElementCallback;)V",
+   "callers": [
+    "androidx.core.app.ActivityCompat$Api21Impl.setExitSharedElementCallback"
+   ]
+  },
+  {
+   "member": "android.app.Activity.setLocusContext()",
+   "desc": "(Landroid/content/LocusId;Landroid/os/Bundle;)V",
+   "callers": [
+    "androidx.core.app.ActivityCompat$Api30Impl.setLocusContext"
+   ]
+  },
+  {
+   "member": "android.app.Activity.setMediaController()",
+   "desc": "(Landroid/media/session/MediaController;)V",
+   "callers": [
+    "android.support.v4.media.MediaMetadataCompat$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.app.ActivityManager.getLauncherLargeIconSize()",
+   "desc": "()I",
+   "callers": [
+    "androidx.core.graphics.drawable.IconCompat.addToShortcutIntent"
+   ]
+  },
+  {
+   "member": "android.app.AppComponentFactory.instantiateActivity()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/String;Landroid/content/Intent;)Landroid/app/Activity;",
+   "callers": [
+    "androidx.core.app.CoreComponentFactory.instantiateActivity"
+   ]
+  },
+  {
+   "member": "android.app.AppComponentFactory.instantiateApplication()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/String;)Landroid/app/Application;",
+   "callers": [
+    "androidx.core.app.CoreComponentFactory.instantiateApplication"
+   ]
+  },
+  {
+   "member": "android.app.AppComponentFactory.instantiateProvider()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/String;)Landroid/content/ContentProvider;",
+   "callers": [
+    "androidx.core.app.CoreComponentFactory.instantiateProvider"
+   ]
+  },
+  {
+   "member": "android.app.AppComponentFactory.instantiateReceiver()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/String;Landroid/content/Intent;)Landroid/content/BroadcastReceiver;",
+   "callers": [
+    "androidx.core.app.CoreComponentFactory.instantiateReceiver"
+   ]
+  },
+  {
+   "member": "android.app.AppComponentFactory.instantiateService()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/String;Landroid/content/Intent;)Landroid/app/Service;",
+   "callers": [
+    "androidx.core.app.CoreComponentFactory.instantiateService"
+   ]
+  },
+  {
+   "member": "android.app.AppOpsManager.noteProxyOp()",
+   "desc": "(Ljava/lang/String;Ljava/lang/String;)I",
+   "callers": [
+    "androidx.core.app.AppOpsManagerCompat$Api23Impl.noteProxyOp"
+   ]
+  },
+  {
+   "member": "android.app.Notification.getLocusId()",
+   "desc": "()Landroid/content/LocusId;",
+   "callers": [
+    "androidx.core.app.NotificationCompat$Api29Impl.getLocusId"
+   ]
+  },
+  {
+   "member": "android.app.Notification$Builder.setLocusId()",
+   "desc": "(Landroid/content/LocusId;)Landroid/app/Notification$Builder;",
+   "callers": [
+    "androidx.core.app.NotificationCompatBuilder$Api29Impl.setLocusId"
+   ]
+  },
+  {
+   "member": "android.app.Service.onTimeout()",
+   "desc": "(II)V",
+   "callers": [
+    "com.kunzisoft.keepass.services.NotificationServiceParam.onTimeout"
+   ]
+  },
+  {
+   "member": "android.app.SharedElementCallback.onCaptureSharedElementSnapshot()",
+   "desc": "(Landroid/view/View;Landroid/graphics/Matrix;Landroid/graphics/RectF;)Landroid/os/Parcelable;",
+   "callers": [
+    "com.google.android.material.transition.platform.MaterialContainerTransformSharedElementCallback.onCaptureSharedElementSnapshot"
+   ]
+  },
+  {
+   "member": "android.app.SharedElementCallback.onCreateSnapshotView()",
+   "desc": "(Landroid/content/Context;Landroid/os/Parcelable;)Landroid/view/View;",
+   "callers": [
+    "com.google.android.material.transition.platform.MaterialContainerTransformSharedElementCallback.onCreateSnapshotView"
+   ]
+  },
+  {
+   "member": "android.app.SharedElementCallback$OnSharedElementsReadyListener.onSharedElementsReady()",
+   "desc": "()V",
+   "callers": [
+    "androidx.core.app.ActivityCompat$Api23Impl.onSharedElementsReady"
+   ]
+  },
+  {
+   "member": "android.app.assist.AssistStructure.getActivityComponent()",
+   "desc": "()Landroid/content/ComponentName;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.app.assist.AssistStructure.getWindowNodeAt()",
+   "desc": "(I)Landroid/app/assist/AssistStructure$WindowNode;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.app.assist.AssistStructure.getWindowNodeCount()",
+   "desc": "()I",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m$1"
+   ]
+  },
+  {
+   "member": "android.app.assist.AssistStructure$ViewNode.getAutofillHints()",
+   "desc": "()[Ljava/lang/String;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.app.assist.AssistStructure$ViewNode.getAutofillId()",
+   "desc": "()Landroid/view/autofill/AutofillId;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.app.assist.AssistStructure$ViewNode.getAutofillOptions()",
+   "desc": "()[Ljava/lang/CharSequence;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.app.assist.AssistStructure$ViewNode.getAutofillValue()",
+   "desc": "()Landroid/view/autofill/AutofillValue;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.app.assist.AssistStructure$ViewNode.getChildAt()",
+   "desc": "(I)Landroid/app/assist/AssistStructure$ViewNode;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.app.assist.AssistStructure$ViewNode.getChildCount()",
+   "desc": "()I",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m$2"
+   ]
+  },
+  {
+   "member": "android.app.assist.AssistStructure$ViewNode.getClassName()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.app.assist.AssistStructure$ViewNode.getHtmlInfo()",
+   "desc": "()Landroid/view/ViewStructure$HtmlInfo;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.app.assist.AssistStructure$ViewNode.getInputType()",
+   "desc": "()I",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.app.assist.AssistStructure$ViewNode.getVisibility()",
+   "desc": "()I",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m$1"
+   ]
+  },
+  {
+   "member": "android.app.assist.AssistStructure$ViewNode.getWebDomain()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m$1"
+   ]
+  },
+  {
+   "member": "android.app.assist.AssistStructure$ViewNode.getWebScheme()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m$2"
+   ]
+  },
+  {
+   "member": "android.app.assist.AssistStructure$WindowNode.getRootViewNode()",
+   "desc": "()Landroid/app/assist/AssistStructure$ViewNode;",
+   "callers": [
+    "kotlin.io.path.PathTreeWalk$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.app.assist.AssistStructure$WindowNode.getTitle()",
+   "desc": "()Ljava/lang/CharSequence;",
+   "callers": [
+    "kotlin.io.path.PathTreeWalk$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.app.slice.Slice$Builder.addBundle()",
+   "desc": "(Landroid/os/Bundle;Ljava/lang/String;Ljava/util/List;)Landroid/app/slice/Slice$Builder;",
+   "callers": [
+    "androidx.credentials.provider.CreateEntry$Api28Impl.toSlice"
+   ]
+  },
+  {
+   "member": "android.app.slice.SliceItem.getBundle()",
+   "desc": "()Landroid/os/Bundle;",
+   "callers": [
+    "androidx.credentials.provider.CreateEntry$Api28Impl.fromSlice"
+   ]
+  },
+  {
+   "member": "android.app.slice.SliceItem.getFormat()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "androidx.activity.ComponentDialog$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.app.slice.SliceItem.getHints()",
+   "desc": "()Ljava/util/List;",
+   "callers": [
+    "androidx.activity.ComponentDialog$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.content.ClipData$Item.<init>",
+   "desc": "(Ljava/lang/CharSequence;Ljava/lang/String;Landroid/content/Intent;Landroid/net/Uri;)V",
+   "callers": [
+    "androidx.core.app.ShareCompat$Api16Impl.migrateExtraStreamToClipData"
+   ]
+  },
+  {
+   "member": "android.content.ClipData$Item.getTextLinks()",
+   "desc": "()Landroid/view/textclassifier/TextLinks;",
+   "callers": [
+    "androidx.core.app.NotificationCompat$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.content.ClipDescription.<init>",
+   "desc": "(Landroid/content/ClipDescription;)V",
+   "callers": [
+    "androidx.core.view.ContentInfoCompat.buildClipData"
+   ]
+  },
+  {
+   "member": "android.content.ClipDescription.setExtras()",
+   "desc": "(Landroid/os/PersistableBundle;)V",
+   "callers": [
+    "kotlin.io.path.PathTreeWalk$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.content.Intent.getCharArrayExtra()",
+   "desc": "(Ljava/lang/String;)[C",
+   "callers": [
+    "com.kunzisoft.keepass.activities.KeyGeneratorActivity$Companion.registerForGeneratedKeyResult$lambda$0"
+   ]
+  },
+  {
+   "member": "android.content.Intent.getIdentifier()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "androidx.core.content.IntentSanitizer$Api29Impl.getIdentifier"
+   ]
+  },
+  {
+   "member": "android.content.Intent.getSourceBounds()",
+   "desc": "()Landroid/graphics/Rect;",
+   "callers": [
+    "androidx.core.content.IntentSanitizer.sanitize"
+   ]
+  },
+  {
+   "member": "android.content.Intent.makeMainSelectorActivity()",
+   "desc": "(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;",
+   "callers": [
+    "androidx.core.content.IntentCompat$Api15Impl.makeMainSelectorActivity"
+   ]
+  },
+  {
+   "member": "android.content.Intent$ShortcutIconResource.fromContext()",
+   "desc": "(Landroid/content/Context;I)Landroid/content/Intent$ShortcutIconResource;",
+   "callers": [
+    "androidx.core.graphics.drawable.IconCompat.addToShortcutIntent"
+   ]
+  },
+  {
+   "member": "android.content.pm.ComponentInfo.getIconResource()",
+   "desc": "()I",
+   "callers": [
+    "androidx.appcompat.widget.SuggestionsAdapter.getActivityIcon"
+   ]
+  },
+  {
+   "member": "android.content.pm.PackageManager.hasSigningCertificate()",
+   "desc": "(Ljava/lang/String;[BI)Z",
+   "callers": [
+    "androidx.core.content.pm.PackageInfoCompat$Api28Impl.hasSigningCertificate"
+   ]
+  },
+  {
+   "member": "android.content.res.Resources.addLoaders()",
+   "desc": "([Landroid/content/res/loader/ResourcesLoader;)V",
+   "callers": [
+    "com.google.android.material.chip.Chip$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.content.res.Resources.getMovie()",
+   "desc": "(I)Landroid/graphics/Movie;",
+   "callers": [
+    "androidx.appcompat.widget.ResourcesWrapper.getMovie"
+   ]
+  },
+  {
+   "member": "android.content.res.Resources.getValue()",
+   "desc": "(Ljava/lang/String;Landroid/util/TypedValue;Z)V",
+   "callers": [
+    "androidx.appcompat.widget.ResourcesWrapper.getValue"
+   ]
+  },
+  {
+   "member": "android.content.res.Resources.getValueForDensity()",
+   "desc": "(IILandroid/util/TypedValue;Z)V",
+   "callers": [
+    "androidx.appcompat.resources.Compatibility$Api15Impl.getValueForDensity"
+   ]
+  },
+  {
+   "member": "android.content.res.Resources.parseBundleExtras()",
+   "desc": "(Landroid/content/res/XmlResourceParser;Landroid/os/Bundle;)V",
+   "callers": [
+    "androidx.appcompat.widget.ResourcesWrapper.parseBundleExtras"
+   ]
+  },
+  {
+   "member": "android.content.res.loader.ResourcesLoader.addProvider()",
+   "desc": "(Landroid/content/res/loader/ResourcesProvider;)V",
+   "callers": [
+    "com.google.android.material.chip.Chip$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.content.res.loader.ResourcesProvider.loadFromTable()",
+   "desc": "(Landroid/os/ParcelFileDescriptor;Landroid/content/res/loader/AssetsProvider;)Landroid/content/res/loader/ResourcesProvider;",
+   "callers": [
+    "com.google.android.material.chip.Chip$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.credentials.ClearCredentialStateException.<init>",
+   "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+   "callers": [
+    "androidx.credentials.provider.CredentialProviderService$onClearCredentialState$outcome$1.onError"
+   ]
+  },
+  {
+   "member": "android.credentials.ClearCredentialStateRequest.<init>",
+   "desc": "(Landroid/os/Bundle;)V",
+   "callers": [
+    "androidx.credentials.CredentialProviderFrameworkImpl.createFrameworkClearCredentialRequest"
+   ]
+  },
+  {
+   "member": "android.credentials.CreateCredentialException.getType()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "androidx.core.widget.TextViewCompat$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.credentials.CreateCredentialRequest$Builder.<init>",
+   "desc": "(Ljava/lang/String;Landroid/os/Bundle;Landroid/os/Bundle;)V",
+   "callers": [
+    "androidx.credentials.CredentialProviderFrameworkImpl.convertCreateRequestToFrameworkClass"
+   ]
+  },
+  {
+   "member": "android.credentials.CreateCredentialRequest$Builder.build()",
+   "desc": "()Landroid/credentials/CreateCredentialRequest;",
+   "callers": [
+    "androidx.core.widget.TextViewCompat$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.credentials.CreateCredentialRequest$Builder.setAlwaysSendAppInfoToProvider()",
+   "desc": "(Z)Landroid/credentials/CreateCredentialRequest$Builder;",
+   "callers": [
+    "androidx.core.widget.TextViewCompat$$ExternalSyntheticApiModelOutline0.m$1"
+   ]
+  },
+  {
+   "member": "android.credentials.CreateCredentialRequest$Builder.setIsSystemProviderRequired()",
+   "desc": "(Z)Landroid/credentials/CreateCredentialRequest$Builder;",
+   "callers": [
+    "androidx.core.widget.TextViewCompat$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.credentials.CreateCredentialRequest$Builder.setOrigin()",
+   "desc": "(Ljava/lang/String;)Landroid/credentials/CreateCredentialRequest$Builder;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.credentials.CreateCredentialResponse.<init>",
+   "desc": "(Landroid/os/Bundle;)V",
+   "callers": [
+    "androidx.credentials.provider.PendingIntentHandler$Companion.setCreateCredentialResponse"
+   ]
+  },
+  {
+   "member": "android.credentials.CreateCredentialResponse.getData()",
+   "desc": "()Landroid/os/Bundle;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.credentials.Credential.<init>",
+   "desc": "(Ljava/lang/String;Landroid/os/Bundle;)V",
+   "callers": [
+    "androidx.credentials.provider.PendingIntentHandler$Companion.setGetCredentialResponse"
+   ]
+  },
+  {
+   "member": "android.credentials.Credential.getData()",
+   "desc": "()Landroid/os/Bundle;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.credentials.Credential.getType()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.credentials.CredentialManager.clearCredentialState()",
+   "desc": "(Landroid/credentials/ClearCredentialStateRequest;Landroid/os/CancellationSignal;Ljava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V",
+   "callers": [
+    "androidx.core.widget.TextViewCompat$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.credentials.CredentialManager.createCredential()",
+   "desc": "(Landroid/content/Context;Landroid/credentials/CreateCredentialRequest;Landroid/os/CancellationSignal;Ljava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.credentials.CredentialManager.getCredential()",
+   "desc": "(Landroid/content/Context;Landroid/credentials/GetCredentialRequest;Landroid/os/CancellationSignal;Ljava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.credentials.CredentialManager.getCredential()",
+   "desc": "(Landroid/content/Context;Landroid/credentials/PrepareGetCredentialResponse$PendingGetCredentialHandle;Landroid/os/CancellationSignal;Ljava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V",
+   "callers": [
+    "androidx.core.widget.TextViewCompat$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.credentials.CredentialManager.prepareGetCredential()",
+   "desc": "(Landroid/credentials/GetCredentialRequest;Landroid/os/CancellationSignal;Ljava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V",
+   "callers": [
+    "androidx.core.widget.TextViewCompat$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.credentials.CredentialOption.getAllowedProviders()",
+   "desc": "()Ljava/util/Set;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.credentials.CredentialOption.getCandidateQueryData()",
+   "desc": "()Landroid/os/Bundle;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m$1"
+   ]
+  },
+  {
+   "member": "android.credentials.CredentialOption.getCredentialRetrievalData()",
+   "desc": "()Landroid/os/Bundle;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.credentials.CredentialOption.getType()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.credentials.CredentialOption.isSystemProviderRequired()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.credentials.CredentialOption$Builder.<init>",
+   "desc": "(Ljava/lang/String;Landroid/os/Bundle;Landroid/os/Bundle;)V",
+   "callers": [
+    "androidx.credentials.CredentialProviderFrameworkImpl.convertGetRequestToFrameworkClass"
+   ]
+  },
+  {
+   "member": "android.credentials.CredentialOption$Builder.build()",
+   "desc": "()Landroid/credentials/CredentialOption;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.credentials.CredentialOption$Builder.setAllowedProviders()",
+   "desc": "(Ljava/util/Set;)Landroid/credentials/CredentialOption$Builder;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.credentials.CredentialOption$Builder.setIsSystemProviderRequired()",
+   "desc": "(Z)Landroid/credentials/CredentialOption$Builder;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.credentials.GetCredentialException.getType()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "androidx.core.widget.TextViewCompat$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.credentials.GetCredentialRequest$Builder.<init>",
+   "desc": "(Landroid/os/Bundle;)V",
+   "callers": [
+    "androidx.credentials.CredentialProviderFrameworkImpl.convertGetRequestToFrameworkClass"
+   ]
+  },
+  {
+   "member": "android.credentials.GetCredentialRequest$Builder.addCredentialOption()",
+   "desc": "(Landroid/credentials/CredentialOption;)Landroid/credentials/GetCredentialRequest$Builder;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.credentials.GetCredentialRequest$Builder.build()",
+   "desc": "()Landroid/credentials/GetCredentialRequest;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.credentials.GetCredentialRequest$Builder.setOrigin()",
+   "desc": "(Ljava/lang/String;)Landroid/credentials/GetCredentialRequest$Builder;",
+   "callers": [
+    "androidx.core.widget.TextViewCompat$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.credentials.GetCredentialResponse.<init>",
+   "desc": "(Landroid/credentials/Credential;)V",
+   "callers": [
+    "androidx.credentials.provider.PendingIntentHandler$Companion.setGetCredentialResponse"
+   ]
+  },
+  {
+   "member": "android.credentials.GetCredentialResponse.getCredential()",
+   "desc": "()Landroid/credentials/Credential;",
+   "callers": [
+    "androidx.core.widget.TextViewCompat$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.credentials.PrepareGetCredentialResponse.getPendingGetCredentialHandle()",
+   "desc": "()Landroid/credentials/PrepareGetCredentialResponse$PendingGetCredentialHandle;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.credentials.PrepareGetCredentialResponse.hasAuthenticationResults()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m$1"
+   ]
+  },
+  {
+   "member": "android.credentials.PrepareGetCredentialResponse.hasCredentialResults()",
+   "desc": "(Ljava/lang/String;)Z",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.credentials.PrepareGetCredentialResponse.hasRemoteResults()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.database.AbstractWindowedCursor.hasWindow()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.room.util.DBUtil.query"
+   ]
+  },
+  {
+   "member": "android.database.Cursor.getNotificationUris()",
+   "desc": "()Ljava/util/List;",
+   "callers": [
+    "androidx.sqlite.db.SupportSQLiteCompat$Api29Impl.getNotificationUris"
+   ]
+  },
+  {
+   "member": "android.database.Cursor.setNotificationUris()",
+   "desc": "(Landroid/content/ContentResolver;Ljava/util/List;)V",
+   "callers": [
+    "androidx.sqlite.db.SupportSQLiteCompat$Api29Impl.setNotificationUris"
+   ]
+  },
+  {
+   "member": "android.drm.DrmManagerClient.release()",
+   "desc": "()V",
+   "callers": [
+    "kotlin.UByte$$ExternalSyntheticBackport0.m"
+   ]
+  },
+  {
+   "member": "android.graphics.Bitmap.createBitmap()",
+   "desc": "(Landroid/graphics/Picture;)Landroid/graphics/Bitmap;",
+   "callers": [
+    "androidx.tracing.Trace$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.graphics.Bitmap.getHardwareBuffer()",
+   "desc": "()Landroid/hardware/HardwareBuffer;",
+   "callers": [
+    "androidx.core.graphics.BitmapCompat$Api31Impl.getHardwareBitmapConfig"
+   ]
+  },
+  {
+   "member": "android.graphics.Color.getModel()",
+   "desc": "()Landroid/graphics/ColorSpace$Model;",
+   "callers": [
+    "androidx.core.graphics.ColorUtils$Api26Impl.compositeColors"
+   ]
+  },
+  {
+   "member": "android.graphics.Color.valueOf()",
+   "desc": "([FLandroid/graphics/ColorSpace;)Landroid/graphics/Color;",
+   "callers": [
+    "androidx.core.graphics.ColorUtils$Api26Impl.compositeColors"
+   ]
+  },
+  {
+   "member": "android.graphics.Paint.isElegantTextHeight()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.core.os.BundleKt$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.AnimatedStateListDrawable.addTransition()",
+   "desc": "(IILandroid/graphics/drawable/Drawable;Z)V",
+   "callers": [
+    "com.google.android.material.chip.Chip$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Drawable.createFromXmlInner()",
+   "desc": "(Landroid/content/res/Resources;Lorg/xmlpull/v1/XmlPullParser;Landroid/util/AttributeSet;Landroid/content/res/Resources$Theme;)Landroid/graphics/drawable/Drawable;",
+   "callers": [
+    "androidx.appcompat.resources.Compatibility$Api21Impl.createFromXmlInner"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Drawable.onLayoutDirectionChanged()",
+   "desc": "(I)Z",
+   "callers": [
+    "com.google.android.material.chip.ChipDrawable.onLayoutDirectionChanged"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.DrawableContainer$DrawableContainerState.getChild()",
+   "desc": "(I)Landroid/graphics/drawable/Drawable;",
+   "callers": [
+    "androidx.core.graphics.drawable.DrawableCompat$Api19Impl.getChild"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.DrawableContainer$DrawableContainerState.getChildCount()",
+   "desc": "()I",
+   "callers": [
+    "androidx.core.graphics.drawable.DrawableCompat.clearColorFilter"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.createWithAdaptiveBitmapContentUri()",
+   "desc": "(Landroid/net/Uri;)Landroid/graphics/drawable/Icon;",
+   "callers": [
+    "androidx.core.graphics.drawable.IconCompat$Api30Impl.createWithAdaptiveBitmapContentUri"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.getResPackage()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "androidx.core.graphics.drawable.IconCompat$Api28Impl.getResPackage"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.getUri()",
+   "desc": "()Landroid/net/Uri;",
+   "callers": [
+    "androidx.core.graphics.drawable.IconCompat$Api28Impl.getUri"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.setTintBlendMode()",
+   "desc": "(Landroid/graphics/BlendMode;)Landroid/graphics/drawable/Icon;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.setTintMode()",
+   "desc": "(Landroid/graphics/PorterDuff$Mode;)Landroid/graphics/drawable/Icon;",
+   "callers": [
+    "androidx.core.graphics.drawable.IconCompat$Api23Impl.toIcon"
+   ]
+  },
+  {
+   "member": "android.hardware.HardwareBuffer.getFormat()",
+   "desc": "()I",
+   "callers": [
+    "androidx.core.graphics.BitmapCompat$Api31Impl.getHardwareBitmapConfig"
+   ]
+  },
+  {
+   "member": "android.hardware.biometrics.BiometricPrompt$CryptoObject.<init>",
+   "desc": "(Landroid/security/identity/IdentityCredential;)V",
+   "callers": [
+    "androidx.biometric.CryptoObjectUtils$Api30Impl.create"
+   ]
+  },
+  {
+   "member": "android.hardware.biometrics.BiometricPrompt$CryptoObject.getIdentityCredential()",
+   "desc": "()Landroid/security/identity/IdentityCredential;",
+   "callers": [
+    "androidx.biometric.CryptoObjectUtils$Api30Impl.getIdentityCredential"
+   ]
+  },
+  {
+   "member": "android.location.GnssStatus.getAzimuthDegrees()",
+   "desc": "(I)F",
+   "callers": [
+    "androidx.core.os.BundleKt$$ExternalSyntheticApiModelOutline0.m$1"
+   ]
+  },
+  {
+   "member": "android.location.GnssStatus.getBasebandCn0DbHz()",
+   "desc": "(I)F",
+   "callers": [
+    "androidx.core.location.GnssStatusWrapper$Api30Impl.getBasebandCn0DbHz"
+   ]
+  },
+  {
+   "member": "android.location.GnssStatus.getCarrierFrequencyHz()",
+   "desc": "(I)F",
+   "callers": [
+    "androidx.core.location.GnssStatusWrapper$Api26Impl.getCarrierFrequencyHz"
+   ]
+  },
+  {
+   "member": "android.location.GnssStatus.getCn0DbHz()",
+   "desc": "(I)F",
+   "callers": [
+    "androidx.core.os.BundleKt$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.location.GnssStatus.getConstellationType()",
+   "desc": "(I)I",
+   "callers": [
+    "androidx.core.os.BundleKt$$ExternalSyntheticApiModelOutline0.m$1"
+   ]
+  },
+  {
+   "member": "android.location.GnssStatus.getElevationDegrees()",
+   "desc": "(I)F",
+   "callers": [
+    "androidx.core.os.BundleKt$$ExternalSyntheticApiModelOutline0.m$2"
+   ]
+  },
+  {
+   "member": "android.location.GnssStatus.getSatelliteCount()",
+   "desc": "()I",
+   "callers": [
+    "androidx.core.os.BundleKt$$ExternalSyntheticApiModelOutline0.m$1"
+   ]
+  },
+  {
+   "member": "android.location.GnssStatus.getSvid()",
+   "desc": "(I)I",
+   "callers": [
+    "androidx.core.os.BundleKt$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.location.GnssStatus.hasAlmanacData()",
+   "desc": "(I)Z",
+   "callers": [
+    "androidx.core.os.BundleKt$$ExternalSyntheticApiModelOutline0.m$2"
+   ]
+  },
+  {
+   "member": "android.location.GnssStatus.hasBasebandCn0DbHz()",
+   "desc": "(I)Z",
+   "callers": [
+    "androidx.core.location.GnssStatusWrapper$Api30Impl.hasBasebandCn0DbHz"
+   ]
+  },
+  {
+   "member": "android.location.GnssStatus.hasCarrierFrequencyHz()",
+   "desc": "(I)Z",
+   "callers": [
+    "androidx.core.location.GnssStatusWrapper$Api26Impl.hasCarrierFrequencyHz"
+   ]
+  },
+  {
+   "member": "android.location.GnssStatus.hasEphemerisData()",
+   "desc": "(I)Z",
+   "callers": [
+    "androidx.core.os.BundleKt$$ExternalSyntheticApiModelOutline0.m$1"
+   ]
+  },
+  {
+   "member": "android.location.GnssStatus.usedInFix()",
+   "desc": "(I)Z",
+   "callers": [
+    "androidx.core.os.BundleKt$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.location.GpsSatellite.getAzimuth()",
+   "desc": "()F",
+   "callers": [
+    "androidx.core.location.GpsStatusWrapper.getAzimuthDegrees"
+   ]
+  },
+  {
+   "member": "android.location.GpsSatellite.getElevation()",
+   "desc": "()F",
+   "callers": [
+    "androidx.core.location.GpsStatusWrapper.getElevationDegrees"
+   ]
+  },
+  {
+   "member": "android.location.GpsSatellite.getSnr()",
+   "desc": "()F",
+   "callers": [
+    "androidx.core.location.GpsStatusWrapper.getCn0DbHz"
+   ]
+  },
+  {
+   "member": "android.location.GpsSatellite.hasAlmanac()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.core.location.GpsStatusWrapper.hasAlmanacData"
+   ]
+  },
+  {
+   "member": "android.location.GpsSatellite.hasEphemeris()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.core.location.GpsStatusWrapper.hasEphemerisData"
+   ]
+  },
+  {
+   "member": "android.location.GpsSatellite.usedInFix()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.core.location.GpsStatusWrapper.usedInFix"
+   ]
+  },
+  {
+   "member": "android.location.GpsStatus.getTimeToFirstFix()",
+   "desc": "()I",
+   "callers": [
+    "androidx.core.location.LocationManagerCompat$GpsStatusTransport.onGpsStatusChanged"
+   ]
+  },
+  {
+   "member": "android.location.LocationManager.addGpsStatusListener()",
+   "desc": "(Landroid/location/GpsStatus$Listener;)Z",
+   "callers": [
+    "androidx.core.location.LocationManagerCompat.lambda$registerGnssStatusCallback$1"
+   ]
+  },
+  {
+   "member": "android.location.LocationManager.getGpsStatus()",
+   "desc": "(Landroid/location/GpsStatus;)Landroid/location/GpsStatus;",
+   "callers": [
+    "androidx.core.location.LocationManagerCompat$GpsStatusTransport.onGpsStatusChanged"
+   ]
+  },
+  {
+   "member": "android.location.LocationManager.registerGnssMeasurementsCallback()",
+   "desc": "(Landroid/location/GnssMeasurementsEvent$Callback;Landroid/os/Handler;)Z",
+   "callers": [
+    "androidx.core.location.LocationManagerCompat$Api24Impl.registerGnssMeasurementsCallback"
+   ]
+  },
+  {
+   "member": "android.location.LocationManager.registerGnssMeasurementsCallback()",
+   "desc": "(Ljava/util/concurrent/Executor;Landroid/location/GnssMeasurementsEvent$Callback;)Z",
+   "callers": [
+    "androidx.core.location.LocationManagerCompat$Api31Impl.registerGnssMeasurementsCallback"
+   ]
+  },
+  {
+   "member": "android.location.LocationManager.registerGnssStatusCallback()",
+   "desc": "(Ljava/util/concurrent/Executor;Landroid/location/GnssStatus$Callback;)Z",
+   "callers": [
+    "androidx.core.location.LocationManagerCompat$Api30Impl.registerGnssStatusCallback"
+   ]
+  },
+  {
+   "member": "android.location.LocationManager.registerGnssStatusCallback()",
+   "desc": "(Landroid/location/GnssStatus$Callback;Landroid/os/Handler;)Z",
+   "callers": [
+    "androidx.core.location.LocationManagerCompat$Api24Impl.registerGnssStatusCallback"
+   ]
+  },
+  {
+   "member": "android.location.LocationManager.removeGpsStatusListener()",
+   "desc": "(Landroid/location/GpsStatus$Listener;)V",
+   "callers": [
+    "androidx.core.location.LocationManagerCompat.unregisterGnssStatusCallback"
+   ]
+  },
+  {
+   "member": "android.location.LocationManager.unregisterGnssMeasurementsCallback()",
+   "desc": "(Landroid/location/GnssMeasurementsEvent$Callback;)V",
+   "callers": [
+    "androidx.core.location.LocationManagerCompat$Api24Impl.unregisterGnssMeasurementsCallback"
+   ]
+  },
+  {
+   "member": "android.location.LocationManager.unregisterGnssStatusCallback()",
+   "desc": "(Landroid/location/GnssStatus$Callback;)V",
+   "callers": [
+    "androidx.core.location.LocationManagerCompat$Api24Impl.unregisterGnssStatusCallback"
+   ]
+  },
+  {
+   "member": "android.media.AudioManager.registerMediaButtonEventReceiver()",
+   "desc": "(Landroid/app/PendingIntent;)V",
+   "callers": [
+    "android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi18.registerMediaButtonEventReceiver"
+   ]
+  },
+  {
+   "member": "android.media.AudioManager.registerRemoteControlClient()",
+   "desc": "(Landroid/media/RemoteControlClient;)V",
+   "callers": [
+    "android.support.v4.media.session.MediaSessionCompat$MediaSessionImplBase.updateMbrAndRcc"
+   ]
+  },
+  {
+   "member": "android.media.AudioManager.unregisterMediaButtonEventReceiver()",
+   "desc": "(Landroid/app/PendingIntent;)V",
+   "callers": [
+    "android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi18.unregisterMediaButtonEventReceiver"
+   ]
+  },
+  {
+   "member": "android.media.AudioManager.unregisterRemoteControlClient()",
+   "desc": "(Landroid/media/RemoteControlClient;)V",
+   "callers": [
+    "android.support.v4.media.session.MediaSessionCompat$MediaSessionImplBase.updateMbrAndRcc"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm.release()",
+   "desc": "()V",
+   "callers": [
+    "kotlin.UByte$$ExternalSyntheticBackport0.m"
+   ]
+  },
+  {
+   "member": "android.media.MediaMetadataEditor.addEditableKey()",
+   "desc": "(I)V",
+   "callers": [
+    "android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi19.buildRccMetadata"
+   ]
+  },
+  {
+   "member": "android.media.MediaMetadataEditor.putObject()",
+   "desc": "(ILjava/lang/Object;)Landroid/media/MediaMetadataEditor;",
+   "callers": [
+    "android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi19.buildRccMetadata"
+   ]
+  },
+  {
+   "member": "android.media.RemoteControlClient.<init>",
+   "desc": "(Landroid/app/PendingIntent;)V",
+   "callers": [
+    "android.support.v4.media.session.MediaSessionCompat$MediaSessionImplBase.<init>"
+   ]
+  },
+  {
+   "member": "android.media.RemoteControlClient.editMetadata()",
+   "desc": "(Z)Landroid/media/RemoteControlClient$MetadataEditor;",
+   "callers": [
+    "android.support.v4.media.session.MediaSessionCompat$MediaSessionImplBase.buildRccMetadata"
+   ]
+  },
+  {
+   "member": "android.media.RemoteControlClient.setMetadataUpdateListener()",
+   "desc": "(Landroid/media/RemoteControlClient$OnMetadataUpdateListener;)V",
+   "callers": [
+    "android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi19.setCallback"
+   ]
+  },
+  {
+   "member": "android.media.RemoteControlClient.setPlaybackPositionUpdateListener()",
+   "desc": "(Landroid/media/RemoteControlClient$OnPlaybackPositionUpdateListener;)V",
+   "callers": [
+    "android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi18.setCallback"
+   ]
+  },
+  {
+   "member": "android.media.RemoteControlClient.setPlaybackState()",
+   "desc": "(IJF)V",
+   "callers": [
+    "android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi18.setRccState"
+   ]
+  },
+  {
+   "member": "android.media.RemoteControlClient.setTransportControlFlags()",
+   "desc": "(I)V",
+   "callers": [
+    "android.support.v4.media.session.MediaSessionCompat$MediaSessionImplBase.setPlaybackState"
+   ]
+  },
+  {
+   "member": "android.media.RemoteControlClient$MetadataEditor.apply()",
+   "desc": "()V",
+   "callers": [
+    "android.support.v4.media.session.MediaSessionCompat$MediaSessionImplBase.setMetadata"
+   ]
+  },
+  {
+   "member": "android.media.RemoteControlClient$MetadataEditor.putBitmap()",
+   "desc": "(ILandroid/graphics/Bitmap;)Landroid/media/RemoteControlClient$MetadataEditor;",
+   "callers": [
+    "android.support.v4.media.session.MediaSessionCompat$MediaSessionImplBase.buildRccMetadata"
+   ]
+  },
+  {
+   "member": "android.media.RemoteControlClient$MetadataEditor.putString()",
+   "desc": "(ILjava/lang/String;)Landroid/media/RemoteControlClient$MetadataEditor;",
+   "callers": [
+    "android.support.v4.media.session.MediaSessionCompat$MediaSessionImplBase.buildRccMetadata"
+   ]
+  },
+  {
+   "member": "android.media.VolumeProvider.<init>",
+   "desc": "(III)V",
+   "callers": [
+    "androidx.media.VolumeProviderCompat$2.<init>"
+   ]
+  },
+  {
+   "member": "android.media.VolumeProvider.<init>",
+   "desc": "(IIILjava/lang/String;)V",
+   "callers": [
+    "androidx.media.VolumeProviderCompat$1.<init>"
+   ]
+  },
+  {
+   "member": "android.media.VolumeProvider.setCurrentVolume()",
+   "desc": "(I)V",
+   "callers": [
+    "androidx.media.VolumeProviderCompat$Api21Impl.setCurrentVolume"
+   ]
+  },
+  {
+   "member": "android.media.browse.MediaBrowser.<init>",
+   "desc": "(Landroid/content/Context;Landroid/content/ComponentName;Landroid/media/browse/MediaBrowser$ConnectionCallback;Landroid/os/Bundle;)V",
+   "callers": [
+    "android.support.v4.media.MediaBrowserCompat$MediaBrowserImplApi21.<init>"
+   ]
+  },
+  {
+   "member": "android.media.browse.MediaBrowser.connect()",
+   "desc": "()V",
+   "callers": [
+    "android.support.v4.media.MediaMetadataCompat$$ExternalSyntheticApiModelOutline0.m$1"
+   ]
+  },
+  {
+   "member": "android.media.browse.MediaBrowser.disconnect()",
+   "desc": "()V",
+   "callers": [
+    "android.support.v4.media.MediaMetadataCompat$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.media.browse.MediaBrowser.getExtras()",
+   "desc": "()Landroid/os/Bundle;",
+   "callers": [
+    "android.support.v4.media.MediaMetadataCompat$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.media.browse.MediaBrowser.getItem()",
+   "desc": "(Ljava/lang/String;Landroid/media/browse/MediaBrowser$ItemCallback;)V",
+   "callers": [
+    "android.support.v4.media.MediaMetadataCompat$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.media.browse.MediaBrowser.getRoot()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "android.support.v4.media.MediaMetadataCompat$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.media.browse.MediaBrowser.getServiceComponent()",
+   "desc": "()Landroid/content/ComponentName;",
+   "callers": [
+    "android.support.v4.media.MediaMetadataCompat$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.media.browse.MediaBrowser.getSessionToken()",
+   "desc": "()Landroid/media/session/MediaSession$Token;",
+   "callers": [
+    "android.support.v4.media.MediaMetadataCompat$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.media.browse.MediaBrowser.isConnected()",
+   "desc": "()Z",
+   "callers": [
+    "android.support.v4.media.MediaMetadataCompat$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.media.browse.MediaBrowser.subscribe()",
+   "desc": "(Ljava/lang/String;Landroid/media/browse/MediaBrowser$SubscriptionCallback;)V",
+   "callers": [
+    "android.support.v4.media.MediaMetadataCompat$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.media.browse.MediaBrowser.subscribe()",
+   "desc": "(Ljava/lang/String;Landroid/os/Bundle;Landroid/media/browse/MediaBrowser$SubscriptionCallback;)V",
+   "callers": [
+    "android.support.v4.media.MediaMetadataCompat$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.media.browse.MediaBrowser.unsubscribe()",
+   "desc": "(Ljava/lang/String;)V",
+   "callers": [
+    "android.support.v4.media.MediaMetadataCompat$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.media.browse.MediaBrowser.unsubscribe()",
+   "desc": "(Ljava/lang/String;Landroid/media/browse/MediaBrowser$SubscriptionCallback;)V",
+   "callers": [
+    "android.support.v4.media.MediaMetadataCompat$$ExternalSyntheticApiModelOutline0.m$1"
+   ]
+  },
+  {
+   "member": "android.media.browse.MediaBrowser$MediaItem.getDescription()",
+   "desc": "()Landroid/media/MediaDescription;",
+   "callers": [
+    "android.support.v4.media.MediaMetadataCompat$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.media.browse.MediaBrowser$MediaItem.getFlags()",
+   "desc": "()I",
+   "callers": [
+    "android.support.v4.media.MediaMetadataCompat$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.media.session.MediaSession.setPlaybackToRemote()",
+   "desc": "(Landroid/media/VolumeProvider;)V",
+   "callers": [
+    "androidx.activity.ComponentDialog$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.os.Environment.getStorageState()",
+   "desc": "(Ljava/io/File;)Ljava/lang/String;",
+   "callers": [
+    "androidx.core.os.EnvironmentCompat$Api19Impl.getStorageState"
+   ]
+  },
+  {
+   "member": "android.os.LocaleList.matchesLanguageAndScript()",
+   "desc": "(Ljava/util/Locale;Ljava/util/Locale;)Z",
+   "callers": [
+    "androidx.core.os.BundleKt$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.os.OutcomeReceiver.onError()",
+   "desc": "(Ljava/lang/Throwable;)V",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.os.OutcomeReceiver.onResult()",
+   "desc": "(Ljava/lang/Object;)V",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.os.Parcel.readArray()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/Class;)[Ljava/lang/Object;",
+   "callers": [
+    "androidx.core.os.ParcelCompat$Api33Impl.readArray"
+   ]
+  },
+  {
+   "member": "android.os.Parcel.readArrayList()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/Class;)Ljava/util/ArrayList;",
+   "callers": [
+    "androidx.core.os.ParcelCompat$Api33Impl.readArrayList"
+   ]
+  },
+  {
+   "member": "android.os.Parcel.readCharArray()",
+   "desc": "([C)V",
+   "callers": [
+    "com.kunzisoft.keepass.utils.ParcelableUtilKt.readCharArrayCompat"
+   ]
+  },
+  {
+   "member": "android.os.Parcel.readHashMap()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/Class;Ljava/lang/Class;)Ljava/util/HashMap;",
+   "callers": [
+    "androidx.core.os.ParcelCompat$Api33Impl.readHashMap"
+   ]
+  },
+  {
+   "member": "android.os.Parcel.readMap()",
+   "desc": "(Ljava/util/Map;Ljava/lang/ClassLoader;Ljava/lang/Class;Ljava/lang/Class;)V",
+   "callers": [
+    "androidx.core.os.ParcelCompat$Api33Impl.readMap"
+   ]
+  },
+  {
+   "member": "android.os.Parcel.readParcelableCreator()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/Class;)Landroid/os/Parcelable$Creator;",
+   "callers": [
+    "androidx.core.os.ParcelCompat$Api33Impl.readParcelableCreator"
+   ]
+  },
+  {
+   "member": "android.os.Parcel.readParcelableList()",
+   "desc": "(Ljava/util/List;Ljava/lang/ClassLoader;Ljava/lang/Class;)Ljava/util/List;",
+   "callers": [
+    "androidx.core.os.ParcelCompat$Api33Impl.readParcelableList"
+   ]
+  },
+  {
+   "member": "android.os.Parcel.readSparseArray()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/Class;)Landroid/util/SparseArray;",
+   "callers": [
+    "androidx.core.os.ParcelCompat$Api33Impl.readSparseArray"
+   ]
+  },
+  {
+   "member": "android.os.Process.isApplicationUid()",
+   "desc": "(I)Z",
+   "callers": [
+    "androidx.core.os.ProcessCompat$Api24Impl.isApplicationUid"
+   ]
+  },
+  {
+   "member": "android.provider.DocumentsContract.removeDocument()",
+   "desc": "(Landroid/content/ContentResolver;Landroid/net/Uri;Landroid/net/Uri;)Z",
+   "callers": [
+    "androidx.core.provider.DocumentsContractCompat$DocumentsContractApi24Impl.removeDocument"
+   ]
+  },
+  {
+   "member": "android.service.autofill.Dataset$Builder.build()",
+   "desc": "()Landroid/service/autofill/Dataset;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.autofill.Dataset$Builder.setAuthentication()",
+   "desc": "(Landroid/content/IntentSender;)Landroid/service/autofill/Dataset$Builder;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.autofill.Dataset$Builder.setField()",
+   "desc": "(Landroid/view/autofill/AutofillId;Landroid/service/autofill/Field;)Landroid/service/autofill/Dataset$Builder;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.autofill.Dataset$Builder.setId()",
+   "desc": "(Ljava/lang/String;)Landroid/service/autofill/Dataset$Builder;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.autofill.Dataset$Builder.setInlinePresentation()",
+   "desc": "(Landroid/service/autofill/InlinePresentation;)Landroid/service/autofill/Dataset$Builder;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.autofill.Dataset$Builder.setValue()",
+   "desc": "(Landroid/view/autofill/AutofillId;Landroid/view/autofill/AutofillValue;)Landroid/service/autofill/Dataset$Builder;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.autofill.Field$Builder.build()",
+   "desc": "()Landroid/service/autofill/Field;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.autofill.Field$Builder.setValue()",
+   "desc": "(Landroid/view/autofill/AutofillValue;)Landroid/service/autofill/Field$Builder;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.autofill.FillCallback.onFailure()",
+   "desc": "(Ljava/lang/CharSequence;)V",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.autofill.FillCallback.onSuccess()",
+   "desc": "(Landroid/service/autofill/FillResponse;)V",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.autofill.FillContext.getStructure()",
+   "desc": "()Landroid/app/assist/AssistStructure;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.autofill.FillRequest.getFillContexts()",
+   "desc": "()Ljava/util/List;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.autofill.FillRequest.getFlags()",
+   "desc": "()I",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.autofill.FillRequest.getInlineSuggestionsRequest()",
+   "desc": "()Landroid/view/inputmethod/InlineSuggestionsRequest;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.autofill.FillResponse$Builder.addDataset()",
+   "desc": "(Landroid/service/autofill/Dataset;)Landroid/service/autofill/FillResponse$Builder;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.autofill.FillResponse$Builder.build()",
+   "desc": "()Landroid/service/autofill/FillResponse;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.autofill.FillResponse$Builder.setAuthentication()",
+   "desc": "([Landroid/view/autofill/AutofillId;Landroid/content/IntentSender;Landroid/service/autofill/Presentations;)Landroid/service/autofill/FillResponse$Builder;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.autofill.FillResponse$Builder.setAuthentication()",
+   "desc": "([Landroid/view/autofill/AutofillId;Landroid/content/IntentSender;Landroid/widget/RemoteViews;)Landroid/service/autofill/FillResponse$Builder;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.autofill.FillResponse$Builder.setAuthentication()",
+   "desc": "([Landroid/view/autofill/AutofillId;Landroid/content/IntentSender;Landroid/widget/RemoteViews;Landroid/service/autofill/InlinePresentation;)Landroid/service/autofill/FillResponse$Builder;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.autofill.FillResponse$Builder.setHeader()",
+   "desc": "(Landroid/widget/RemoteViews;)Landroid/service/autofill/FillResponse$Builder;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.autofill.FillResponse$Builder.setSaveInfo()",
+   "desc": "(Landroid/service/autofill/SaveInfo;)Landroid/service/autofill/FillResponse$Builder;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.autofill.Presentations$Builder.build()",
+   "desc": "()Landroid/service/autofill/Presentations;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.autofill.Presentations$Builder.setDialogPresentation()",
+   "desc": "(Landroid/widget/RemoteViews;)Landroid/service/autofill/Presentations$Builder;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m$1"
+   ]
+  },
+  {
+   "member": "android.service.autofill.Presentations$Builder.setInlinePresentation()",
+   "desc": "(Landroid/service/autofill/InlinePresentation;)Landroid/service/autofill/Presentations$Builder;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.autofill.Presentations$Builder.setMenuPresentation()",
+   "desc": "(Landroid/widget/RemoteViews;)Landroid/service/autofill/Presentations$Builder;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.autofill.SaveCallback.onFailure()",
+   "desc": "(Ljava/lang/CharSequence;)V",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.autofill.SaveCallback.onSuccess()",
+   "desc": "(Landroid/content/IntentSender;)V",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.autofill.SaveInfo$Builder.<init>",
+   "desc": "(I[Landroid/view/autofill/AutofillId;)V",
+   "callers": [
+    "com.kunzisoft.keepass.credentialprovider.autofill.KeeAutofillService.showUIForEntrySelection"
+   ]
+  },
+  {
+   "member": "android.service.autofill.SaveInfo$Builder.build()",
+   "desc": "()Landroid/service/autofill/SaveInfo;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.autofill.SaveInfo$Builder.setOptionalIds()",
+   "desc": "([Landroid/view/autofill/AutofillId;)Landroid/service/autofill/SaveInfo$Builder;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.autofill.SaveRequest.getFillContexts()",
+   "desc": "()Ljava/util/List;",
+   "callers": [
+    "com.kunzisoft.keepass.biometric.DeviceUnlockManager$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.credentials.Action.getSlice()",
+   "desc": "()Landroid/app/slice/Slice;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.credentials.BeginCreateCredentialRequest.<init>",
+   "desc": "(Ljava/lang/String;Landroid/os/Bundle;Landroid/service/credentials/CallingAppInfo;)V",
+   "callers": [
+    "androidx.credentials.provider.utils.BeginCreateCredentialUtil$Companion.convertToFrameworkRequest"
+   ]
+  },
+  {
+   "member": "android.service.credentials.BeginCreateCredentialRequest.getCallingAppInfo()",
+   "desc": "()Landroid/service/credentials/CallingAppInfo;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.credentials.BeginCreateCredentialRequest.getData()",
+   "desc": "()Landroid/os/Bundle;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.credentials.BeginCreateCredentialRequest.getType()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.credentials.BeginCreateCredentialResponse.getCreateEntries()",
+   "desc": "()Ljava/util/List;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.credentials.BeginCreateCredentialResponse.getRemoteCreateEntry()",
+   "desc": "()Landroid/service/credentials/RemoteEntry;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.credentials.BeginCreateCredentialResponse$Builder.addCreateEntry()",
+   "desc": "(Landroid/service/credentials/CreateEntry;)Landroid/service/credentials/BeginCreateCredentialResponse$Builder;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.credentials.BeginCreateCredentialResponse$Builder.build()",
+   "desc": "()Landroid/service/credentials/BeginCreateCredentialResponse;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.credentials.BeginCreateCredentialResponse$Builder.setRemoteCreateEntry()",
+   "desc": "(Landroid/service/credentials/RemoteEntry;)Landroid/service/credentials/BeginCreateCredentialResponse$Builder;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.credentials.BeginGetCredentialOption.getCandidateQueryData()",
+   "desc": "()Landroid/os/Bundle;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.credentials.BeginGetCredentialOption.getId()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.credentials.BeginGetCredentialOption.getType()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m$1"
+   ]
+  },
+  {
+   "member": "android.service.credentials.BeginGetCredentialRequest.getBeginGetCredentialOptions()",
+   "desc": "()Ljava/util/List;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.credentials.BeginGetCredentialRequest.getCallingAppInfo()",
+   "desc": "()Landroid/service/credentials/CallingAppInfo;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.credentials.BeginGetCredentialRequest$Builder.build()",
+   "desc": "()Landroid/service/credentials/BeginGetCredentialRequest;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.credentials.BeginGetCredentialRequest$Builder.setBeginGetCredentialOptions()",
+   "desc": "(Ljava/util/List;)Landroid/service/credentials/BeginGetCredentialRequest$Builder;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.credentials.BeginGetCredentialRequest$Builder.setCallingAppInfo()",
+   "desc": "(Landroid/service/credentials/CallingAppInfo;)Landroid/service/credentials/BeginGetCredentialRequest$Builder;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.credentials.BeginGetCredentialResponse.getActions()",
+   "desc": "()Ljava/util/List;",
+   "callers": [
+    "androidx.documentfile.provider.DocumentFile$$ExternalSyntheticApiModelOutline0.m$1"
+   ]
+  }
+ ],
+ "missing_classes": [
+  "android.app.slice.SliceItem (76)",
+  "android.app.slice.Slice$Builder (70)",
+  "android.media.RemoteControlClient$MetadataEditor (18)",
+  "android.location.GnssStatus (15)",
+  "android.media.browse.MediaBrowser (13)",
+  "android.app.assist.AssistStructure$ViewNode (12)",
+  "android.media.RemoteControlClient (12)",
+  "android.app.slice.SliceSpec (10)",
+  "android.service.autofill.Dataset$Builder (10)",
+  "android.view.WindowInsetsAnimationController (10)",
+  "android.location.GpsSatellite (9)",
+  "android.service.autofill.FillResponse$Builder (9)",
+  "android.service.media.MediaBrowserService (9)",
+  "android.view.FrameMetrics (9)",
+  "android.app.AppComponentFactory (7)",
+  "android.app.slice.Slice (7)",
+  "android.service.autofill.Presentations$Builder (7)",
+  "android.service.autofill.AutofillService (6)",
+  "android.service.credentials.BeginGetCredentialResponse$Builder (6)",
+  "android.service.credentials.CredentialProviderService (6)",
+  "android.credentials.CreateCredentialRequest$Builder (5)",
+  "android.credentials.CredentialManager (5)",
+  "android.credentials.CredentialOption (5)",
+  "android.graphics.RegionIterator (5)",
+  "android.service.credentials.BeginGetCredentialOption (5)",
+  "android.service.credentials.CallingAppInfo (5)",
+  "android.app.SharedElementCallback (4)",
+  "android.app.assist.AssistStructure (4)",
+  "android.credentials.CreateCredentialException (4)",
+  "android.credentials.CredentialOption$Builder (4)",
+  "android.credentials.GetCredentialException (4)",
+  "android.credentials.GetCredentialRequest$Builder (4)",
+  "android.credentials.PrepareGetCredentialResponse (4)",
+  "android.location.GpsStatus (4)",
+  "android.service.credentials.BeginCreateCredentialRequest (4)",
+  "android.service.credentials.BeginCreateCredentialResponse$Builder (4)",
+  "android.service.credentials.BeginGetCredentialRequest$Builder (4)",
+  "android.service.credentials.BeginGetCredentialResponse (4)",
+  "android.text.DynamicLayout (4)",
+  "android.text.method.SingleLineTransformationMethod (4)",
+  "android.credentials.Credential (3)",
+  "android.database.AbstractWindowedCursor (3)",
+  "android.media.VolumeProvider (3)",
+  "android.media.browse.MediaBrowser$MediaItem (3)",
+  "android.service.autofill.Field$Builder (3)",
+  "android.service.autofill.FillRequest (3)",
+  "android.service.autofill.InlinePresentation (3)",
+  "android.service.autofill.SaveInfo$Builder (3)",
+  "android.service.credentials.Action (3)",
+  "android.service.credentials.CreateCredentialRequest (3)",
+  "android.service.credentials.RemoteEntry (3)",
+  "android.telephony.mbms.ServiceInfo (3)",
+  "android.accessibilityservice.AccessibilityServiceInfo (2)",
+  "android.app.assist.AssistStructure$WindowNode (2)",
+  "android.content.res.loader.ResourcesLoader (2)",
+  "android.credentials.CreateCredentialResponse (2)",
+  "android.credentials.GetCredentialResponse (2)",
+  "android.graphics.drawable.DrawableContainer$DrawableContainerState (2)",
+  "android.location.GnssStatus$Callback (2)",
+  "android.media.MediaMetadataEditor (2)",
+  "android.os.OutcomeReceiver (2)",
+  "android.service.autofill.FillCallback (2)",
+  "android.service.autofill.SaveCallback (2)",
+  "android.service.credentials.BeginCreateCredentialResponse (2)",
+  "android.service.credentials.BeginGetCredentialRequest (2)",
+  "android.service.credentials.CreateEntry (2)",
+  "android.service.credentials.CredentialEntry (2)",
+  "android.service.credentials.GetCredentialRequest (2)",
+  "android.service.media.MediaBrowserService$Result (2)",
+  "android.view.ViewStructure$HtmlInfo (2)",
+  "android.view.inputmethod.InlineSuggestionsRequest (2)",
+  "dalvik.system.DexFile (2)",
+  "android.app.SharedElementCallback$OnSharedElementsReadyListener (1)",
+  "android.content.Intent$ShortcutIconResource (1)",
+  "android.content.res.loader.ResourcesProvider (1)",
+  "android.credentials.ClearCredentialStateException (1)",
+  "android.credentials.ClearCredentialStateRequest (1)",
+  "android.drm.DrmManagerClient (1)",
+  "android.graphics.drawable.AnimatedStateListDrawable (1)",
+  "android.hardware.HardwareBuffer (1)",
+  "android.media.MediaDrm (1)",
+  "android.media.browse.MediaBrowser$ConnectionCallback (1)",
+  "android.media.browse.MediaBrowser$ItemCallback (1)",
+  "android.media.browse.MediaBrowser$SubscriptionCallback (1)",
+  "android.os.NetworkOnMainThreadException (1)",
+  "android.service.autofill.FillContext (1)",
+  "android.service.autofill.SaveRequest (1)",
+  "android.service.credentials.ClearCredentialStateRequest (1)",
+  "android.service.media.MediaBrowserService$BrowserRoot (1)",
+  "android.telephony.SubscriptionManager (1)",
+  "android.transition.PatternPathMotion (1)",
+  "android.view.DragAndDropPermissions (1)",
+  "android.view.SoundEffectConstants (1)",
+  "android.view.textclassifier.TextClassificationManager (1)",
+  "android.view.textclassifier.TextClassifier (1)",
+  "android.widget.inline.InlinePresentationSpec (1)"
+ ],
+ "java_gaps": [
+  "backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)",
+  "NO HELPER  java/math/BigInteger.longValueExact()J  x1",
+  "NO HELPER  java/security/cert/CertPathValidatorException.<init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;ILjava/security/cert/CertPathValidatorException$Reason;)V  x2",
+  "NO HELPER  java/security/cert/PKIXCertPathChecker.check(Ljava/security/cert/Certificate;)V  x1",
+  "class not in rt  java/lang/instrument/Instrumentation  x1",
+  "class not in rt  java/security/cert/Extension  x3",
+  "class not in rt  java/security/cert/PKIXRevocationChecker  x1",
+  "class not in rt  javax/naming/NameClassPair  x1",
+  "class not in rt  javax/naming/NamingEnumeration  x12",
+  "class not in rt  javax/naming/NamingException  x1",
+  "class not in rt  javax/naming/directory/Attribute  x6",
+  "class not in rt  javax/naming/directory/Attributes  x6",
+  "class not in rt  javax/naming/directory/DirContext  x14",
+  "class not in rt  javax/naming/directory/InitialDirContext  x5",
+  "class not in rt  javax/naming/directory/SearchControls  x8",
+  "class not in rt  javax/naming/directory/SearchResult  x2"
+ ],
+ "java_used_at_run_time": [],
+ "play_services": [
+  "| Credential Manager | not mapped: fails cleanly | passwords and passkeys need iPhone's own APIs |"
+ ],
+ "native_libraries": [
+  "libaes.so",
+  "libargon2.so"
+ ],
+ "native_translation": [
+  "libaes.so: code 74 KB, data 19 KB, 59 pointers, 72 exports, ADRP re-aimed 144, canary loads 0, thread pointer stubs 17, unwind table fixes 0",
+  "  note: Java functions called the Android way (stack arguments in 8-byte slots, small return values widened): 1",
+  "libargon2.so: code 29 KB, data 18 KB, 54 pointers, 58 exports, ADRP re-aimed 66, canary loads 0, thread pointer stubs 22, unwind table fixes 0",
+  "  note: Java functions called the Android way (stack arguments in 8-byte slots, small return values widened): 1",
+  "imports: 20 bound (11 shim), 0 missing"
+ ],
+ "native_methods_hit": [],
+ "errors_caught": [],
+ "first_error": "",
+ "hung": [],
+ "bytecode_problems": [],
+ "ai": {
+  "enabled": false,
+  "status": "off"
+ },
+ "ai_classes": [],
+ "ios": null,
+ "became_iphone_parts": [
+  "Keyboard: an iPhone keyboard (Settings > General > Keyboard > Keyboards > Add New Keyboard). With Full Access off it can't read the app's own settings or make sounds; iPhone uses its own keyboard for passwords and phone numbers; it can't put pictures or stickers into a text box, open links, or draw key previews above its own area. It carries its own copy of the app's program (about 45 MB more in the IPA), and iPhone stops a keyboard that uses much over about 70 MB of memory, so a keyboard with a big dictionary may close itself.",
+  "Share target: an entry in the iPhone share sheet, which runs the app's sharing screen. Work it starts after the sheet closes (a long upload) may be stopped by iPhone. It carries its own copy of the app's program (about 45 MB more in the IPA)."
+ ],
+ "iphone_keeps_to_apple": [
+  "Autofill service: iPhone's password autofill needs a credential provider extension, which isn't made yet."
+ ],
+ "summary": "0 Android parts called but not translated; 2 native libraries; 99.2% of Android uses covered",
+ "verdict": "Stopped by: nothing; it ran with no errors and no missing parts on the test run.",
+ "feedback": "APK2IPA missing-parts feedback v1\napp: KeePassDX | package com.kunzisoft.keepass.libre | version 4.6.3 | sdk 19-36\nconverter: ea1452c1e1 | 2026-12-29 20:26 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52606174684\nsummary: 0 Android parts called but not translated; 2 native libraries; 99.2% of Android uses covered\nverdict: Stopped by: nothing; it ran with no errors and no missing parts on the test run.\nreached-not-called:\n  android.app.slice.Slice.getItems()\n  android.app.slice.Slice$Builder.<init>\n  android.app.slice.Slice$Builder.<init>\n  android.app.slice.Slice$Builder.addAction()\n  android.app.slice.Slice$Builder.addHints()\n  android.app.slice.Slice$Builder.addIcon()\n  android.app.slice.Slice$Builder.addLong()\n  android.app.slice.Slice$Builder.addText()\n  android.app.slice.Slice$Builder.build()\n  android.app.slice.SliceItem.getAction()\n  android.app.slice.SliceItem.getIcon()\n  android.app.slice.SliceItem.getLong()\n  android.app.slice.SliceItem.getText()\n  android.app.slice.SliceItem.hasHint()\n  android.app.slice.SliceSpec.<init>\n  android.graphics.Region.<init>\n  android.app.Activity.requestDragAndDropPermissions()\n  android.app.slice.Slice$Builder.addInt()\n  android.content.ClipData.newIntent()\n  android.graphics.RegionIterator.next()\n  android.graphics.drawable.Drawable.createFromXmlInner()\n  android.location.GpsStatus.getSatellites()\n  android.media.RemoteControlClient.setPlaybackState()\n  android.service.autofill.InlinePresentation.<init>\n  android.view.ViewParent.requestSendAccessibilityEvent()\n  android.app.Fragment.getTargetFragment()\n  android.app.slice.Slice.getSpec()\n  android.app.slice.SliceSpec.getType()\n  android.content.ClipData$Item.getHtmlText()\n  android.content.Context.checkCallingOrSelfUriPermission()\n  android.content.Intent.getParcelableArrayExtra()\n  android.content.res.Resources.parseBundleExtra()\n  android.credentials.CreateCredentialException.<init>\n  android.credentials.GetCredentialException.<init>\n  android.graphics.Color.convert()\n  android.graphics.RegionIterator.<init>\n  android.location.GpsSatellite.getPrn()\n  android.media.RemoteControlClient$MetadataEditor.putLong()\n  android.os.Parcel.readSerializable()\n  android.os.ParcelFileDescriptor.fromDatagramSocket()\n  ... and 260 more\nmissing-classes:\n  android.app.slice.SliceItem (76)\n  android.app.slice.Slice$Builder (70)\n  android.media.RemoteControlClient$MetadataEditor (18)\n  android.location.GnssStatus (15)\n  android.media.browse.MediaBrowser (13)\n  android.app.assist.AssistStructure$ViewNode (12)\n  android.media.RemoteControlClient (12)\n  android.app.slice.SliceSpec (10)\n  android.service.autofill.Dataset$Builder (10)\n  android.view.WindowInsetsAnimationController (10)\n  android.location.GpsSatellite (9)\n  android.service.autofill.FillResponse$Builder (9)\n  android.service.media.MediaBrowserService (9)\n  android.view.FrameMetrics (9)\n  android.app.AppComponentFactory (7)\n  android.app.slice.Slice (7)\n  android.service.autofill.Presentations$Builder (7)\n  android.service.autofill.AutofillService (6)\n  android.service.credentials.BeginGetCredentialResponse$Builder (6)\n  android.service.credentials.CredentialProviderService (6)\n  android.credentials.CreateCredentialRequest$Builder (5)\n  android.credentials.CredentialManager (5)\n  android.credentials.CredentialOption (5)\n  android.graphics.RegionIterator (5)\n  android.service.credentials.BeginGetCredentialOption (5)\n  android.service.credentials.CallingAppInfo (5)\n  android.app.SharedElementCallback (4)\n  android.app.assist.AssistStructure (4)\n  android.credentials.CreateCredentialException (4)\n  android.credentials.CredentialOption$Builder (4)\n  ... and 66 more\njava:\n  backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)\n  NO HELPER  java/math/BigInteger.longValueExact()J  x1\n  NO HELPER  java/security/cert/CertPathValidatorException.<init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;ILjava/security/cert/CertPathValidatorException$Reason;)V  x2\n  NO HELPER  java/security/cert/PKIXCertPathChecker.check(Ljava/security/cert/Certificate;)V  x1\n  class not in rt  java/lang/instrument/Instrumentation  x1\n  class not in rt  java/security/cert/Extension  x3\n  class not in rt  java/security/cert/PKIXRevocationChecker  x1\n  class not in rt  javax/naming/NameClassPair  x1\n  class not in rt  javax/naming/NamingEnumeration  x12\n  class not in rt  javax/naming/NamingException  x1\n  class not in rt  javax/naming/directory/Attribute  x6\n  class not in rt  javax/naming/directory/Attributes  x6\n  class not in rt  javax/naming/directory/DirContext  x14\n  class not in rt  javax/naming/directory/InitialDirContext  x5\n  class not in rt  javax/naming/directory/SearchControls  x8\n  class not in rt  javax/naming/directory/SearchResult  x2\nnative:\n  libaes.so\n  libargon2.so\niphone-parts:\n  Keyboard\n  Share target\nkept-to-apple:\n  Autofill service\nend"
+}

@@ -1,0 +1,105 @@
+APK2IPA missing-parts feedback v1
+app: KeePassDX | package com.kunzisoft.keepass.libre | version 4.6.3 | sdk 19-36
+converter: ea1452c1e1 | 2026-12-29 20:26 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52606174684
+summary: 0 Android parts called but not translated; 2 native libraries; 99.2% of Android uses covered
+verdict: Stopped by: nothing; it ran with no errors and no missing parts on the test run.
+reached-not-called:
+  android.app.slice.Slice.getItems()
+  android.app.slice.Slice$Builder.<init>
+  android.app.slice.Slice$Builder.<init>
+  android.app.slice.Slice$Builder.addAction()
+  android.app.slice.Slice$Builder.addHints()
+  android.app.slice.Slice$Builder.addIcon()
+  android.app.slice.Slice$Builder.addLong()
+  android.app.slice.Slice$Builder.addText()
+  android.app.slice.Slice$Builder.build()
+  android.app.slice.SliceItem.getAction()
+  android.app.slice.SliceItem.getIcon()
+  android.app.slice.SliceItem.getLong()
+  android.app.slice.SliceItem.getText()
+  android.app.slice.SliceItem.hasHint()
+  android.app.slice.SliceSpec.<init>
+  android.graphics.Region.<init>
+  android.app.Activity.requestDragAndDropPermissions()
+  android.app.slice.Slice$Builder.addInt()
+  android.content.ClipData.newIntent()
+  android.graphics.RegionIterator.next()
+  android.graphics.drawable.Drawable.createFromXmlInner()
+  android.location.GpsStatus.getSatellites()
+  android.media.RemoteControlClient.setPlaybackState()
+  android.service.autofill.InlinePresentation.<init>
+  android.view.ViewParent.requestSendAccessibilityEvent()
+  android.app.Fragment.getTargetFragment()
+  android.app.slice.Slice.getSpec()
+  android.app.slice.SliceSpec.getType()
+  android.content.ClipData$Item.getHtmlText()
+  android.content.Context.checkCallingOrSelfUriPermission()
+  android.content.Intent.getParcelableArrayExtra()
+  android.content.res.Resources.parseBundleExtra()
+  android.credentials.CreateCredentialException.<init>
+  android.credentials.GetCredentialException.<init>
+  android.graphics.Color.convert()
+  android.graphics.RegionIterator.<init>
+  android.location.GpsSatellite.getPrn()
+  android.media.RemoteControlClient$MetadataEditor.putLong()
+  android.os.Parcel.readSerializable()
+  android.os.ParcelFileDescriptor.fromDatagramSocket()
+  ... and 260 more
+missing-classes:
+  android.app.slice.SliceItem (76)
+  android.app.slice.Slice$Builder (70)
+  android.media.RemoteControlClient$MetadataEditor (18)
+  android.location.GnssStatus (15)
+  android.media.browse.MediaBrowser (13)
+  android.app.assist.AssistStructure$ViewNode (12)
+  android.media.RemoteControlClient (12)
+  android.app.slice.SliceSpec (10)
+  android.service.autofill.Dataset$Builder (10)
+  android.view.WindowInsetsAnimationController (10)
+  android.location.GpsSatellite (9)
+  android.service.autofill.FillResponse$Builder (9)
+  android.service.media.MediaBrowserService (9)
+  android.view.FrameMetrics (9)
+  android.app.AppComponentFactory (7)
+  android.app.slice.Slice (7)
+  android.service.autofill.Presentations$Builder (7)
+  android.service.autofill.AutofillService (6)
+  android.service.credentials.BeginGetCredentialResponse$Builder (6)
+  android.service.credentials.CredentialProviderService (6)
+  android.credentials.CreateCredentialRequest$Builder (5)
+  android.credentials.CredentialManager (5)
+  android.credentials.CredentialOption (5)
+  android.graphics.RegionIterator (5)
+  android.service.credentials.BeginGetCredentialOption (5)
+  android.service.credentials.CallingAppInfo (5)
+  android.app.SharedElementCallback (4)
+  android.app.assist.AssistStructure (4)
+  android.credentials.CreateCredentialException (4)
+  android.credentials.CredentialOption$Builder (4)
+  ... and 66 more
+java:
+  backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+  NO HELPER  java/math/BigInteger.longValueExact()J  x1
+  NO HELPER  java/security/cert/CertPathValidatorException.<init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;ILjava/security/cert/CertPathValidatorException$Reason;)V  x2
+  NO HELPER  java/security/cert/PKIXCertPathChecker.check(Ljava/security/cert/Certificate;)V  x1
+  class not in rt  java/lang/instrument/Instrumentation  x1
+  class not in rt  java/security/cert/Extension  x3
+  class not in rt  java/security/cert/PKIXRevocationChecker  x1
+  class not in rt  javax/naming/NameClassPair  x1
+  class not in rt  javax/naming/NamingEnumeration  x12
+  class not in rt  javax/naming/NamingException  x1
+  class not in rt  javax/naming/directory/Attribute  x6
+  class not in rt  javax/naming/directory/Attributes  x6
+  class not in rt  javax/naming/directory/DirContext  x14
+  class not in rt  javax/naming/directory/InitialDirContext  x5
+  class not in rt  javax/naming/directory/SearchControls  x8
+  class not in rt  javax/naming/directory/SearchResult  x2
+native:
+  libaes.so
+  libargon2.so
+iphone-parts:
+  Keyboard
+  Share target
+kept-to-apple:
+  Autofill service
+end
