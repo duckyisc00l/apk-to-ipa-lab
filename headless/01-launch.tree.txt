@@ -1,0 +1,36 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view ConstraintLayout #background [0,0 1170x2289]
+              canvas AppIntroViewPager #view_pager [0,0 1170x2289]
+                view ConstraintLayout #main [0,0 1170x2289] bg=#ff194673
+                  label MaterialTextView #title [0,72 1170x389] "Welcome"
+                  image AppCompatImageView #image [0,461 1170x974] img=intro_icon_1.png
+                  label MaterialTextView #description [0,1435 1170x584] "Loop Habit Tracker helps you create and maintain good habits."
+                view ConstraintLayout #main [1170,0 1170x2289] bg=#ffffa726
+                  label MaterialTextView #title [0,72 1170x389] "Create some new habits"
+                  image AppCompatImageView #image [0,461 1170x974] img=intro_icon_2.png
+                  label MaterialTextView #description [0,1435 1170x584] "Every day, after performing your habit, put a checkmark on the app."
+              view View #bottom [0,2019 1170x270]
+              image AppCompatImageButton #skip [3,2022 264x264] drawn
+              view FrameLayout #indicator_container [513,2130 144x48]
+                view DotIndicatorController [0,0 144x48]
+                  image ImageView [0,0 48x48] drawn
+                  image ImageView [48,0 48x48] drawn
+                  image ImageView [96,0 48x48] drawn
+              image AppCompatImageButton #next [903,2022 264x264] drawn
+
+# drawn (screen position and size)
+text 'Welcome' [409,211 351x84]
+image [98,461 974x974]
+text 'Loop Habit Tracker helps you c' [57,1667 1060x48]
+text 'good habits.' [455,1724 264x48]
+text 'Create some new habits' [1299,211 909x84]
+image [1266,835 978x227]
+text 'Every day, after performing yo' [1295,1667 928x48]
+text 'checkmark on the app.' [1514,1724 484x48]
+image [99,2118 72x72]
+image [999,2118 72x72]
