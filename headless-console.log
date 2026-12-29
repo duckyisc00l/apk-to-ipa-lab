@@ -1,0 +1,315 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 1 of the app's libraries in memory
+bench: 1 native libraries; 457 native methods bound by name, 5 without a Java side here
+lx: JNI_OnLoad liborganicmaps.so -> 0x10006
+lx: 1 translated libraries started
+lx: liborganicmaps.so code at 0xffbb52010000, data at 0xffbb52faa000
+bench: 1 libraries had a JNI_OnLoad
+droid: start app.organicmaps density 3.0 screen 1170x2289
+D/WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+D/WM-PackageManagerHelper: androidx.work.impl.background.systemjob.SystemJobService enabled
+D/WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+D/WM-ForceStopRunnable: The default process name was not specified.
+D/WM-ForceStopRunnable: Performing cleanup operations.
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+I/LogsManager: Logging started
+I/MwmApplication: (main) Initializing application
+I/lx-jni: native first called: nativeSetSettingsDir(Ljava/lang/String;)V
+I/lx-jni: native first called: nativeHasConfigValue(Ljava/lang/String;)Z
+I/OMcore: (main) platform/string_storage_base.cpp:24 StringStorageBase(): Settings path: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/files/settings.ini
+W/OMcore: (main) platform/string_storage_base.cpp:49 StringStorageBase(): Loading settings: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/files/settings.ini; READ; No such file or directory
+I/LogsManager: Init file logging
+I/LogsManager: isFileLoggingEnabled preference: false
+I/lx-jni: native first called: nativeToggleCoreDebugLogs(Z)V
+I/LogsManager: Logging to system log
+I/lx-jni: native first called: nativeGetBookmarkIconNames()[Ljava/lang/String;
+D/GmsApiAvailability: As we can't know right now if the later desired feature is available, we just pretend it to be.
+I/lx-jni: native first called: nativeGetBoolean(Ljava/lang/String;Z)Z
+I/NavigationService: (main) 
+D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+I/Utils: (main) showOnLockScreen = true window = android.view.Window@4e70a728
+I/SensorHelper: (main) rotation = 1
+D/WM-PackageManagerHelper: Skipping component enablement for androidx.work.impl.background.systemalarm.RescheduleReceiver
+I/lx-jni: native first called: nativeGetDataFileExt()Ljava/lang/String;
+I/lx-jni: native first called: nativeGetMovableFilesExts()[Ljava/lang/String;
+I/lx-jni: native first called: nativeGetString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+I/StoragePathManager: (main) Currently configured storage: N/A
+I/StoragePathManager: (main) Begin scanning storages
+I/StoragePathManager: (main) Accepted /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/files/ - external, 112789049344 available of 154894188544 bytes, emulated, state=mounted, primary, label='Internal storage'
+I/StoragePathManager: (main) Accepted /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/files/ - internal, 112789049344 available of 154894188544 bytes
+I/StoragePathManager: (main) End scanning storages
+I/StoragePathManager: (main) Looking for map files in available storages...
+I/StoragePathManager: (main) No map files found at /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/files/
+I/StoragePathManager: (main) No map files found at /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/files/
+I/StoragePathManager: (main) Using default storage /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/files/
+I/lx-jni: native first called: nativeInitPlatform(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+I/OMcore: (main) platform/AndroidPlatform.cpp:124 Initialize(): Flavor name: fdroid
+I/OMcore: (main) platform/AndroidPlatform.cpp:125 Initialize(): Build type name: release
+I/OMcore: (main) platform/AndroidPlatform.cpp:143 SetWritableDir(): Writable path =  /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/files/
+I/OMcore: (main) platform/AndroidPlatform.cpp:131 Initialize(): Apk path =  /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/base.apk
+I/OMcore: (main) platform/AndroidPlatform.cpp:132 Initialize(): Temporary path =  /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/cache/
+I/lx-jni: native first called: nativeSetString(Ljava/lang/String;Ljava/lang/String;)V
+I/lx-jni: native first called: nativeSetBoolean(Ljava/lang/String;Z)V
+I/OrganicMaps: (main) Platform initialized
+I/lx-jni: native first called: nativeInitFramework(Ljava/lang/Runnable;)V
+W/OMcore: (main) platform/platform_android.cpp:134 GetReader(): Can't get reader for: countries.json in scope w
+I/OMcore: (main) storage/storage.cpp:1613 LoadCountriesFile(): Loaded countries list for version: 261222
+I/OMcore: (main) storage/storage.cpp:183 Storage(): Terrain grid: 1702 blocks, 1159 regions, version 261104
+W/OMcore: (main) platform/platform_android.cpp:134 GetReader(): Can't get reader for: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/files/notes.xml in scope f
+I/OMcore: (main) search/processor.cpp:207 SetPreferredLocale(): New preferred locale: en
+W/OMcore: (Thread-7) platform/platform_android.cpp:134 GetReader(): Can't get reader for: countries.json in scope w
+W/OMcore: (main) platform/platform_android.cpp:134 GetReader(): Can't get reader for: countries.json in scope w
+I/OMcore: (main) map/framework.cpp:433 Framework(): System languages: en
+W/OMcore: (main) power_management/power_manager.cpp:69 Load(): Cannot read power manager config file. Exception: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/files/power_manager_config; READ; No such file or directory
+I/lx-jni: native first called: nativeAddLocalization(Ljava/lang/String;Ljava/lang/String;)V
+I/lx-jni: native first called: nativeInit()V
+I/lx-jni: native first called: nativeGetBookmarksFilesExts()[Ljava/lang/String;
+I/lx-jni: native first called: nativeLoadBookmarks()V
+W/OMcore: (Thread-8) platform/platform_android.cpp:126 GetReader(): Can't get reader: LocateZipException /home/vagrant/build/app.organicmaps/libs/coding/zip_reader.cpp:107, "Can't locate file inside zip assets/World.mwm"
+W/OMcore: (Thread-8) platform/platform_android.cpp:134 GetReader(): Can't get reader for: World.mwm in scope r
+W/OMcore: (Thread-8) platform/local_country_file_utils.cpp:297 FindAllLocalMapsAndCleanup(): Can't find any: World Reason: File not found World.mwm
+I/lx-jni: native first called: nativeSetListener(Lapp/organicmaps/sdk/maplayer/traffic/TrafficState$StateChangeListener;)V
+I/lx-jni: native first called: nativeAddListener(Lapp/organicmaps/sdk/maplayer/subway/OnTransitSchemeChangedListener;)V
+I/lx-jni: native first called: nativeAddListener(Lapp/organicmaps/sdk/maplayer/isolines/OnIsolinesChangedListener;)V
+I/lx-jni: native first called: nativeOnTransit(Z)V
+I/OrganicMaps: (main) Framework initialized
+I/LocationState: (main) 
+I/LocationState: (main) 
+I/lx-jni: native first called: nativeGetLong(Ljava/lang/String;J)J
+I/lx-jni: native first called: nativeSetLong(Ljava/lang/String;J)V
+I/lx-jni: native first called: nativeIsTrackRecordingEnabled()Z
+I/lx-jni: native first called: nativeIsEngineCreated()Z
+I/LocationState: (main) provider = AndroidNativeProvider mInFirstRun = true oldInterval = 0 interval = 3000
+W/OMcore: (Thread-8) platform/platform_android.cpp:126 GetReader(): Can't get reader: LocateZipException /home/vagrant/build/app.organicmaps/libs/coding/zip_reader.cpp:107, "Can't locate file inside zip assets/WorldCoasts.mwm"
+W/OMcore: (Thread-8) platform/platform_android.cpp:134 GetReader(): Can't get reader for: WorldCoasts.mwm in scope r
+W/OMcore: (Thread-8) platform/local_country_file_utils.cpp:297 FindAllLocalMapsAndCleanup(): Can't find any: WorldCoasts Reason: File not found WorldCoasts.mwm
+I/OMcore: (Thread-8) map/framework.cpp:705 operator()(): Finished async loading
+W/OMcore: (Thread-7) search/geocoder.cpp:709 CacheWorldLocalities(): Can't find World map file.
+W/OMcore: (Thread-7) search/cities_boundaries_table.cpp:47 Load(): Can't find World map file.
+W/OMcore: (Thread-7) search/processor.cpp:335 LoadCitiesBoundaries(): Can't load cities boundaries
+headless: location updates started (accuracy 0 m, every 3000 ms)
+headless: location updates stopped
+headless: location updates started (accuracy 100 m, every 3000 ms)
+droid-missing: android.location.GnssStatus$Callback.<init>
+droid-missing: android.location.LocationManager.registerGnssStatusCallback()
+I/lx-jni: native first called: nativeProcessTask(J)V
+I/lx-jni: native first called: nativeGetBookmarkCategories()[Lapp/organicmaps/sdk/bookmarks/data/BookmarkCategory;
+I/lx-jni: native first called: nativeGetSupportedLanguages()Ljava/util/List;
+W/TtsPlayer: (main) Failed to get usable languages Locale "id" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "ca" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "da" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "et" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "eu" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "gl" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "hr" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "sw" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "hu" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "lt" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "nl" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "nb" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "pl" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "pt_PT" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "pt_BR" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "ro" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "sk" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "sl" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "sq" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "fi" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "sv" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "vi" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "tr" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "cs" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "el" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "be" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "bg" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "ru" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "sr" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "uk" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "hy" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "he" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "ar" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "fa" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "mr" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "hi" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "th" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "lo" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "zh_CN" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "zh_TW" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "zh_HK" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "zh_MO" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "yue" is not supported by current TTS engine
+W/TtsPlayer: (main) Failed to get usable languages Locale "ko" is not supported by current TTS engine
+I/lx-jni: native first called: nativeSetTurnNotificationsLocale(Ljava/lang/String;)V
+I/OMcore: (main) routing/routing_session.cpp:899 SetTurnNotificationsLocale(): The language for turn notifications is en
+I/lx-jni: native first called: nativeEnableTurnNotifications(Z)V
+I/lx-jni: native first called: nativeGetDouble(Ljava/lang/String;D)D
+I/lx-jni: native first called: nativeGet()I
+I/lx-jni: native first called: nativeSetRoutingListener(Lapp/organicmaps/sdk/routing/RoutingListener;)V
+I/lx-jni: native first called: nativeSetRouteProgressListener(Lapp/organicmaps/sdk/routing/RoutingProgressListener;)V
+I/lx-jni: native first called: nativeSetRoutingRecommendationListener(Lapp/organicmaps/sdk/routing/RoutingRecommendationListener;)V
+I/lx-jni: native first called: nativeSetTrackEntryTapListener(Ljava/lang/Runnable;)V
+W/onAccuracyChanged: Sensor android.sensor.rotation_vector has changed accuracy to 3
+I/OMcore: (main) map/bookmark_manager.cpp:3067 SaveBookmarks(): See async files below (SaveKmlFileSafe)
+I/OMcore: (Thread-1) map/bookmark_helpers.cpp:602 SaveKmlFileSafe(): Save kml file of type FileType [.kml] to /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/files/bookmarks/My Places.kml
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+I/Utils: (main) KeepScreenOn = true window = android.view.Window@47289387
+I/lx-jni: native first called: nativeGetBytesToDownload()I
+W/OMcore: (main) platform/platform_android.cpp:126 GetReader(): Can't get reader: LocateZipException /home/vagrant/build/app.organicmaps/libs/coding/zip_reader.cpp:107, "Can't locate file inside zip assets/World.mwm"
+W/OMcore: (main) platform/platform_android.cpp:134 GetReader(): Can't get reader for: World.mwm in scope r
+W/OMcore: (main) platform/local_country_file_utils.cpp:297 FindAllLocalMapsAndCleanup(): Can't find any: World Reason: File not found World.mwm
+W/OMcore: (main) platform/platform_android.cpp:126 GetReader(): Can't get reader: LocateZipException /home/vagrant/build/app.organicmaps/libs/coding/zip_reader.cpp:107, "Can't locate file inside zip assets/WorldCoasts.mwm"
+W/OMcore: (main) platform/platform_android.cpp:134 GetReader(): Can't get reader for: WorldCoasts.mwm in scope r
+W/OMcore: (main) platform/local_country_file_utils.cpp:297 FindAllLocalMapsAndCleanup(): Can't find any: WorldCoasts Reason: File not found WorldCoasts.mwm
+I/OMcore: (main) platform/platform_unix_impl.cpp:112 GetWritableStorageStatus(): statfs return = 0 ; block size = 4096 ; blocks available = 27536022
+I/OMcore: (main) platform/platform_unix_impl.cpp:121 GetWritableStorageStatus(): Free space check: requested = 65440577 ; available = 112787546112
+I/Utils: (main) showOnLockScreen = true window = android.view.Window@47289387
+I/SensorHelper: (main) rotation = 1
+I/lx-jni: native first called: nativeFindCountry(DD)Ljava/lang/String;
+I/lx-jni: native first called: nativeGetStatus(Ljava/lang/String;)I
+I/lx-jni: native first called: nativeGetName(Ljava/lang/String;)Ljava/lang/String;
+droid: 1 widget provider(s) drawing their iPhone widgets
+droid: widget app_organicmaps_widget_TrackRecordingWidget-small drawn 510x510 px, 2 place(s) to tap, in 80 ms
+droid: widget app_organicmaps_widget_TrackRecordingWidget-medium drawn 1092x510 px, 2 place(s) to tap, in 29 ms
+droid: widget app_organicmaps_widget_TrackRecordingWidget-large drawn 1092x1146 px, 2 place(s) to tap, in 77 ms
+D/ProfileInstaller: Installing profile for app.organicmaps
+lx: no new frame since the last screenshot (0 so far); the threads inside the app's libraries:
+lx: thread 4015 "java" is at ? in libc.so.6
+lx:   from liborganicmaps.so+0xf23554 (_ZNSt6__ndk118condition_variable4waitERNS_11unique_lockINS_5mutexEEE+0x1c)
+lx:   from liborganicmaps.so+0xf236ec (_ZNSt6__ndk15mutex4lockEv+0xc)
+lx:   from liborganicmaps.so+0x48c6c0
+lx:   from liborganicmaps.so+0xcd9bdc
+lx:   from liborganicmaps.so+0xce66f8
+lx:   from liborganicmaps.so+0xce66cc
+lx:   from liborganicmaps.so+0xcda758
+lx:   from liborganicmaps.so+0xce6690
+lx: thread 4016 "java" is at ? in libc.so.6
+lx:   from liborganicmaps.so+0xf23554 (_ZNSt6__ndk118condition_variable4waitERNS_11unique_lockINS_5mutexEEE+0x1c)
+lx:   from liborganicmaps.so+0xf236ec (_ZNSt6__ndk15mutex4lockEv+0xc)
+lx:   from liborganicmaps.so+0x48c6c0
+lx:   from liborganicmaps.so+0xcd9bdc
+lx:   from liborganicmaps.so+0xce66f8
+lx:   from liborganicmaps.so+0xce66cc
+lx:   from liborganicmaps.so+0xcda758
+lx:   from liborganicmaps.so+0xce6690
+lx: thread 4017 "java" is at ? in libc.so.6
+lx:   from liborganicmaps.so+0x4d77f0
+lx:   from liborganicmaps.so+0xf235ec (_ZNSt6__ndk118condition_variable15__do_timed_waitERNS_11unique_lockINS_5mutexEEENS_6chrono10time_pointINS5_12system_clockENS5_8durationIxNS_5ratioILl1ELl1000000000EEEEEEE+0x64)
+lx:   from liborganicmaps.so+0xf16734 (_ZNSt6__ndk16chrono12system_clock3nowEv+0x18)
+lx:   from liborganicmaps.so+0x48c6c0
+lx:   from liborganicmaps.so+0xcd9bdc
+lx:   from liborganicmaps.so+0xce66f8
+lx:   from liborganicmaps.so+0xce66cc
+lx:   from liborganicmaps.so+0xcda758
+lx:   from liborganicmaps.so+0xce6690
+lx: thread 4018 "java" is at ? in libc.so.6
+lx:   from liborganicmaps.so+0xf23554 (_ZNSt6__ndk118condition_variable4waitERNS_11unique_lockINS_5mutexEEE+0x1c)
+lx:   from liborganicmaps.so+0xf236ec (_ZNSt6__ndk15mutex4lockEv+0xc)
+lx:   from liborganicmaps.so+0xcd9bdc
+lx:   from liborganicmaps.so+0xcdf99c
+lx:   from liborganicmaps.so+0xcdf97c
+lx:   from liborganicmaps.so+0xcdf940
+lx: thread 4019 "java" is at ? in libc.so.6
+lx:   from liborganicmaps.so+0xf23554 (_ZNSt6__ndk118condition_variable4waitERNS_11unique_lockINS_5mutexEEE+0x1c)
+lx:   from liborganicmaps.so+0xcdf3b8
+lx:   from liborganicmaps.so+0xcd9a14
+lx:   from liborganicmaps.so+0xcd9a04
+lx:   from liborganicmaps.so+0xce63fc
+lx:   from liborganicmaps.so+0xce63e4
+lx: thread 4020 "java" is at ? in libc.so.6
+lx:   from liborganicmaps.so+0xf23554 (_ZNSt6__ndk118condition_variable4waitERNS_11unique_lockINS_5mutexEEE+0x1c)
+lx:   from liborganicmaps.so+0xf236ec (_ZNSt6__ndk15mutex4lockEv+0xc)
+lx:   from liborganicmaps.so+0xcd9bdc
+lx:   from liborganicmaps.so+0x6ccc78
+lx:   from liborganicmaps.so+0x6ccc4c
+lx:   from liborganicmaps.so+0x659430
+lx:   from liborganicmaps.so+0x6ccc10
+lx: thread 4021 "java" is at ? in libc.so.6
+lx:   from liborganicmaps.so+0xf235ec (_ZNSt6__ndk118condition_variable15__do_timed_waitERNS_11unique_lockINS_5mutexEEENS_6chrono10time_pointINS5_12system_clockENS5_8durationIxNS_5ratioILl1ELl1000000000EEEEEEE+0x64)
+lx:   from liborganicmaps.so+0xf16734 (_ZNSt6__ndk16chrono12system_clock3nowEv+0x18)
+lx:   from liborganicmaps.so+0x5324dc
+lx:   from liborganicmaps.so+0x48c6c0
+lx:   from liborganicmaps.so+0xcd9bdc
+lx:   from liborganicmaps.so+0x5f6198
+lx:   from liborganicmaps.so+0x5f616c
+lx:   from liborganicmaps.so+0x532468
+lx:   from liborganicmaps.so+0x5f6130
+lx: thread 4022 "java" is at ? in libc.so.6
+lx:   from liborganicmaps.so+0xf23554 (_ZNSt6__ndk118condition_variable4waitERNS_11unique_lockINS_5mutexEEE+0x1c)
+lx:   from liborganicmaps.so+0xf236ec (_ZNSt6__ndk15mutex4lockEv+0xc)
+lx:   from liborganicmaps.so+0xcd9bdc
+lx:   from liborganicmaps.so+0x7a9b34
+lx:   from liborganicmaps.so+0x7a9b00
+lx:   from liborganicmaps.so+0x7a9ac4
+== bench: exploring past the first screen ==
+native frames: none (no window was asked for)
+SUMMARY: PASS
+
+## Steps
+- `wait 3000` -> ok
+- `shot 01-launch` -> saved 01-launch.png
+- `dump 01-launch` -> saved 01-launch.tree.txt
+- `wait 3000` -> ok
+- `shot 02-later` -> saved 02-later.png
+- `explore 8` -> 0 taps, 0 opened a screen, dialog or menu, 0 with an error
+
+## The app's native code
+native frames: none (no window was asked for)
+
+## Missing Android features hit
+- android.location.GnssStatus$Callback.<init>
+- android.location.LocationManager.registerGnssStatusCallback()
+
+## Exploring (taps on the app's screens)
+- errors after taps: 0
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.2 ms, 16 views measured
+- one-view relayout: 0.15 ms, 10 views measured
+
+## Notes (system actions)
+- location updates started (accuracy 0 m, every 3000 ms)
+- location updates stopped
+- location updates started (accuracy 100 m, every 3000 ms)
+
+## Log (last 200 lines)
+```
+droid: start app.organicmaps density 3.0 screen 1170x2289
+D/WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+D/WM-PackageManagerHelper: androidx.work.impl.background.systemjob.SystemJobService enabled
+D/WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+D/WM-ForceStopRunnable: The default process name was not specified.
+D/WM-ForceStopRunnable: Performing cleanup operations.
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+I/LogsManager: Logging started
+I/MwmApplication: (main) Initializing application
+I/OMcore: (main) platform/string_storage_base.cpp:24 StringStorageBase(): Settings path: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/files/settings.ini
+W/OMcore: (main) platform/string_storage_base.cpp:49 StringStorageBase(): Loading settings: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/files/settings.ini; READ; No such file or directory
+I/LogsManager: Init file logging
+I/LogsManager: isFileLoggingEnabled preference: false
+I/LogsManager: Logging to system log
+D/GmsApiAvailability: As we can't know right now if the later desired feature is available, we just pretend it to be.
+I/NavigationService: (main) 
+D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+I/Utils: (main) showOnLockScreen = true window = android.view.Window@4e70a728
+I/SensorHelper: (main) rotation = 1
+D/WM-PackageManagerHelper: Skipping component enablement for androidx.work.impl.background.systemalarm.RescheduleReceiver
+I/StoragePathManager: (main) Currently configured storage: N/A
+I/StoragePathManager: (main) Begin scanning storages
+I/StoragePathManager: (main) Accepted /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/files/ - external, 112789049344 available of 154894188544 bytes, emulated, state=mounted, primary, label='Internal storage'
+I/StoragePathManager: (main) Accepted /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/files/ - internal, 112789049344 available of 154894188544 bytes
+I/StoragePathManager: (main) End scanning storages
+I/StoragePathManager: (main) Looking for map files in available storages...
+I/StoragePathManager: (main) No map files found at /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/files/
+I/StoragePathManager: (main) No map files found at /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/files/
+I/StoragePathManager: (main) Using default storage /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/files/
+I/OMcore: (main) platform/AndroidPlatform.cpp:124 Initialize(): Flavor name: fdroid
+I/OMcore: (main) platform/AndroidPlatform.cpp:125 Initialize(): Build type name: release
+I/OMcore: (main) platform/AndroidPlatform.cpp:143 SetWritableDir(): Writable path =  /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/files/
+I/OMco
