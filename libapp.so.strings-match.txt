@@ -1,0 +1,30 @@
+A Dart object attempted to access a native peer, but the native peer has been collected (nullptr). This is usually the result of calling methods on a native-backed object when the native resources have already been disposed.
+AdditionalEnvMethods|toDartString
+Attempt to execute code removed by Dart AOT compiler (TFA)
+Callbacks into the Dart VM are currently prohibited. Either there are outstanding pointers from Dart_TypedDataAcquireData that have not been released with Dart_TypedDataReleaseData, or a finalizer is running.
+DartApiDLInitializeData
+DartAsync_fatal
+DartPerformanceMode
+DartPerformanceMode.
+DartRuntimeHooks::GetCallbackFromHandle
+DartRuntimeHooks::GetCallbackHandle
+DartRuntimeHooks::Logger_PrintDebugString
+DartRuntimeHooks::Logger_PrintString
+DartRuntimeHooks::ScheduleMicrotask
+Dart_FinalizableHandle_
+InitDartApiDL
+JStringExtension|toDartString
+Operation 'toDartString' not allowed on a 'nullptr'.
+PlatformConfigurationNativeApi::RequestDartPerformanceMode
+Utf16Pointer|toDartString
+Utf8Pointer|toDartString
+_InitDartApiDL@182060030
+_InitDartApiDLPtr@182060030
+_kDartSnapshotBuildId
+_kDartSnapshotData
+_kDartSnapshotText
+_loadDartJniLibrary@481174240
+_requestDartPerformanceMode@34065589
+init:_InitDartApiDL@182060030
+init:_InitDartApiDLPtr@182060030
+requestDartPerformanceModed
