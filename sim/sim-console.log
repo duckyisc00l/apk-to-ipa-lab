@@ -1,0 +1,104 @@
+2026-12-29 18:23:19.184 TokenCheckWindows[5665:22715] perf: probe on
+2026-12-29 18:23:19.260 TokenCheckWindows[5665:22715] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-29 18:23:19.298 TokenCheckWindows[5665:22772] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-29 18:23:19.298 TokenCheckWindows[5665:22772] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-29 18:23:19.328 TokenCheckWindows[5665:22772] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@7362930)
+2026-12-29 18:23:19.328 TokenCheckWindows[5665:22772] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@7362510)
+2026-12-29 18:23:19.400 TokenCheckWindows[5665:22715] droid: data in this app's own folder
+2026-12-29 18:23:19.415 TokenCheckWindows[5665:22715] droid: locale en_US
+2026-12-29 18:23:19.416 TokenCheckWindows[5665:22715] droid: start lab.droid.check density 3.0 screen 1206x2334
+2026-12-29 18:23:19.421 TokenCheckWindows[5665:22715] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-29 18:23:19.425 TokenCheckWindows[5665:22772] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-29 18:23:19.426 TokenCheckWindows[5665:22772] netcheck: KeyStore BKS ok (0 entries)
+2026-12-29 18:23:19.431 TokenCheckWindows[5665:22715] droid-check: Locale methods: toLanguageTag | of 19 | toLanguageTag() = en-US
+2026-12-29 18:23:19.432 TokenCheckWindows[5665:22715] droid-check: reflection stack arguments ok
+2026-12-29 18:23:19.434 TokenCheckWindows[5665:22715] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-29 18:23:19.498 TokenCheckWindows[5665:22715] perf: image ImageView#7f050005 -> ic_dot.png
+2026-12-29 18:23:19.521 TokenCheckWindows[5665:22715] droid: resume lab.droid.check.MainActivity
+2026-12-29 18:23:19.526 TokenCheckWindows[5665:22715] perf: first text measure on the main thread 0 ms
+2026-12-29 18:23:19.622 TokenCheckWindows[5665:22786] perf: warmed the main font in 97 ms (background, from main())
+2026-12-29 18:23:19.634 TokenCheckWindows[5665:22715] perf: flat views 14, turned real: children 2, touches 1, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-29 18:23:19.635 TokenCheckWindows[5665:22715] perf: first frame 4193 ms after launch, 451 ms after main()
+2026-12-29 18:23:19.635 TokenCheckWindows[5665:22715] perf: startup (ms after main): app delegate 57, didFinishLaunching 77, native libraries 143, droid start 232, Application made 232, providers 232, Application.onCreate 246, window 266, MainActivity resumed 337, MainActivity.onCreate 340, first frame 451
+2026-12-29 18:23:19.635 TokenCheckWindows[5665:22715] perf: stall 144 ms = app code (taps, posts) 59 ms (inflating 20 ms, 1 layouts), frame pass 0 ms (measure+layout 23 ms), drawing 51 ms (33 views), other 33 ms
+2026-12-29 18:23:19.702 TokenCheckWindows[5665:22772] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-29 18:23:19.841 TokenCheckWindows[5665:22715] frames: display link silent, using timers at 60 Hz
+2026-12-29 18:23:20.378 TokenCheckWindows[5665:22715] droid: window focus -> android.app.Activity$1 (held 857 ms for its threads)
+2026-12-29 18:23:20.492 TokenCheckWindows[5665:22715] perf: 40 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 144.3 ms, runtime work 62 us avg, 290 us max | so far 1 s drawing, 1 stalls, 1 over 50 ms, longest 144.3 ms, work max 290 us
+2026-12-29 18:23:21.901 TokenCheckWindows[5665:22811] perf: warmed 13 view classes in 0 ms (background)
+2026-12-29 18:23:21.935 TokenCheckWindows[5665:22715] ax: check ok, 5 views hold painted text, 20 elements
+2026-12-29 18:23:23.312 TokenCheckWindows[5665:22786] perf: warmed fallback fonts in 683 ms (background), each ms: 114 72 33 7 3 13 0 5 9 20 2 2 2 2 0 0 0 0
+2026-12-29 18:23:24.483 TokenCheckWindows[5665:22715] perf: text input warmed in 18 ms
+2026-12-29 18:23:34.186 TokenCheckWindows[5665:22715] perf: startup at 15 s (ms after main): app delegate 57, didFinishLaunching 77, native libraries 143, droid start 232, Application made 232, providers 232, Application.onCreate 246, window 266, MainActivity resumed 337, MainActivity.onCreate 340, text input warmed 5299
+2026-12-29 18:23:39.448 TokenCheckWindows[5665:22806] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:53)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java:5)
+2026-12-29 18:23:39.449 TokenCheckWindows[5665:22806] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:15368)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:94)
+    at java.lang.Thread.run(Thread.java:5)
+2026-12-29 18:23:39.449 TokenCheckWindows[5665:22806] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:53)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java:5)
+2026-12-29 18:23:39.449 TokenCheckWindows[5665:22806] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:0)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:165)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:5)
+2026-12-29 18:23:39.449 TokenCheckWindows[5665:22806] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:53)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:207)
+    at java.lang.Thread.run(Thread.java:5)
+2026-12-29 18:23:39.450 TokenCheckWindows[5665:22806] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:116)
+2026-12-29 18:24:09.511 TokenCheckWindows[5665:22806] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:53)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java:5)
+2026-12-29 18:24:09.513 TokenCheckWindows[5665:22806] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:15368)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:94)
+    at java.lang.Thread.run(Thread.java:5)
+2026-12-29 18:24:09.514 TokenCheckWindows[5665:22806] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:53)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java:5)
+2026-12-29 18:24:09.515 TokenCheckWindows[5665:22806] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:0)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:165)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:5)
+2026-12-29 18:24:09.515 TokenCheckWindows[5665:22806] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:53)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:207)
+    at java.lang.Thread.run(Thread.java:5)
+2026-12-29 18:24:09.515 TokenCheckWindows[5665:22806] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:116)
