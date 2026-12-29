@@ -1,0 +1,240 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 4 of the app's libraries in memory
+bench: 4 native libraries; 0 native methods bound by name, 0 without a Java side here
+lx-jni: field mNativePath J: not found
+lx: JNI_OnLoad libandroidx.graphics.path.so -> 0xffffffff
+lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+Exception in thread "main" java.lang.NoSuchFieldError: android.graphics.Path.mNativePath J
+	at lab.natives.Lx.start0(Native Method)
+	at lab.natives.Lx.start(Lx.java:39)
+	at lab.droid.headless.NativeBench.start(NativeBench.java:61)
+	at lab.droid.headless.Main.main(Main.java:61)
+lx-jni: class org/maplibre/nativeffi/internal/memory/NativeMemory: not found
+E/maplibre-native-ffi: cannot register the natives of org/maplibre/nativeffi/internal/memory/NativeMemory
+lx: JNI_OnLoad libmaplibre-native-ffi-jni.so -> 0xffffffff
+lx: JNI_OnLoad libmaplibre-native-ffi-jni.so left an exception (cleared; that library's Java side may fail when used):
+Exception in thread "main" java.lang.UnsatisfiedLinkError: 'int org.maplibre.nativeffi.internal.memory.NativeMemory.addressSizeNative()'
+	at org.maplibre.nativeffi.internal.memory.NativeMemory.addressSizeNative(Native Method)
+	at org.maplibre.nativeffi.internal.memory.NativeMemory.<clinit>(Unknown Source)
+	at lab.natives.Lx.start0(Native Method)
+	at lab.natives.Lx.start(Lx.java:39)
+	at lab.droid.headless.NativeBench.start(NativeBench.java:61)
+	at lab.droid.headless.Main.main(Main.java:61)
+W/lx-jni: RegisterNatives: nativeThreadSafeMode()I isn't in the runtime's class; left out
+W/lx-jni: RegisterNatives: nativeOpen(Ljava/lang/String;I)J isn't in the runtime's class; left out
+W/lx-jni: RegisterNatives: nativeInTransaction(J)Z isn't in the runtime's class; left out
+W/lx-jni: RegisterNatives: nativePrepare(JLjava/lang/String;)J isn't in the runtime's class; left out
+W/lx-jni: RegisterNatives: nativeLoadExtension(JLjava/lang/String;Ljava/lang/String;)V isn't in the runtime's class; left out
+W/lx-jni: RegisterNatives: nativeClose(J)V isn't in the runtime's class; left out
+W/lx-jni: RegisterNatives: nativeBindBlob(JI[B)V isn't in the runtime's class; left out
+W/lx-jni: RegisterNatives: nativeBindDouble(JID)V isn't in the runtime's class; left out
+W/lx-jni: RegisterNatives: nativeBindLong(JIJ)V isn't in the runtime's class; left out
+W/lx-jni: RegisterNatives: nativeBindText(JILjava/lang/String;)V isn't in the runtime's class; left out
+W/lx-jni: RegisterNatives: nativeBindNull(JI)V isn't in the runtime's class; left out
+W/lx-jni: RegisterNatives: nativeStep(J)Z isn't in the runtime's class; left out
+W/lx-jni: RegisterNatives: nativeGetBlob(JI)[B isn't in the runtime's class; left out
+W/lx-jni: RegisterNatives: nativeGetDouble(JI)D isn't in the runtime's class; left out
+W/lx-jni: RegisterNatives: nativeGetLong(JI)J isn't in the runtime's class; left out
+W/lx-jni: RegisterNatives: nativeGetText(JI)Ljava/lang/String; isn't in the runtime's class; left out
+W/lx-jni: RegisterNatives: nativeGetColumnCount(J)I isn't in the runtime's class; left out
+W/lx-jni: RegisterNatives: nativeGetColumnName(JI)Ljava/lang/String; isn't in the runtime's class; left out
+W/lx-jni: RegisterNatives: nativeGetColumnType(JI)I isn't in the runtime's class; left out
+W/lx-jni: RegisterNatives: nativeReset(J)V isn't in the runtime's class; left out
+W/lx-jni: RegisterNatives: nativeClearBindings(J)V isn't in the runtime's class; left out
+W/lx-jni: RegisterNatives: nativeClose(J)V isn't in the runtime's class; left out
+lx: JNI_OnLoad libsqliteJni.so -> 0x10006
+lx: 4 translated libraries started
+lx: libandroidx.graphics.path.so code at 0xfff548e20000, data at 0xfff548e25000
+lx: libmaplibre-native-c.so code at 0xfff4cda80000, data at 0xfff4ce5c1000
+lx: libmaplibre-native-ffi-jni.so code at 0xfff528000000, data at 0xfff528019000
+lx: libsqliteJni.so code at 0xfff4cf107000, data at 0xfff4cf20b000
+bench: 3 libraries had a JNI_OnLoad
+droid: start de.westnordost.streetcomplete density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+D/WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+D/WM-ForceStopRunnable: The default process name was not specified.
+D/WM-ForceStopRunnable: Performing cleanup operations.
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+I/lx-jni: native first called: mln_c_version()I
+droid-crash: Application.onCreate: java.lang.NoClassDefFoundError: Could not initialize class org.maplibre.nativeffi.internal.memory.NativeMemory
+	at j61.<init>(Unknown Source)
+	at ql.initialValue(Unknown Source)
+	at java.base/java.lang.ThreadLocal.setInitialValue(ThreadLocal.java:195)
+	at java.base/java.lang.ThreadLocal.get(ThreadLocal.java:172)
+	at v51.I(Unknown Source)
+	at u01.w(Unknown Source)
+	at bj.i(Unknown Source)
+	at oi2.a(Unknown Source)
+	at zr5.a(Unknown Source)
+	at zr5.b(Unknown Source)
+	at lf5.f(Unknown Source)
+	at lf5.g(Unknown Source)
+	at lf5.e(Unknown Source)
+	at i4.i(Unknown Source)
+	at oi2.a(Unknown Source)
+	at oi2.b(Unknown Source)
+	at lf5.f(Unknown Source)
+	at lf5.g(Unknown Source)
+	at lf5.e(Unknown Source)
+	at oj0.i(Unknown Source)
+	at oi2.a(Unknown Source)
+	at zr5.a(Unknown Source)
+	at zr5.b(Unknown Source)
+	at lf5.f(Unknown Source)
+	at lf5.g(Unknown Source)
+	at lf5.e(Unknown Source)
+	at sa4.h(Unknown Source)
+	at oj0.i(Unknown Source)
+	at oi2.a(Unknown Source)
+	at zr5.a(Unknown Source)
+	at zr5.b(Unknown Source)
+	at lf5.f(Unknown Source)
+	at lf5.g(Unknown Source)
+	at lf5.e(Unknown Source)
+	at jj0.i(Unknown Source)
+	at oi2.a(Unknown Source)
+	at zr5.a(Unknown Source)
+	at zr5.b(Unknown Source)
+	at lf5.f(Unknown Source)
+	at lf5.g(Unknown Source)
+	at lf5.e(Unknown Source)
+	at oj0.i(Unknown Source)
+	at oi2.a(Unknown Source)
+	at oi2.b(Unknown Source)
+	at lf5.f(Unknown Source)
+	at lf5.g(Unknown Source)
+	at lf5.e(Unknown Source)
+	at cz5.a(Unknown Source)
+	at ya6.getValue(Unknown Source)
+	at de.westnordost.streetcomplete.StreetCompleteApplication.onCreate(Unknown Source)
+	at lab.droid.Droid$6.run(Droid.java:140)
+	at lab.droid.Droid.guard(Droid.java:385)
+	at lab.droid.Droid.boot(Droid.java:140)
+	at lab.droid.Droid.start(Droid.java:58)
+	at lab.droid.headless.Main.main(Main.java:66)
+Caused by: java.lang.ExceptionInInitializerError: Exception java.lang.UnsatisfiedLinkError: 'int org.maplibre.nativeffi.internal.memory.NativeMemory.addressSizeNative()' [in thread "main"]
+	at org.maplibre.nativeffi.internal.memory.NativeMemory.addressSizeNative(Native Method)
+	at org.maplibre.nativeffi.internal.memory.NativeMemory.<clinit>(Unknown Source)
+	at lab.natives.Lx.start0(Native Method)
+	at lab.natives.Lx.start(Lx.java:39)
+	at lab.droid.headless.NativeBench.start(NativeBench.java:61)
+	at lab.droid.headless.Main.main(Main.java:61)
+
+D/ProfileInstaller: Installing profile for de.westnordost.streetcomplete
+lx: no new frame since the last screenshot (0 so far); the threads inside the app's libraries:
+== bench: exploring past the first screen ==
+native frames: none (no window was asked for)
+SUMMARY: FAIL (app errors logged)
+
+## Steps
+- `wait 3000` -> ok
+- `shot 01-launch` -> saved 01-launch.png
+- `dump 01-launch` -> saved 01-launch.tree.txt
+- `wait 3000` -> ok
+- `shot 02-later` -> saved 02-later.png
+- `explore 8` -> 4 taps, 0 opened a screen, dialog or menu, 0 with an error
+
+## The app's native code
+native frames: none (no window was asked for)
+
+## Missing Android features hit
+
+## App errors (first line of each)
+- droid-crash: Application.onCreate: java.lang.NoClassDefFoundError: Could not initialize class org.maplibre.nativeffi.internal.memory.NativeMemory
+
+## Exploring (taps on the app's screens)
+- tap 'Welcome to' -> the screen changed
+- tap 'OpenStreetMap' -> nothing changed
+- tap 'the free wiki world map' -> nothing changed
+- tap 'Next' -> the screen changed
+- errors after taps: 0
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.1 ms, 7 views measured
+- one-view relayout: 0.06 ms, 6 views measured
+
+## Speed on the bench (taps)
+- tap response: median 68.5 ms, worst 95.1 ms over 4 taps
+- frame rate after taps: 60.0 fps (0 of 360 frames dropped)
+
+## Notes (system actions)
+
+## Log (last 200 lines)
+```
+droid: start de.westnordost.streetcomplete density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+D/WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+D/WM-ForceStopRunnable: The default process name was not specified.
+D/WM-ForceStopRunnable: Performing cleanup operations.
+droid-crash: Application.onCreate: java.lang.NoClassDefFoundError: Could not initialize class org.maplibre.nativeffi.internal.memory.NativeMemory
+	at j61.<init>(Unknown Source)
+	at ql.initialValue(Unknown Source)
+	at java.base/java.lang.ThreadLocal.setInitialValue(ThreadLocal.java:195)
+	at java.base/java.lang.ThreadLocal.get(ThreadLocal.java:172)
+	at v51.I(Unknown Source)
+	at u01.w(Unknown Source)
+	at bj.i(Unknown Source)
+	at oi2.a(Unknown Source)
+	at zr5.a(Unknown Source)
+	at zr5.b(Unknown Source)
+	at lf5.f(Unknown Source)
+	at lf5.g(Unknown Source)
+	at lf5.e(Unknown Source)
+	at i4.i(Unknown Source)
+	at oi2.a(Unknown Source)
+	at oi2.b(Unknown Source)
+	at lf5.f(Unknown Source)
+	at lf5.g(Unknown Source)
+	at lf5.e(Unknown Source)
+	at oj0.i(Unknown Source)
+	at oi2.a(Unknown Source)
+	at zr5.a(Unknown Source)
+	at zr5.b(Unknown Source)
+	at lf5.f(Unknown Source)
+	at lf5.g(Unknown Source)
+	at lf5.e(Unknown Source)
+	at sa4.h(Unknown Source)
+	at oj0.i(Unknown Source)
+	at oi2.a(Unknown Source)
+	at zr5.a(Unknown Source)
+	at zr5.b(Unknown Source)
+	at lf5.f(Unknown Source)
+	at lf5.g(Unknown Source)
+	at lf5.e(Unknown Source)
+	at jj0.i(Unknown Source)
+	at oi2.a(Unknown Source)
+	at zr5.a(Unknown Source)
+	at zr5.b(Unknown Source)
+	at lf5.f(Unknown Source)
+	at lf5.g(Unknown Source)
+	at lf5.e(Unknown Source)
+	at oj0.i(Unknown Source)
+	at oi2.a(Unknown Source)
+	at oi2.b(Unknown Source)
+	at lf5.f(Unknown Source)
+	at lf5.g(Unknown Source)
+	at lf5.e(Unknown Source)
+	at cz5.a(Unknown Source)
+	at ya6.getValue(Unknown Source)
+	at de.westnordost.streetcomplete.StreetCompleteApplication.onCreate(Unknown Source)
+	at lab.droid.Droid$6.run(Droid.java:140)
+	at lab.droid.Droid.guard(Droid.java:385)
+	at lab.droid.Droid.boot(Droid.java:140)
+	at lab.droid.Droid.start(Droid.java:58)
+	at lab.droid.headless.Main.main(Main.java:66)
+Caused by: java.lang.ExceptionInInitializerError: Exception java.lang.UnsatisfiedLinkError: 'int org.maplibre.nativeffi.internal.memory.NativeMemory.addressSizeNative()' [in thread "main"]
+	at org.maplibre.nativeffi.internal.memory.NativeMemory.addressSizeNative(Native Method)
+	at org.maplibre.nativeffi.internal.memory.NativeMemory.<clinit>(Unknown Source)
+	at lab.natives.Lx.start0(Native Method)
+	at lab.natives.Lx.start(Lx.java:39)
+	at lab.droid.headless.NativeBench.start(NativeBench.java:61)
+	at lab.droid.headless.Main.main(Main.java:61)
+
+D/ProfileInstaller: Installing profile for de.westnor
