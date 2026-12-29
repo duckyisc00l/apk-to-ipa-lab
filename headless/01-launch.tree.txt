@@ -1,0 +1,86 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fff9fcff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view LinearLayout #main_view [0,0 1170x2289]
+              canvas DrawerLayout #drawer_layout [0,0 1170x2097]
+                canvas CoordinatorLayout #overview_coordinator_layout [0,0 1170x2097]
+                  view FragmentContainerView #main_content_view [0,0 1170x2097]
+                    view LinearLayout [0,0 1170x2097]
+                      view AppBarLayout #appbar [0,0 1170x192]
+                        view MaterialToolbar #toolbar [0,0 1170x192]
+                          label AppCompatTextView [669,57 453x78] "الصفحة الرئيسية"
+                          canvas ActionMenuView [0,12 120x168]
+                            label ActionMenuItemView #action_search [0,36 120x96]
+                              image [24,12 72x72] img=ic_search.png tint=#ff000000
+                            image ActionMenuPresenter$OverflowMenuButton [0,84 0x0]
+                      view RelativeLayout #welcomeContainer [0,192 1170x1905]
+                        image AppCompatImageView #arrowBottomIcon [144,1617 240x240] img=ic_curved_arrow.png tint=#ff000000 transform=-1.0/-1.0/0.0
+                        image AppCompatImageView #icon [489,144 192x192] drawn
+                        label MaterialTextView #titleLabel [96,384 978x71] "مرحبًا بك في أنتنابد!"
+                        label MaterialTextView [96,479 978x99] "لم تشترك بأي مسموعيَّة بعد. افتح القائمة لإضافة مسموعيَّات."
+              view BottomNavigationView #bottomNavigationView [0,2097 1170x192]
+                view BottomNavigationMenuView [0,-24 1170x240]
+                  view BottomNavigationItemView #bottom_navigation_home [936,0 234x240]
+                    view LinearLayout #navigation_bar_item_content_container [3,36 227x156]
+                      view FrameLayout #navigation_bar_item_icon_container [17,0 192x96]
+                        view View #navigation_bar_item_active_indicator_view [0,0 192x96]
+                        view LinearLayout #navigation_bar_item_inner_content_container [60,12 72x72]
+                          image AppCompatImageView #navigation_bar_item_icon_view [0,0 72x72] img=ic_home.png tint=#ff444444
+                      view BaselineLayout #navigation_bar_item_labels_group [0,96 227x60]
+                        label MaterialTextView #navigation_bar_item_large_label_view [35,0 157x48] "الصفحة الرئيسية"
+                  view BottomNavigationItemView #bottom_navigation_queue [702,0 234x240]
+                    view LinearLayout #navigation_bar_item_content_container [21,36 192x156]
+                      view FrameLayout #navigation_bar_item_icon_container [0,0 192x96]
+                        view View #navigation_bar_item_active_indicator_view [0,0 192x96] alpha=0.0 transform=0.4/1.0/0.0
+                        view LinearLayout #navigation_bar_item_inner_content_container [60,12 72x72]
+                          image AppCompatImageView #navigation_bar_item_icon_view [0,0 72x72] img=ic_playlist_play.png tint=#ff444444
+                      view BaselineLayout #navigation_bar_item_labels_group [36,96 119x60]
+                        label MaterialTextView #navigation_bar_item_small_label_view [10,0 98x48] "الطابور"
+                  view BottomNavigationItemView #bottom_navigation_inbox [468,0 234x240]
+                    view LinearLayout #navigation_bar_item_content_container [8,36 217x156]
+                      view FrameLayout #navigation_bar_item_icon_container [12,0 192x96]
+                        view View #navigation_bar_item_active_indicator_view [0,0 192x96] alpha=0.0 transform=0.4/1.0/0.0
+                        view LinearLayout #navigation_bar_item_inner_content_container [60,12 72x72]
+                          image AppCompatImageView #navigation_bar_item_icon_view [0,0 72x72] img=ic_inbox.png tint=#ff444444
+                      view BaselineLayout #navigation_bar_item_labels_group [0,96 217x60]
+                        label MaterialTextView #navigation_bar_item_small_label_view [17,0 183x48] "صندوق الوارد"
+                  view BottomNavigationItemView #bottom_navigation_subscriptions [234,0 234x240]
+                    view LinearLayout #navigation_bar_item_content_container [21,36 192x156]
+                      view FrameLayout #navigation_bar_item_icon_container [0,0 192x96]
+                        view View #navigation_bar_item_active_indicator_view [0,0 192x96] alpha=0.0 transform=0.4/1.0/0.0
+                        view LinearLayout #navigation_bar_item_inner_content_container [60,12 72x72]
+                          image AppCompatImageView #navigation_bar_item_icon_view [0,0 72x72] img=ic_subscriptions.png tint=#ff444444
+                      view BaselineLayout #navigation_bar_item_labels_group [7,96 177x60]
+                        label MaterialTextView #navigation_bar_item_small_label_view [13,0 150x48] "الاشتراكات"
+                  view BottomNavigationItemView #bottom_navigation_more [0,0 234x240]
+                    view LinearLayout #navigation_bar_item_content_container [21,36 192x156]
+                      view FrameLayout #navigation_bar_item_icon_container [0,0 192x96]
+                        view View #navigation_bar_item_active_indicator_view [0,0 192x96] alpha=0.0 transform=0.4/1.0/0.0
+                        view LinearLayout #navigation_bar_item_inner_content_container [60,12 72x72]
+                          image AppCompatImageView #navigation_bar_item_icon_view [0,0 72x72] img=dots_vertical.png tint=#ff444444
+                      view BaselineLayout #navigation_bar_item_labels_group [47,96 97x60]
+                        label MaterialTextView #navigation_bar_item_small_label_view [7,0 82x48] "المزيد"
+              view View #bottom_padding [0,2289 1170x0] bg=#ffebeef3
+
+# drawn (screen position and size)
+text 'الصفحة الرئيسية' [669,52 453x66]
+image [24,60 72x72]
+image [384,2049 -240x-240]
+image [441,288 288x288]
+image [441,288 288x288]
+text 'مرحبًا بك في أنتنابد!' [571,572 503x60]
+text 'لم تشترك بأي مسموعيَّة بعد. اف' [222,668 852x42]
+text 'مسموعيَّات.' [864,717 210x42]
+image [1016,2121 72x72]
+text 'الصفحة…' [974,2207 157x33]
+image [783,2121 72x72]
+text 'الطابور' [769,2207 98x33]
+image [548,2121 72x72]
+text 'صندوق الوارد' [493,2207 183x33]
+image [315,2121 72x72]
+text 'الاشتراكات' [275,2207 150x33]
+image [81,2121 72x72]
+text 'المزيد' [75,2207 82x33]
