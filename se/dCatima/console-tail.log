@@ -1,0 +1,118 @@
+2026-12-29 08:58:37.451 dCatima[22536:321151] perf: probe on
+2026-12-29 08:58:37.596 dCatima[22536:321203] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@e082570)
+2026-12-29 08:58:37.601 dCatima[22536:321203] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@e082150)
+2026-12-29 08:58:37.673 dCatima[22536:321203] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-29 08:58:37.674 dCatima[22536:321203] netcheck: KeyStore BKS ok (0 entries)
+2026-12-29 08:58:37.792 dCatima[22536:321203] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-29 08:58:37.804 dCatima[22536:321151] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+lx-jni: field mNativePath J: not found
+lx: JNI_OnLoad libandroidx.graphics.path.so -> 0xffffffff
+lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+Exception occurred: java/lang/NoSuchFieldError
+lx: 1 translated libraries started
+lx: libandroidx.graphics.path.so code at 0x104e5c000, data at 0x10641c000
+2026-12-29 08:58:37.970 dCatima[22536:321151] droid: data in the app group group.com.duckyisc00l.dcatima
+2026-12-29 08:58:38.063 dCatima[22536:321151] droid: start me.hackerchick.catima density 2.0 screen 750x1294
+2026-12-29 08:58:38.100 dCatima[22536:321151] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-29 08:58:38.113 dCatima[22536:321151] droid-crash: Application.onCreate: java.lang.reflect.InvocationTargetException
+	at java.lang.reflect.Constructor.internalNewInstance(Native Method)
+	at java.lang.reflect.Constructor.newInstance(Constructor.java:481)
+	at protect.card_locker.LoyaltyCardLockerApplication.onCreate(Unknown Source)
+	at lab.droid.Droid$6.run(Droid.java:140)
+	at lab.droid.Droid.guard(Droid.java)
+	at lab.droid.Droid.boot(Droid.java:1456279840)
+	at lab.droid.Droid.start(Droid.java:58)
+	at lab.droid.ios.Controller.layout(Controller.java:142)
+	at lab.droid.ios.Controller.viewSafeAreaInsetsDidChange(Controller.java:37)
+	at lab.droid.ios.Controller.$cb$viewSafeAreaInsetsDidChange(Controller.java)
+	at org.robovm.objc.$M.void_objc_msgSend(Native Method)
+	at org.robovm.objc.$M.void_objc_msgSend_instance($M.java:235)
+	at org.robovm.apple.uikit.UIWindow.makeKeyAndVisible(UIWindow.java)
+	at lab.droid.ios.Main.didFinishLaunching(Main.java:19)
+	at lab.droid.ios.Main.$cb$application$didFinishLaunchingWithOptions$(Main.java)
+	at org.robovm.apple.uikit.UIApplication.main(Native Method)
+	at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+	at lab.droid.ios.Main.main(Main.java)
+Caused by: java.lang.NullPointerException
+	at org.acra.config.CoreConfiguration.<init>(Unknown Source)
+	at org.acra.config.CoreConfiguration.<init>(Unknown Source)
+	... 18 more
+2026-12-29 08:58:38.117 dCatima[22536:321151] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-29 08:58:38.120 dCatima[22536:321151] droid: content frame 0,20 375x647 of 375x667 points
+2026-12-29 08:58:38.159 dCatima[22536:321237] droid: widgets: WidgetKit can't be told to reload (java.lang.UnsatisfiedLinkError: Library 'LabWidgets' not found); iPhone widgets refresh every 15 minutes
+2026-12-29 08:58:38.259 dCatima[22536:321151] perf: first text measure on the main thread 0 ms
+2026-12-29 08:58:38.390 dCatima[22536:321151] perf: slow draw 131 ms in android.widget.TextView#ffffffff 0x0
+2026-12-29 08:58:38.596 dCatima[22536:321151] D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+2026-12-29 08:58:38.621 dCatima[22536:321151] I/FloatingActionButton: Setting a custom background is not supported.
+2026-12-29 08:58:38.629 dCatima[22536:321151] perf: image FloatingActionButton#7f090124 -> ic_add_white_24dp.png
+2026-12-29 08:58:38.647 dCatima[22536:321151] W/TabLayout: MODE_SCROLLABLE + GRAVITY_FILL is not supported, GRAVITY_START will be used instead
+2026-12-29 08:58:38.686 dCatima[22536:321151] perf: image AppCompatImageView#7f0902ed -> ic_launcher_foreground.png
+2026-12-29 08:58:38.707 dCatima[22536:321151] D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+2026-12-29 08:58:38.720 dCatima[22536:321151] droid: resume protect.card_locker.MainActivity
+2026-12-29 08:58:38.745 dCatima[22536:321151] perf: image AppCompatImageView#7f09024b -> abc_ic_search_api_material.png
+2026-12-29 08:58:38.745 dCatima[22536:321151] perf: image AppCompatImageView#7f09024e -> abc_ic_go_search_api_material.png
+2026-12-29 08:58:38.745 dCatima[22536:321151] perf: image AppCompatImageView#7f09024c -> abc_ic_clear_material.png
+2026-12-29 08:58:38.746 dCatima[22536:321151] perf: image AppCompatImageView#7f090252 -> abc_ic_voice_search_api_material.png
+2026-12-29 08:58:38.746 dCatima[22536:321151] perf: image AppCompatImageView#7f09024f -> abc_ic_search_api_material.png
+2026-12-29 08:58:38.766 dCatima[22536:321151] frames: display link silent, using timers at 60 Hz
+2026-12-29 08:58:38.775 dCatima[22536:321151] perf: first frame 4581 ms after launch, 1327 ms after main()
+2026-12-29 08:58:38.775 dCatima[22536:321151] perf: startup (ms after main): app delegate 91, didFinishLaunching 358, native libraries 366, droid start 615, Application made 616, providers 648, Application.onCreate 668, window 704, MainActivity resumed 1277, MainActivity.onCreate 1277, first frame 1327
+2026-12-29 08:58:38.776 dCatima[22536:321151] perf: stall 186 ms = app code (taps, posts) 176 ms (inflating 99 ms, 3 layouts), frame pass 0 ms (measure+layout 19 ms), drawing 211 ms (2 views), other 0 ms
+2026-12-29 08:58:38.776 dCatima[22536:321151] perf:   by view class (own ms x calls): TabLayout 46 ms (create 9.9 x1, attach 36.3 x1); MaterialTextView 24 ms (measure 16.2 x4, layout 0.0 x2, create 7.2 x5, attach 0.6 x5); FloatingActionButton 9 ms (measure 0.0 x2, layout 0.0 x1, create 7.8 x1, attach 1.1 x1); RecyclerView 5 ms (create 5.3 x1, attach 0.3 x1); MaterialToolbar 5 ms (measure 0.0 x2, layout 0.0 x1, create 4.9 x1, attach 0.5 x1); AppBarLayout 3 ms (measure 0.7 x2, layout 0.0 x1, create 2.7 x1, attach 0.1 x1); AppCompatImageView 2 ms (measure 0.0 x2, layout 0.0 x1, create 1.7 x6, attach 0.7 x6); SearchAutoComplete 2 ms (create 1.8 x1, attach 0.2 x1)
+2026-12-29 08:58:38.776 dCatima[22536:321151] perf: flat views 16, turned real: children 2, touches 4, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-29 08:58:38.794 dCatima[22536:321217] perf: warmed the main font in 124 ms (background, from main())
+2026-12-29 08:58:38.887 dCatima[22536:321151] perf: stall 112 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 63 ms (15 views), other 47 ms
+2026-12-29 08:58:38.887 dCatima[22536:321151] droid: window focus -> android.app.Activity$1
+2026-12-29 08:58:39.593 dCatima[22536:321151] perf: 3 frames, main thread stalls 4 over 16.7 ms, 2 over 50 ms, longest 186.1 ms, runtime work 192 us avg, 266 us max | so far 1 s drawing, 4 stalls, 2 over 50 ms, longest 186.1 ms, work max 266 us
+2026-12-29 08:58:39.618 dCatima[22536:321151] droid: 1 widget provider(s) drawing their iPhone widgets
+2026-12-29 08:58:39.620 dCatima[22536:321151] droid: widget drawing (no widget placed yet) protect.card_locker.ListWidget: java.lang.ArithmeticException
+objc[22536]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1153a4310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x11544c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-29 08:58:40.082 dCatima[22536:321151] perf: stall 213 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 213 ms
+2026-12-29 08:58:40.130 dCatima[22536:321310] perf: warmed 95 view classes in 5 ms (background)
+2026-12-29 08:58:40.150 dCatima[22536:321151] perf: stall 68 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 68 ms
+2026-12-29 08:58:40.619 dCatima[22536:321151] ax: check ok, 2 views hold painted text, 4 elements
+2026-12-29 08:58:41.094 dCatima[22536:321151] perf: stall 89 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 89 ms
+2026-12-29 08:58:43.239 dCatima[22536:321151] perf: text input warmed in 75 ms
+2026-12-29 08:58:43.239 dCatima[22536:321151] perf: stall 80 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 80 ms
+2026-12-29 08:58:43.993 dCatima[22536:322376] D/ProfileInstaller: Installing profile for me.hackerchick.catima
+2026-12-29 08:58:44.111 dCatima[22536:321217] perf: warmed fallback fonts in 2313 ms (background), each ms: 1526 110 83 17 2 29 1 16 42 14 2 1 5 23 1 0 2 0
+2026-12-29 08:58:52.454 dCatima[22536:321151] perf: startup at 15 s (ms after main): app delegate 91, didFinishLaunching 358, native libraries 366, droid start 615, Application made 616, providers 648, Application.onCreate 668, window 704, MainActivity resumed 1277, MainActivity.onCreate 1277, text input warmed 5791
+2026-12-29 08:58:58.147 dCatima[22536:321236] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:1875537592)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 08:58:58.156 dCatima[22536:321236] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:165)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 08:58:58.157 dCatima[22536:321236] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java)
+2026-12-29 08:58:58.157 dCatima[22536:321236] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:197)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 08:58:58.157 dCatima[22536:321236] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:197)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:1743)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 08:58:58.158 dCatima[22536:321236] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:69)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 08:59:08.932 dCatima[22536:321151] perf: stall 85 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 85 ms
+2026-12-29 08:59:09.152 dCatima[22536:321151] perf: stall 52 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 52 ms
+2026-12-29 08:59:09.343 dCatima[22536:321151] ax: first ask from accessibility, 2 elements

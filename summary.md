@@ -1,0 +1,423 @@
+# Device check
+
+Mac: 26.7.3, Xcode 26.6, arm64
+
+iOS versions here: iOS 26.2 iOS 26.4 iOS 26.5 
+
+## phone
+
+- **dAntennaPod** (iPhone 17): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 37 elements, 3 texts, 6 controls (0 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - start: ax: 37 elements, 3 texts, 6 controls (0 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - 2026-12-29 08:16:35.718 dAntennaPod[5169:21952] droid: content frame 0,62 402x778 of 402x874 points
+  - log: 2026-12-29 08:16:35.222 dAntennaPod[5169:21952] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+- **dCatima** (iPhone 17): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 33 elements, 3 texts, 5 controls (1 with no name, 3 smaller than 24 pt), 2 off the 402x874 screen
+  - start: ax: 33 elements, 3 texts, 5 controls (1 with no name, 3 smaller than 24 pt), 2 off the 402x874 screen
+  - 2026-12-29 08:19:43.843 dCatima[11198:38851] droid: content frame 0,62 402x778 of 402x874 points
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+  - log: 2026-12-29 08:19:43.835 dCatima[11198:38851] droid-crash: Application.onCreate: java.lang.reflect.InvocationTargetException
+- **dFossifyCalc** (iPhone 17): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 50 elements, 1 texts, 23 controls (1 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - start: ax: 50 elements, 1 texts, 23 controls (1 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - 2026-12-29 08:21:39.153 dFossifyCalc[16416:52513] droid: content frame 0,62 402x778 of 402x874 points
+  - log: 2026-12-29 08:21:38.427 dFossifyCalc[16416:52737] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+- **dFossifyCalendar** (iPhone 17): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 184 elements, 3 texts, 147 controls (5 with no name, 5 smaller than 24 pt), 96 off the 402x874 screen
+  - start: ax: 184 elements, 3 texts, 147 controls (5 with no name, 5 smaller than 24 pt), 96 off the 402x874 screen
+  - 2026-12-29 08:23:08.312 dFossifyCalendar[20201:62037] droid: content frame 0,62 402x778 of 402x874 points
+  - log: 2026-12-29 08:23:04.700 dFossifyCalendar[20201:62402] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+- **dFossifyNotes** (iPhone 17): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 35 elements, 2 texts, 5 controls (1 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - start: ax: 35 elements, 2 texts, 5 controls (1 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - 2026-12-29 08:24:26.228 dFossifyNotes[24168:72412] droid: content frame 0,62 402x778 of 402x874 points
+  - log: 2026-12-29 08:24:25.497 dFossifyNotes[24168:72704] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+- **dKeePassDX** (iPhone 17): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 32 elements, 2 texts, 6 controls (1 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - start: ax: 32 elements, 2 texts, 6 controls (1 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - 2026-12-29 08:25:34.412 dKeePassDX[27353:80480] droid: content frame 0,62 402x778 of 402x874 points
+  - log: 2026-12-29 08:25:33.681 dKeePassDX[27353:80923] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: 2026-12-29 08:25:35.095 dKeePassDX[27353:80480] D/com.kunzisoft.keepass.utils.DexUtil: Failed to check for DeX mode; likely not Samsung device: java.lang.NoSuchFieldException: SEM_DESKTOP_MODE_ENABLED
+- **dMerge2048** (iPhone 17): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: VoiceOver finds NOTHING on this screen (19 elements, no text, no controls)
+  - start: ax: VoiceOver finds NOTHING on this screen (19 elements, no text, no controls)
+  - 2026-12-29 08:27:06.697 dMerge2048[30914:89767] droid: content frame 0,62 402x778 of 402x874 points
+  - 2026-12-29 08:27:07.333 dMerge2048[30914:89767] droid: content frame 62,0 750x382 of 874x402 points
+  - 2026-12-29 08:27:07.911 dMerge2048[30914:89767] droid: content frame 0,62 402x778 of 402x874 points
+  - log: 2026-12-29 08:27:06.064 dMerge2048[30914:89814] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+- **dParti** (iPhone 17): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: VoiceOver finds NOTHING on this screen (15 elements, no text, no controls)
+  - start: ax: VoiceOver finds NOTHING on this screen (15 elements, no text, no controls)
+  - 2026-12-29 08:28:03.323 dParti[33243:96129] droid: content frame 0,62 402x778 of 402x874 points
+  - log: 2026-12-29 08:28:02.915 dParti[33243:96224] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+- **dReadMe** (iPhone 17): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 31 elements, 2 texts, 5 controls (0 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - start: ax: 31 elements, 2 texts, 5 controls (0 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - 2026-12-29 08:28:56.293 dReadMe[36230:104184] droid: content frame 0,62 402x778 of 402x874 points
+  - log: 2026-12-29 08:28:56.249 dReadMe[36230:104257] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: I/lx-jni: native first called: initHybrid(Lcom/facebook/react/runtime/JSRuntimeFactory;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/face
+
+## rotate
+
+- **dAntennaPod** (iPhone 17): PASS. launched, still running, crash reports 0, steps 2 ok / 0 failed, expects 0 passed / 0 failed
+  - back: ax: 38 elements, 3 texts, 6 controls (0 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - left: ax: 36 elements, 3 texts, 6 controls (0 with no name, 0 smaller than 24 pt), 0 off the 874x402 screen
+  - start: ax: 37 elements, 3 texts, 6 controls (0 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - up: ax: 37 elements, 3 texts, 6 controls (0 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - 2026-12-29 08:30:00.556 dAntennaPod[40027:114080] droid: content frame 0,62 402x778 of 402x874 points
+  - 2026-12-29 08:30:29.246 dAntennaPod[40027:114080] droid: content frame 62,0 750x382 of 874x402 points
+  - 2026-12-29 08:30:29.246 Df dAntennaPod[40027:1bda0] droid: content frame 62,0 750x382 of 874x402 points
+  - 2026-12-29 08:30:37.702 dAntennaPod[40027:114080] droid: content frame 0,62 402x778 of 402x874 points
+  - 2026-12-29 08:30:37.702 Df dAntennaPod[40027:1bda0] droid: content frame 0,62 402x778 of 402x874 points
+  - rotate left
+  - log: 2026-12-29 08:30:00.142 dAntennaPod[40027:114159] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+- **dCatima** (iPhone 17): PASS. launched, still running, crash reports 0, steps 2 ok / 0 failed, expects 0 passed / 0 failed
+  - back: ax: 33 elements, 3 texts, 5 controls (1 with no name, 3 smaller than 24 pt), 2 off the 402x874 screen
+  - left: ax: 32 elements, 3 texts, 5 controls (1 with no name, 3 smaller than 24 pt), 4 off the 874x402 screen
+  - start: ax: 33 elements, 3 texts, 5 controls (1 with no name, 3 smaller than 24 pt), 2 off the 402x874 screen
+  - up: ax: 33 elements, 3 texts, 5 controls (1 with no name, 3 smaller than 24 pt), 2 off the 402x874 screen
+  - 2026-12-29 08:31:28.033 dCatima[44602:125546] droid: content frame 0,62 402x778 of 402x874 points
+  - 2026-12-29 08:31:53.670 dCatima[44602:125546] droid: content frame 62,0 750x382 of 874x402 points
+  - 2026-12-29 08:31:53.670 Df dCatima[44602:1ea6a] droid: content frame 62,0 750x382 of 874x402 points
+  - 2026-12-29 08:32:03.124 dCatima[44602:125546] droid: content frame 0,62 402x778 of 402x874 points
+  - 2026-12-29 08:32:03.124 Df dCatima[44602:1ea6a] droid: content frame 0,62 402x778 of 402x874 points
+  - rotate left
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+  - log: 2026-12-29 08:31:28.026 dCatima[44602:125546] droid-crash: Application.onCreate: java.lang.reflect.InvocationTargetException
+- **dFossifyCalc** (iPhone 17): PASS. launched, still running, crash reports 0, steps 2 ok / 0 failed, expects 0 passed / 0 failed
+  - back: ax: 50 elements, 1 texts, 23 controls (1 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - left: ax: 49 elements, 1 texts, 23 controls (1 with no name, 0 smaller than 24 pt), 6 off the 874x402 screen
+  - start: ax: 50 elements, 1 texts, 23 controls (1 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - up: ax: 50 elements, 1 texts, 23 controls (1 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - 2026-12-29 08:32:57.522 dFossifyCalc[49080:137060] droid: content frame 0,62 402x778 of 402x874 points
+  - 2026-12-29 08:33:28.773 dFossifyCalc[49080:137060] droid: content frame 62,0 750x382 of 874x402 points
+  - 2026-12-29 08:33:38.253 dFossifyCalc[49080:137060] droid: content frame 0,62 402x778 of 402x874 points
+  - rotate left
+  - rotate portrait
+  - log: 2026-12-29 08:32:57.086 dFossifyCalc[49080:137235] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+- **dFossifyCalendar** (iPhone 17): PASS. launched, still running, crash reports 0, steps 2 ok / 0 failed, expects 0 passed / 0 failed
+  - back: ax: 184 elements, 3 texts, 147 controls (5 with no name, 5 smaller than 24 pt), 97 off the 402x874 screen
+  - left: ax: 183 elements, 3 texts, 147 controls (5 with no name, 5 smaller than 24 pt), 94 off the 874x402 screen
+  - start: ax: 184 elements, 3 texts, 147 controls (5 with no name, 5 smaller than 24 pt), 96 off the 402x874 screen
+  - up: ax: 184 elements, 3 texts, 147 controls (5 with no name, 5 smaller than 24 pt), 96 off the 402x874 screen
+  - 2026-12-29 08:34:49.385 dFossifyCalendar[54246:150601] droid: content frame 0,62 402x778 of 402x874 points
+  - 2026-12-29 08:35:20.712 dFossifyCalendar[54246:150601] droid: content frame 62,0 750x382 of 874x402 points
+  - 2026-12-29 08:35:32.604 dFossifyCalendar[54246:150601] droid: content frame 0,62 402x778 of 402x874 points
+  - rotate left
+  - rotate portrait
+  - log: 2026-12-29 08:34:48.876 dFossifyCalendar[54246:150642] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+- **dFossifyNotes** (iPhone 17): PASS. launched, still running, crash reports 0, steps 2 ok / 0 failed, expects 0 passed / 0 failed
+  - back: ax: 35 elements, 2 texts, 5 controls (1 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - left: ax: 34 elements, 2 texts, 5 controls (1 with no name, 0 smaller than 24 pt), 0 off the 874x402 screen
+  - start: ax: 35 elements, 2 texts, 5 controls (1 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - up: ax: 35 elements, 2 texts, 5 controls (1 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - 2026-12-29 08:36:29.573 dFossifyNotes[58850:162222] droid: content frame 0,62 402x778 of 402x874 points
+  - 2026-12-29 08:36:56.795 Df dFossifyNotes[58850:279ae] droid: content frame 62,0 750x382 of 874x402 points
+  - 2026-12-29 08:36:56.795 dFossifyNotes[58850:162222] droid: content frame 62,0 750x382 of 874x402 points
+  - 2026-12-29 08:37:05.298 Df dFossifyNotes[58850:279ae] droid: content frame 0,62 402x778 of 402x874 points
+  - 2026-12-29 08:37:05.298 dFossifyNotes[58850:162222] droid: content frame 0,62 402x778 of 402x874 points
+  - rotate left
+  - log: 2026-12-29 08:36:29.086 dFossifyNotes[58850:162387] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+- **dKeePassDX** (iPhone 17): PASS. launched, still running, crash reports 0, steps 2 ok / 0 failed, expects 0 passed / 0 failed
+  - back: ax: 32 elements, 2 texts, 6 controls (1 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - left: ax: 31 elements, 2 texts, 6 controls (1 with no name, 0 smaller than 24 pt), 0 off the 874x402 screen
+  - start: ax: 32 elements, 2 texts, 6 controls (1 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - up: ax: 32 elements, 2 texts, 6 controls (1 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - 2026-12-29 08:37:53.529 dKeePassDX[63456:173507] droid: content frame 0,62 402x778 of 402x874 points
+  - 2026-12-29 08:38:34.240 dKeePassDX[63456:173507] droid: content frame 62,0 750x382 of 874x402 points
+  - 2026-12-29 08:38:44.236 Df dKeePassDX[63456:2a5c3] droid: content frame 0,62 402x778 of 402x874 points
+  - 2026-12-29 08:38:44.236 dKeePassDX[63456:173507] droid: content frame 0,62 402x778 of 402x874 points
+  - rotate left
+  - rotate portrait
+  - log: 2026-12-29 08:37:53.079 dKeePassDX[63456:173586] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: 2026-12-29 08:37:53.915 dKeePassDX[63456:173507] D/com.kunzisoft.keepass.utils.DexUtil: Failed to check for DeX mode; likely not Samsung device: java.lang.NoSuchFieldException: SEM_DESKTOP_MODE_ENABLE
+- **dMerge2048** (iPhone 17): PASS. launched, still running, crash reports 0, steps 2 ok / 0 failed, expects 0 passed / 0 failed
+  - back: ax: VoiceOver finds NOTHING on this screen (19 elements, no text, no controls)
+  - left: ax: VoiceOver finds NOTHING on this screen (18 elements, no text, no controls)
+  - start: ax: VoiceOver finds NOTHING on this screen (19 elements, no text, no controls)
+  - up: ax: VoiceOver finds NOTHING on this screen (19 elements, no text, no controls)
+  - 2026-12-29 08:39:55.731 dMerge2048[67805:184599] droid: content frame 0,62 402x778 of 402x874 points
+  - 2026-12-29 08:39:56.758 dMerge2048[67805:184599] droid: content frame 62,0 750x382 of 874x402 points
+  - 2026-12-29 08:39:57.278 dMerge2048[67805:184599] droid: content frame 0,62 402x778 of 402x874 points
+  - 2026-12-29 08:40:22.909 Df dMerge2048[67805:2d117] droid: content frame 62,0 750x382 of 874x402 points
+  - 2026-12-29 08:40:22.909 dMerge2048[67805:184599] droid: content frame 62,0 750x382 of 874x402 points
+  - 2026-12-29 08:40:30.386 Df dMerge2048[67805:2d117] droid: content frame 0,62 402x778 of 402x874 points
+  - log: 2026-12-29 08:39:55.106 dMerge2048[67805:184732] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+- **dParti** (iPhone 17): PASS. launched, still running, crash reports 0, steps 2 ok / 0 failed, expects 0 passed / 0 failed
+  - back: ax: VoiceOver finds NOTHING on this screen (15 elements, no text, no controls)
+  - left: ax: VoiceOver finds NOTHING on this screen (14 elements, no text, no controls)
+  - start: ax: VoiceOver finds NOTHING on this screen (15 elements, no text, no controls)
+  - up: ax: VoiceOver finds NOTHING on this screen (15 elements, no text, no controls)
+  - 2026-12-29 08:41:13.403 dParti[71536:194170] droid: content frame 0,62 402x778 of 402x874 points
+  - 2026-12-29 08:41:38.589 Df dParti[71536:2f67a] droid: content frame 62,0 750x382 of 874x402 points
+  - 2026-12-29 08:41:38.589 dParti[71536:194170] droid: content frame 62,0 750x382 of 874x402 points
+  - 2026-12-29 08:41:47.103 Df dParti[71536:2f67a] droid: content frame 0,62 402x778 of 402x874 points
+  - 2026-12-29 08:41:47.103 dParti[71536:194170] droid: content frame 0,62 402x778 of 402x874 points
+  - rotate left
+  - log: 2026-12-29 08:41:13.072 dParti[71536:194311] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+- **dReadMe** (iPhone 17): PASS. launched, still running, crash reports 0, steps 2 ok / 0 failed, expects 0 passed / 0 failed
+  - back: ax: 31 elements, 2 texts, 5 controls (0 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - left: ax: 30 elements, 2 texts, 5 controls (0 with no name, 0 smaller than 24 pt), 0 off the 874x402 screen
+  - start: ax: 31 elements, 2 texts, 5 controls (0 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - up: ax: 31 elements, 2 texts, 5 controls (0 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - 2026-12-29 08:42:33.361 dReadMe[75531:204439] droid: content frame 0,62 402x778 of 402x874 points
+  - 2026-12-29 08:42:57.554 dReadMe[75531:204439] droid: content frame 62,0 750x382 of 874x402 points
+  - 2026-12-29 08:43:05.509 Df dReadMe[75531:31e97] droid: content frame 0,62 402x778 of 402x874 points
+  - 2026-12-29 08:43:05.509 dReadMe[75531:204439] droid: content frame 0,62 402x778 of 402x874 points
+  - rotate left
+  - rotate portrait
+  - log: 2026-12-29 08:42:32.810 dReadMe[75531:204565] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: I/lx-jni: native first called: initHybrid(Lcom/facebook/react/runtime/JSRuntimeFactory;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/face
+
+## ar (-AppleLanguages (ar) -AppleLocale ar_SA)
+
+- **dAntennaPod** (iPhone 17): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 37 elements, 3 texts, 6 controls (0 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - start: ax: 37 elements, 3 texts, 6 controls (0 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - 2026-12-29 08:43:45.362 dAntennaPod[79746:214740] droid: content frame 0,62 402x778 of 402x874 points
+  - log: 2026-12-29 08:43:44.799 dAntennaPod[79746:214885] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+- **dCatima** (iPhone 17): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 33 elements, 3 texts, 5 controls (1 with no name, 3 smaller than 24 pt), 2 off the 402x874 screen
+  - start: ax: 33 elements, 3 texts, 5 controls (1 with no name, 3 smaller than 24 pt), 2 off the 402x874 screen
+  - 2026-12-29 08:44:38.533 dCatima[82882:222804] droid: content frame 0,62 402x778 of 402x874 points
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+  - log: 2026-12-29 08:44:38.523 dCatima[82882:222804] droid-crash: Application.onCreate: java.lang.reflect.InvocationTargetException
+- **dFossifyCalc** (iPhone 17): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 50 elements, 1 texts, 23 controls (1 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - start: ax: 50 elements, 1 texts, 23 controls (1 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - 2026-12-29 08:45:33.742 dFossifyCalc[86198:230925] droid: content frame 0,62 402x778 of 402x874 points
+  - log: 2026-12-29 08:45:33.113 dFossifyCalc[86198:231061] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+- **dFossifyCalendar** (iPhone 17): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 184 elements, 3 texts, 147 controls (5 with no name, 5 smaller than 24 pt), 96 off the 402x874 screen
+  - start: ax: 184 elements, 3 texts, 147 controls (5 with no name, 5 smaller than 24 pt), 96 off the 402x874 screen
+  - 2026-12-29 08:46:30.956 dFossifyCalendar[89290:238484] droid: content frame 0,62 402x778 of 402x874 points
+  - log: 2026-12-29 08:46:30.527 dFossifyCalendar[89290:238572] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+- **dFossifyNotes** (iPhone 17): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 35 elements, 2 texts, 5 controls (1 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - start: ax: 35 elements, 2 texts, 5 controls (1 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - 2026-12-29 08:47:31.012 dFossifyNotes[92797:247188] droid: content frame 0,62 402x778 of 402x874 points
+  - log: 2026-12-29 08:47:30.383 dFossifyNotes[92797:247365] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+- **dKeePassDX** (iPhone 17): FAIL. launched, NOT running, crash reports 0
+  - log: 2026-12-29 08:48:27.247 dKeePassDX[96311:256046] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: [ERROR] android.System: java.util.concurrent.TimeoutException: org.robovm.apple.foundation.NSOperationQueue.finalize() timed out after 10 seconds
+- **dMerge2048** (iPhone 17): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: VoiceOver finds NOTHING on this screen (19 elements, no text, no controls)
+  - start: ax: VoiceOver finds NOTHING on this screen (19 elements, no text, no controls)
+  - 2026-12-29 08:50:34.754 dMerge2048[4725:273563] droid: content frame 0,62 402x778 of 402x874 points
+  - 2026-12-29 08:50:35.206 dMerge2048[4725:273563] droid: content frame 62,0 750x382 of 874x402 points
+  - 2026-12-29 08:50:35.726 dMerge2048[4725:273563] droid: content frame 0,62 402x778 of 402x874 points
+  - log: 2026-12-29 08:50:34.440 dMerge2048[4725:273609] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+- **dParti** (iPhone 17): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: VoiceOver finds NOTHING on this screen (15 elements, no text, no controls)
+  - start: ax: VoiceOver finds NOTHING on this screen (15 elements, no text, no controls)
+  - 2026-12-29 08:51:29.245 dParti[7775:281080] droid: content frame 0,62 402x778 of 402x874 points
+  - log: 2026-12-29 08:51:28.908 dParti[7775:281243] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+- **dReadMe** (iPhone 17): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 31 elements, 2 texts, 5 controls (0 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - start: ax: 31 elements, 2 texts, 5 controls (0 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - 2026-12-29 08:52:14.493 dReadMe[10445:287569] droid: content frame 0,62 402x778 of 402x874 points
+  - log: 2026-12-29 08:52:14.195 dReadMe[10445:287682] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: I/lx-jni: native first called: initHybrid(Lcom/facebook/react/runtime/JSRuntimeFactory;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/face
+
+## se (iPhone SE lab)
+
+- **dAntennaPod** (iPhone SE lab): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 36 elements, 3 texts, 6 controls (0 with no name, 0 smaller than 24 pt), 6 off the 375x667 screen
+  - start: ax: 36 elements, 3 texts, 6 controls (0 with no name, 0 smaller than 24 pt), 6 off the 375x667 screen
+  - 2026-12-29 08:55:49.493 dAntennaPod[17353:306890] droid: content frame 0,20 375x647 of 375x667 points
+  - log: 2026-12-29 08:55:49.003 dAntennaPod[17353:306890] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+- **dCatima** (iPhone SE lab): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 32 elements, 3 texts, 5 controls (1 with no name, 3 smaller than 24 pt), 2 off the 375x667 screen
+  - start: ax: 32 elements, 3 texts, 5 controls (1 with no name, 3 smaller than 24 pt), 2 off the 375x667 screen
+  - 2026-12-29 08:58:38.120 dCatima[22536:321151] droid: content frame 0,20 375x647 of 375x667 points
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+  - log: 2026-12-29 08:58:38.113 dCatima[22536:321151] droid-crash: Application.onCreate: java.lang.reflect.InvocationTargetException
+- **dFossifyCalc** (iPhone SE lab): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 49 elements, 1 texts, 23 controls (1 with no name, 0 smaller than 24 pt), 0 off the 375x667 screen
+  - start: ax: 49 elements, 1 texts, 23 controls (1 with no name, 0 smaller than 24 pt), 0 off the 375x667 screen
+  - 2026-12-29 09:00:00.471 dFossifyCalc[26713:331696] droid: content frame 0,20 375x647 of 375x667 points
+  - log: 2026-12-29 08:59:57.905 dFossifyCalc[26713:332003] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+- **dFossifyCalendar** (iPhone SE lab): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 183 elements, 3 texts, 147 controls (5 with no name, 5 smaller than 24 pt), 96 off the 375x667 screen
+  - start: ax: 183 elements, 3 texts, 147 controls (5 with no name, 5 smaller than 24 pt), 96 off the 375x667 screen
+  - 2026-12-29 09:01:06.112 dFossifyCalendar[30613:341499] droid: content frame 0,20 375x647 of 375x667 points
+  - log: 2026-12-29 09:01:05.427 dFossifyCalendar[30613:341540] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+- **dFossifyNotes** (iPhone SE lab): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 34 elements, 2 texts, 5 controls (1 with no name, 0 smaller than 24 pt), 0 off the 375x667 screen
+  - start: ax: 34 elements, 2 texts, 5 controls (1 with no name, 0 smaller than 24 pt), 0 off the 375x667 screen
+  - 2026-12-29 09:02:01.354 dFossifyNotes[33875:349720] droid: content frame 0,20 375x647 of 375x667 points
+  - log: 2026-12-29 09:02:00.825 dFossifyNotes[33875:349815] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+- **dKeePassDX** (iPhone SE lab): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 31 elements, 2 texts, 6 controls (1 with no name, 0 smaller than 24 pt), 1 off the 375x667 screen
+  - start: ax: 31 elements, 2 texts, 6 controls (1 with no name, 0 smaller than 24 pt), 1 off the 375x667 screen
+  - 2026-12-29 09:03:14.456 dKeePassDX[38064:360139] droid: content frame 0,20 375x647 of 375x667 points
+  - log: 2026-12-29 09:03:13.973 dKeePassDX[38064:360305] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: 2026-12-29 09:03:14.703 dKeePassDX[38064:360139] D/com.kunzisoft.keepass.utils.DexUtil: Failed to check for DeX mode; likely not Samsung device: java.lang.NoSuchFieldException: SEM_DESKTOP_MODE_ENABLE
+- **dMerge2048** (iPhone SE lab): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: VoiceOver finds NOTHING on this screen (18 elements, no text, no controls)
+  - start: ax: VoiceOver finds NOTHING on this screen (18 elements, no text, no controls)
+  - 2026-12-29 09:04:20.637 dMerge2048[41610:368940] droid: content frame 0,20 375x647 of 375x667 points
+  - 2026-12-29 09:04:21.188 dMerge2048[41610:368940] droid: content frame 0,0 667x375 of 667x375 points
+  - 2026-12-29 09:04:21.646 dMerge2048[41610:368940] droid: content frame 0,0 375x667 of 375x667 points
+  - 2026-12-29 09:04:21.684 dMerge2048[41610:368940] droid: content frame 0,20 375x647 of 375x667 points
+  - log: 2026-12-29 09:04:20.277 dMerge2048[41610:368989] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+- **dParti** (iPhone SE lab): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: VoiceOver finds NOTHING on this screen (14 elements, no text, no controls)
+  - start: ax: VoiceOver finds NOTHING on this screen (14 elements, no text, no controls)
+  - 2026-12-29 09:05:21.176 dParti[44473:376365] droid: content frame 0,20 375x647 of 375x667 points
+  - log: 2026-12-29 09:05:20.880 dParti[44473:376448] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+- **dReadMe** (iPhone SE lab): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 30 elements, 2 texts, 5 controls (0 with no name, 0 smaller than 24 pt), 0 off the 375x667 screen
+  - start: ax: 30 elements, 2 texts, 5 controls (0 with no name, 0 smaller than 24 pt), 0 off the 375x667 screen
+  - 2026-12-29 09:06:11.420 dReadMe[47865:384583] droid: content frame 0,20 375x647 of 375x667 points
+  - log: 2026-12-29 09:06:11.044 dReadMe[47865:384702] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: I/lx-jni: native first called: initHybrid(Lcom/facebook/react/runtime/JSRuntimeFactory;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/face
+
+## ipad (iPad)
+
+- **dAntennaPod** (iPad): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 38 elements, 3 texts, 6 controls (0 with no name, 0 smaller than 24 pt), 0 off the 820x1180 screen
+  - start: ax: 38 elements, 3 texts, 6 controls (0 with no name, 0 smaller than 24 pt), 0 off the 820x1180 screen
+  - 2026-12-29 09:09:28.277 dAntennaPod[53552:400997] droid: content frame 0,32 820x1123 of 820x1180 points
+  - log: 2026-12-29 09:09:27.664 dAntennaPod[53552:400997] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+- **dCatima** (iPad): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 34 elements, 3 texts, 5 controls (1 with no name, 3 smaller than 24 pt), 2 off the 820x1180 screen
+  - start: ax: 34 elements, 3 texts, 5 controls (1 with no name, 3 smaller than 24 pt), 2 off the 820x1180 screen
+  - 2026-12-29 09:12:31.807 dCatima[59509:417325] droid: content frame 0,32 820x1123 of 820x1180 points
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+  - log: 2026-12-29 09:12:31.799 dCatima[59509:417325] droid-crash: Application.onCreate: java.lang.reflect.InvocationTargetException
+- **dFossifyCalc** (iPad): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 52 elements, 1 texts, 24 controls (1 with no name, 0 smaller than 24 pt), 0 off the 820x1180 screen
+  - start: ax: 52 elements, 1 texts, 24 controls (1 with no name, 0 smaller than 24 pt), 0 off the 820x1180 screen
+  - 2026-12-29 09:13:43.135 dFossifyCalc[63397:426996] droid: content frame 0,32 820x1123 of 820x1180 points
+  - log: 2026-12-29 09:13:42.777 dFossifyCalc[63397:427047] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+- **dFossifyCalendar** (iPad): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 186 elements, 3 texts, 148 controls (5 with no name, 5 smaller than 24 pt), 96 off the 820x1180 screen
+  - start: ax: 186 elements, 3 texts, 148 controls (5 with no name, 5 smaller than 24 pt), 96 off the 820x1180 screen
+  - 2026-12-29 09:14:46.316 dFossifyCalendar[67373:436969] droid: content frame 0,32 820x1123 of 820x1180 points
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+  - log: 2026-12-29 09:14:45.985 dFossifyCalendar[67373:437046] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+- **dFossifyNotes** (iPad): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 38 elements, 2 texts, 7 controls (1 with no name, 0 smaller than 24 pt), 0 off the 820x1180 screen
+  - start: ax: 38 elements, 2 texts, 7 controls (1 with no name, 0 smaller than 24 pt), 0 off the 820x1180 screen
+  - 2026-12-29 09:15:51.016 dFossifyNotes[71425:447076] droid: content frame 0,32 820x1123 of 820x1180 points
+  - log: 2026-12-29 09:15:50.561 dFossifyNotes[71425:447122] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+- **dKeePassDX** (iPad): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 33 elements, 2 texts, 6 controls (1 with no name, 0 smaller than 24 pt), 0 off the 820x1180 screen
+  - start: ax: 33 elements, 2 texts, 6 controls (1 with no name, 0 smaller than 24 pt), 0 off the 820x1180 screen
+  - 2026-12-29 09:16:44.195 dKeePassDX[74828:455711] droid: content frame 0,32 820x1123 of 820x1180 points
+  - log: 2026-12-29 09:16:43.871 dKeePassDX[74828:455814] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: 2026-12-29 09:16:44.463 dKeePassDX[74828:455711] D/com.kunzisoft.keepass.utils.DexUtil: Failed to check for DeX mode; likely not Samsung device: java.lang.NoSuchFieldException: SEM_DESKTOP_MODE_ENABLE
+- **dMerge2048** (iPad): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 73 elements, 3 texts, 0 controls (0 with no name, 0 smaller than 24 pt), 2 off the 1640x2360 screen
+  - start: ax: 73 elements, 3 texts, 0 controls (0 with no name, 0 smaller than 24 pt), 2 off the 1640x2360 screen
+  - 2026-12-29 09:18:12.367 dMerge2048[79444:467149] droid: content frame 0,32 820x1123 of 820x1180 points
+  - 2026-12-29 09:18:12.886 dMerge2048[79444:467149] droid: content frame 0,32 1180x763 of 1180x820 points
+  - 2026-12-29 09:18:13.836 dMerge2048[79444:467149] droid: content frame 0,32 820x1123 of 820x1180 points
+  - log: java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+- **dParti** (iPad): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: VoiceOver finds NOTHING on this screen (16 elements, no text, no controls)
+  - start: ax: VoiceOver finds NOTHING on this screen (16 elements, no text, no controls)
+  - 2026-12-29 09:19:03.595 dParti[82365:474609] droid: content frame 0,32 820x1123 of 820x1180 points
+  - log: 2026-12-29 09:19:03.323 dParti[82365:474699] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+- **dReadMe** (iPad): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 32 elements, 2 texts, 5 controls (0 with no name, 0 smaller than 24 pt), 0 off the 820x1180 screen
+  - start: ax: 32 elements, 2 texts, 5 controls (0 with no name, 0 smaller than 24 pt), 0 off the 820x1180 screen
+  - 2026-12-29 09:19:47.573 dReadMe[84911:480899] droid: content frame 0,32 820x1123 of 820x1180 points
+  - log: 2026-12-29 09:19:47.278 dReadMe[84911:480976] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: I/lx-jni: native first called: initHybrid(Lcom/facebook/react/runtime/JSRuntimeFactory;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/face
+
+## oldest (oldest iOS)
+
+- **dAntennaPod** (iPhone 16e): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 37 elements, 3 texts, 6 controls (0 with no name, 0 smaller than 24 pt), 0 off the 390x844 screen
+  - start: ax: 37 elements, 3 texts, 6 controls (0 with no name, 0 smaller than 24 pt), 0 off the 390x844 screen
+  - 2026-12-29 09:23:30.810 dAntennaPod[90651:497790] droid: content frame 0,47 390x763 of 390x844 points
+  - log: 2026-12-29 09:23:30.261 dAntennaPod[90651:497790] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+- **dCatima** (iPhone 16e): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 33 elements, 3 texts, 5 controls (1 with no name, 3 smaller than 24 pt), 2 off the 390x844 screen
+  - start: ax: 33 elements, 3 texts, 5 controls (1 with no name, 3 smaller than 24 pt), 2 off the 390x844 screen
+  - 2026-12-29 09:25:38.656 dCatima[96138:511529] droid: content frame 0,47 390x763 of 390x844 points
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+  - log: 2026-12-29 09:25:38.649 dCatima[96138:511529] droid-crash: Application.onCreate: java.lang.reflect.InvocationTargetException
+- **dFossifyCalc** (iPhone 16e): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 50 elements, 1 texts, 23 controls (1 with no name, 0 smaller than 24 pt), 0 off the 390x844 screen
+  - start: ax: 50 elements, 1 texts, 23 controls (1 with no name, 0 smaller than 24 pt), 0 off the 390x844 screen
+  - 2026-12-29 09:27:01.535 dFossifyCalc[551:521713] droid: content frame 0,47 390x763 of 390x844 points
+  - log: 2026-12-29 09:27:00.909 dFossifyCalc[551:521864] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+- **dFossifyCalendar** (iPhone 16e): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 184 elements, 3 texts, 147 controls (5 with no name, 5 smaller than 24 pt), 96 off the 390x844 screen
+  - start: ax: 184 elements, 3 texts, 147 controls (5 with no name, 5 smaller than 24 pt), 96 off the 390x844 screen
+  - 2026-12-29 09:28:09.843 dFossifyCalendar[4584:531542] droid: content frame 0,47 390x763 of 390x844 points
+  - log: 2026-12-29 09:28:09.098 dFossifyCalendar[4584:531577] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+- **dFossifyNotes** (iPhone 16e): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 35 elements, 2 texts, 5 controls (1 with no name, 0 smaller than 24 pt), 0 off the 390x844 screen
+  - start: ax: 35 elements, 2 texts, 5 controls (1 with no name, 0 smaller than 24 pt), 0 off the 390x844 screen
+  - 2026-12-29 09:29:06.624 dFossifyNotes[7901:539858] droid: content frame 0,47 390x763 of 390x844 points
+  - log: 2026-12-29 09:29:05.959 dFossifyNotes[7901:540095] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+- **dKeePassDX** (iPhone 16e): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 32 elements, 2 texts, 6 controls (1 with no name, 0 smaller than 24 pt), 0 off the 390x844 screen
+  - start: ax: 32 elements, 2 texts, 6 controls (1 with no name, 0 smaller than 24 pt), 0 off the 390x844 screen
+  - 2026-12-29 09:30:20.431 dKeePassDX[11995:550077] droid: content frame 0,47 390x763 of 390x844 points
+  - log: 2026-12-29 09:30:19.922 dKeePassDX[11995:550139] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: 2026-12-29 09:30:22.607 dKeePassDX[11995:550077] D/com.kunzisoft.keepass.utils.DexUtil: Failed to check for DeX mode; likely not Samsung device: java.lang.NoSuchFieldException: SEM_DESKTOP_MODE_ENABLE
+- **dMerge2048** (iPhone 16e): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: VoiceOver finds NOTHING on this screen (19 elements, no text, no controls)
+  - start: ax: VoiceOver finds NOTHING on this screen (19 elements, no text, no controls)
+  - 2026-12-29 09:32:43.326 dMerge2048[16894:562521] droid: content frame 0,47 390x763 of 390x844 points
+  - 2026-12-29 09:32:43.873 dMerge2048[16894:562521] droid: content frame 47,0 750x370 of 844x390 points
+  - 2026-12-29 09:32:44.337 dMerge2048[16894:562521] droid: content frame 0,47 390x763 of 390x844 points
+  - log: 2026-12-29 09:32:42.643 dMerge2048[16894:562767] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+- **dParti** (iPhone 16e): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: VoiceOver finds NOTHING on this screen (15 elements, no text, no controls)
+  - start: ax: VoiceOver finds NOTHING on this screen (15 elements, no text, no controls)
+  - 2026-12-29 09:33:42.410 dParti[19726:569952] droid: content frame 0,47 390x763 of 390x844 points
+  - log: 2026-12-29 09:33:42.084 dParti[19726:569988] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+- **dReadMe** (iPhone 16e): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 31 elements, 2 texts, 5 controls (0 with no name, 0 smaller than 24 pt), 0 off the 390x844 screen
+  - start: ax: 31 elements, 2 texts, 5 controls (0 with no name, 0 smaller than 24 pt), 0 off the 390x844 screen
+  - 2026-12-29 09:34:28.044 dReadMe[22524:576942] droid: content frame 0,47 390x763 of 390x844 points
+  - log: 2026-12-29 09:34:27.761 dReadMe[22524:576991] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: I/lx-jni: native first called: initHybrid(Lcom/facebook/react/runtime/JSRuntimeFactory;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/face
+

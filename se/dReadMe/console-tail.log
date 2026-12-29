@@ -1,0 +1,382 @@
+2026-12-29 09:06:10.830 dReadMe[47865:384583] perf: probe on
+2026-12-29 09:06:11.044 dReadMe[47865:384702] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-29 09:06:11.044 dReadMe[47865:384702] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-29 09:06:11.107 dReadMe[47865:384583] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+lx: the app loads its libraries through SoLoader: each JNI_OnLoad (7) runs when the app loads that library
+lx: 11 translated libraries started
+lx: libc++_shared.so code at 0x104a00000, data at 0x1069b8000
+lx: libfbjni.so code at 0x104b38000, data at 0x1069d0000
+lx: libjsi.so code at 0x104b64000, data at 0x1069d8000
+lx: libreactnative.so code at 0x104bcc000, data at 0x1069f0000
+lx: libreact_codegen_safeareacontext.so code at 0x10527c000, data at 0x106a40000
+lx: libappmodules.so code at 0x1052a4000, data at 0x106a48000
+lx: libhermesvm.so code at 0x1052d4000, data at 0x106a50000
+lx: libhermestooling.so code at 0x105550000, data at 0x106a64000
+lx: libimagepipeline.so code at 0x105574000, data at 0x106a6c000
+lx: libnative-filters.so code at 0x105578000, data at 0x106a74000
+lx: libnative-imagetranscoder.so code at 0x1055b8000, data at 0x106a80000
+2026-12-29 09:06:11.135 dReadMe[47865:384702] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@dc623f0)
+2026-12-29 09:06:11.150 dReadMe[47865:384702] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@dc2bfc0)
+2026-12-29 09:06:11.215 dReadMe[47865:384702] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-29 09:06:11.216 dReadMe[47865:384702] netcheck: KeyStore BKS ok (0 entries)
+2026-12-29 09:06:11.281 dReadMe[47865:384583] droid: data in the app group group.com.duckyisc00l.dreadme
+2026-12-29 09:06:11.319 dReadMe[47865:384583] droid: start io.loopstring.readme density 2.0 screen 750x1294
+2026-12-29 09:06:11.328 dReadMe[47865:384702] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-29 09:06:11.340 dReadMe[47865:384583] D/WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+2026-12-29 09:06:11.364 dReadMe[47865:384583] D/WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+2026-12-29 09:06:11.366 dReadMe[47865:384753] D/WM-ForceStopRunnable: The default process name was not specified.
+2026-12-29 09:06:11.367 dReadMe[47865:384753] D/WM-ForceStopRunnable: Performing cleanup operations.
+2026-12-29 09:06:11.391 dReadMe[47865:384583] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-29 09:06:11.395 dReadMe[47865:384753] E/WM-SerialExecutorImpl: Delegate executor failed to execute
+java.lang.NoSuchMethodError: sun.misc.Unsafe.getAndSetObject(Ljava/lang/Object;JLjava/lang/Object;)Ljava/lang/Object;
+	at aj1.a(Unknown Source)
+	at ak.g(Unknown Source)
+	at ak.o(Unknown Source)
+	at ak.execute(Unknown Source)
+	at t11.a(Unknown Source)
+	at j.run(Unknown Source)
+	at q71.run(Unknown Source)
+	at yj.run(Unknown Source)
+2026-12-29 09:06:11.398 dReadMe[47865:384753] droid-crash: uncaught on DefaultDispatcher-worker-2: java.lang.NoSuchMethodError: sun.misc.Unsafe.getAndSetObject(Ljava/lang/Object;JLjava/lang/Object;)Ljava/lang/Object;
+	at aj1.a(Unknown Source)
+	at ak.g(Unknown Source)
+	at ak.o(Unknown Source)
+	at ak.execute(Unknown Source)
+	at t11.a(Unknown Source)
+	at j.run(Unknown Source)
+	at q71.run(Unknown Source)
+	at yj.run(Unknown Source)
+2026-12-29 09:06:11.398 dReadMe[47865:384753] droid-crash: uncaught on DefaultDispatcher-worker-2 (again, x2): java.lang.NoSuchMethodError: sun.misc.Unsafe.getAndSetObject(Ljava/lang/Object;JLjava/lang/Object;)Ljava/lang/Object;
+2026-12-29 09:06:11.403 dReadMe[47865:384583] W/SoLoader: Initializing SoLoader: 0
+2026-12-29 09:06:11.404 dReadMe[47865:384583] W/SoLoader: Recording new base apk path: /Users/runner/Library/Developer/CoreSimulator/Devices/43454E9B-C064-466D-ACB2-BBE7772C7C4F/data/Containers/Bundle/Application/9DE66EAB-2781-4564-BD93-10ADFE6D328D/dReadMe.app/droid/base.apk
+Previously recorded 0 base apk paths.
+2026-12-29 09:06:11.404 dReadMe[47865:384583] I/SoLoader: Preparing SO source: DirectorySoSource[root = /vendor/lib64 flags = 2]
+2026-12-29 09:06:11.404 dReadMe[47865:384583] I/SoLoader: Preparing SO source: DirectorySoSource[root = /system/lib64 flags = 2]
+2026-12-29 09:06:11.404 dReadMe[47865:384583] I/SoLoader: Preparing SO source: DirectApkSoSource[root = [/Users/runner/Library/Developer/CoreSimulator/Devices/43454E9B-C064-466D-ACB2-BBE7772C7C4F/data/Containers/Bundle/Application/9DE66EAB-2781-4564-BD93-10ADFE6D328D/dReadMe.app/droid/base.apk!/lib/arm64-v8a]]
+2026-12-29 09:06:11.405 dReadMe[47865:384583] I/SoLoader: Preparing SO source: ApplicationSoSource[DirectorySoSource[root = /Users/runner/Library/Developer/CoreSimulator/Devices/43454E9B-C064-466D-ACB2-BBE7772C7C4F/data/Containers/Bundle/Application/9DE66EAB-2781-4564-BD93-10ADFE6D328D/dReadMe.app/droid flags = 0]]
+2026-12-29 09:06:11.405 dReadMe[47865:384583] I/SoLoader: init finish: 4 SO sources prepared
+2026-12-29 09:06:11.406 dReadMe[47865:384583] W/SoLoader: SoLoader initialized: 8
+D/jni_lib_merge: Entering merged library JNI_OnLoad.
+
+D/jni_lib_merge: Preparing 13 pre-merged libs (including stub)
+
+D/jni_lib_merge: Preparing to register libfabricjni_so.  onload_func: 0x104ef7b5c
+
+D/jni_lib_merge: Preparing to register libreact_devsupportjni_so.  onload_func: 0x104fcf3d0
+
+D/jni_lib_merge: Preparing to register libreact_featureflagsjni_so.  onload_func: 0x104fe864c
+
+D/jni_lib_merge: Preparing to register libreact_newarchdefaults_so.  onload_func: 0x10502a1d8
+
+D/jni_lib_merge: Preparing to register libreact_tracingjni_so.  onload_func: 0x1051114cc
+
+D/jni_lib_merge: Preparing to register libreactnativeblob_so.  onload_func: 0x105116760
+
+D/jni_lib_merge: Preparing to register libreactnativejni_so.  onload_func: 0x1051227f4
+
+D/jni_lib_merge: Preparing to register libreactnativejni_common_so.  onload_func: 0x105125838
+
+D/jni_lib_merge: Preparing to register librninstance_so.  onload_func: 0x10514af50
+
+D/jni_lib_merge: Preparing to register libturbomodulejsijni_so.  onload_func: 0x1051e0f48
+
+D/jni_lib_merge: Preparing to register libuimanagerjni_so.  onload_func: 0x1051e793c
+
+D/jni_lib_merge: Preparing to register libyoga_so.  onload_func: 0x1051ef3b8
+
+D/jni_lib_merge: About to register 12 actual methods.
+
+lx: JNI_OnLoad libreactnative.so -> 0x10006
+I/lx-jni: native first called: libreact_featureflagsjni_so()I
+I/lx-jni: native first called: override(Ljava/lang/Object;)V
+I/lx-jni: native first called: libreact_newarchdefaults_so()I
+I/lx-jni: native first called: libturbomodulejsijni_so()I
+lx: JNI_OnLoad libappmodules.so -> 0x10006
+2026-12-29 09:06:11.416 dReadMe[47865:384583] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-29 09:06:11.420 dReadMe[47865:384583] droid: content frame 0,20 375x647 of 375x667 points
+2026-12-29 09:06:11.806 dReadMe[47865:384583] D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+I/lx-jni: native first called: enableBridgelessArchitecture()Z
+I/lx-jni: native first called: librninstance_so()I
+I/lx-jni: native (Lcom/facebook/react/runtime/JSRuntimeFactory;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/facebook/react/modules/core/JavaTimerManager;Lcom/facebook/react/runtime/JSTimerExecutor;Lcom/faceboo: 3 stack arguments moved into 8-byte slots
+lx: JNI_OnLoad libfbjni.so -> 0x10006
+D/jni_lib_merge: Entering merged library JNI_OnLoad.
+
+D/jni_lib_merge: Preparing 4 pre-merged libs (including stub)
+
+D/jni_lib_merge: Preparing to register libhermes_executor_so.  onload_func: 0x105567eec
+
+D/jni_lib_merge: Preparing to register libhermesinstancejni_so.  onload_func: 0x10556f69c
+
+D/jni_lib_merge: Preparing to register libjsijniprofiler_so.  onload_func: 0x10556ff44
+
+D/jni_lib_merge: About to register 3 actual methods.
+
+lx: JNI_OnLoad libhermestooling.so -> 0x10006
+I/lx-jni: native first called: libhermesinstancejni_so()I
+I/lx-jni: native first called: initHybrid(Z)Lcom/facebook/jni/HybridData;
+I/lx-jni: native first called: libfabricjni_so()I
+I/lx-jni: native first called: initHybrid()Lcom/facebook/jni/HybridData;
+I/lx-jni: native first called: register(Lcom/facebook/react/fabric/ComponentFactory;)V
+I/lx-jni: native first called: initHybrid(ILjava/lang/String;)V
+I/lx-jni: native first called: setProps(Lcom/facebook/react/bridge/NativeMap;)V
+I/lx-jni: native first called: enableFontScaleChangesUpdatingLayout()Z
+I/lx-jni: native first called: setLayoutConstraintsNative(FFFFFFZZFF)V
+I/lx-jni: native first called: enableKeyEvents()Z
+I/lx-jni: native first called: _getSurfaceId()I
+2026-12-29 09:06:11.861 dReadMe[47865:384583] W/unknown:BridgelessReact: ReactHost{0}.startSurface(surfaceId = 0): Schedule
+2026-12-29 09:06:11.861 dReadMe[47865:384583] W/unknown:BridgelessReact: ReactHost{0}.attachSurface(surfaceId = 0)
+2026-12-29 09:06:11.862 dReadMe[47865:384792] W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask()
+2026-12-29 09:06:11.863 dReadMe[47865:384792] W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Start
+2026-12-29 09:06:11.863 dReadMe[47865:384792] W/unknown:BridgelessReact: ReactHost{0}.getJSBundleLoader()
+2026-12-29 09:06:11.864 dReadMe[47865:384792] W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Creating BridgelessReactContext
+I/lx-jni: native first called: useFabricInterop()Z
+2026-12-29 09:06:11.865 dReadMe[47865:384792] W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Creating ReactInstance
+I/lx-jni: native first called: libreact_devsupportjni_so()I
+I/lx-jni: native first called: getFuseboxEnabled()Z
+I/lx-jni: native first called: initHybrid()V
+I/lx-jni: native first called: getIsProfilingBuild()Z
+I/lx-jni: native first called: initHybrid(Lcom/facebook/react/runtime/JSRuntimeFactory;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/facebook/react/modules/core/JavaTimerManager;Lcom/facebook/react/runtime/JSTimerExecutor;Lcom/facebook/react/interfaces/exceptionmana
+2026-12-29 09:06:11.870 dReadMe[47865:384583] D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+2026-12-29 09:06:11.873 dReadMe[47865:384583] droid: resume io.loopstring.readme.MainActivity
+2026-12-29 09:06:11.874 dReadMe[47865:384583] W/unknown:BridgelessReact: ReactHost{0}.onHostResume(activity)
+2026-12-29 09:06:11.874 dReadMe[47865:384583] W/unknown:BridgelessReact: ReactHost{0}.ReactContext.onHostResume()
+2026-12-29 09:06:11.877 dReadMe[47865:384583] perf: first text measure on the main thread 0 ms
+2026-12-29 09:06:11.888 dReadMe[47865:384583] frames: display link silent, using timers at 60 Hz
+2026-12-29 09:06:11.898 dReadMe[47865:384729] perf: warmed the main font in 73 ms (background, from main())
+I/lx-jni: native first called: run()V
+I/lx-jni: native first called: getJavaScriptContext()J
+I/lx-jni: native first called: initHybrid(Ljava/util/List;)Lcom/facebook/jni/HybridData;
+I/lx-jni: native first called: useTurboModuleInterop()Z
+2026-12-29 09:06:11.936 dReadMe[47865:384583] perf: first frame 3137 ms after launch, 1108 ms after main()
+2026-12-29 09:06:11.937 dReadMe[47865:384583] perf: startup (ms after main): app delegate 94, didFinishLaunching 280, native libraries 301, droid start 491, Application made 493, providers 556, Application.onCreate 587, window 611, MainActivity resumed 1047, MainActivity.onCreate 1047, first frame 1108
+2026-12-29 09:06:11.937 dReadMe[47865:384583] perf: stall 136 ms = app code (taps, posts) 88 ms (inflating 2 ms, 1 layouts), frame pass 0 ms (measure+layout 11 ms), drawing 88 ms (9 views), other 0 ms
+2026-12-29 09:06:11.937 dReadMe[47865:384583] perf: flat views 3, turned real: children 2, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+I/lx-jni: native first called: cxxNativeAnimatedEnabled()Z
+I/lx-jni: native first called: getUnbufferedRuntimeExecutor()Lcom/facebook/react/bridge/RuntimeExecutor;
+I/lx-jni: native first called: getJSCallInvokerHolder()Lcom/facebook/react/turbomodule/core/CallInvokerHolderImpl;
+I/lx-jni: native first called: getNativeMethodCallInvokerHolder()Lcom/facebook/react/turbomodule/core/NativeMethodCallInvokerHolderImpl;
+I/lx-jni: native first called: initHybrid(Lcom/facebook/react/turbomodule/core/CallInvokerHolderImpl;Lcom/facebook/react/turbomodule/core/NativeMethodCallInvokerHolderImpl;Lcom/facebook/react/internal/turbomodule/core/TurboModuleManagerDelegate;)Lcom/facebook/jni/HybridData;
+I/lx-jni: native first called: dispatchJSBindingInstall(Lcom/facebook/react/bridge/RuntimeExecutor;)V
+I/lx-jni: native first called: libuimanagerjni_so()I
+I/lx-jni: native first called: install(Lcom/facebook/react/bridge/RuntimeExecutor;Ljava/lang/Object;)V
+I/lx-jni: native first called: useNativeViewConfigsInBridgelessMode()Z
+I/lx-jni: native first called: install(Lcom/facebook/react/bridge/RuntimeExecutor;Lcom/facebook/react/uimanager/UIConstantsProviderBinding$DefaultEventTypesProvider;Lcom/facebook/react/uimanager/UIConstantsProviderBinding$ConstantsForViewManagerProvider;Lcom/facebook/react/uimanager/UIConstantsProviderBinding$ConstantsProvider;
+I/lx-jni: native first called: initHybrid()V
+I/lx-jni: native first called: initHybrid()V
+I/lx-jni: native first called: getBufferedRuntimeExecutor()Lcom/facebook/react/bridge/RuntimeExecutor;
+I/lx-jni: native first called: getRuntimeScheduler()Lcom/facebook/react/bridge/RuntimeScheduler;
+I/lx-jni: native first called: installFabricUIManager(Lcom/facebook/react/bridge/RuntimeExecutor;Lcom/facebook/react/bridge/RuntimeScheduler;Lcom/facebook/react/fabric/FabricUIManager;Lcom/facebook/react/fabric/events/EventBeatManager;Lcom/facebook/react/fabric/ComponentFactory;)V
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+W1229 09:06:11.994028 1843802112 DefaultComponentsRegistry.cpp:48] Codegen component descriptors were not configured from JNI_OnLoad
+I/lx-jni: native first called: enableFabricCommitBranching()Z
+I/lx-jni: native first called: disableViewPreallocationAndroid()Z
+I/lx-jni: native first called: drainPreallocateViewsQueue()V
+I/lx-jni: native first called: setPixelDensity(F)V
+I/lx-jni: native first called: useSharedAnimatedBackend()Z
+I/lx-jni: native first called: tick()V
+I/lx-jni: native first called: enableFabricLogs()Z
+2026-12-29 09:06:12.006 dReadMe[47865:384792] W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Loading JS Bundle
+I/lx-jni: native first called: loadJSBundleFromAssets(Landroid/content/res/AssetManager;Ljava/lang/String;)V
+W1229 09:06:12.007987 1852878848 ReactInstance.cpp:287] ReactInstance: evaluateJavaScript() with JS bundle
+2026-12-29 09:06:12.008 dReadMe[47865:384792] W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): DevSupportManager.onNewReactContextCreated()
+2026-12-29 09:06:12.008 dReadMe[47865:384792] W/unknown:BridgelessReact: ReactHost{0}.startSurface(surfaceId = 0): Execute
+I/lx-jni: native first called: _isRunning()Z
+I/lx-jni: native first called: _getModuleName()Ljava/lang/String;
+I/lx-jni: native first called: startSurfaceWithSurfaceHandler(ILcom/facebook/react/fabric/SurfaceHandlerBinding;Z)V
+I/ReactNativeJS: Running "ReadMe"
+2026-12-29 09:06:12.018 dReadMe[47865:384583] W/unknown:BridgelessReact: ReactHost{0}.ReactContext.onHostResume()
+2026-12-29 09:06:12.018 dReadMe[47865:384583] W/unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Executing ReactInstanceEventListeners
+I/lx-jni: native first called: enableViewRecyclingForView()Z
+2026-12-29 09:06:12.022 dReadMe[47865:384795] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.th3rdwave.safeareacontext.SafeAreaViewManager
+I/lx-jni: native first called: deleteNative(J)V
+2026-12-29 09:06:12.045 dReadMe[47865:384795] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class rz0
+2026-12-29 09:06:12.046 dReadMe[47865:384795] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.th3rdwave.safeareacontext.SafeAreaProviderManager
+2026-12-29 09:06:12.046 dReadMe[47865:384795] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class n90
+I/lx-jni: native first called: libreactnativejni_common_so()I
+I/lx-jni: native first called: initHybrid()V
+I/lx-jni: native first called: putInt(Ljava/lang/String;I)V
+I/lx-jni: native first called: putNativeMap(Ljava/lang/String;Lcom/facebook/react/bridge/ReadableNativeMap;)V
+I/lx-jni: native first called: putString(Ljava/lang/String;Ljava/lang/String;)V
+I/lx-jni: native first called: putBoolean(Ljava/lang/String;Z)V
+I/lx-jni: native first called: initHybrid()V
+I/lx-jni: native first called: pushString(Ljava/lang/String;)V
+I/lx-jni: native first called: putNativeArray(Ljava/lang/String;Lcom/facebook/react/bridge/ReadableNativeArray;)V
+2026-12-29 09:06:12.053 dReadMe[47865:384795] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.unimplementedview.ReactUnimplementedViewManager
+2026-12-29 09:06:12.057 dReadMe[47865:384795] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.virtual.view.ReactVirtualViewManager
+2026-12-29 09:06:12.061 dReadMe[47865:384795] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.textinput.ReactTextInputManager
+I/lx-jni: native first called: enableViewRecyclingForScrollView()Z
+2026-12-29 09:06:12.067 dReadMe[47865:384795] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.scroll.ReactHorizontalScrollViewManager
+2026-12-29 09:06:12.068 dReadMe[47865:384795] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.switchview.ReactSwitchManager
+I/lx-jni: native first called: useNestedScrollViewAndroid()Z
+2026-12-29 09:06:12.069 dReadMe[47865:384795] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.scroll.ReactScrollViewManager
+I/lx-jni: native first called: enablePreparedTextLayout()Z
+I/lx-jni: native first called: enableViewRecyclingForText()Z
+I/lx-jni: native first called: enableViewRecycling()Z
+2026-12-29 09:06:12.072 dReadMe[47865:384795] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.ReactTextViewManager
+2026-12-29 09:06:12.077 dReadMe[47865:384795] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.image.ReactImageManager
+2026-12-29 09:06:12.098 dReadMe[47865:384795] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.safeareaview.ReactSafeAreaViewManager
+2026-12-29 09:06:12.103 dReadMe[47865:384795] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.swiperefresh.SwipeRefreshLayoutManager
+2026-12-29 09:06:12.106 dReadMe[47865:384795] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.progressbar.ReactProgressBarViewManager
+2026-12-29 09:06:12.106 dReadMe[47865:384795] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.drawer.ReactDrawerLayoutManager
+2026-12-29 09:06:12.108 dReadMe[47865:384795] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.modal.ReactModalHostManager
+2026-12-29 09:06:12.109 dReadMe[47865:384795] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.scroll.ReactHorizontalScrollContainerViewManager
+2026-12-29 09:06:12.109 dReadMe[47865:384795] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.SelectableTextViewManager
+2026-12-29 09:06:12.110 dReadMe[47865:384795] W/unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.view.ReactViewManager
+I/lx-jni: native first called: putDouble(Ljava/lang/String;D)V
+I/lx-jni: native first called: mergeNativeMap(Lcom/facebook/react/bridge/ReadableNativeMap;)V
+I/lx-jni: native first called: importKeys()[Ljava/lang/String;
+I/lx-jni: native first called: importValues()[Ljava/lang/Object;
+I/lx-jni: native first called: importTypes()[Ljava/lang/Object;
+I/lx-jni: native first called: libreact_tracingjni_so()I
+I/lx-jni: native first called: isTracing()Z
+2026-12-29 09:06:12.131 dReadMe[47865:384583] droid-missing: android.view.View.setRenderEffect()
+I/lx-jni: native first called: dispatchUniqueEvent(Ljava/lang/String;Lcom/facebook/react/bridge/NativeMap;J)V
+I/lx-jni: native first called: reportMount(I)V
+I/lx-jni: native first called: putNull(Ljava/lang/String;)V
+I/lx-jni: native first called: enableAndroidFontWeightAdjustment()Z
+I/lx-jni: native first called: enableAndroidTextMeasurementOptimizations()Z
+I/lx-jni: native first called: initHybrid()V
+I/lx-jni: native first called: disableSubviewClippingAndroid()Z
+2026-12-29 09:06:12.166 dReadMe[47865:384583] W/unknown:ReactNative: Failed to get mScroller field for ScrollView! This app will exhibit the bounce-back scrolling bug :(
+I/lx-jni: native first called: enablePropsUpdateReconciliationAndroid()Z
+I/lx-jni: native first called: enableViewCulling()Z
+I/lx-jni: native first called: useTraitHiddenOnAndroid()Z
+I/lx-jni: native first called: pushNativeMap(Lcom/facebook/react/bridge/ReadableNativeMap;)V
+I/lx-jni: native first called: callFunctionOnModule(Ljava/lang/String;Ljava/lang/String;Lcom/facebook/react/bridge/NativeArray;)V
+I/lx-jni: native first called: pushNativeArray(Lcom/facebook/react/bridge/ReadableNativeArray;)V
+I/lx-jni: native first called: nativeInvoke(Lcom/facebook/react/bridge/NativeArray;)V
+I/lx-jni: native first called: pushNull()V
+I/lx-jni: native first called: getStateDataReferenceImpl()Ljava/lang/Object;
+I/lx-jni: native first called: getStateMapBufferDataImpl()Lcom/facebook/react/common/mapbuffer/ReadableMapBuffer;
+2026-12-29 09:06:12.272 dReadMe[47865:384583] droid-missing: android.widget.TextView.getJustificationMode()
+I/lx-jni: native first called: updateStateImpl(Lcom/facebook/react/bridge/NativeMap;)V
+2026-12-29 09:06:12.331 dReadMe[47865:384583] perf: stall 100 ms = app code (taps, posts) 44 ms (inflating 0 ms, 0 layouts), frame pass 44 ms (measure+layout 0 ms), drawing 0 ms (7 views), other 11 ms
+2026-12-29 09:06:12.332 dReadMe[47865:384583] droid: window focus -> android.app.Activity$1 (held 457 ms for its threads)
+I/lx-jni: native first called: pushBoolean(Z)V
+I/lx-jni: native first called: pushInt(I)V
+I/lx-jni: native first called: callTimers(Lcom/facebook/react/bridge/WritableNativeArray;)V
+objc[47865]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1138e4310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1131f8398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-29 09:06:12.559 dReadMe[47865:384583] perf: stall 53 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 53 ms
+2026-12-29 09:06:12.803 dReadMe[47865:384583] perf: 43 frames, main thread stalls 5 over 16.7 ms, 3 over 50 ms, longest 136.7 ms, runtime work 1468 us avg, 44270 us max | so far 1 s drawing, 5 stalls, 3 over 50 ms, longest 136.7 ms, work max 44270 us
+2026-12-29 09:06:13.396 dReadMe[47865:384793] perf: warmed 38 view classes in 25 ms (background)
+2026-12-29 09:06:13.804 dReadMe[47865:384583] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 78 us avg, 251 us max | so far 2 s drawing, 5 stalls, 3 over 50 ms, longest 136.7 ms, work max 44270 us
+2026-12-29 09:06:13.908 dReadMe[47865:384583] ax: check ok, 4 views hold painted text, 6 elements
+2026-12-29 09:06:14.805 dReadMe[47865:384583] perf: 57 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 74 us avg, 133 us max | so far 3 s drawing, 5 stalls, 3 over 50 ms, longest 136.7 ms, work max 44270 us
+2026-12-29 09:06:15.497 dReadMe[47865:384729] perf: warmed fallback fonts in 595 ms (background), each ms: 77 51 6 17 3 6 0 1 1 7 10 1 0 0 0 0 0 0
+2026-12-29 09:06:15.808 dReadMe[47865:384583] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 76 us avg, 212 us max | so far 4 s drawing, 5 stalls, 3 over 50 ms, longest 136.7 ms, work max 44270 us
+2026-12-29 09:06:16.457 dReadMe[47865:384583] perf: text input warmed in 11 ms
+2026-12-29 09:06:16.810 dReadMe[47865:384583] perf: 57 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 16.0 ms, runtime work 76 us avg, 210 us max | so far 5 s drawing, 5 stalls, 3 over 50 ms, longest 136.7 ms, work max 44270 us
+2026-12-29 09:06:17.797 dReadMe[47865:385017] D/ProfileInstaller: Installing profile for io.loopstring.readme
+2026-12-29 09:06:17.811 dReadMe[47865:384583] perf: 56 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 74 us avg, 214 us max | so far 6 s drawing, 5 stalls, 3 over 50 ms, longest 136.7 ms, work max 44270 us
+2026-12-29 09:06:18.816 dReadMe[47865:384583] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 62 us avg, 122 us max | so far 7 s drawing, 5 stalls, 3 over 50 ms, longest 136.7 ms, work max 44270 us
+2026-12-29 09:06:19.821 dReadMe[47865:384583] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 64 us avg, 139 us max | so far 8 s drawing, 5 stalls, 3 over 50 ms, longest 136.7 ms, work max 44270 us
+2026-12-29 09:06:20.826 dReadMe[47865:384583] perf: 56 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 73 us avg, 141 us max | so far 9 s drawing, 5 stalls, 3 over 50 ms, longest 136.7 ms, work max 44270 us
+2026-12-29 09:06:21.828 dReadMe[47865:384583] perf: 57 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 74 us avg, 118 us max | so far 10 s drawing, 5 stalls, 3 over 50 ms, longest 136.7 ms, work max 44270 us
+lx: a condition wait has lasted 10 s; thread 0x16efb3000 calls:
+lx:   at 0x102bf9df4 (not translated code: lxs_pthread_cond_wait+0x1f4 in dReadMe)
+lx:   at libc++_shared.so+0xdf3bc
+lx:   at libhermesvm.so+0x248ab8
+lx:   at 0x10b86663c (not translated code: _pthread_start+0x68 in libsystem_pthread.dylib)
+lx:   at 0x10b861a34 (not translated code: thread_start+0x8 in libsystem_pthread.dylib)
+lx:   stack libc++_shared.so+0xdf3bc
+lx:   stack libhermesvm.so+0x248ab8
+2026-12-29 09:06:22.832 dReadMe[47865:384583] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 67 us avg, 115 us max | so far 11 s drawing, 5 stalls, 3 over 50 ms, longest 136.7 ms, work max 44270 us
+2026-12-29 09:06:23.837 dReadMe[47865:384583] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 69 us avg, 134 us max | so far 12 s drawing, 5 stalls, 3 over 50 ms, longest 136.7 ms, work max 44270 us
+2026-12-29 09:06:24.840 dReadMe[47865:384583] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 65 us avg, 108 us max | so far 13 s drawing, 5 stalls, 3 over 50 ms, longest 136.7 ms, work max 44270 us
+2026-12-29 09:06:25.829 dReadMe[47865:384583] perf: startup at 15 s (ms after main): app delegate 94, didFinishLaunching 280, native libraries 301, droid start 491, Application made 493, providers 556, Application.onCreate 587, window 611, MainActivity resumed 1047, MainActivity.onCreate 1047, text input warmed 5629
+2026-12-29 09:06:25.843 dReadMe[47865:384583] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 70 us avg, 145 us max | so far 14 s drawing, 5 stalls, 3 over 50 ms, longest 136.7 ms, work max 44270 us
+2026-12-29 09:06:26.845 dReadMe[47865:384583] perf: 57 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 72 us avg, 156 us max | so far 15 s drawing, 5 stalls, 3 over 50 ms, longest 136.7 ms, work max 44270 us
+2026-12-29 09:06:27.421 dReadMe[47865:384583] ax: first ask from accessibility, 3 elements
+2026-12-29 09:06:27.849 dReadMe[47865:384583] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.9 ms, runtime work 64 us avg, 120 us max | so far 16 s drawing, 5 stalls, 3 over 50 ms, longest 136.7 ms, work max 44270 us
+2026-12-29 09:06:28.855 dReadMe[47865:384583] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 75 us avg, 196 us max | so far 17 s drawing, 5 stalls, 3 over 50 ms, longest 136.7 ms, work max 44270 us
+2026-12-29 09:06:29.859 dReadMe[47865:384583] perf: 57 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 58 us avg, 112 us max | so far 18 s drawing, 5 stalls, 3 over 50 ms, longest 136.7 ms, work max 44270 us
+2026-12-29 09:06:30.862 dReadMe[47865:384583] perf: 57 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 74 us avg, 225 us max | so far 19 s drawing, 5 stalls, 3 over 50 ms, longest 136.7 ms, work max 44270 us
+2026-12-29 09:06:31.421 dReadMe[47865:384766] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 09:06:31.422 dReadMe[47865:384766] droid-thread: mqt_v_native WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java)
+    at com.facebook.react.bridge.queue.MessageQueueThreadImpl$Companion.startNewBackgroundThread$lambda$0(Unknown Source)
+    at com.facebook.react.bridge.queue.MessageQueueThreadImpl$Companion.a(Unknown Source)
+    at e2.run(Unknown Source)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 09:06:31.422 dReadMe[47865:384766] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 09:06:31.422 dReadMe[47865:384766] droid-thread: HybridData DestructorThread WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at com.facebook.jni.DestructorThread$1.run(Unknown Source)
+2026-12-29 09:06:31.422 dReadMe[47865:384766] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:117)
+2026-12-29 09:06:31.422 dReadMe[47865:384766] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:15232)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 09:06:31.423 dReadMe[47865:384766] droid-thread: mqt_v_js WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java)
+    at com.facebook.react.bridge.queue.MessageQueueThreadImpl$Companion.startNewBackgroundThread$lambda$0(Unknown Source)
+    at com.facebook.react.bridge.queue.MessageQueueThreadImpl$Companion.a(Unknown Source)
+    at e2.run(Unknown Source)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 09:06:31.423 dReadMe[47865:384766] droid-thread: FinalizerWatchdogDaemon TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:11)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.sleepFor(Daemons.java:0)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForFinalization(Daemons.java:55598)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:55598)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 09:06:31.423 dReadMe[47865:384766] droid-thread: DefaultDispatcher-worker-1 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:3391)
+    at yj.run(Unknown Source)
+2026-12-29 09:06:31.423 dReadMe[47865:384766] droid-thread: pool-1-thread-1 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 09:06:31.423 dReadMe[47865:384766] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:11)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:0)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:181)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 09:06:31.865 dReadMe[47865:384583] perf: 57 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 83 us avg, 481 us max | so far 20 s drawing, 5 stalls, 3 over 50 ms, longest 136.7 ms, work max 44270 us
+2026-12-29 09:06:32.867 dReadMe[47865:384583] perf: 56 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 68 us avg, 168 us max | so far 21 s drawing, 5 stalls, 3 over 50 ms, longest 136.7 ms, work max 44270 us
+2026-12-29 09:06:33.871 dReadMe[47865:384583] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 52 us avg, 133 us max | so far 22 s drawing, 5 stalls, 3 over 50 ms, longest 136.7 ms, work max 44270 us
+2026-12-29 09:06:34.876 dReadMe[47865:384583] perf: 57 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 49 us avg, 89 us max | so far 23 s drawing, 5 stalls, 3 over 50 ms, longest 136.7 ms, work max 44270 us

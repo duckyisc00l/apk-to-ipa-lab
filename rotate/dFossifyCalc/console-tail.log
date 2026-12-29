@@ -1,0 +1,134 @@
+2026-12-29 08:32:56.879 dFossifyCalc[49080:137060] perf: probe on
+2026-12-29 08:32:57.085 dFossifyCalc[49080:137235] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-29 08:32:57.086 dFossifyCalc[49080:137235] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-29 08:32:57.094 dFossifyCalc[49080:137235] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@ec72540)
+2026-12-29 08:32:57.095 dFossifyCalc[49080:137235] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@ec72120)
+2026-12-29 08:32:57.195 dFossifyCalc[49080:137060] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+lx-jni: field mNativePath J: not found
+lx: JNI_OnLoad libandroidx.graphics.path.so -> 0xffffffff
+lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+Exception occurred: java/lang/NoSuchFieldError
+lx: 1 translated libraries started
+lx: libandroidx.graphics.path.so code at 0x10623c000, data at 0x107688000
+2026-12-29 08:32:57.256 dFossifyCalc[49080:137235] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-29 08:32:57.257 dFossifyCalc[49080:137235] netcheck: KeyStore BKS ok (0 entries)
+2026-12-29 08:32:57.355 dFossifyCalc[49080:137060] droid: data in the app group group.com.duckyisc00l.dfossifycalc
+2026-12-29 08:32:57.459 dFossifyCalc[49080:137060] droid: start org.fossify.math density 3.0 screen 1206x2334
+2026-12-29 08:32:57.497 dFossifyCalc[49080:137060] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-29 08:32:57.517 dFossifyCalc[49080:137060] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-29 08:32:57.522 dFossifyCalc[49080:137060] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-29 08:32:57.570 dFossifyCalc[49080:137311] droid: widgets: WidgetKit can't be told to reload (java.lang.UnsatisfiedLinkError: Library 'LabWidgets' not found); iPhone widgets refresh every 15 minutes
+2026-12-29 08:32:57.747 dFossifyCalc[49080:137235] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-29 08:32:57.892 dFossifyCalc[49080:137060] frames: display link silent, using timers at 60 Hz
+2026-12-29 08:32:57.899 dFossifyCalc[49080:137060] D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+2026-12-29 08:32:57.924 dFossifyCalc[49080:137060] I/AppCompatDelegate: The Activity's LayoutInflater already has a Factory installed so we can not install AppCompat's
+2026-12-29 08:32:57.979 dFossifyCalc[49080:137060] D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+2026-12-29 08:32:57.982 dFossifyCalc[49080:137060] perf: image image -> ic_clock_vector.png
+2026-12-29 08:32:57.982 dFossifyCalc[49080:137060] perf: image image -> ic_square_foot_vector.png
+2026-12-29 08:32:57.984 dFossifyCalc[49080:137060] droid: resume org.fossify.math.activities.MainActivity
+2026-12-29 08:32:57.986 dFossifyCalc[49080:137060] perf: image i#ffffffff -> ic_three_dots_vector.png
+2026-12-29 08:32:57.991 dFossifyCalc[49080:137060] perf: first text measure on the main thread 0 ms
+2026-12-29 08:32:58.011 dFossifyCalc[49080:137266] perf: warmed the main font in 119 ms (background, from main())
+2026-12-29 08:32:58.101 dFossifyCalc[49080:137060] perf: flat views 29, turned real: children 2, touches 22, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-29 08:32:58.101 dFossifyCalc[49080:137060] perf: first frame 3837 ms after launch, 1226 ms after main()
+2026-12-29 08:32:58.101 dFossifyCalc[49080:137060] perf: startup (ms after main): app delegate 103, didFinishLaunching 322, native libraries 336, droid start 584, Application made 588, providers 618, Application.onCreate 641, window 673, SplashActivity.onCreate 1038, MainActivity resumed 1112, MainActivity.onCreate 1113, first frame 1226
+2026-12-29 08:32:58.101 dFossifyCalc[49080:137060] perf: stall 179 ms = app code (taps, posts) 73 ms (inflating 52 ms, 4 layouts), frame pass 0 ms (measure+layout 5 ms), drawing 97 ms (42 views), other 8 ms
+2026-12-29 08:32:58.101 dFossifyCalc[49080:137060] perf:   by view class (own ms x calls): MyAppBarLayout 22 ms (measure 0.7 x2, layout 0.0 x1, create 20.8 x1, attach 0.4 x1); MaterialToolbar 16 ms (measure 0.0 x2, layout 0.0 x1, create 16.0 x1, attach 0.2 x1); a_ 5 ms (measure 1.8 x292, layout 0.0 x22, create 2.7 x23, attach 0.5 x23); LinearLayout 1 ms (measure 0.1 x36, layout 1.0 x7, create 0.1 x6, attach 0.2 x6); NestedScrollView 1 ms (measure 0.0 x2, layout 0.0 x1, create 1.1 x1, attach 0.1 x1)
+2026-12-29 08:32:58.143 dFossifyCalc[49080:137060] droid: window focus -> android.app.Activity$1
+objc[49080]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x115bb0310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x115a1c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-29 08:32:58.892 dFossifyCalc[49080:137060] perf: 4 frames, main thread stalls 6 over 16.7 ms, 1 over 50 ms, longest 179.1 ms, runtime work 168 us avg, 273 us max | so far 1 s drawing, 6 stalls, 1 over 50 ms, longest 179.1 ms, work max 273 us
+2026-12-29 08:32:59.018 dFossifyCalc[49080:137060] droid: 1 widget provider(s) drawing their iPhone widgets
+2026-12-29 08:32:59.334 dFossifyCalc[49080:137060] perf: flat views 53, turned real: children 2, touches 22, fade or turn 1, moving 0, overlap 0, used directly 0
+2026-12-29 08:32:59.414 dFossifyCalc[49080:137060] droid: widget org_fossify_math_helpers_MyWidgetProvider-small drawn 510x510 px, 23 place(s) to tap, in 93 ms
+2026-12-29 08:32:59.417 dFossifyCalc[49080:137060] perf: stall 96 ms = app code (taps, posts) 93 ms (inflating 6 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 1 ms (9 views), other 1 ms
+2026-12-29 08:32:59.452 dFossifyCalc[49080:137350] perf: warmed 74 view classes in 14 ms (background)
+2026-12-29 08:32:59.501 dFossifyCalc[49080:137060] droid: widget org_fossify_math_helpers_MyWidgetProvider-medium drawn 1092x510 px, 23 place(s) to tap, in 69 ms
+2026-12-29 08:32:59.505 dFossifyCalc[49080:137060] perf: stall 76 ms = app code (taps, posts) 69 ms (inflating 2 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 1 ms (9 views), other 6 ms
+2026-12-29 08:32:59.629 dFossifyCalc[49080:137060] droid: widget org_fossify_math_helpers_MyWidgetProvider-large drawn 1092x1146 px, 23 place(s) to tap, in 110 ms
+2026-12-29 08:32:59.633 dFossifyCalc[49080:137060] perf: stall 116 ms = app code (taps, posts) 111 ms (inflating 4 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (9 views), other 4 ms
+2026-12-29 08:33:01.603 dFossifyCalc[49080:137266] perf: warmed fallback fonts in 589 ms (background), each ms: 74 46 6 5 10 7 0 1 5 8 1 0 14 1 0 0 7 0
+2026-12-29 08:33:02.610 dFossifyCalc[49080:137060] perf: text input warmed in 23 ms
+2026-12-29 08:33:03.833 dFossifyCalc[49080:138339] D/ProfileInstaller: Installing profile for org.fossify.math
+2026-12-29 08:33:11.877 dFossifyCalc[49080:137060] perf: startup at 15 s (ms after main): app delegate 103, didFinishLaunching 322, native libraries 336, droid start 584, Application made 588, providers 618, Application.onCreate 641, window 673, SplashActivity.onCreate 1038, MainActivity resumed 1112, MainActivity.onCreate 1113, text input warmed 5735
+2026-12-29 08:33:17.524 dFossifyCalc[49080:137310] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:0)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 08:33:17.525 dFossifyCalc[49080:137310] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 08:33:17.525 dFossifyCalc[49080:137310] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:117)
+2026-12-29 08:33:17.525 dFossifyCalc[49080:137310] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:1253)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:65636)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 08:33:17.525 dFossifyCalc[49080:137310] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:42)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:53)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 08:33:17.526 dFossifyCalc[49080:137310] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:0)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 08:33:19.856 dFossifyCalc[49080:137281] perf: main thread busy 726 ms, at: UIApplication.main < UIApplication.main:437 < Main.main:117
+2026-12-29 08:33:19.856 dFossifyCalc[49080:137060] perf: stall 928 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 928 ms
+2026-12-29 08:33:27.538 dFossifyCalc[49080:137060] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-29 08:33:28.699 dFossifyCalc[49080:137060] lab-rotate: asked for 1 left
+2026-12-29 08:33:28.773 dFossifyCalc[49080:137060] droid: content frame 62,0 750x382 of 874x402 points
+2026-12-29 08:33:28.779 dFossifyCalc[49080:137060] perf: flat views 101, turned real: children 2, touches 22, fade or turn 3, moving 0, overlap 0, used directly 0
+2026-12-29 08:33:28.888 dFossifyCalc[49080:137060] perf: 1 frames, main thread stalls 4 over 16.7 ms, 0 over 50 ms, longest 36.0 ms, runtime work 36 us avg, 36 us max | so far 2 s drawing, 16 stalls, 5 over 50 ms, longest 179.1 ms, work max 273 us
+2026-12-29 08:33:38.185 dFossifyCalc[49080:137060] lab-rotate: asked for 2 portrait
+2026-12-29 08:33:38.253 dFossifyCalc[49080:137060] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-29 08:33:38.918 dFossifyCalc[49080:137060] perf: 1 frames, main thread stalls 2 over 16.7 ms, 0 over 50 ms, longest 25.5 ms, runtime work 31 us avg, 31 us max | so far 3 s drawing, 18 stalls, 5 over 50 ms, longest 179.1 ms, work max 273 us
+2026-12-29 08:33:47.528 dFossifyCalc[49080:137310] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:0)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 08:33:47.529 dFossifyCalc[49080:137310] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 08:33:47.529 dFossifyCalc[49080:137310] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:117)
+2026-12-29 08:33:47.529 dFossifyCalc[49080:137310] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:1253)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:65636)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 08:33:47.529 dFossifyCalc[49080:137310] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:42)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:53)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 08:33:47.529 dFossifyCalc[49080:137310] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:0)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java:6)
