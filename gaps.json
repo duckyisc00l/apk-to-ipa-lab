@@ -1,0 +1,125 @@
+{
+ "app": {
+  "package": "dnsfilter.android",
+  "label": "personalDNSfilter",
+  "version": "1.50.61.5",
+  "version_code": "1506105",
+  "min_sdk": "17",
+  "target_sdk": "36",
+  "name": "PersonalDNSfilter"
+ },
+ "when": "2026-12-29 22:43 UTC",
+ "run": "https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52629836499",
+ "commit": "81b956f19b",
+ "route": "droid (Android-lite)",
+ "coverage_percent": 99.4,
+ "called_missing": [
+  {
+   "member": "VPN: this build can't make an iPhone VPN (no Network Extension)",
+   "times": 2
+  }
+ ],
+ "called_missing_before_ai": null,
+ "ai_filled_called": [],
+ "reached_not_called": [
+  {
+   "member": "android.service.quicksettings.Tile.setIcon()",
+   "desc": "(Landroid/graphics/drawable/Icon;)V",
+   "callers": [
+    "util.http.DOHHttp2Util$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.quicksettings.Tile.setState()",
+   "desc": "(I)V",
+   "callers": [
+    "util.http.DOHHttp2Util$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.quicksettings.Tile.updateTile()",
+   "desc": "()V",
+   "callers": [
+    "util.http.DOHHttp2Util$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.quicksettings.TileService.getQsTile()",
+   "desc": "()Landroid/service/quicksettings/Tile;",
+   "callers": [
+    "util.http.DOHHttp2Util$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.quicksettings.TileService.onClick()",
+   "desc": "()V",
+   "callers": [
+    "dnsfilter.android.DNSFilterTileService.onClick"
+   ]
+  },
+  {
+   "member": "android.service.quicksettings.TileService.onStartListening()",
+   "desc": "()V",
+   "callers": [
+    "dnsfilter.android.DNSFilterTileService.onStartListening"
+   ]
+  },
+  {
+   "member": "android.service.quicksettings.TileService.onTileAdded()",
+   "desc": "()V",
+   "callers": [
+    "dnsfilter.android.DNSFilterTileService.onTileAdded"
+   ]
+  },
+  {
+   "member": "android.service.quicksettings.TileService.requestListeningState()",
+   "desc": "(Landroid/content/Context;Landroid/content/ComponentName;)V",
+   "callers": [
+    "util.http.DOHHttp2Util$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.quicksettings.TileService.startActivityAndCollapse()",
+   "desc": "(Landroid/app/PendingIntent;)V",
+   "callers": [
+    "util.http.DOHHttp2Util$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.service.quicksettings.TileService.startActivityAndCollapse()",
+   "desc": "(Landroid/content/Intent;)V",
+   "callers": [
+    "util.http.DOHHttp2Util$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  }
+ ],
+ "missing_classes": [
+  "android.service.quicksettings.TileService (10)",
+  "android.service.quicksettings.Tile (3)"
+ ],
+ "java_gaps": [],
+ "java_used_at_run_time": [],
+ "play_services": [],
+ "native_libraries": [],
+ "native_translation": [],
+ "native_methods_hit": [],
+ "errors_caught": [],
+ "first_error": "",
+ "hung": [],
+ "bytecode_problems": [],
+ "ai": {
+  "enabled": false,
+  "status": "off"
+ },
+ "ai_classes": [],
+ "ios": null,
+ "became_iphone_parts": [
+  "VPN: an iPhone VPN (a Network Extension packet tunnel that runs the app's own VPN service; it shows in Settings > VPN). PAID ACCOUNT NEEDED: iPhone only switches it on when the IPA is signed with a paid Apple developer account whose profiles have the Network Extensions capability (packet-tunnel-provider) for the app and its .vpn extension. With a free Apple ID (SideStore, AltStore) the app installs but its VPN can't be added. VPN for some apps only (addAllowedApplication) needs a managed iPhone, so every app goes through it. iPhone stops a packet tunnel that uses much over 50 MB of memory, and the tunnel carries its own copy of the app's program (about 45 MB more in the IPA). The app can't bind to its VPN service (it runs in another process); its broadcasts come back to the app about once a second while the VPN is on. A VPN whose code is Go or C (WireGuard, OpenVPN) also needs its native library to translate."
+ ],
+ "iphone_keeps_to_apple": [
+  "Quick settings tile: iPhone's Control Center takes no tiles from this app."
+ ],
+ "summary": "1 Android part called but not translated; 99.4% of Android uses covered",
+ "verdict": "Stopped by: nothing; it runs, and 1 Android part it used still do nothing. Fixable: yes, in the translator's Android runtime.",
+ "feedback": "APK2IPA missing-parts feedback v1\napp: personalDNSfilter | package dnsfilter.android | version 1.50.61.5 | sdk 17-36\nconverter: 81b956f19b | 2026-12-29 22:43 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52629836499\nsummary: 1 Android part called but not translated; 99.4% of Android uses covered\nverdict: Stopped by: nothing; it runs, and 1 Android part it used still do nothing. Fixable: yes, in the translator's Android runtime.\ncalled-missing:\n  VPN: this build can't make an iPhone VPN (no Network Extension) x2\nreached-not-called:\n  android.service.quicksettings.Tile.setIcon()\n  android.service.quicksettings.Tile.setState()\n  android.service.quicksettings.Tile.updateTile()\n  android.service.quicksettings.TileService.getQsTile()\n  android.service.quicksettings.TileService.onClick()\n  android.service.quicksettings.TileService.onStartListening()\n  android.service.quicksettings.TileService.onTileAdded()\n  android.service.quicksettings.TileService.requestListeningState()\n  android.service.quicksettings.TileService.startActivityAndCollapse()\n  android.service.quicksettings.TileService.startActivityAndCollapse()\nmissing-classes:\n  android.service.quicksettings.TileService (10)\n  android.service.quicksettings.Tile (3)\niphone-parts:\n  VPN\nkept-to-apple:\n  Quick settings tile\nend"
+}

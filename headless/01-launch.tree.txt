@@ -1,0 +1,89 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view LinearLayout [0,0 1170x168] bg=#ff6200ee
+        label TextView [12,48 1146x71] "personalDNSfilter V1506105 (Connections:0)"
+        view LinearLayout [1158,0 0x168]
+      view FrameLayout [0,168 1170x2121]
+        view LinearLayout [0,0 1170x2121] bg=#ffffffff
+          view LinearLayout #main [0,0 1170x2013]
+            view RelativeLayout #relLayout1 [0,30 1170x192]
+              label TextView #textView1 [45,71 95x50] "DNS:"
+              label TextView #dnsField [161,30 132x132] bg=#ffe8ebed
+                image [30,30 72x72] img=edit_pen.png
+            view LinearLayout #linearLayout4 [0,222 1170x444]
+              view RelativeLayout #relLayout2 [0,6 1170x150]
+                check PaddedCheckBox #advancedConfigCheck [45,6 532x144] "Advanced settings" (off)
+                view LinearLayout #linearLayout5 [927,0 243x96]
+                  button Button #remoteCtrlBtn [0,0 84x84] bg=#ff00bcd4
+                    image [-36,6 72x72] img=remote_icon_outline.png
+                  button Button #helpBtn [114,0 84x84] bg=#ff00bcd4
+                    image [48,6 72x72] img=help.png
+              check PaddedCheckBox #enableAddFilter [45,156 478x144] "Enable blocking" (on)
+              check PaddedCheckBox #enableAutoStart [45,300 359x144] "Autostart" (on)
+            view LinearLayout #linearLayout2 [0,666 1170x186]
+              button Button #filterReloadBtn [45,30 331x144] "RELOAD FILTER" bg=#ff00bcd4
+              button Button #startBtn [394,30 240x144] "RESTART" bg=#ff00bcd4
+              button Button #stopBtn [652,30 195x144] "CLOSE" bg=#ff00bcd4
+            label TextView #scrolllock [0,852 1170x45] "II  " bg=#ffffffff
+            scroll ScrollView #logScroll [45,912 1080x1056] bg=#ffe8ebed
+              edit EditText #logOutput [24,0 1056x712] "****This is personalDNSfilter V+1506105****/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/files/PersonalDNSFilter/dnsfilter.conf not found! - Creating default config!\nDefault configuration created successfully!\nInitializing ...\n22:43:50\nVPN confirmation dialog not accepted! \nPress restart to display dialog again! \nAnother app might be using "Always-on VPN". \nCheck under Settings > Network & Internet > VPN.\n" bg=#ffe8ebed
+          label TextView #link_field [0,2013 1170x110] "WEBSITE       DONATE       PRIVACY" bg=#ff00bcd4
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,554 1002x1181]
+      view LinearLayout [0,0 1002x1181]
+        view FrameLayout [0,0 1002x1181]
+          view LinearLayout [0,0 1002x1181] bg=#ffffffff
+            scroll ScrollView [75,30 852x788]
+              label TextView #infoPopUpTxt [0,0 852x788] "Thanks for using our free app personalDNSfilter!\n\nPlease ensure private DNS is disabled in Android network settings. When enabled, personalDNSfilter might be bypassed!\n\nIn addition allow personalDNSfilter to run unrestricted in background without battery optimization as otherwise Android might kill the service!\n\nSometimes we get bad ratings due to misunderstanding. Therefore, before rating, please check our FAQ, or ask our Telegram group." bg=#ffffffff
+            check PaddedCheckBox #disableInfoPopUp [75,848 530x144] "Do not show again" (off)
+            button Button #closeInfoPopupBtn [750,992 192x144] bg=#ff00bcd4
+              image [48,36 72x72] img=done.png
+
+# drawn (screen position and size)
+text 'personalDNSfilter V1506105…' [48,44 819x60]
+text 'DNS:' [45,266 96x42]
+image [191,258 72x72]
+text 'Advanced settings' [195,446 351x42]
+image [891,402 72x72]
+image [1089,402 72x72]
+path #ffffffff [107,607 32x24]
+text 'Enable blocking' [195,590 297x42]
+path #ffffffff [107,751 32x24]
+text 'Autostart' [195,734 179x42]
+text 'RELOAD FILTER' [93,914 235x33]
+text 'RESTART' [442,914 144x33]
+text 'CLOSE' [700,914 99x33]
+text 'II  ' [1126,1017 44x42]
+text '****This is personalDNSfilter' [81,1113 539x42]
+text 'V+1506105****/home/runner/work' [81,1162 1023x42]
+text '-to-ipa-lab/out/headless/data/' [81,1211 1005x42]
+text 'DNSFilter/dnsfilter.conf not f' [81,1261 987x42]
+text 'config!' [81,1310 131x42]
+text 'Default configuration created ' [81,1359 809x42]
+text 'Initializing ...' [81,1408 239x42]
+text '22:43:50' [81,1458 166x42]
+text 'VPN confirmation dialog not ac' [81,1507 742x42]
+text 'Press restart to display dialo' [81,1556 696x42]
+text 'Another app might be using "Al' [81,1605 868x42]
+text 'Check under Settings > Network' [81,1654 932x42]
+text '' [81,1704 0x42]
+text 'WEBSITE       DONATE       PRI' [309,2212 554x36]
+text 'Thanks for using our free app' [159,581 553x42]
+text 'personalDNSfilter!' [159,630 343x42]
+text '' [159,679 0x42]
+text 'Please ensure private DNS is d' [159,729 752x42]
+text 'Android network settings. When' [159,778 771x42]
+text 'personalDNSfilter might be byp' [159,827 712x42]
+text '' [159,876 0x42]
+text 'In addition allow personalDNSf' [159,926 774x42]
+text 'unrestricted in background wit' [159,975 806x42]
+text 'optimization as otherwise Andr' [159,1024 833x42]
+text 'the service!' [159,1073 215x42]
+text '' [159,1122 0x42]
+text 'Sometimes we get bad ratings d' [159,1172 705x42]
+text 'misunderstanding. Therefore, b' [159,1221 819x42]
+text 'please check our FAQ, or ask o' [159,1270 798x42]
+text 'group.' [159,1319 121x42]
+text 'Do not show again' [309,1446 351x42]
+image [882,1582 72x72]

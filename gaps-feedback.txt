@@ -1,0 +1,26 @@
+APK2IPA missing-parts feedback v1
+app: personalDNSfilter | package dnsfilter.android | version 1.50.61.5 | sdk 17-36
+converter: 81b956f19b | 2026-12-29 22:43 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52629836499
+summary: 1 Android part called but not translated; 99.4% of Android uses covered
+verdict: Stopped by: nothing; it runs, and 1 Android part it used still do nothing. Fixable: yes, in the translator's Android runtime.
+called-missing:
+  VPN: this build can't make an iPhone VPN (no Network Extension) x2
+reached-not-called:
+  android.service.quicksettings.Tile.setIcon()
+  android.service.quicksettings.Tile.setState()
+  android.service.quicksettings.Tile.updateTile()
+  android.service.quicksettings.TileService.getQsTile()
+  android.service.quicksettings.TileService.onClick()
+  android.service.quicksettings.TileService.onStartListening()
+  android.service.quicksettings.TileService.onTileAdded()
+  android.service.quicksettings.TileService.requestListeningState()
+  android.service.quicksettings.TileService.startActivityAndCollapse()
+  android.service.quicksettings.TileService.startActivityAndCollapse()
+missing-classes:
+  android.service.quicksettings.TileService (10)
+  android.service.quicksettings.Tile (3)
+iphone-parts:
+  VPN
+kept-to-apple:
+  Quick settings tile
+end
