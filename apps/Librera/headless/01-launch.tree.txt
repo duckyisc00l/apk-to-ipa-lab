@@ -1,0 +1,161 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view LinearLayout #parentParent [0,0 1170x2289]
+          view View #systemBarHack [0,0 1170x0] bg=#ff000000
+          view SwipeRefreshLayout #swipeRefreshLayout [0,0 1170x2289]
+            view RelativeLayout [0,0 1170x2289]
+              canvas DrawerLayout #drawer_layout [0,0 1170x2289]
+                view LinearLayout [0,0 1170x2289]
+                  view FrameLayout [0,0 1170x2277]
+                    canvas RemoteViewPager #pager [0,0 1170x2277]
+                      view LinearLayout [0,0 1170x2277]
+                        view LinearLayout #filterLayout [0,0 1170x144] bg=#ff3949ab
+                          image ImageView #menu2 [12,18 108x108] img=glyphicons_600_menu.png tint=#ffffffff
+                          view RelativeLayout [153,18 600x108]
+                            edit AutoCompleteTextView #filterLine [0,0 600x108] hint="LIBRARY" bg=#22ffffff
+                            label TextView #countBooks [534,29 24x50] "1"
+                          view LinearLayout #secondTopPanel [774,18 396x108]
+                            image ImageView #onUpdateLibrary [12,0 108x108] img=glyphicons_82_refresh.png tint=#ffffffff
+                            image ImageView #sortBy [144,0 108x108] img=glyphicons_477_sort_attributes_alt.png
+                            image ImageView #onGridList [276,0 108x108] img=glyphicons_157_thumbnails.png
+                        view FrameLayout [0,0 1170x2277]
+                          canvas FastScrollRecyclerView #recyclerView [0,0 1170x2277]
+                            view CardView #card_view [12,156 366x729]
+                              view LinearLayout [0,0 366x729]
+                                view CardView #imageParent [0,0 366x549]
+                                  image ImageView #browserItemIcon [0,0 366x549] drawn
+                                view FrameLayout #title2Parent [0,549 366x0]
+                                view LinearLayout #layoutBootom [0,549 366x180]
+                                  label TextView #title1 [6,6 354x50] "Alice's Adventures in Wonderland"
+                                  label TextView #title2 [6,56 354x43] "Lewis Carroll"
+                                  view LinearLayout #infoLayout [6,99 354x75]
+                                    label TextView #browserExt [3,26 132x43] "EPUB"
+                                    label TextView #idPercentText [147,26 47x43]
+                                    image ImageView #starIcon [199,0 75x75] img=glyphicons_9_heart_empty.png tint=#ff3949ab alpha=0.9019608
+                                    image ImageView #itemMenu [279,0 75x75] img=glyphicons_498_more_vertical.png tint=#ff3949ab alpha=0.9019608
+                          view ta0 #recyclerView [1170,144 0x1905]
+                      view LinearLayout [1170,0 1170x2277]
+                        view LinearLayout #pathContainer [0,0 1170x108] bg=#f03949ab
+                          image ImageView #onBack [12,0 108x108] img=glyphicons_223_chevron_left.png tint=#ffffffff
+                          hscroll HorizontalScrollView #scroller [138,0 498x108] scrolled=694,0
+                            view LinearLayout #paths [0,0 1192x108]
+                              label TextView [0,29 28x50] "/"
+                              label TextView [28,0 74x108] "tmp"
+                              label TextView [102,29 28x50] "/"
+                              label TextView [130,0 87x108] "wide"
+                              label TextView [217,29 28x50] "/"
+                              label TextView [245,0 131x108] "Librera"
+                              label TextView [376,29 28x50] "/"
+                              label TextView [404,0 61x108] "out"
+                              label TextView [465,29 28x50] "/"
+                              label TextView [493,0 170x108] "headless"
+                              label TextView [663,29 28x50] "/"
+                              label TextView [691,0 82x108] "data"
+                              label TextView [773,29 28x50] "/"
+                              label TextView [801,0 154x108] "external"
+                              label TextView [955,29 28x50] "/"
+                              label TextView [983,0 185x108] "Download"
+                              label TextView [1168,29 24x50] "  0"
+                          image ImageView #createFolder [654,0 108x108] img=glyphicons_371_plus.png tint=#fff5f5f5
+                          image ImageView #onSort [786,0 108x108] img=glyphicons_476_sort_attributes.png
+                          image ImageView #onHome [918,0 108x108] img=glyphicons_336_folder.png tint=#ffffffff
+                          image ImageView #onListGrid [1050,0 108x108] img=my_glyphicons_114_paragraph_justify.png
+                        view FrameLayout #bankSpace [0,0 1170x2277]
+                          canvas FastScrollRecyclerView #recyclerView [0,0 1170x2277]
+                          view ta0 #recyclerView [1170,108 0x1941]
+                      view LinearLayout [2340,0 1170x2277]
+                        view LinearLayout #panelRecent [0,0 1170x108] bg=#f03949ab
+                          label TextView #recentName [24,0 1014x108] "RECENT  0"
+                          image ImageView #onListGrid [1050,0 108x108] img=my_glyphicons_114_paragraph_justify.png
+                        canvas RecyclerView #recyclerView [0,0 1170x336]
+                      view LinearLayout [3510,0 1170x2277]
+                        view LinearLayout #panelRecent [0,0 1170x108] bg=#f03949ab
+                          label TextView #favoritesName [24,0 486x108] "FAVORITE"
+                          image ImageView #onTags [522,0 108x108] img=glyphicons_67_tags.png tint=#ffffffff
+                          image ImageView #onPlaylists [654,0 108x108] img=glyphicons_160_playlist.png tint=#ffffffff
+                          image ImageView #onShowMenu [786,0 108x108] img=glyphicons_25_eye.png tint=#ffffffff
+                          image ImageView #onSort [918,0 108x108] img=glyphicons_476_sort_attributes.png
+                          image ImageView #onListGrid [1050,0 108x108] img=my_glyphicons_114_justify_compact.png
+                        canvas RecyclerView #recyclerView [0,0 1170x336]
+                          view View [0,108 1170x0]
+                      view LinearLayout [4680,0 1170x2277]
+                        view LinearLayout #topPanel [0,0 1170x108] bg=#f03949ab
+                          label TextView #favoritesName [24,0 750x108] "BOOKMARKS"
+                          image ImageView #onSettings [786,0 108x108] img=glyphicons_137_cogwheel.png tint=#ffffffff
+                          image ImageView #search [918,0 108x108] img=glyphicons_28_search.png tint=#ffffffff
+                          image ImageView #onListGrid [1050,0 108x108] img=my_glyphicons_114_paragraph_justify.png
+                        canvas RecyclerView #recyclerView [0,0 1170x2277]
+                    view LinearLayout #imageParent1 [0,0 1170x0] bg=#f03949ab
+                    hscroll SlidingTabLayout #slidingTabs2 [0,2180 1170x97] bg=#f03949ab
+                      canvas aq1 [15,15 1140x67]
+                        label TextView [6,0 216x67] "Library"
+                          image [66,12 84x84] img=glyphicons_589_book_open.png tint=#ffffffff
+                        label TextView [234,0 216x67] "Folder"
+                          image [66,12 84x84] img=glyphicons_145_folder_open.png tint=#ddffffff
+                        label TextView [462,0 216x67] "Recent"
+                          image [66,12 84x84] img=glyphicons_422_book_library.png tint=#ddffffff
+                        label TextView [690,0 216x67] "Favorites"
+                          image [66,12 84x84] img=glyphicons_13_heart.png tint=#ddffffff
+                        label TextView [918,0 216x67] "Bookmarks"
+                          image [66,12 84x84] img=glyphicons_73_bookmark.png tint=#ddffffff
+                  view FrameLayout #adFrame2 [0,2283 1170x0]
+
+# drawn (screen position and size)
+image [21,27 90x90]
+text 'LIBRARY' [198,51 170x42]
+text '1' [687,44 24x42]
+image [795,27 90x90]
+image [927,27 90x90]
+image [1059,27 90x90]
+image [-4,156 398x549]
+text 'Alice's Adventure…' [18,708 351x42]
+text 'Lewis Carroll' [18,759 207x36]
+text 'EPUB' [21,827 88x36]
+image [223,810 63x63]
+image [303,810 63x63]
+image [1191,9 90x90]
+text '/' [620,26 16x42]
+text 'tmp' [642,26 74x42]
+text '/' [722,26 16x42]
+text 'wide' [744,26 88x42]
+text '/' [837,26 16x42]
+text 'Librera' [859,26 132x42]
+text '/' [996,26 16x42]
+text 'out' [1018,26 61x42]
+text '/' [1085,26 16x42]
+text 'headless' [1107,26 170x42]
+text '/' [1283,26 16x42]
+text 'data' [1305,26 82x42]
+text '/' [1393,26 16x42]
+text 'external' [1415,26 154x42]
+text '/' [1575,26 16x42]
+text 'Download' [1597,26 185x42]
+text '0' [1782,26 24x42]
+image [1842,18 72x72]
+image [1965,9 90x90]
+image [2097,9 90x90]
+image [2229,9 90x90]
+text 'RECENT  0' [2364,26 203x42]
+image [3399,9 90x90]
+text 'FAVORITE' [3534,26 196x42]
+image [4047,15 78x78]
+image [4179,15 78x78]
+image [4308,12 84x84]
+image [4437,9 90x90]
+image [4569,9 90x90]
+text 'BOOKMARKS' [4704,26 256x42]
+image [5475,9 90x90]
+image [5607,9 90x90]
+image [5739,9 90x90]
+text 'Library' [74,2248 112x36]
+image [87,2207 84x84]
+text 'Folder' [307,2248 100x36]
+image [315,2207 84x84]
+text 'Recent' [529,2248 113x36]
+image [543,2207 84x84]
+text 'Favorites' [739,2248 149x36]
+image [771,2207 84x84]
+text 'Bookmar…' [956,2248 171x36]
+image [999,2207 84x84]

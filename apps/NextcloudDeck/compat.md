@@ -1,0 +1,58 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 1137 calls, 52 methods
+- backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x407
+- fixed  java/io/InputStream.transferTo(Ljava/io/OutputStream;)J  x1
+- fixed  java/lang/Boolean.hashCode(Z)I  x45
+- fixed  java/lang/Byte.hashCode(B)I  x1
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Character.hashCode(C)I  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x8
+- fixed  java/lang/Integer.compareUnsigned(II)I  x5
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x121
+- fixed  java/lang/Integer.toUnsignedString(I)Ljava/lang/String;  x1
+- fixed  java/lang/Iterable.forEach(Llab/j8/function/Consumer;)V  x6
+- fixed  java/lang/Long.compareUnsigned(JJ)I  x18
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x252
+- fixed  java/lang/Long.toUnsignedString(J)Ljava/lang/String;  x1
+- fixed  java/lang/Math.toIntExact(J)I  x21
+- fixed  java/lang/Runtime.exit(I)V (in the rt jar, but missing at run time)  x4
+- fixed  java/lang/Short.hashCode(S)I (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;  x3
+- fixed  java/lang/ThreadLocal.withInitial(Llab/j8/function/Supplier;)Ljava/lang/ThreadLocal;  x3
+- fixed  java/lang/reflect/AccessibleObject.getParameters()[Llab/j8/Parameter;  x1
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x122
+- fixed  java/lang/reflect/Method.isDefault()Z  x2
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/ArrayList.forEach(Llab/j8/function/Consumer;)V  x2
+- fixed  java/util/ArrayList.removeIf(Llab/j8/function/Predicate;)Z  x2
+- fixed  java/util/ArrayList.sort(Ljava/util/Comparator;)V  x3
+- fixed  java/util/ArrayList.spliterator()Llab/j8/Spliterator;  x1
+- fixed  java/util/Arrays.stream([Ljava/lang/Object;)Llab/j8/stream/Stream;  x5
+- fixed  java/util/Collection.removeIf(Llab/j8/function/Predicate;)Z  x3
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x48
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;)Ljava/util/Comparator;  x1
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;Ljava/util/Comparator;)Ljava/util/Comparator;  x2
+- fixed  java/util/Comparator.comparingInt(Llab/j8/function/ToIntFunction;)Ljava/util/Comparator;  x2
+- fixed  java/util/Comparator.comparingLong(Llab/j8/function/ToLongFunction;)Ljava/util/Comparator;  x3
+- fixed  java/util/Comparator.naturalOrder()Ljava/util/Comparator;  x2
+- fixed  java/util/Comparator.nullsLast(Ljava/util/Comparator;)Ljava/util/Comparator;  x2
+- fixed  java/util/Comparator.thenComparing(Llab/j8/function/Function;Ljava/util/Comparator;)Ljava/util/Comparator;  x1
+- fixed  java/util/HashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x3
+- fixed  java/util/HashMap.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale; (in the rt jar, but missing at run time)  x2
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String; (in the rt jar, but missing at run time)  x9
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Map.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x2
+- fixed  java/util/Objects.isNull(Ljava/lang/Object;)Z  x1
+- fixed  java/util/concurrent/ConcurrentHashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x5
+- fixed  java/util/concurrent/ConcurrentHashMap.newKeySet()Llab/j8/KeySetView;  x1
+- fixed  java/util/concurrent/ConcurrentHashMap.newKeySet(I)Llab/j8/KeySetView;  x1
+- fixed  java/util/concurrent/atomic/AtomicReference.updateAndGet(Llab/j8/function/UnaryOperator;)Ljava/lang/Object;  x2
+- fixed  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x2
+- fixed  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x2
+- NO HELPER  java/lang/invoke/MethodHandle.bindTo(Ljava/lang/Object;)Ljava/lang/invoke/MethodHandle;  x1
+- NO HELPER  java/lang/invoke/MethodHandle.invokeWithArguments([Ljava/lang/Object;)Ljava/lang/Object;  x1
+- NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflectSpecial(Ljava/lang/reflect/Method;Ljava/lang/Class;)Ljava/lang/invoke/MethodHandle;  x1

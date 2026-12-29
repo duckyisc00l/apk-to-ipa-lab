@@ -1,0 +1,29 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffef7ff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view LinearLayout [0,0 1170x2289] bg=#ffffffff
+              view FrameLayout #wizard_container [0,0 1170x2289]
+                view RelativeLayout [0,0 1170x2289]
+                  scroll ScrollView [0,335 1170x1618]
+                    view LinearLayout [0,0 1170x1618]
+                      image AppCompatImageView #imageView6 [151,0 868x300] img=ic_jami_full_logo.png
+                      label MaterialTextView [0,354 1170x370] "A Jami account allows you to reach people securely in peer to peer through a fully distributed network."
+                      button MaterialButton #ring_create_btn [75,778 1020x144] "CREATE JAMI ACCOUNT"
+                      button MaterialButton #link_device [75,922 1020x144] "CONNECT FROM ANOTHER DEVICE"
+                      button MaterialButton #ring_import_account [75,1102 1020x144] "CONNECT FROM BACKUP"
+                      button MaterialButton #account_connect_server [75,1246 1020x144] "CONNECT TO MANAGEMENT SERVER"
+                      button MaterialButton #sip_add_account [75,1426 1020x144] "ADD SIP ACCOUNT"
+
+# drawn (screen position and size)
+image [151,335 868x300]
+text 'A Jami account allows you to r' [155,775 858x54]
+text 'people securely in peer to pee' [108,838 947x54]
+text 'a fully distributed network.' [258,902 653x54]
+text 'CREATE JAMI ACCOUNT' [348,1157 474x42]
+text 'CONNECT FROM ANOTHER DEVICE' [246,1301 678x42]
+text 'CONNECT FROM BACKUP' [337,1481 495x42]
+text 'CONNECT TO MANAGEMENT SERVER' [222,1625 726x42]
+text 'ADD SIP ACCOUNT' [403,1805 364x42]

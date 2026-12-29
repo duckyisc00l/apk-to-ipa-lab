@@ -1,0 +1,40 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 951 calls, 36 methods
+- backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x75
+- fixed  java/io/File.toPath()Llab/nio/file/Path;  x3
+- fixed  java/io/InputStream.transferTo(Ljava/io/OutputStream;)J  x1
+- fixed  java/lang/Boolean.hashCode(Z)I  x99
+- fixed  java/lang/Byte.hashCode(B)I  x1
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Character.hashCode(C)I  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x8
+- fixed  java/lang/Integer.compareUnsigned(II)I  x7
+- fixed  java/lang/Integer.divideUnsigned(II)I  x1
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x180
+- fixed  java/lang/Integer.toUnsignedString(I)Ljava/lang/String;  x1
+- fixed  java/lang/Long.compareUnsigned(JJ)I  x20
+- fixed  java/lang/Long.divideUnsigned(JJ)J  x1
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x385
+- fixed  java/lang/Long.toUnsignedString(J)Ljava/lang/String;  x1
+- fixed  java/lang/Math.floorDiv(JJ)J  x2
+- fixed  java/lang/Math.floorMod(JJ)J  x1
+- fixed  java/lang/Short.hashCode(S)I (in the rt jar, but missing at run time)  x2
+- fixed  java/lang/String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;  x2
+- fixed  java/lang/System.exit(I)V (in the rt jar, but missing at run time)  x4
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x111
+- fixed  java/nio/channels/FileChannel.open(Llab/nio/file/Path;[Llab/nio/file/OpenOption;)Ljava/nio/channels/FileChannel;  x2
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x3
+- fixed  java/util/Date.from(Lorg/threeten/bp/Instant;)Ljava/util/Date;  x2
+- fixed  java/util/Date.toInstant()Lorg/threeten/bp/Instant;  x2
+- fixed  java/util/HashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale; (in the rt jar, but missing at run time)  x2
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String; (in the rt jar, but missing at run time)  x9
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x10
+- fixed  java/util/Map.putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x3
+- fixed  java/util/Map.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x2
+- fixed  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x3
+- fixed  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x3
+- class not in rt  javax/inject/Provider  x325

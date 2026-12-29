@@ -1,0 +1,35 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffffbfe
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas CoordinatorLayout #main_coordinator [0,0 1170x2289]
+              view MyAppBarLayout #main_appbar [0,0 1170x192] bg=#fffffbfe
+                view MaterialToolbar #main_toolbar [0,0 1170x192] bg=#fffffbfe
+                  canvas ActionMenuView [738,12 432x168]
+                    label ActionMenuItemView #menu_save [0,36 120x96]
+                      image [24,12 72x72] img=ic_save_vector.png tint=#ff333333
+                    label ActionMenuItemView #clear [120,36 120x96]
+                      image [24,12 72x72] img=ic_delete_vector.png tint=#ff333333
+                    label ActionMenuItemView #menu_share [240,36 120x96]
+                      image [24,12 72x72] img=ic_share_vector.png tint=#ff333333
+                    image j [360,48 72x72] img=ic_three_dots_vector.png tint=#ff333333
+              scroll MyScrollView #main_scrollview [0,192 1170x2097]
+                view RelativeLayout #main_holder [0,0 1170x2097]
+                  canvas MyCanvas #my_canvas [0,0 1170x2097] bg=#ffffffff
+                  image AppCompatImageView #bucket_fill [594,0 144x144] img=ic_bucket_fill_vector.png tint=#ff333333
+                  image AppCompatImageView #eraser [738,0 144x144] img=ic_eraser_vector.png tint=#ff333333
+                  image AppCompatImageView #eye_dropper [882,0 144x144] img=ic_colorize_vector.png tint=#ff333333
+                  image AppCompatImageView #color_picker [1026,0 144x144] bg=#ff106d1f
+                  image AppCompatImageView #stroke_width_preview [525,1749 120x120] bg=#ff106d1f transform=0.4/0.4/0.0
+                  seek MySeekBar #stroke_width_bar [360,1893 450x168]
+
+# drawn (screen position and size)
+image [762,60 72x72]
+image [882,60 72x72]
+image [1002,60 72x72]
+image [1098,60 72x72]
+image [618,216 96x96]
+image [762,216 96x96]
+image [906,216 96x96]

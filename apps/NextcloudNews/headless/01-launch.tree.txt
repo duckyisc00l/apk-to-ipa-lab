@@ -1,0 +1,18 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ffffffff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            scroll ScrollView #login_form [0,0 1170x2289] bg=#ff0082c9
+              view LinearLayout [72,72 1026x853]
+                image w5 #img_nextcloud_logo [0,0 1026x286] img=nextcloud_logo.png
+                label x90 #tv_manual_login2 [0,334 1026x85] "Nextcloud News"
+                button MaterialButton #btnSingleSignOn [12,563 1014x144] "Login using Nextcloud Files App"
+                label x90 #tv_manual_login [0,755 1026x50] "Manual login"
+
+# drawn (screen position and size)
+image [285,72 600x286]
+text 'Nextcloud News' [322,401 526x72]
+text 'Login using Nextcloud Files Ap' [292,679 602x42]
+text 'Manual login' [464,824 243x42]

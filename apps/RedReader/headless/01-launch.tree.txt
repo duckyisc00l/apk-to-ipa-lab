@@ -1,0 +1,39 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ff333333
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view FrameLayout [0,0 1170x2289]
+              view LinearLayout [0,0 1170x2289]
+                view AppBarLayout [0,0 1170x192]
+                  view MaterialToolbar #rr_actionbar_toolbar [0,0 1170x192]
+                    view RelativeLayout #actionbar_title_outer [0,0 381x192]
+                      label MaterialTextView #actionbar_title_text [24,0 309x192] "RedReader"
+                    canvas ActionMenuView [1170,12 0x168]
+                view FrameLayout [0,192 1170x2097]
+                  view FrameLayout #rr_actionbar_content_listing [0,0 1170x2097]
+                    scroll ScrollView [0,0 1170x2097]
+                      canvas LinearLayoutCompat [0,0 1170x801]
+                        label MaterialTextView [72,72 744x85] "Reddit User Agreement"
+                        label MaterialTextView [72,199 965x226] "RedReader accesses content using the Reddit API. To access Reddit, please read the terms and conditions at the link below, and confirm that you accept them."
+                        button MaterialButton #terms_button_view [72,467 1026x148] "View Reddit User Agreement"
+                        view ConstraintLayout [72,657 1026x144]
+                          button MaterialButton #terms_button_decline [0,0 261x144] "DECLINE"
+                          button MaterialButton #terms_button_accept [771,0 255x144] "ACCEPT"
+                  view FrameLayout #rr_actionbar_content_overlay [0,0 1170x2097]
+              view View [0,0 0x2289] bg=#ff000000
+              view View [1170,0 0x2289] bg=#ff000000
+              view View [0,0 1170x0] bg=#ff555555
+              view View [0,2289 1170x0] bg=#ff000000
+
+# drawn (screen position and size)
+text 'RedReader' [48,60 261x54]
+text 'Reddit User Agreement' [72,259 743x72]
+text 'RedReader accesses content usi' [72,388 970x48]
+text 'API. To access Reddit, please ' [72,444 948x48]
+text 'and conditions at the link bel' [72,500 951x48]
+text 'that you accept them.' [72,556 467x48]
+text 'View Reddit User Agreement' [242,697 690x54]
+text 'DECLINE' [120,893 165x42]
+text 'ACCEPT' [891,893 159x42]

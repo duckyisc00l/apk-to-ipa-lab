@@ -1,0 +1,82 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ff138293
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view RelativeLayout [0,0 1170x2289]
+              view RelativeLayout #pocketpaint_intro_navigation [0,2169 1170x120]
+                canvas LinearLayoutCompat #pocketpaint_layout_dots [510,0 150x105]
+                  label AppCompatTextView [0,0 30x105] "•"
+                  label AppCompatTextView [30,0 30x105] "•"
+                  label AppCompatTextView [60,0 30x105] "•"
+                  label AppCompatTextView [90,0 30x105] "•"
+                  label AppCompatTextView [120,0 30x105] "•"
+                button AppCompatButton #pocketpaint_btn_next [967,0 203x120] "NEXT" bg=#ffd6d7d7
+                button AppCompatButton #pocketpaint_btn_skip [0,0 192x120] "SKIP" bg=#ffd6d7d7
+              view View #pocketpaint_intro_horizontal_line [0,2166 1170x3] bg=#ffffffff
+              canvas ViewPager #pocketpaint_view_pager [0,0 1170x2166]
+                view RelativeLayout [0,0 1170x2166]
+                  label AppCompatTextView #pocketpaint_intro_welcome_head [150,300 870x169] "Welcome To Pocket Paint"
+                  label AppCompatTextView #pocketpaint_intro_welcome_text [150,544 870x226] "With Pocket Paint there are no limits to your creativity. If you are new, start the intro, or skip it if you are already familiar with Pocket Paint."
+                view RelativeLayout [1170,0 1170x2166]
+                  view AppBarLayout #pocketpaint_intro_possibilities_topbar [0,0 1170x168] alpha=0.8
+                    view Toolbar #pocketpaint_toolbar [0,0 1170x168]
+                      label AppCompatTextView [48,59 240x50] "Pocket Paint"
+                      view LinearLayout [1026,48 144x72]
+                        image u #pocketpaint_btn_top_undo [0,0 72x72] img=ic_pocketpaint_undo.png tint=#ffffffff
+                        image u #pocketpaint_btn_top_redo [72,0 72x72] img=ic_pocketpaint_redo.png tint=#ffffffff
+                  view LinearLayout #pocketpaint_intro_possibilities_bottom_bar_ll [0,2016 1170x150]
+                    view RelativeLayout #pocketpaint_intro_possibilities_bottom_bar [0,0 1170x150]
+                      view BottomNavigationView #pocketpaint_bottom_navigation [0,0 1170x150]
+                        view c [0,-9 1170x168]
+                          view a #action_tools [0,0 293x168]
+                            image AppCompatImageView #icon [110,24 72x72] img=ic_pocketpaint_tools.png tint=#ffffffff
+                            view BaselineLayout [100,102 92x66]
+                              label AppCompatTextView #largeLabel [0,0 92x43] "Tools"
+                          view a #action_current_tool [293,0 293x168]
+                            image AppCompatImageView #icon [110,24 72x72] img=ic_pocketpaint_tool_hand.png tint=#ffffffff
+                            view BaselineLayout [88,102 116x66]
+                              label AppCompatTextView #smallLabel [0,0 116x43] "Current"
+                          view a #action_color_picker [586,0 292x168]
+                            image AppCompatImageView #icon [110,24 72x72] img=pocketpaint_checkeredbg.png tint=#ffffffff
+                            view BaselineLayout [103,102 86x66]
+                              label AppCompatTextView #smallLabel [0,0 86x43] "Color"
+                          view a #action_layers [878,0 292x168]
+                            image AppCompatImageView #icon [110,24 72x72] img=ic_pocketpaint_layers.png tint=#ffffffff
+                            view BaselineLayout [93,102 106x66]
+                              label AppCompatTextView #smallLabel [0,0 106x43] "Layers"
+                  view LinearLayout [0,168 1170x1848] bg=#ffd3d3d3
+                    view View [90,45 990x1758]
+                  view RelativeLayout #pocketpaint_intro_possibilities_textview [0,168 1170x1848] bg=#d20097a7
+                    label AppCompatTextView #pocketpaint_intro_possibilities_head [150,150 870x169] "More possibilities"
+                    label AppCompatTextView #pocketpaint_intro_possibilities_text [150,394 870x113] "Use the top bar to open the overflow menu and to undo or redo changes"
+
+# drawn (screen position and size)
+text '•' [510,2163 30x90]
+text '•' [540,2163 30x90]
+text '•' [570,2163 30x90]
+text '•' [600,2163 30x90]
+text '•' [630,2163 30x90]
+text 'NEXT' [1015,2201 107x42]
+text 'SKIP' [50,2201 91x42]
+text 'Welcome To Pocket Paint' [150,295 829x72]
+text 'With Pocket Paint there are no' [150,541 831x48]
+text 'your creativity. If you are ne' [150,597 823x48]
+text 'intro, or skip it if you are a' [150,653 852x48]
+text 'with Pocket Paint.' [150,709 385x48]
+text 'Pocket Paint' [1218,56 239x42]
+image [2196,48 72x72]
+image [2268,48 72x72]
+image [1280,2031 72x72]
+text 'Tools' [1270,2106 92x36]
+image [1573,2031 72x72]
+text 'Current' [1551,2106 116x36]
+image [1866,2031 72x72]
+text 'Color' [1859,2106 86x36]
+image [2158,2031 72x72]
+text 'Layers' [2141,2106 106x36]
+image [1260,213 990x1758]
+text 'More possibilities' [1320,313 569x72]
+text 'Use the top bar to open the ov' [1320,559 772x48]
+text 'menu and to undo or redo chang' [1320,615 739x48]

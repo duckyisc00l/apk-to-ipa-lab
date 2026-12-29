@@ -1,0 +1,242 @@
+## cb.h
+# start au.com.shiftyjelly.pocketcasts.ui.MainActivity (again, x2): android.view.InflateException: Error inflating class au.com.shiftyjelly.pocketcasts.player.vie
+  public final java.lang.Object h(xbh);
+    Code:
+       0: aload_0
+       1: getfield      #50                 // Field A:B
+       4: tableswitch   { // 4 to 8
+                     4: 1141
+                     5: 40
+                     6: 40
+                     7: 923
+                     8: 903
+               default: 40
+          }
+      40: aload_0
+      41: getfield      #52                 // Field B:Ljava/lang/Object;
+      44: checkcast     #524                // class ui2
+      47: astore        10
+      49: aload_0
+      50: getfield      #54                 // Field C:Ljava/lang/Object;
+      53: checkcast     #526                // class xbh
+      56: astore_1
+      57: aconst_null
+      58: astore        4
+      60: aload_1
+      61: invokevirtual #528                // Method xbh.k:()Z
+      64: ifeq          428
+      67: aload_1
+      68: invokevirtual #530                // Method xbh.i:()Ljava/lang/Object;
+      71: checkcast     #532                // class java/net/HttpURLConnection
+      74: astore_1
+      75: aload         10
+      77: aload_1
+      78: putfield      #535                // Field ui2.f:Ljava/net/HttpURLConnection;
+      81: aload_1
+      82: invokevirtual #541                // Method java/net/URLConnection.getInputStream:()Ljava/io/InputStream;
+      85: astore_1
+      86: aload         10
+      88: getfield      #535                // Field ui2.f:Ljava/net/HttpURLConnection;
+      91: invokevirtual #544                // Method java/net/HttpURLConnection.getErrorStream:()Ljava/io/InputStream;
+      94: astore        5
+      96: aload         10
+      98: getfield      #535                // Field ui2.f:Ljava/net/HttpURLConnection;
+     101: invokevirtual #547                // Method java/net/HttpURLConnection.getResponseCode:()I
+     104: istore_2
+     105: iload_2
+     106: invokestatic  #551                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     109: astore        4
+     111: iload_2
+     112: sipush        200
+     115: if_icmpne     263
+     118: aload         5
+     120: astore        9
+     122: aload         4
+     124: astore        8
+     126: aload_1
+     127: astore        7
+     129: aload         10
+     131: monitorenter
+     132: aload         10
+     134: bipush        8
+     136: putfield      #553                // Field ui2.c:I
+     139: aload         5
+     141: astore        9
+     143: aload         4
+     145: astore        8
+     147: aload_1
+     148: astore        7
+     150: aload         10
+     152: monitorexit
+     153: aload         5
+     155: astore        9
+     157: aload         4
+     159: astore        8
+     161: aload_1
+     162: astore        7
+     164: aload         10
+     166: getfield      #556                // Field ui2.o:Lwi2;
+     169: iconst_0
+     170: getstatic     #561                // Field wi2.f:Ljava/util/Date;
+     173: invokevirtual #564                // Method wi2.e:(ILjava/util/Date;)V
+     176: aload         5
+     178: astore        9
+     180: aload         4
+     182: astore        8
+     184: aload_1
+     185: astore        7
+     187: aload         10
+     189: aload         10
+     191: getfield      #535                // Field ui2.f:Ljava/net/HttpURLConnection;
+     194: invokevirtual #568                // Method ui2.j:(Ljava/net/HttpURLConnection;)Lii2;
+     197: astore        6
+     199: aload         5
+     201: astore        9
+     203: aload         4
+     205: astore        8
+     207: aload_1
+     208: astore        7
+     210: aload         10
+     212: aload         6
+     214: putfield      #571                // Field ui2.g:Lii2;
+     217: aload         5
+     219: astore        9
+     221: aload         4
+     223: astore        8
+     225: aload_1
+     226: astore        7
+     228: aload         6
+     230: invokevirtual #575                // Method ii2.g:()V
+     233: goto          263
+     236: aload         10
+     238: monitorexit
+     239: aload         5
+     241: astore        9
+     243: aload         4
+     245: astore        8
+     247: aload_1
+     248: astore        7
+     250: aload         6
+     252: athrow
+     253: astore        6
+     255: goto          236
+     258: astore        6
+     260: goto          470
+     263: aload         10
+     265: aload_1
+     266: aload         5
+     268: invokevirtual #578                // Method ui2.b:(Ljava/io/InputStream;Ljava/io/InputStream;)V
+     271: aload         10
+     273: monitorenter
+     274: aload         10
+     276: iconst_0
+     277: putfield      #581                // Field ui2.b:Z
+     280: aload         10
+     282: monitorexit
+     283: aload         10
+     285: getfield      #583                // Field ui2.e:Z
+     288: ifne          316
+     291: iload_2
+     292: invokestatic  #586                // Method ui2.d:(I)Z
+     295: ifeq          316
+     298: aload         10
+     300: new           #588                // class java/util/Date
+     303: dup
+     304: invokestatic  #594                // Method java/lang/System.currentTimeMillis:()J
+     307: invokespecial #597                // Method java/util/Date."<init>":(J)V
+     310: invokevirtual #600                // Method ui2.k:(Ljava/util/Date;)V
+     313: goto          323
+     316: iload_2
+     317: sipush        200
+     320: if_icmpne     326
+     323: goto          645
+     326: ldc_w         #602                // String Unable to connect to the server. Try again in a few minutes. HTTP status code: %d
+     329: iconst_1
+     330: anewarray     #4                  // class java/lang/Object
+     333: dup
+     334: iconst_0
+     335: aload         4
+     337: aastore
+     338: invokestatic  #606                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     341: astore_1
+     342: iload_2
+     343: sipush        403
+     346: if_icmpne     361
+     349: aload         10
+     351: getfield      #535                // Field ui2.f:Ljava/net/HttpURLConnection;
+     354: invokevirtual #544                // Method java/net/HttpURLConnection.getErrorStream:()Ljava/io/InputStream;
+     357: invokestatic  #609                // Method ui2.f:(Ljava/io/InputStream;)Ljava/lang/String;
+     360: astore_1
+     361: new           #611                // class z25
+     364: dup
+     365: iload_2
+     366: iconst_0
+     367: aload_1
+     368: invokespecial #614                // Method z25."<init>":(IILjava/lang/String;)V
+     371: astore_1
+     372: aload         10
+     374: aload_1
+     375: invokevirtual #617                // Method ui2.g:(Lw25;)V
+     378: goto          710
+     381: aload         10
+     383: monitorexit
+     384: aload_1
+     385: athrow
+     386: astore_1
+     387: goto          381
+     390: astore        6
+     392: aconst_null
+     393: astore        4
+     395: goto          752
+     398: astore        6
+     400: aconst_null
+     401: astore        4
+     403: goto          470
+     406: astore        6
+     408: aconst_null
+     409: astore        5
+     411: aconst_null
+     412: astore        4
+     414: goto          395
+     417: astore        6
+     419: aconst_null
+     420: astore        5
+     422: aconst_null
+     423: astore        4
+     425: goto          470
+     428: new           #522                // class java/io/IOException
+     431: astore        5
+     433: aload         5
+     435: aload_1
+     436: invokevirtual #620                // Method xbh.h:()Ljava/lang/Exception;
+     439: invokespecial #623                // Method java/io/IOException."<init>":(Ljava/lang/Throwable;)V
+     442: aload         5
+     444: athrow
+     445: astore        6
+     447: aconst_null
+     448: astore        5
+     450: aconst_null
+     451: astore        7
+     453: aload         4
+     455: astore_1
+     456: aload         7
+     458: astore        4
+     460: goto          752
+     463: astore        6
+     465: aconst_null
+     466: astore_1
+     467: goto          419
+     470: aload         5
+     472: astore        9
+     474: aload         4
+     476: astore        8
+     478: aload_1
+     479: astore        7
+     481: aload         10
+     483: getfield      #583                // Field ui2.e:Z
+     486: ifeq          549
+     489: aload         5
+     491: astore        9
+     493: aload         4
+     495: astore        8
+     497: aload_1

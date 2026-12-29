@@ -1,0 +1,28 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view ConstraintLayout [0,0 1170x2289]
+              view MaterialToolbar #toolbar [0,0 1170x168]
+                label AppCompatTextView [192,59 345x50] "LibreOffice Viewer"
+                image AppCompatImageView [48,12 144x144] img=ic_launcher.png
+                canvas ActionMenuView [1170,0 0x168]
+                  image OverflowMenuButton [0,84 0x0]
+              canvas DrawerLayout #drawer_layout [0,168 1170x2121]
+                view NestedScrollView #nestedScrollView [0,0 1170x2121]
+                  view LinearLayout [0,0 1170x484]
+                    label AppCompatTextView #header_browser [0,0 1170x146] "All files"
+                    button AppCompatButton #open_file_button [0,146 1170x144] "SELECT FILE TO OPEN" bg=#ffd6d7d7
+                      image [48,0 144x144] img=ic_folder_48dp.png
+                    label AppCompatTextView #header_recents [0,290 1170x146] "Recent files"
+                    canvas RecyclerView #list_recent [0,460 1170x0]
+
+# drawn (screen position and size)
+text 'LibreOffice Viewer' [192,56 344x42]
+image [48,12 144x144]
+text 'All files' [48,213 146x42]
+text 'SELECT FILE TO OPEN' [192,358 427x42]
+image [48,314 144x144]
+text 'Recent files' [48,503 227x42]

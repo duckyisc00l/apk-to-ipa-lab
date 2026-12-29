@@ -1,0 +1,28 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view ConstraintLayout #tutorial_container [0,0 1170x2289]
+              view ViewPager2 #tutorial_viewpager [0,0 1170x2139]
+                canvas RecyclerViewImpl [0,0 1170x2139]
+                  view FrameLayout [0,0 1170x2139]
+                    view ConstraintLayout #tutorial_start_container [0,0 1170x2139]
+                      label AppCompatTextView #tutorial_start_text [140,943 891x254] "👋\n\nTake a few seconds to learn how to use this Launcher!"
+              hscroll TabLayout #tutorial_tabs [150,2139 870x150]
+                view SlidingTabIndicator [0,0 870x150]
+                  view TabView [219,0 72x150]
+                  view TabView [291,0 72x150]
+                  view TabView [363,0 72x150]
+                  view TabView [435,0 72x150]
+                  view TabView [507,0 72x150]
+                  view TabView [579,0 72x150]
+              image AppCompatImageView #tutorial_button_next [1020,2139 150x150] img=baseline_navigate_next_24.png tint=#ffffffff alpha=0.97802526
+
+# drawn (screen position and size)
+text '👋' [586,940 0x54]
+text '' [586,1003 0x54]
+text 'Take a few seconds to learn' [140,1066 891x54]
+text 'how to use this Launcher!' [173,1129 825x54]
+image [1020,2139 150x150]

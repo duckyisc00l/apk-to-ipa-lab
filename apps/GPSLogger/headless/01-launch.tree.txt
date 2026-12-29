@@ -1,0 +1,85 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas DrawerLayout #materialize_root [0,0 1170x2289]
+              view ScrimInsetsFrameLayout #content_layout [0,0 1170x2289]
+                canvas DrawerLayout #drawer_layout [0,72 1170x2217]
+                  view FrameLayout #supercontainer [0,0 1170x2217]
+                    view Toolbar #toolbar [0,0 1170x165] bg=#ff607d8b
+                      view AppCompatSpinner [216,10 442x144] bg=#a000000
+                        label TextView [0,0 370x144] "Simple View"
+                      view RelativeLayout [658,37 512x90]
+                        image AppCompatImageView #notification_bulb [422,0 90x90]
+                      image AppCompatImageButton [0,0 72x165] drawn
+                      canvas ActionMenuView [1170,0 0x165]
+                    view FrameLayout #container [0,165 1170x2052]
+                      scroll ScrollView [0,0 1170x2052]
+                        view RelativeLayout [6,48 1158x1569]
+                          view TableLayout [22,0 1113x1569]
+                            view TableRow [0,0 1113x227]
+                              hscroll HorizontalScrollView [0,0 1113x227]
+                                view LinearLayout [0,0 1113x227]
+                                  edit AppCompatEditText #simple_lat_text [0,0 1113x227]
+                            view TableRow [0,227 1113x227]
+                              hscroll HorizontalScrollView [0,0 1113x227]
+                                view LinearLayout [0,0 1113x227]
+                                  edit AppCompatEditText #simple_lon_text [0,0 1113x227]
+                            view TableRow [0,454 1113x282]
+                              view LinearLayout [0,0 1113x282]
+                                button ActionProcessButton #btnActionProcess [303,75 506x144] "START LOGGING" bg=#ff448aff alpha=0.8
+                            view TableRow [0,736 1113x833]
+                              view GridLayout [0,0 1113x833]
+                                image AppCompatImageView #simpleview_imgSatelliteCount [24,24 84x84] img=satellite_count.png
+                                label AppCompatTextView #simpleview_txtSatelliteCount [201,33 285x66]
+                                image AppCompatImageView #simpleview_imgAccuracy [603,24 84x84] img=accuracy.png
+                                label AppCompatTextView #simpleview_txtAccuracy [758,41 285x50]
+                                image AppCompatImageView #simpleview_imgAltitude [46,156 84x84] img=altitude.png
+                                label AppCompatTextView #simpleview_txtAltitude [201,173 285x50]
+                                image AppCompatImageView #simpleview_imgDuration [46,288 84x84] img=duration.png
+                                label AppCompatTextView #simpleview_txtDuration [201,305 285x50]
+                                image AppCompatImageView #simpleview_imgDirection [603,156 84x84] img=direction.png
+                                label AppCompatTextView #simpleview_txtDirection [758,173 285x50]
+                                image AppCompatImageView #simpleview_imgSpeed [603,288 84x84] img=speed.png
+                                label AppCompatTextView #simpleview_txtSpeed [758,305 285x50]
+                                image AppCompatImageView #simpleview_distance [46,420 84x84] img=distance.png
+                                label AppCompatTextView #simpleview_txtDistance [201,437 0x50]
+                                image AppCompatImageView #simpleview_points [603,420 84x84] img=points.png
+                                label AppCompatTextView #simpleview_txtPoints [758,437 0x50]
+                                label AppCompatTextView #simpleview_txtfilepath [24,552 1065x86] "/tmp/wide/GPSLogger/out/headless/data/external/files"
+                                view LinearLayout [24,686 1065x75]
+                                  image AppCompatImageView #simpleview_imgGpx [495,0 75x75] img=gpx.png
+                                view Space [24,809 686x0]
+                    view Toolbar #toolbarBottom [0,2049 1170x168] bg=#ff607d8b
+                      canvas ActionMenuView [10,59 1170x50]
+                        label ActionMenuItemView #mnuAnnotate [-65,0 325x50]
+                          image [114,-23 96x96] img=annotate2.png
+                        label ActionMenuItemView #mnuOnePoint [238,0 325x50]
+                          image [114,-23 96x96] img=singlepoint.png
+                        label ActionMenuItemView #mnuUpload [541,0 325x50]
+                          image [114,-23 96x96] img=upload.png
+                        label ActionMenuItemView #mnuShare [844,0 325x50]
+                          image [114,-23 96x96] img=share.png
+
+# drawn (screen position and size)
+text 'Simple View' [252,118 299x54]
+path #8a000000 [64,107 -56x0]
+path #8a000000 [64,91 -56x0]
+path #8a000000 [64,123 -56x0]
+text 'START LOGGING' [379,850 409x54]
+image [52,1045 84x84]
+image [631,1045 84x84]
+image [74,1177 84x84]
+image [74,1309 84x84]
+image [631,1177 84x84]
+image [631,1309 84x84]
+image [74,1441 84x84]
+image [631,1441 84x84]
+text '/tmp/wide/GPSLogger/out/headle' [52,1606 1059x42]
+image [547,1710 69x69]
+image [59,2157 96x96]
+image [362,2157 96x96]
+image [665,2157 96x96]
+image [968,2157 96x96]

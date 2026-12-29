@@ -1,0 +1,121 @@
+== org.schabi.newpipe.SharedWebViewRuntime$$ExternalSyntheticLambda1.run
+  public final void run();
+    Code:
+       0: aload_0
+       1: getfield      #15                 // Field $r8$classId:I
+       4: tableswitch   { // 0 to 2
+                     0: 363
+                     1: 336
+                     2: 318
+               default: 32
+          }
+      32: aload_0
+      33: getfield      #17                 // Field f$0:Ljava/lang/Object;
+      36: checkcast     #25                 // class org/schabi/newpipe/SharedWebViewRuntime$Bridge
+      39: astore        5
+      41: aload_0
+      42: getfield      #19                 // Field f$1:Ljava/lang/Object;
+      45: checkcast     #27                 // class java/lang/String
+      48: astore        6
+      50: aload         5
+      52: getfield      #31                 // Field org/schabi/newpipe/SharedWebViewRuntime$Bridge.this$0:Lorg/schabi/newpipe/SharedWebViewRuntime;
+      55: getfield      #36                 // Field org/schabi/newpipe/SharedWebViewRuntime.initLock:Ljava/lang/Object;
+      58: astore        4
+      60: aload         4
+      62: monitorenter
+      63: aload         5
+      65: getfield      #31                 // Field org/schabi/newpipe/SharedWebViewRuntime$Bridge.this$0:Lorg/schabi/newpipe/SharedWebViewRuntime;
+      68: getfield      #40                 // Field org/schabi/newpipe/SharedWebViewRuntime.activeInitializationAttempt:Lorg/schabi/newpipe/SharedWebViewRuntime$InitializationAttempt;
+      71: astore_3
+      72: aload_3
+      73: ifnull        309
+      76: aload_3
+      77: getfield      #46                 // Field org/schabi/newpipe/SharedWebViewRuntime$InitializationAttempt.id:J
+      80: invokestatic  #52                 // Method java/lang/Long.toString:(J)Ljava/lang/String;
+      83: aload         6
+      85: invokevirtual #56                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      88: ifne          94
+      91: goto          309
+      94: aload         4
+      96: monitorexit
+      97: aload         5
+      99: getfield      #31                 // Field org/schabi/newpipe/SharedWebViewRuntime$Bridge.this$0:Lorg/schabi/newpipe/SharedWebViewRuntime;
+     102: astore        5
+     104: aload         5
+     106: invokevirtual #60                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     109: pop
+     110: aload_3
+     111: getfield      #64                 // Field org/schabi/newpipe/SharedWebViewRuntime$InitializationAttempt.completed:Ljava/util/concurrent/atomic/AtomicBoolean;
+     114: astore        4
+     116: iconst_0
+     117: istore_2
+     118: aload         4
+     120: iconst_0
+     121: iconst_1
+     122: invokevirtual #70                 // Method java/util/concurrent/atomic/AtomicBoolean.compareAndSet:(ZZ)Z
+     125: ifne          131
+     128: goto          312
+     131: aload         5
+     133: getfield      #36                 // Field org/schabi/newpipe/SharedWebViewRuntime.initLock:Ljava/lang/Object;
+     136: astore        4
+     138: aload         4
+     140: monitorenter
+     141: aload         5
+     143: getfield      #40                 // Field org/schabi/newpipe/SharedWebViewRuntime.activeInitializationAttempt:Lorg/schabi/newpipe/SharedWebViewRuntime$InitializationAttempt;
+     146: aload_3
+     147: if_acmpne     170
+     150: aload         5
+     152: getfield      #74                 // Field org/schabi/newpipe/SharedWebViewRuntime.ready:Z
+     155: ifeq          161
+     158: goto          170
+     161: iconst_0
+     162: istore_1
+     163: goto          172
+     166: astore_3
+     167: goto          300
+     170: iconst_1
+     171: istore_1
+     172: iload_1
+     173: ifne          197
+     176: aload         5
+     178: aload_3
+     179: getfield      #78                 // Field org/schabi/newpipe/SharedWebViewRuntime$InitializationAttempt.view:Landroid/webkit/WebView;
+     182: putfield      #81                 // Field org/schabi/newpipe/SharedWebViewRuntime.webView:Landroid/webkit/WebView;
+     185: aload         5
+     187: iconst_1
+     188: putfield      #74                 // Field org/schabi/newpipe/SharedWebViewRuntime.ready:Z
+     191: aload         5
+     193: aconst_null
+     194: putfield      #40                 // Field org/schabi/newpipe/SharedWebViewRuntime.activeInitializationAttempt:Lorg/schabi/newpipe/SharedWebViewRuntime$InitializationAttempt;
+     197: aload         4
+     199: monitorexit
+     200: iload_1
+     201: ifeq          214
+     204: aload_3
+     205: getfield      #78                 // Field org/schabi/newpipe/SharedWebViewRuntime$InitializationAttempt.view:Landroid/webkit/WebView;
+     208: invokestatic  #85                 // Method org/schabi/newpipe/SharedWebViewRuntime.destroyWebView:(Landroid/webkit/WebView;)V
+     211: goto          312
+     214: new           #87                 // class java/lang/StringBuilder
+     217: dup
+     218: ldc           #89                 // String ready source=bridge attempt=
+     220: invokespecial #92                 // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+     223: astore        4
+     225: aload         4
+     227: aload_3
+     228: getfield      #95                 // Field org/schabi/newpipe/SharedWebViewRuntime$InitializationAttempt.number:I
+     231: invokevirtual #99                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     234: pop
+     235: aload         4
+     237: ldc           #101                // String  elapsedMs=
+     239: invokevirtual #104                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     242: pop
+     243: aload         4
+     245: aload_3
+     246: invokestatic  #108                // Method org/schabi/newpipe/SharedWebViewRuntime$InitializationAttempt._$$Nest$melapsedMs:(Lorg/schabi/newpipe/SharedWebViewRuntime$InitializationAttempt;)J
+     249: invokevirtual #111                // Method java/lang/StringBuilder.append:(J)Ljava/lang/StringBuilder;
+     252: pop
+     253: aload         4
+     255: ldc           #113                // String  mainThread=
+     257: invokevirtual #104                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     260: pop
+     261: invokestatic  #119                // Method android/os/Looper.myLooper:()Landroid/os/Looper;

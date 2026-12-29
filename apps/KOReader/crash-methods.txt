@@ -1,0 +1,28 @@
+== org.koreader.launcher.MainActivity.<init>
+  public org.koreader.launcher.MainActivity();
+    Code:
+       0: aload_0
+       1: invokespecial #242                // Method android/app/NativeActivity."<init>":()V
+       4: aload_0
+       5: ldc           #244                // String MainActivity
+       7: putfield      #246                // Field tag:Ljava/lang/String;
+      10: aload_0
+      11: iconst_1
+      12: putfield      #248                // Field fullscreen:Z
+      15: aload_0
+      16: iconst_1
+      17: putfield      #250                // Field splashScreen:Z
+      20: ldc           #244                // String MainActivity
+      22: ldc           #252                // String loading libluajit-launcher
+      24: invokestatic  #258                // Method android/util/Log.i:(Ljava/lang/String;Ljava/lang/String;)I
+      27: pop
+      28: ldc_w         #260                // String luajit-launcher
+      31: invokestatic  #265                // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      34: ldc           #244                // String MainActivity
+      36: ldc_w         #267                // String loading libluajit
+      39: invokestatic  #258                // Method android/util/Log.i:(Ljava/lang/String;Ljava/lang/String;)I
+      42: pop
+      43: ldc_w         #269                // String luajit
+      46: invokestatic  #265                // Method lab/natives/Natives.loadLibrary:(Ljava/lang/String;)V
+      49: return
+

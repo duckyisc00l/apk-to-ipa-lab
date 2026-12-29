@@ -1,0 +1,42 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view FrameLayout #setup_wizard_container [0,0 1170x2289]
+              view SetupWizardLayout #wizard [0,0 1170x2289]
+                view LinearLayout [0,0 1170x2289]
+                  scroll StickyHeaderScrollView #suw_bottom_scroll_view [0,0 1170x2121]
+                    view RelativeLayout [0,0 1170x2121]
+                      view FrameLayout #suw_layout_content [0,187 1170x1934]
+                        label j1 #setup_wizard_generic_text [120,120 930x887] "Shelter is an application to help you run other applications in an isolated profile. It does so by making use of the Work Profile" feature of Android.\n\nClick "Next", and we will provide you with more information about Shelter, and guide you through the setup process.\n\nWe suggest that you read through all of the following pages carefully."" feature of Android.\n\nClick "Next", and we will provide you with more information about Shelter, and guide you through the setup process.\n\nWe suggest that you read through all of the following pages carefully.""
+                      view LinearLayout #suw_layout_header [0,0 1170x187]
+                        canvas Illustration #suw_layout_decor [0,0 1170x187]
+                          label j1 #suw_layout_title [120,0 930x139] "Welcome to Shelter"
+                  view NavigationBar #suw_layout_navigation_bar [0,2121 1170x168]
+                    button NavigationBarButton #suw_navbar_next [811,0 287x168] "NEXT"
+                      image [167,48 72x72] img=suw_navbar_ic_right_arrow.png
+
+# drawn (screen position and size)
+text 'Shelter is an application to h' [120,304 851x42]
+text 'applications in an isolated pr' [120,353 886x42]
+text 'making use of the Work Profile' [120,402 784x42]
+text 'Android.' [120,452 159x42]
+text '' [120,501 0x42]
+text 'Click "Next", and we will prov' [120,550 869x42]
+text 'information about Shelter, and' [120,599 927x42]
+text 'the setup process.' [120,649 349x42]
+text '' [120,698 0x42]
+text 'We suggest that you read throu' [120,747 812x42]
+text 'following pages carefully."" f' [120,796 869x42]
+text '' [120,845 0x42]
+text 'Click "Next", and we will prov' [120,895 869x42]
+text 'information about Shelter, and' [120,944 927x42]
+text 'the setup process.' [120,993 349x42]
+text '' [120,1042 0x42]
+text 'We suggest that you read throu' [120,1092 812x42]
+text 'following pages carefully."' [120,1141 493x42]
+text 'Welcome to Shelter' [120,43 627x72]
+text 'NEXT' [859,2173 119x48]
+image [978,2169 72x72]

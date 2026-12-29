@@ -1,0 +1,22 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffffbff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view ConstraintLayout [0,0 1170x2289]
+              scroll ScrollView #scrollLogin [0,0 1170x2289]
+                view LinearLayout [0,0 1170x2289]
+                  image AppCompatImageView #mascotImage [-177,75 1524x1646] img=mascot.png
+                  view TextInputLayout #login_activity_instance_input_layout [210,1391 750x433]
+                    view FrameLayout [0,16 750x144]
+                      edit TextInputEditText #editText [0,0 750x144]
+                    view LinearLayout [0,160 750x55]
+                      view FrameLayout [12,12 726x43]
+                    button MaterialButton #connect_instance_button [100,215 549x144] "CONNECT TO PIXELFED"
+                    label MaterialTextView #whatsAnInstanceTextView [0,359 750x74] "What's an instance?"
+
+# drawn (screen position and size)
+image [-177,75 1524x1646]
+text 'CONNECT TO PIXELFED' [358,1650 453x42]
+text 'What's an instance?' [210,1771 378x42]

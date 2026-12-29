@@ -1,0 +1,115 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffffbfe
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view FragmentContainerView #nav_host_fragment [0,0 1170x2289]
+              view FragmentContainerView #nav_host_fragment [0,0 1170x2289]
+                canvas DrawerLayout #drawer_layout [0,0 1170x2289]
+                  view LinearLayout [0,0 1170x2289]
+                    view FragmentContainerView #nav_bar_host_fragment [0,0 1170x2049]
+                      view FragmentContainerView #nav_bar_host_fragment [0,0 1170x2049]
+                        view SlidingPaneLayout #sliding_pane_layout [0,0 1170x2049]
+                          canvas CoordinatorLayout #coordinator_layout [0,0 1170x2049] bg=#fffcf8fc
+                            view EmptyListPlaceholder #empty_view_torrent_list [0,264 1170x1857]
+                              view NestedScrollView #nested_scroll_view [0,0 1170x1857]
+                                view LinearLayout [48,723 1074x411]
+                                  image AppCompatImageView #icon [405,0 264x264] img=ic_lists_24px.png tint=#ff6750a4
+                                  label MaterialTextView #text [0,312 1074x99] "No torrents"
+                            image FloatingActionButton #add_torrent_fab [954,1833 168x168] img=add_to_close_anim.png tint=#ff21005d
+                            view AppBarLayout #app_bar_layout [0,0 1170x264]
+                              view SearchBar #search_bar [48,48 1074x168]
+                                image AppCompatImageButton [12,0 144x168] img=ic_menu_24px.png tint=#ff1c1b1f
+                                canvas ActionMenuView [690,0 384x168]
+                                  label ActionMenuItemView #pause_all_menu [0,36 120x96]
+                                    image [24,12 72x72] img=ic_pause_24px.png tint=#ff49454f
+                                  label ActionMenuItemView #resume_all_menu [120,36 120x96]
+                                    image [24,12 72x72] img=ic_play_arrow_24px.png tint=#ff49454f
+                                  image ActionMenuPresenter$OverflowMenuButton [240,84 144x0]
+                                view FrameLayout #open_search_bar_text_view_container [156,55 147x57]
+                                  label MaterialTextView #open_search_bar_text_view [0,0 147x57] hint="Search"
+                            view SearchView #search_view [0,0 1170x2049]
+                              view View #open_search_view_scrim [0,0 1170x2049] bg=#52000000 alpha=0.0
+                          view SlidingPaneLayout$TouchBlocker [1170,0 1170x2049]
+                            view FragmentContainerView #sliding_pane_detail_container [0,0 1170x2049]
+                              view FragmentContainerView #sliding_pane_detail_container [0,0 1170x2049]
+                                view RelativeLayout [0,0 1170x2049] bg=#fffcf8fc
+                                  view EmptyListPlaceholder #placeholder [0,0 1170x2049]
+                                    view NestedScrollView #nested_scroll_view [0,0 1170x2049]
+                                      view LinearLayout [48,819 1074x411]
+                                        image AppCompatImageView #icon [405,0 264x264] img=ic_list_alt_add_24px.png tint=#ff6750a4
+                                        label MaterialTextView #text [0,312 1074x99] "Select or add a torrent"
+                    view BottomNavigationView #bottom_navigation [0,2049 1170x240]
+                      view BottomNavigationMenuView [0,0 1170x240]
+                        view BottomNavigationItemView #home_nav [0,0 390x240]
+                          view LinearLayout #navigation_bar_item_content_container [99,36 192x204]
+                            view FrameLayout #navigation_bar_item_icon_container [0,0 192x96]
+                              view View #navigation_bar_item_active_indicator_view [0,0 192x96]
+                              view LinearLayout #navigation_bar_item_inner_content_container [60,12 72x72]
+                                image AppCompatImageView #navigation_bar_item_icon_view [0,0 72x72] img=ic_lists_24px.png tint=#ff49454f
+                            view BaselineLayout #navigation_bar_item_labels_group [26,108 139x96]
+                              label MaterialTextView #navigation_bar_item_large_label_view [0,0 139x48] "Torrents"
+                        view BottomNavigationItemView #feed_nav [390,0 390x240]
+                          view LinearLayout #navigation_bar_item_content_container [99,36 192x204]
+                            view FrameLayout #navigation_bar_item_icon_container [0,0 192x96]
+                              view View #navigation_bar_item_active_indicator_view [0,0 192x96] alpha=0.0 transform=0.4/1.0/0.0
+                              view LinearLayout #navigation_bar_item_inner_content_container [60,12 72x72]
+                                image AppCompatImageView #navigation_bar_item_icon_view [0,0 72x72] img=ic_rss_feed_24px.png tint=#ff49454f
+                            view BaselineLayout #navigation_bar_item_labels_group [63,108 65x96]
+                              label MaterialTextView #navigation_bar_item_small_label_view [0,0 65x48] "RSS"
+                        view BottomNavigationItemView #settings_nav [780,0 390x240]
+                          view LinearLayout #navigation_bar_item_content_container [99,36 192x204]
+                            view FrameLayout #navigation_bar_item_icon_container [0,0 192x96]
+                              view View #navigation_bar_item_active_indicator_view [0,0 192x96] alpha=0.0 transform=0.4/1.0/0.0
+                              view LinearLayout #navigation_bar_item_inner_content_container [60,12 72x72]
+                                image AppCompatImageView #navigation_bar_item_icon_view [0,0 72x72] img=ic_settings_24px.png tint=#ff49454f
+                            view BaselineLayout #navigation_bar_item_labels_group [29,108 134x96]
+                              label MaterialTextView #navigation_bar_item_small_label_view [0,0 134x48] "Settings"
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,893 1002x503]
+      view LinearLayout [0,0 1002x503]
+        view FrameLayout [0,0 1002x503]
+          view FitWindowsFrameLayout #action_bar_root [0,0 1002x503]
+            view ContentFrameLayout [0,0 1002x503]
+              canvas AlertDialogLayout #parentPanel [0,0 1002x503]
+                view LinearLayout #topPanel [0,0 1002x72]
+                  view LinearLayout #title_template [0,0 228x72]
+                    image AppCompatImageView [0,0 72x72] img=ic_warning_24px.png tint=#ff49454f
+                    label DialogTitle #alertTitle [72,0 156x50] "Warning"
+                view FrameLayout #customPanel [0,72 1002x203]
+                  view FrameLayout #custom [0,0 1002x203]
+                    view LinearLayout [0,0 1002x203]
+                      label MaterialTextView #message [72,72 858x59] "Don't use the Google Play version of LibreTorrent if you want to save torrents in folders other than 'Downloads' and similar. \nThere are other sources on the project page.\nhttps://gitlab.com/proninyaroslav/libretorrent"
+                scroll ScrollView #buttonPanel [0,275 1002x228]
+                  view ButtonBarLayout [0,0 1002x228]
+                    view Space #spacer [72,186 642x0]
+                    button MaterialButton [738,42 192x144] "OK"
+
+# drawn (screen position and size)
+image [453,987 264x264]
+text 'No torrents' [371,1293 427x84]
+image [1002,1881 72x72]
+image [96,96 72x72]
+image [762,96 72x72]
+image [882,96 72x72]
+text 'Search' [204,100 147x48]
+image [1623,819 264x264]
+text 'Select or add a torrent' [1338,1125 833x84]
+image [159,2097 72x72]
+text 'Torrents' [125,2193 139x36]
+image [549,2097 72x72]
+text 'RSS' [552,2193 65x36]
+image [939,2097 72x72]
+text 'Settings' [908,2193 133x36]
+image [84,893 72x72]
+text 'Warning' [156,890 157x42]
+text 'Don't use the Google Play vers' [156,1034 763x48]
+text 'LibreTorrent if you want to sa' [156,1035 853x48]
+text 'in folders other than 'Downloa' [156,1036 785x48]
+text 'similar. ' [156,1037 167x48]
+text 'There are other sources on the' [156,1038 807x48]
+text 'page.' [156,1039 118x48]
+text 'https://gitlab.com/proninyaros' [156,1040 849x48]
+text 'orrent' [156,1041 127x48]
+text 'OK' [891,1254 55x42]

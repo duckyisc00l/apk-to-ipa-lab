@@ -1,0 +1,162 @@
+droid-watch: heap by class (top 20)
+	10438:
+	 num     #instances         #bytes  class name (module)
+	-------------------------------------------------------
+	   1:        913361      182672200  lab.droid.headless.HNode
+	   2:       2434442      134153232  [Ljava.lang.Object; (java.base@17.0.21.1)
+	   3:       3922897      116059408  [I (java.base@17.0.21.1)
+	   4:        133662       99444528  com.google.android.material.textview.MaterialTextView
+	   5:        952323       97712848  [B (java.base@17.0.21.1)
+	   6:        200494       96237120  android.widget.LinearLayout
+	   7:       3968191       95236584  java.util.ArrayList (java.base@17.0.21.1)
+	   8:       2161326       90903640  [F (java.base@17.0.21.1)
+	   9:        824249       85721896  android.graphics.Paint
+	  10:        155939       73603208  androidx.appcompat.widget.AppCompatImageView
+	  11:       1871271       59880672  android.graphics.Rect
+	  12:        623756       49900480  android.graphics.drawable.BitmapDrawable
+	  13:        623756       44910432  android.graphics.Bitmap
+	  14:         89110       42059920  android.widget.FrameLayout
+	  15:         44554       32078880  androidx.recyclerview.widget.RecyclerView
+	  16:         66831       31544232  android.widget.RelativeLayout
+	  17:        927897       22269528  java.lang.String (java.base@17.0.21.1)
+	  18:        386169       21625464  java.util.LinkedHashMap (java.base@17.0.21.1)
+	  19:        446574       21435552  java.util.HashMap (java.base@17.0.21.1)
+	  20:        155940       19960320  android.text.TextPaint
+droid-watch: thread main
+	at app//fr.neamar.kiss.DataHandler$$ExternalSyntheticLambda2.apply(Unknown Source)
+	at app//j$.util.g.compare(Unknown Source)
+	at java.base@17.0.21.1/java.util.TimSort.gallopRight(TimSort.java:617)
+	at java.base@17.0.21.1/java.util.TimSort.mergeLo(TimSort.java:743)
+	at java.base@17.0.21.1/java.util.TimSort.mergeAt(TimSort.java:518)
+	at java.base@17.0.21.1/java.util.TimSort.mergeCollapse(TimSort.java:448)
+	at java.base@17.0.21.1/java.util.TimSort.sort(TimSort.java:245)
+	at java.base@17.0.21.1/java.util.Arrays.sort(Arrays.java:1307)
+	at java.base@17.0.21.1/java.util.ArrayList.sort(ArrayList.java:1721)
+	at java.base@17.0.21.1/java.util.Collections.sort(Collections.java:179)
+	at app//com.google.android.material.color.utilities.TemperatureCache.getHctsByTemp(Unknown Source)
+	at app//com.google.android.material.color.utilities.TemperatureCache.getRelativeTemperature(Unknown Source)
+droid-watch: thread Reference Handler
+	at java.base@17.0.21.1/java.lang.ref.Reference.waitForReferencePendingList(Native Method)
+	at java.base@17.0.21.1/java.lang.ref.Reference.processPendingReferences(Reference.java:253)
+	at java.base@17.0.21.1/java.lang.ref.Reference$ReferenceHandler.run(Reference.java:215)
+--- the app's last log lines before the hang
+I/ColorResLoaderCreator: Table created, length: 10372
+E/ColorResLoaderCreator: Failed to create the ColorResourcesTableCreator.
+android.system.ErrnoException: memfd_create failed: ENOSYS
+
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+I/ColorResLoaderCreator: Table created, length: 10372
+E/ColorResLoaderCreator: Failed to create the ColorResourcesTableCreator.
+android.system.ErrnoException: memfd_create failed: ENOSYS
+
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+I/ColorResLoaderCreator: Table created, length: 10372
+E/ColorResLoaderCreator: Failed to create the ColorResourcesTableCreator.
+android.system.ErrnoException: memfd_create failed: ENOSYS
+
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+I/ColorResLoaderCreator: Table created, length: 10372
+E/ColorResLoaderCreator: Failed to create the ColorResourcesTableCreator.
+android.system.ErrnoException: memfd_create failed: ENOSYS
+
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+I/ColorResLoaderCreator: Table created, length: 10372
+E/ColorResLoaderCreator: Failed to create the ColorResourcesTableCreator.
+android.system.ErrnoException: memfd_create failed: ENOSYS
+
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+I/ColorResLoaderCreator: Table created, length: 10372
+E/ColorResLoaderCreator: Failed to create the ColorResourcesTableCreator.
+android.system.ErrnoException: memfd_create failed: ENOSYS
+
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+I/ColorResLoaderCreator: Table created, length: 10372
+E/ColorResLoaderCreator: Failed to create the ColorResourcesTableCreator.
+android.system.ErrnoException: memfd_create failed: ENOSYS
+
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+droid-crash: fr.neamar.kiss.MainActivity rebuilt itself (recreate) 8 times in 10 s; not rebuilding it again (asked by fr.neamar.kiss.MainActivity.onConfigurationChanged < lab.droid.Droid$21.run < lab.droid.Droid.guard < lab.droid.Droid.screenChanged)
+I/ColorResLoaderCreator: Table created, length: 10372
+E/ColorResLoaderCreator: Failed to create the ColorResourcesTableCreator.
+android.system.ErrnoException: memfd_create failed: ENOSYS
+
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+I/ColorResLoaderCreator: Table created, length: 10372
+E/ColorResLoaderCreator: Failed to create the ColorResourcesTableCreator.
+android.system.ErrnoException: memfd_create failed: ENOSYS
+
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+I/ColorResLoaderCreator: Table created, length: 10372
+E/ColorResLoaderCreator: Failed to create the ColorResourcesTableCreator.
+android.system.ErrnoException: memfd_create failed: ENOSYS
+
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+I/ColorResLoaderCreator: Table created, length: 10372
+E/ColorResLoaderCreator: Failed to create the ColorResourcesTableCreator.
+android.system.ErrnoException: memfd_create failed: ENOSYS
+
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+I/ColorResLoaderCreator: Table created, length: 10372
+E/ColorResLoaderCreator: Failed to create the ColorResourcesTableCreator.
+android.system.ErrnoException: memfd_create failed: ENOSYS
+
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+I/ColorResLoaderCreator: Table created, length: 10372
+E/ColorResLoaderCreator: Failed to create the ColorResourcesTableCreator.
+android.system.ErrnoException: memfd_create failed: ENOSYS
+
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+I/ColorResLoaderCreator: Table created, length: 10372
+E/ColorResLoaderCreator: Failed to create the ColorResourcesTableCreator.
+android.system.ErrnoException: memfd_create failed: ENOSYS
+
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+droid-crash: fr.neamar.kiss.MainActivity rebuilt itself (recreate) 8 times in 10 s; not rebuilding it again (asked by fr.neamar.kiss.MainActivity.onConfigurationChanged < lab.droid.Droid$21.run < lab.droid.Droid.guard < lab.droid.Droid.screenChanged)
+I/ColorResLoaderCreator: Table created, length: 10372
+E/ColorResLoaderCreator: Failed to create the ColorResourcesTableCreator.
+android.system.ErrnoException: memfd_create failed: ENOSYS
+
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+I/ColorResLoaderCreator: Table created, length: 10372
+E/ColorResLoaderCreator: Failed to create the ColorResourcesTableCreator.
+android.system.ErrnoException: memfd_create failed: ENOSYS
+
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+I/ColorResLoaderCreator: Table created, length: 10372
+E/ColorResLoaderCreator: Failed to create the ColorResourcesTableCreator.
+android.system.ErrnoException: memfd_create failed: ENOSYS
+
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+I/ColorResLoaderCreator: Table created, length: 10372
+E/ColorResLoaderCreator: Failed to create the ColorResourcesTableCreator.
+android.system.ErrnoException: memfd_create failed: ENOSYS
+
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+I/ColorResLoaderCreator: Table created, length: 10372
+E/ColorResLoaderCreator: Failed to create the ColorResourcesTableCreator.
+android.system.ErrnoException: memfd_create failed: ENOSYS
+
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+I/ColorResLoaderCreator: Table created, length: 10372
+E/ColorResLoaderCreator: Failed to create the ColorResourcesTableCreator.
+android.system.ErrnoException: memfd_create failed: ENOSYS
+
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+I/ColorResLoaderCreator: Table created, length: 10372
+E/ColorResLoaderCreator: Failed to create the ColorResourcesTableCreator.
+android.system.ErrnoException: memfd_create failed: ENOSYS
+
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+droid-crash: fr.neamar.kiss.MainActivity rebuilt itself (recreate) 8 times in 10 s; not rebuilding it again (asked by fr.neamar.kiss.MainActivity.onConfigurationChanged < lab.droid.Droid$21.run < lab.droid.Droid.guard < lab.droid.Droid.screenChanged)
+I/ColorResLoaderCreator: Table created, length: 10372
+E/ColorResLoaderCreator: Failed to create the ColorResourcesTableCreator.
+android.system.ErrnoException: memfd_create failed: ENOSYS
+
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+I/ColorResLoaderCreator: Table created, length: 10372
+E/ColorResLoaderCreator: Failed to create the ColorResourcesTableCreator.
+android.system.ErrnoException: memfd_create failed: ENOSYS
+
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+
+Exception: java.lang.OutOfMemoryError thrown from the UncaughtExceptionHandler in thread "main"

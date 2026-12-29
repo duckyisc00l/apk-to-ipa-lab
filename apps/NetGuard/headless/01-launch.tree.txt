@@ -1,0 +1,112 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ff00796b
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view ActionBarOverlayLayout #decor_content_parent [0,0 1170x2289]
+          view ActionBarOverlayLayout$NoSystemUiLayoutFlagView [0,0 0x0]
+          view ContentFrameLayout [0,0 1170x2289] bg=#ffffffff
+            view RelativeLayout [0,0 1170x2289]
+              view LinearLayout [0,0 1170x2289]
+                label AppCompatTextView #tvDisabled [0,0 1170x147] "NetGuard is disabled, use the switch above to enable NetGuard"
+                view LinearLayout #llUsage [0,147 1170x196]
+                  label AppCompatTextView [24,24 906x148] "You can allow (greenish) or deny (reddish) Wi-Fi or mobile internet access by tapping on the icons next to an app"
+                  button AppCompatButton #btnUsage [954,26 192x144] "OK" bg=#ffd6d7d7
+                view LinearLayout #llFairEmail [0,343 1170x245]
+                  label AppCompatTextView #tvFairEmail [24,24 906x197] "If you installed NetGuard to protect your privacy, you might be interested in FairEmail, an open source, privacy friendly email app, too, an open source, privacy friendly email app, too"
+                  button AppCompatButton #btnFairEmail [954,50 192x144] "OK" bg=#ffd6d7d7
+                view SwipeRefreshLayout #swipeRefresh [0,588 1170x1356]
+                  canvas RecyclerView #rvApplication [0,0 1170x1356]
+                view LinearLayout #llSystem [0,1944 1170x192]
+                  label AppCompatTextView [24,46 906x99] "Managing all (system) apps can be enabled in the settings"
+                  button AppCompatButton #btnSystem [954,24 192x144] "OK" bg=#ffd6d7d7
+                view LinearLayout #llSupport [0,2160 1170x129]
+                  view View [0,0 1170x6] bg=#ffaaaaaa
+                  view LinearLayout [12,18 1146x99]
+                    image AppCompatImageView [0,1 96x96] img=ic_security_color_24dp.png
+                    label AppCompatTextView #tvSupport [108,0 881x99] "NetGuard needs your help. Tap to purchase pro features to keep the project going."
+              view View #vwPopupAnchor [1170,2289 0x0]
+          view ActionBarContainer #action_bar_container [0,0 1170x168]
+            view Toolbar #action_bar [0,0 1170x168]
+              view LinearLayout [48,12 408x144] bg=#ff009688
+                image AppCompatImageView #ivIcon [0,24 96x96] img=ic_security_white_24dp.png
+                button SwitchCompat #swEnabled [144,0 144x144]
+              canvas ActionMenuView [810,0 360x168]
+                label ActionMenuItemView #menu_search [0,36 120x96]
+                  image [24,12 72x72] img=ic_search_white_24dp.png
+                label ActionMenuItemView #menu_filter [120,36 120x96]
+                  image [24,12 72x72] img=ic_filter_list_white_24dp.png
+                label ActionMenuItemView #menu_sort [240,36 120x96]
+                  image [24,12 72x72] img=ic_sort_white_24dp.png
+                image ActionMenuPresenter$OverflowMenuButton [360,84 0x0]
+    view View [0,0 1170x0] bg=#ff00796b
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,325 1002x1638] bg=#ffffffff
+      view LinearLayout [0,0 1002x1638]
+        view FrameLayout [0,0 1002x1638]
+          view FitWindowsFrameLayout #action_bar_root [0,0 1002x1638]
+            view ContentFrameLayout [0,0 1002x1638]
+              canvas AlertDialogLayout #parentPanel [0,0 1002x1638]
+                view FrameLayout #customPanel [0,0 1002x1470]
+                  view FrameLayout #custom [0,0 1002x1470]
+                    scroll ScrollView [0,0 1002x1470]
+                      view LinearLayout [48,48 906x1374]
+                        view LinearLayout [0,0 906x144]
+                          image AppCompatImageView [0,0 144x144] img=ic_security_color_24dp.png
+                          label AppCompatTextView [168,47 179x50] "NetGuard"
+                        label AppCompatTextView #tvFirst [0,192 906x148] "Great care has been taken to develop and test NetGuard, however it is impossible to guarantee NetGuard will work correctly on every device."
+                        label AppCompatTextView #tvEula [0,364 903x936] "THIS SOFTWARE IS PROVIDED BY THE AUTHOR ''AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
+                        label AppCompatTextView #tvPrivacy [0,1324 255x50] "Privacy policy"
+                scroll ScrollView #buttonPanel [0,1470 1002x168]
+                  view ButtonBarLayout [0,0 1002x168]
+                    button AppCompatButton [403,12 314x144] "I DISAGREE" bg=#ffd6d7d7
+                    button AppCompatButton [717,12 249x144] "I AGREE" bg=#ffd6d7d7
+
+# drawn (screen position and size)
+text 'NetGuard is disabled, use the ' [24,21 994x42]
+text 'NetGuard' [24,70 180x42]
+text 'You can allow (greenish) or de' [24,168 897x42]
+text 'or mobile internet access by t' [24,217 815x42]
+text 'icons next to an app' [24,266 382x42]
+text 'OK' [1022,217 56x42]
+text 'If you installed NetGuard to p' [24,364 753x42]
+text 'privacy, you might be interest' [24,413 898x42]
+text 'open source, privacy friendly ' [24,462 878x42]
+text 'open source, privacy friendly ' [24,512 812x42]
+text 'OK' [1022,437 56x42]
+text 'Managing all (system) apps can' [24,1987 863x42]
+text 'the settings' [24,2036 226x42]
+text 'OK' [1022,2012 56x42]
+image [12,2179 96x96]
+text 'NetGuard needs your help. Tap ' [120,2175 882x42]
+text 'features to keep the project g' [120,2224 647x42]
+image [48,36 96x96]
+image [834,48 72x72]
+image [954,48 72x72]
+image [1074,48 72x72]
+image [132,373 144x144]
+text 'NetGuard' [300,417 179x42]
+text 'Great care has been taken to d' [132,562 859x42]
+text 'NetGuard, however it is imposs' [132,611 904x42]
+text 'NetGuard will work correctly o' [132,660 835x42]
+text 'THIS SOFTWARE IS PROVIDED BY T' [132,734 888x42]
+text '''AS IS'' AND ANY EXPRESS OR I' [132,783 730x42]
+text 'WARRANTIES, INCLUDING, BUT NOT' [132,832 850x42]
+text 'TO, THE IMPLIED WARRANTIES OF' [132,882 647x42]
+text 'MERCHANTABILITY AND FITNESS FO' [132,931 762x42]
+text 'PARTICULAR PURPOSE ARE DISCLAI' [132,980 902x42]
+text 'EVENT SHALL THE AUTHOR BE LIAB' [132,1029 812x42]
+text 'ANY DIRECT, INDIRECT, INCIDENT' [132,1079 879x42]
+text 'EXEMPLARY, OR CONSEQUENTIAL DA' [132,1128 852x42]
+text '(INCLUDING, BUT NOT LIMITED TO' [132,1177 661x42]
+text 'PROCUREMENT OF SUBSTITUTE GOOD' [132,1226 820x42]
+text 'SERVICES; LOSS OF USE, DATA, O' [132,1275 899x42]
+text 'BUSINESS INTERRUPTION) HOWEVER' [132,1325 881x42]
+text 'AND ON ANY THEORY OF LIABILITY' [132,1374 875x42]
+text 'IN CONTRACT, STRICT LIABILITY,' [132,1423 801x42]
+text '(INCLUDING NEGLIGENCE OR OTHER' [132,1472 807x42]
+text 'ARISING IN ANY WAY OUT OF THE ' [132,1522 891x42]
+text 'SOFTWARE, EVEN IF ADVISED OF T' [132,1571 711x42]
+text 'POSSIBILITY OF SUCH DAMAGE.' [132,1620 607x42]
+text 'Privacy policy' [132,1694 257x42]
+text 'I DISAGREE' [535,1851 218x42]
+text 'I AGREE' [849,1851 153x42]

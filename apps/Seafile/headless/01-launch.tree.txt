@@ -1,0 +1,23 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fff9f9f9
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view LinearLayout [0,0 1170x2289]
+              view LinearLayout [0,0 1170x195]
+                view MaterialToolbar #toolbar_actionbar [0,0 1170x192]
+                  label AppCompatTextView [48,67 205x57] "Accounts"
+                  canvas ActionMenuView [1170,12 0x168]
+                canvas MaterialDivider #view_toolbar_bottom_line [0,192 1170x3]
+              label a #welcome_view [0,339 1170x99] "Welcome to Seafile"
+              label a [0,468 1170x57] "Choose an account to start"
+              scroll ListView #account_list_view [0,555 1170x1734]
+                view LinearLayout [0,0 1170x186]
+                  button MaterialButton #account_footer_btn [48,21 1074x144] "ADD ACCOUNT"
+
+# drawn (screen position and size)
+text 'Accounts' [48,64 205x48]
+text 'Welcome to Seafile' [223,333 724x84]
+text 'Choose an account to start' [296,465 579x48]
+text 'ADD ACCOUNT' [442,620 287x42]

@@ -1,0 +1,116 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas DrawerLayout #drawer_layout [0,0 1170x2289]
+              view RelativeLayout [0,0 1170x2289]
+                view Toolbar #toolbar [0,0 1170x168] bg=#ff3b73af
+                  label AppCompatTextView [216,59 87x50] "Area"
+                  image AppCompatImageButton [0,0 72x168] img=ic_menu_white_24dp.png
+                  canvas ActionMenuView [1050,0 120x168]
+                    label ActionMenuItemView #menu_clear [0,36 120x96]
+                      image [24,12 72x72] img=ic_delete_white_24dp.png
+                    image OverflowMenuButton [120,84 0x0]
+                view FrameLayout #fragment_container [0,168 1170x2121]
+                  view ViewFlipper #viewflipper_conversion [0,0 1170x2121]
+                    view RelativeLayout #conversion_container [0,0 1170x2121]
+                      view TableLayout #header_conversion [0,0 1170x304]
+                        view TableRow [0,24 1170x50]
+                          label AppCompatTextView #header_text_unit_from [24,0 537x50] "Sq Kilometre"
+                          label AppCompatTextView #header_text_unit_to [609,0 537x50] "Sq Metre"
+                        view TableRow [0,74 1170x144]
+                          edit AppCompatEditText #header_value_from [12,0 561x144] "1.0"
+                          edit AppCompatEditText #header_value_to [597,0 561x144] "1000000"
+                        view TableRow [0,218 1170x74]
+                          label AppCompatTextView #header_text_from [24,24 537x50] "From"
+                          label AppCompatTextView #header_text_to [609,24 537x50] "To"
+                      canvas CoordinatorLayout #list_coordinator_layout [0,304 1170x1817]
+                        view NestedScrollView #unit_list_container [0,0 1170x1817]
+                          view LinearLayout [0,0 1170x1512]
+                            view RadioGroup #radio_group_from [12,0 561x1512]
+                              radio AppCompatRadioButton [0,12 387x144] "Sq Kilometre" (on)
+                              radio AppCompatRadioButton [0,180 315x144] "Sq Metre" (off)
+                              radio AppCompatRadioButton [0,348 416x144] "Sq Centimetre" (off)
+                              radio AppCompatRadioButton [0,516 294x144] "Hectare" (off)
+                              radio AppCompatRadioButton [0,684 283x144] "Sq Mile" (off)
+                              radio AppCompatRadioButton [0,852 291x144] "Sq Yard" (off)
+                              radio AppCompatRadioButton [0,1020 290x144] "Sq Foot" (off)
+                              radio AppCompatRadioButton [0,1188 286x144] "Sq Inch" (off)
+                              radio AppCompatRadioButton [0,1356 230x144] "Acre" (off)
+                            view RadioGroup #radio_group_to [597,0 561x1512]
+                              radio AppCompatRadioButton [0,12 387x144] "Sq Kilometre" (off)
+                              radio AppCompatRadioButton [0,180 315x144] "Sq Metre" (on)
+                              radio AppCompatRadioButton [0,348 416x144] "Sq Centimetre" (off)
+                              radio AppCompatRadioButton [0,516 294x144] "Hectare" (off)
+                              radio AppCompatRadioButton [0,684 283x144] "Sq Mile" (off)
+                              radio AppCompatRadioButton [0,852 291x144] "Sq Yard" (off)
+                              radio AppCompatRadioButton [0,1020 290x144] "Sq Foot" (off)
+                              radio AppCompatRadioButton [0,1188 286x144] "Sq Inch" (off)
+                              radio AppCompatRadioButton [0,1356 230x144] "Acre" (off)
+                        image FloatingActionButton #fab [954,1601 168x168] bg=#ff326295 img=ic_autorenew_white_24dp.png
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,750 1002x789] bg=#ffffffff
+      view LinearLayout [0,0 1002x789]
+        view FrameLayout [0,0 1002x789]
+          view FitWindowsFrameLayout #action_bar_root [0,0 1002x789]
+            view ContentFrameLayout [0,0 1002x789]
+              canvas AlertDialogLayout #parentPanel [0,0 1002x789]
+                view LinearLayout #topPanel [0,0 1002x128]
+                  view LinearLayout #title_template [0,0 1002x104]
+                    label DialogTitle #alertTitle [72,54 858x50] "Help"
+                  view Space #titleDividerNoCustom [0,104 1002x24]
+                view FrameLayout #contentPanel [0,128 1002x493]
+                  view NestedScrollView #scrollView [0,0 1002x493]
+                    view LinearLayout [0,0 1002x493]
+                      label AppCompatTextView [0,0 1002x493] "Use the slide-in menu for navigation between conversions and select the units you require.\n\nThe converted value is fully customizable. Use the settings menu to select the number of decimal places required as well as the grouping and decimal separators.\n\nLong-pressing on the converted value copies it to the clipboard."
+                scroll ScrollView #buttonPanel [0,621 1002x168]
+                  view ButtonBarLayout [0,0 1002x168]
+                    button AppCompatButton [36,12 366x144] "VIEW SOURCE" bg=#ffd6d7d7
+                    button AppCompatButton [739,12 227x144] "GOT IT" bg=#ffd6d7d7
+
+# drawn (screen position and size)
+text 'Area' [216,56 86x42]
+image [0,48 72x72]
+image [1074,48 72x72]
+text 'Sq Kilometre' [24,189 241x42]
+text 'Sq Metre' [609,189 168x42]
+image [12,242 561x144]
+text '1.0' [24,274 74x54]
+image [597,242 561x144]
+text '1000000' [773,278 210x54]
+text 'From' [24,407 99x42]
+text 'To' [609,407 49x42]
+text 'Sq Kilometre' [144,528 241x42]
+text 'Sq Metre' [144,696 168x42]
+text 'Sq Centimetre' [144,864 269x42]
+text 'Hectare' [144,1032 147x42]
+text 'Sq Mile' [144,1200 138x42]
+text 'Sq Yard' [144,1368 145x42]
+text 'Sq Foot' [144,1536 145x42]
+text 'Sq Inch' [144,1704 141x42]
+text 'Acre' [144,1872 85x42]
+text 'Sq Kilometre' [729,528 241x42]
+text 'Sq Metre' [729,696 168x42]
+text 'Sq Centimetre' [729,864 269x42]
+text 'Hectare' [729,1032 147x42]
+text 'Sq Mile' [729,1200 138x42]
+text 'Sq Yard' [729,1368 145x42]
+text 'Sq Foot' [729,1536 145x42]
+text 'Sq Inch' [729,1704 141x42]
+text 'Acre' [729,1872 85x42]
+image [1002,2121 72x72]
+text 'Help' [156,801 85x42]
+text 'Use the slide-in menu for navi' [156,875 850x42]
+text 'conversions and select the uni' [156,924 840x42]
+text '' [156,973 0x42]
+text 'The converted value is fully c' [156,1023 785x42]
+text 'Use the settings menu to selec' [156,1072 825x42]
+text 'of decimal places required as ' [156,1121 762x42]
+text 'grouping and decimal separator' [156,1170 634x42]
+text '' [156,1220 0x42]
+text 'Long-pressing on the converted' [156,1269 839x42]
+text 'it to the clipboard.' [156,1318 343x42]
+text 'VIEW SOURCE' [168,1427 270x42]
+text 'GOT IT' [871,1427 131x42]

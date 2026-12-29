@@ -1,0 +1,242 @@
+## E.d.u
+# uncaught on Thread-5: java.lang.NullPointerException: newInstance(...) must not be null
+  public static byte[] u(E.N, int);
+    Code:
+       0: getstatic     #618                // Field b6/h.X:Lb6/h;
+       3: astore        14
+       5: aload_0
+       6: ldc_w         #620                // String image
+       9: invokestatic  #375                // Method w5/k.e:(Ljava/lang/Object;Ljava/lang/String;)V
+      12: aload_0
+      13: invokeinterface #624,  1          // InterfaceMethod E/N.b:()I
+      18: istore        6
+      20: aload_0
+      21: invokeinterface #626,  1          // InterfaceMethod E/N.a:()I
+      26: istore        4
+      28: aload_0
+      29: invokeinterface #629,  1          // InterfaceMethod E/N.C:()Landroid/graphics/Rect;
+      34: invokevirtual #634                // Method android/graphics/Rect.width:()I
+      37: istore        5
+      39: aload_0
+      40: invokeinterface #629,  1          // InterfaceMethod E/N.C:()Landroid/graphics/Rect;
+      45: invokevirtual #637                // Method android/graphics/Rect.height:()I
+      48: istore_2
+      49: iconst_0
+      50: istore_3
+      51: iload         6
+      53: iload         5
+      55: if_icmpne     72
+      58: iload         4
+      60: iload_2
+      61: if_icmpeq     67
+      64: goto          72
+      67: iconst_0
+      68: istore_2
+      69: goto          74
+      72: iconst_1
+      73: istore_2
+      74: aload_0
+      75: invokeinterface #640,  1          // InterfaceMethod E/N.getFormat:()I
+      80: istore        4
+      82: getstatic     #642                // Field b6/h.W:Lb6/h;
+      85: astore        15
+      87: iload         4
+      89: bipush        35
+      91: if_icmpeq     324
+      94: iload         4
+      96: sipush        256
+      99: if_icmpeq     106
+     102: iconst_0
+     103: newarray       byte
+     105: areturn
+     106: iload_2
+     107: ifne          115
+     110: aload_0
+     111: invokestatic  #645                // Method y:(LE/N;)[B
+     114: areturn
+     115: aload_0
+     116: invokeinterface #629,  1          // InterfaceMethod E/N.C:()Landroid/graphics/Rect;
+     121: astore        16
+     123: aload         16
+     125: ldc_w         #647                // String getCropRect(...)
+     128: invokestatic  #649                // Method w5/k.d:(Ljava/lang/Object;Ljava/lang/String;)V
+     131: aload_0
+     132: invokeinterface #640,  1          // InterfaceMethod E/N.getFormat:()I
+     137: sipush        256
+     140: if_icmpne     301
+     143: aload_0
+     144: invokestatic  #645                // Method y:(LE/N;)[B
+     147: astore_0
+     148: aload_0
+     149: iconst_0
+     150: aload_0
+     151: arraylength
+     152: iconst_0
+     153: invokestatic  #655                // Method android/graphics/BitmapRegionDecoder.newInstance:([BIIZ)Landroid/graphics/BitmapRegionDecoder;
+     156: astore_0
+     157: aload_0
+     158: ldc_w         #657                // String newInstance(...)
+     161: invokestatic  #649                // Method w5/k.d:(Ljava/lang/Object;Ljava/lang/String;)V
+     164: new           #659                // class android/graphics/BitmapFactory$Options
+     167: astore        17
+     169: aload         17
+     171: invokespecial #660                // Method android/graphics/BitmapFactory$Options."<init>":()V
+     174: aload_0
+     175: aload         16
+     177: aload         17
+     179: invokevirtual #664                // Method android/graphics/BitmapRegionDecoder.decodeRegion:(Landroid/graphics/Rect;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
+     182: astore        16
+     184: aload         16
+     186: ldc_w         #666                // String decodeRegion(...)
+     189: invokestatic  #649                // Method w5/k.d:(Ljava/lang/Object;Ljava/lang/String;)V
+     192: aload_0
+     193: invokevirtual #669                // Method android/graphics/BitmapRegionDecoder.recycle:()V
+     196: new           #671                // class java/io/ByteArrayOutputStream
+     199: dup
+     200: invokespecial #672                // Method java/io/ByteArrayOutputStream."<init>":()V
+     203: astore_0
+     204: aload         16
+     206: getstatic     #678                // Field android/graphics/Bitmap$CompressFormat.JPEG:Landroid/graphics/Bitmap$CompressFormat;
+     209: iload_1
+     210: aload_0
+     211: invokevirtual #684                // Method android/graphics/Bitmap.compress:(Landroid/graphics/Bitmap$CompressFormat;ILjava/io/OutputStream;)Z
+     214: ifeq          236
+     217: aload         16
+     219: invokevirtual #685                // Method android/graphics/Bitmap.recycle:()V
+     222: aload_0
+     223: invokevirtual #689                // Method java/io/ByteArrayOutputStream.toByteArray:()[B
+     226: astore_0
+     227: aload_0
+     228: ldc_w         #691                // String toByteArray(...)
+     231: invokestatic  #649                // Method w5/k.d:(Ljava/lang/Object;Ljava/lang/String;)V
+     234: aload_0
+     235: areturn
+     236: new           #693                // class org/fossify/camera/helpers/ImageUtil$CodecFailedException
+     239: dup
+     240: ldc_w         #695                // String Encode bitmap failed.
+     243: aload         15
+     245: invokespecial #698                // Method org/fossify/camera/helpers/ImageUtil$CodecFailedException."<init>":(Ljava/lang/String;Lb6/h;)V
+     248: athrow
+     249: astore_0
+     250: goto          267
+     253: astore_0
+     254: new           #693                // class org/fossify/camera/helpers/ImageUtil$CodecFailedException
+     257: dup
+     258: ldc_w         #700                // String Decode byte array failed.
+     261: aload         14
+     263: invokespecial #698                // Method org/fossify/camera/helpers/ImageUtil$CodecFailedException."<init>":(Ljava/lang/String;Lb6/h;)V
+     266: athrow
+     267: new           #133                // class java/lang/StringBuilder
+     270: dup
+     271: ldc_w         #702                // String Decode byte array failed with illegal argument.
+     274: invokespecial #139                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+     277: astore        15
+     279: aload         15
+     281: aload_0
+     282: invokevirtual #705                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     285: pop
+     286: new           #693                // class org/fossify/camera/helpers/ImageUtil$CodecFailedException
+     289: dup
+     290: aload         15
+     292: invokevirtual #156                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     295: aload         14
+     297: invokespecial #698                // Method org/fossify/camera/helpers/ImageUtil$CodecFailedException."<init>":(Ljava/lang/String;Lb6/h;)V
+     300: athrow
+     301: new           #611                // class java/lang/IllegalArgumentException
+     304: dup
+     305: aload_0
+     306: invokeinterface #640,  1          // InterfaceMethod E/N.getFormat:()I
+     311: ldc_w         #707                // String Incorrect image format of the input image proxy:
+     314: invokestatic  #712                // Method e0/A.f:(ILjava/lang/String;)Ljava/lang/String;
+     317: invokevirtual #713                // Method java/lang/Object.toString:()Ljava/lang/String;
+     320: invokespecial #714                // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+     323: athrow
+     324: iload_2
+     325: ifeq          339
+     328: aload_0
+     329: invokeinterface #629,  1          // InterfaceMethod E/N.C:()Landroid/graphics/Rect;
+     334: astore        14
+     336: goto          342
+     339: aconst_null
+     340: astore        14
+     342: aload_0
+     343: invokeinterface #640,  1          // InterfaceMethod E/N.getFormat:()I
+     348: bipush        35
+     350: if_icmpne     853
+     353: aload_0
+     354: invokeinterface #717,  1          // InterfaceMethod E/N.l:()[LA4/c;
+     359: iconst_0
+     360: aaload
+     361: astore        21
+     363: aload_0
+     364: invokeinterface #717,  1          // InterfaceMethod E/N.l:()[LA4/c;
+     369: iconst_1
+     370: aaload
+     371: astore        22
+     373: aload_0
+     374: invokeinterface #717,  1          // InterfaceMethod E/N.l:()[LA4/c;
+     379: iconst_2
+     380: aaload
+     381: astore        20
+     383: aload         21
+     385: invokevirtual #722                // Method A4/c.G:()Ljava/nio/ByteBuffer;
+     388: astore        19
+     390: aload         19
+     392: ldc_w         #724                // String getBuffer(...)
+     395: invokestatic  #649                // Method w5/k.d:(Ljava/lang/Object;Ljava/lang/String;)V
+     398: aload         22
+     400: invokevirtual #722                // Method A4/c.G:()Ljava/nio/ByteBuffer;
+     403: astore        18
+     405: aload         18
+     407: ldc_w         #724                // String getBuffer(...)
+     410: invokestatic  #649                // Method w5/k.d:(Ljava/lang/Object;Ljava/lang/String;)V
+     413: aload         20
+     415: invokevirtual #722                // Method A4/c.G:()Ljava/nio/ByteBuffer;
+     418: astore        17
+     420: aload         17
+     422: ldc_w         #724                // String getBuffer(...)
+     425: invokestatic  #649                // Method w5/k.d:(Ljava/lang/Object;Ljava/lang/String;)V
+     428: aload         19
+     430: invokevirtual #730                // Method java/nio/ByteBuffer.rewind:()Ljava/nio/Buffer;
+     433: pop
+     434: aload         18
+     436: invokevirtual #730                // Method java/nio/ByteBuffer.rewind:()Ljava/nio/Buffer;
+     439: pop
+     440: aload         17
+     442: invokevirtual #730                // Method java/nio/ByteBuffer.rewind:()Ljava/nio/Buffer;
+     445: pop
+     446: aload         19
+     448: invokevirtual #735                // Method java/nio/Buffer.remaining:()I
+     451: istore        5
+     453: aload_0
+     454: invokeinterface #624,  1          // InterfaceMethod E/N.b:()I
+     459: istore_2
+     460: aload_0
+     461: invokeinterface #626,  1          // InterfaceMethod E/N.a:()I
+     466: iload_2
+     467: imul
+     468: iconst_2
+     469: idiv
+     470: iload         5
+     472: iadd
+     473: newarray       byte
+     475: dup
+     476: astore        23
+     478: astore        16
+     480: aload_0
+     481: invokeinterface #626,  1          // InterfaceMethod E/N.a:()I
+     486: istore        6
+     488: iconst_0
+     489: istore        4
+     491: iload_3
+     492: istore_2
+     493: iload         4
+     495: istore_3
+     496: iload_3
+     497: iload         6
+     499: if_icmpge     569
+     502: aload         19
+     504: aload         23
+     506: iload_2
+     507: aload_0
+     508: invokeinterface #624,  1          // InterfaceMethod E/N.b:()I

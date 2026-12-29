@@ -1,0 +1,35 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ffffffff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view LinearLayout [0,0 1170x2289] bg=#ff1b223d
+          canvas ViewPager #contentPanel [0,0 1170x1904]
+            view LinearLayout [0,0 1170x1904]
+              image ImageView #whatsNewImage [157,0 855x1342] img=whats_new_files.png
+              label TextView #whatsNewTitle [317,1372 535x50] "Manage all your synced files"
+              label TextView #whatsNewText [328,1470 514x50] "You can copy, move, delete"
+            view LinearLayout [1170,0 1170x1904]
+              image ImageView #whatsNewImage [187,0 795x1342] img=whats_new_share.png
+              label TextView #whatsNewTitle [373,1372 423x50] "Share files and folders"
+              label TextView #whatsNewText [265,1470 640x50] "You can share privately or publicly"
+          view LinearLayout [48,1904 1074x337]
+            button AppCompatButton #skip [0,96 358x144] "SKIP" bg=#ffd6d7d7
+            view ProgressIndicator #progressIndicator [358,0 358x337]
+              view LinearLayout [0,0 358x337]
+                image ImageView [44,141 54x54] drawn
+                image ImageView [98,141 54x54] drawn
+                image ImageView [152,141 54x54] drawn
+                image ImageView [206,141 54x54] drawn
+                image ImageView [260,141 54x54] drawn
+            view LinearLayout [716,96 358x144]
+              image ImageButton #forward [107,0 144x144] img=ic_arrow_forward.png
+
+# drawn (screen position and size)
+image [157,124 855x1094]
+text 'Manage all your synced files' [317,1369 536x42]
+text 'You can copy, move, delete' [328,1467 509x42]
+image [1357,114 795x1115]
+text 'Share files and folders' [1543,1369 424x42]
+text 'You can share privately or pub' [1435,1467 639x42]
+text 'SKIP' [181,2044 91x42]
+image [919,2048 48x48]

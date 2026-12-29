@@ -1,0 +1,62 @@
+AUTOSTUB: 9 classes generated from android.jar (73 members, 3 overrides left to the runtime superclass), 48 members added to runtime classes
+
+## Generated classes
+- android.app.AppComponentFactory
+- android.app.SharedElementCallback
+- android.app.SharedElementCallback$OnSharedElementsReadyListener
+- android.content.pm.LauncherApps$PinItemRequest
+- android.graphics.drawable.DrawableContainer$DrawableContainerState
+- android.text.method.NumberKeyListener
+- android.view.textclassifier.TextClassificationManager
+- android.view.textclassifier.TextClassifier
+- android.widget.AbsListView$SelectionBoundsAdjuster
+
+## Added members
+- android.app.Activity.onMultiWindowModeChanged(ZLandroid/content/res/Configuration;)V
+- android.app.Activity.onPictureInPictureModeChanged(ZLandroid/content/res/Configuration;)V
+- android.app.Activity.requestDragAndDropPermissions(Landroid/view/DragEvent;)Landroid/view/DragAndDropPermissions;
+- android.app.Activity.setEnterSharedElementCallback(Landroid/app/SharedElementCallback;)V
+- android.app.Activity.setExitSharedElementCallback(Landroid/app/SharedElementCallback;)V
+- android.app.AppOpsManager.noteProxyOp(Ljava/lang/String;Ljava/lang/String;)I
+- android.content.Intent.makeMainSelectorActivity(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+- android.content.pm.ComponentInfo.getIconResource()I
+- android.content.pm.LauncherApps.getShortcutIconDrawable(Landroid/content/pm/ShortcutInfo;I)Landroid/graphics/drawable/Drawable;
+- android.content.pm.LauncherApps.startShortcut(Ljava/lang/String;Ljava/lang/String;Landroid/graphics/Rect;Landroid/os/Bundle;Landroid/os/UserHandle;)V
+- android.content.pm.ResolveInfo.specificIndex:I
+- android.content.res.Resources.parseBundleExtra(Ljava/lang/String;Landroid/util/AttributeSet;Landroid/os/Bundle;)V
+- android.graphics.Bitmap.createBitmap(Landroid/graphics/Picture;)Landroid/graphics/Bitmap;
+- android.graphics.Paint.isElegantTextHeight()Z
+- android.graphics.drawable.Drawable.createFromXmlInner(Landroid/content/res/Resources;Lorg/xmlpull/v1/XmlPullParser;Landroid/util/AttributeSet;Landroid/content/res/Resources$Theme;)Landroid/graphics/drawable/Drawable;
+- android.graphics.drawable.Icon.getResPackage()Ljava/lang/String;
+- android.graphics.drawable.Icon.getUri()Landroid/net/Uri;
+- android.text.method.MetaKeyKeyListener.adjustMetaAfterKeypress(Landroid/text/Spannable;)V
+- android.view.KeyEvent.getKeyData(Landroid/view/KeyCharacterMap$KeyData;)Z
+- android.view.MenuItem.getAlphabeticModifiers()I
+- android.view.MenuItem.getIconTintList()Landroid/content/res/ColorStateList;
+- android.view.MenuItem.getIconTintMode()Landroid/graphics/PorterDuff$Mode;
+- android.view.MenuItem.getNumericModifiers()I
+- android.view.MenuItem.setAlphabeticShortcut(CI)Landroid/view/MenuItem;
+- android.view.MenuItem.setNumericShortcut(CI)Landroid/view/MenuItem;
+- android.view.MenuItem.setShortcut(CCII)Landroid/view/MenuItem;
+- android.view.View.setLayerPaint(Landroid/graphics/Paint;)V
+- android.view.View.addKeyboardNavigationClusters(Ljava/util/Collection;I)V
+- android.view.View.getNextClusterForwardId()I
+- android.view.View.isImportantForAutofill()Z
+- android.view.View.keyboardNavigationClusterSearch(Landroid/view/View;I)Landroid/view/View;
+- android.view.View.restoreDefaultFocus()Z
+- android.view.View.setNextClusterForwardId(I)V
+- android.view.View.postInvalidateOnAnimation(IIII)V
+- android.view.View.requestFitSystemWindows()V
+- android.view.ViewGroup.startActionModeForChild(Landroid/view/View;Landroid/view/ActionMode$Callback;I)Landroid/view/ActionMode;
+- android.view.Window$Callback.onPointerCaptureChanged(Z)V
+- android.view.Window$Callback.onProvideKeyboardShortcuts(Ljava/util/List;Landroid/view/Menu;I)V
+- android.view.inputmethod.EditorInfo.contentMimeTypes:[Ljava/lang/String;
+- android.widget.AbsListView.layoutChildren()V
+- android.widget.EditText.onTextContextMenuItem(I)Z
+- android.widget.ImageView.getImageTintMode()Landroid/graphics/PorterDuff$Mode;
+- android.widget.PopupWindow.setEnterTransition(Landroid/transition/Transition;)V
+- android.widget.PopupWindow.setExitTransition(Landroid/transition/Transition;)V
+- android.widget.TextView.setPrivateImeOptions(Ljava/lang/String;)V
+- android.widget.TextView.setTextClassifier(Landroid/view/textclassifier/TextClassifier;)V
+- android.widget.TextView.getTextClassifier()Landroid/view/textclassifier/TextClassifier;
+- android.widget.TextView.onDragEvent(Landroid/view/DragEvent;)Z

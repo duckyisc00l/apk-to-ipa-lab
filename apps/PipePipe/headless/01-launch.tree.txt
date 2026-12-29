@@ -1,0 +1,306 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffffbfe
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas FocusAwareDrawerLayout [0,0 1170x2289]
+              canvas FocusAwareCoordinator [0,0 1170x2289]
+                view FragmentContainerView #fragment_holder [0,168 1170x2121]
+                  view RelativeLayout [0,0 1170x2121]
+                    hscroll ScrollableTabLayout #main_tab_layout [0,0 1170x144] bg=#ffe53935
+                      view TabLayout$SlidingTabIndicator [0,0 1170x144]
+                        view TabLayout$TabView [0,0 390x144]
+                          image AppCompatImageView [159,36 72x72] img=ic_live_tv.png tint=#ffffffff
+                        view TabLayout$TabView [390,0 390x144]
+                          image AppCompatImageView [159,36 72x72] img=ic_tv.png tint=#ffffffff
+                        view TabLayout$TabView [780,0 390x144]
+                          image AppCompatImageView [159,36 72x72] img=ic_bookmark.png tint=#ffffffff
+                    canvas ViewPager #pager [0,144 1170x1977]
+                      view RelativeLayout [0,0 1170x1977]
+                        canvas NewPipeRecyclerView #items_list [0,0 1170x1977]
+                          view ConstraintLayout #itemRoot [0,0 585x540]
+                            image DynamicGridImageView #itemThumbnailView [36,36 513x287] img=dummy_thumbnail.png
+                            label NewPipeTextView #itemDurationView [446,272 97x45] "LIVE" bg=#c8e53935
+                            label NewPipeTextView #itemVideoTitleView [36,347 513x50] "Watch Sky News live"
+                            label NewPipeTextView #itemUploaderView [36,410 513x39] "Sky News"
+                            label NewPipeTextView #itemAdditionalDetails [36,461 501x43] "8.6K watching"
+                          view ConstraintLayout #itemRoot [585,0 585x540]
+                            image DynamicGridImageView #itemThumbnailView [36,36 513x287] img=dummy_thumbnail.png
+                            label NewPipeTextView #itemDurationView [446,272 97x45] "LIVE" bg=#c8e53935
+                            label NewPipeTextView #itemVideoTitleView [36,335 513x99] "TRAPPED IN LAST ELEVATOR"
+                            label NewPipeTextView #itemUploaderView [36,434 513x39] "Kapten Clix"
+                            label NewPipeTextView #itemAdditionalDetails [36,473 501x43] "4.8K watching"
+                          view ConstraintLayout #itemRoot [0,540 585x540]
+                            image DynamicGridImageView #itemThumbnailView [36,36 513x287] img=dummy_thumbnail.png
+                            label NewPipeTextView #itemDurationView [446,272 97x45] "LIVE" bg=#c8e53935
+                            label NewPipeTextView #itemVideoTitleView [36,335 513x99] "Minecraft Tnt mod village live #7"
+                            label NewPipeTextView #itemUploaderView [36,434 513x39] "MR JERRY!"
+                            label NewPipeTextView #itemAdditionalDetails [36,473 501x43] "1.7K watching"
+                          view ConstraintLayout #itemRoot [585,540 585x540]
+                            image DynamicGridImageView #itemThumbnailView [36,36 513x287] img=dummy_thumbnail.png
+                            label NewPipeTextView #itemDurationView [446,272 97x45] "LIVE" bg=#c8e53935
+                            label NewPipeTextView #itemVideoTitleView [36,335 513x99] "❇️中國漢堡-Chinese hamburger"
+                            label NewPipeTextView #itemUploaderView [36,434 513x39] "Chinese-style hamburger"
+                            label NewPipeTextView #itemAdditionalDetails [36,473 501x43] "8K watching"
+                          view ConstraintLayout #itemRoot [0,1080 585x540]
+                            image DynamicGridImageView #itemThumbnailView [36,36 513x287] img=dummy_thumbnail.png
+                            label NewPipeTextView #itemDurationView [446,272 97x45] "LIVE" bg=#c8e53935
+                            label NewPipeTextView #itemVideoTitleView [36,335 513x99] "Trump Bombed Cuba, but Where's the Threat?"
+                            label NewPipeTextView #itemUploaderView [36,434 513x39] "Global South World"
+                            label NewPipeTextView #itemAdditionalDetails [36,473 501x43] "1.2K watching"
+                          view ConstraintLayout #itemRoot [585,1080 585x540]
+                            image DynamicGridImageView #itemThumbnailView [36,36 513x287] img=dummy_thumbnail.png
+                            label NewPipeTextView #itemDurationView [446,272 97x45] "LIVE" bg=#c8e53935
+                            label NewPipeTextView #itemVideoTitleView [36,335 513x99] "*NEW* FORTNITE V-BUCK CUSTOM GAMES WITH VIEWERS!"
+                            label NewPipeTextView #itemUploaderView [36,434 513x39] "BobTV"
+                            label NewPipeTextView #itemAdditionalDetails [36,473 501x43] "419 watching"
+                          view ConstraintLayout #itemRoot [0,1620 585x540]
+                            image DynamicGridImageView #itemThumbnailView [36,36 513x287] img=dummy_thumbnail.png
+                            label NewPipeTextView #itemDurationView [446,272 97x45] "LIVE" bg=#c8e53935
+                            label NewPipeTextView #itemVideoTitleView [36,335 513x99] "GB News: Watch GB News LIVE and FREE 24/7"
+                            label NewPipeTextView #itemUploaderView [36,434 513x39] "GBNews"
+                            label NewPipeTextView #itemAdditionalDetails [36,473 501x43] "3.5K watching"
+                          view ConstraintLayout #itemRoot [585,1620 585x540]
+                            image DynamicGridImageView #itemThumbnailView [36,36 513x287] img=dummy_thumbnail.png
+                            label NewPipeTextView #itemDurationView [446,272 97x45] "LIVE" bg=#c8e53935
+                            label NewPipeTextView #itemVideoTitleView [36,347 513x50] "YoTyan Battle"
+                            label NewPipeTextView #itemUploaderView [36,410 513x39] "YoTyan Battle"
+                            label NewPipeTextView #itemAdditionalDetails [36,461 501x43] "3.6K watching"
+                        view View [0,0 1170x12] bg=#5a000000
+                      view RelativeLayout [1170,0 1170x1977]
+                        canvas RecyclerView #items_list [0,0 1170x1977]
+                          view LinearLayout [0,0 1170x144]
+                            label NewPipeTextView #header_title [48,36 1074x72] "Channel groups"
+                          canvas RecyclerView #recycler_view [36,144 1134x180]
+                            view CardView [12,24 192x144]
+                              view LinearLayout [0,0 192x144]
+                                image AppCompatImageView #icon [69,6 54x90] img=ic_rss_feed.png
+                                label NewPipeTextView #title [0,96 192x48] "All" bg=#ffe9e9e9
+                              view View [0,0 192x144]
+                            view CardView [295,24 192x144]
+                              view LinearLayout [0,0 192x144]
+                                image AppCompatImageView #icon [75,30 42x42] img=ic_add.png
+                                label NewPipeTextView #title [12,78 168x36] "NEW"
+                          view LinearLayout [0,372 1170x762]
+                            view FrameLayout [0,0 1170x42] bg=#1fa6a6a6
+                              view View [0,0 1170x15] bg=#5a000000
+                            view View [0,42 1170x3] bg=#32000000
+                            view LinearLayout #import_export [0,45 1170x105]
+                              label NewPipeTextView [0,0 353x105] "Subscriptions"
+                              canvas SearchView #subscription_search [353,22 697x60]
+                                view LinearLayout #search_bar [0,0 697x60]
+                                  image AppCompatImageView #search_button [0,0 72x60] img=abc_ic_search_api_material.png tint=#8a000000
+                              image AppCompatImageView #import_export_expand_icon [1050,16 72x72] img=ic_expand_more.png transform=1.0/1.0/180.0
+                            view CollapsibleView #import_export_options [0,150 1170x612]
+                              label NewPipeTextView [0,0 1170x96] "Import from"
+                              view LinearLayout #import_from_options [108,96 1062x252]
+                                view LinearLayout [0,0 1062x126]
+                                  image AppCompatImageView [0,27 144x72] img=ic_backup.png
+                                  label NewPipeTextView [144,0 918x126] "Previous export"
+                                view LinearLayout [0,126 1062x126]
+                                  image AppCompatImageView [0,27 144x72] img=ic_youtube.png tint=#ff000000
+                                  label NewPipeTextView [144,0 918x126] "YouTube"
+                              label NewPipeTextView [0,348 1170x96] "Export to"
+                              view LinearLayout #export_to_options [108,444 1062x126]
+                                view LinearLayout [0,0 1062x126]
+                                  image AppCompatImageView [0,27 144x72] img=ic_save.png
+                                  label NewPipeTextView [144,0 918x126] "File"
+                              view View [24,588 1122x6] bg=#32000000
+                          view LinearLayout [0,1134 1170x384]
+                            label NewPipeTextView [493,133 183x50] "¯\\_(ツ)_/¯"
+                            label NewPipeTextView [346,201 478x50] "Nothing here but crickets"
+                        view View [0,0 1170x12] bg=#5a000000
+                      view RelativeLayout [2340,0 1170x1977]
+                        canvas RecyclerView #items_list [0,0 1170x1977] alpha=0.0
+                        view LinearLayout #empty_state_view [346,796 478x384]
+                          label NewPipeTextView [147,133 183x50] "¯\\_(ツ)_/¯"
+                          label NewPipeTextView [0,201 478x50] "Nothing here but crickets"
+                        view View [0,0 1170x12] bg=#5a000000
+                view LinearLayout #toolbar_layout [0,0 1170x168]
+                  view Toolbar #toolbar [0,0 1170x168] bg=#ffe53935
+                    label AppCompatTextView [216,59 395x50] "Recommended Lives"
+                    image AppCompatImageButton [0,0 72x168] drawn
+                    canvas ActionMenuView [930,0 240x168]
+                      label ActionMenuItemView #action_search [0,36 120x96]
+                        image [24,12 72x72] img=ic_search.png
+                      label ActionMenuItemView #action_search_local [120,36 120x96]
+                        image [24,12 72x72] img=ic_filter_alt.png
+                      image ActionMenuPresenter$OverflowMenuButton [240,84 0x0]
+                view FragmentContainerView #fragment_player_holder [0,2289 1170x2289]
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,120 1002x2049] bg=#ffffffff
+      view LinearLayout [0,0 1002x2049]
+        view FrameLayout [0,0 1002x2049]
+          view LinearLayout [0,0 1002x2049]
+            label TextView [0,60 1002x107] "What's New"
+            scroll ScrollView [0,167 1002x1690]
+              label TextView [0,0 1002x3018] "### New Features\n\n- Significantly improved subscription update speed and reduced memory usage\n- Added support for sorting comments\n- Added support for YouTube Stable Volume (enable in Advanced Settings)\n- Downloaded files now embed the video title, uploader, and thumbnail\n- Added support for embedding SponsorBlock segments as chapters in downloaded files\n\n### Bug Fixes\n\n- Fixed an issue where all YouTube videos failed to play under certain conditions\n- Fixed an issue where downloading YouTube videos could sometimes select the wrong audio track\n- Fixed abnormal player page UI under certain conditions\n- Fixed audio/video out-of-sync issues in the player under certain conditions\n- Fixed an issue where background playback volume failed to restore after receiving a notification\n- Fixed an issue where long-pressing to fast-forward during a livestream could cause abnormal playback speed\n- Fixed an issue where YouTube video quality dropped to the lowest setting and could not be switched under certain conditions\n- Fixed an issue where channel group icons could sometimes change unexpectedly\n- Fixed abnormal thumbnail display for NicoNico\n- Fixed several crashes occurring under specific conditions\n\n### Behavior Changes\n\n- Improved error display and wording\n- Improved thumbnail display for vertical videos\n- Collapsed parent comments of replies by default\n- Removed the now-unavailable BiliBili SponsorBlock"
+            view LinearLayout [0,1857 1002x168]
+              button Button [786,24 192x144] "OK"
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,890 1002x508] bg=#ffffffff
+      view LinearLayout [0,0 1002x508]
+        view FrameLayout [0,0 1002x508]
+          view LinearLayout [0,0 1002x508]
+            label TextView [0,60 1002x107] "Enable update checker"
+            scroll ScrollView [0,167 1002x149]
+              label TextView [0,0 1002x149] "Do you want to enable update checker? You can disable it in settings."
+            view LinearLayout [0,316 1002x168]
+              button Button [594,24 192x144] "NO"
+              button Button [786,24 192x144] "OK"
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,778 1002x733] bg=#ffffffff
+      view LinearLayout [0,0 1002x733]
+        view FrameLayout [0,0 1002x733]
+          view LinearLayout [0,0 1002x733]
+            label TextView [0,60 1002x107] "Announcement"
+            scroll ScrollView [0,167 1002x374]
+              label TextView [0,0 1002x374] "## 261221\nWe identified an issue causing unexpected content in the feed. It has been fixed in 5.7.1. Please update to the latest version.\n"
+            view LinearLayout [0,541 1002x168]
+              button Button [786,24 192x144] "OK"
+
+# drawn (screen position and size)
+image [159,204 72x72]
+image [549,204 72x72]
+image [939,204 72x72]
+image [36,347 513x289]
+text 'LIVE' [461,585 67x33]
+text 'Watch Sky News live' [36,656 386x42]
+text 'Sky News' [36,720 143x33]
+text '8.6K watching' [36,770 225x36]
+image [621,347 513x289]
+text 'LIVE' [1046,585 67x33]
+text 'TRAPPED IN LAST' [621,644 341x42]
+text 'ELEVATOR' [621,693 202x42]
+text 'Kapten Clix' [621,744 165x33]
+text '4.8K watching' [621,782 225x36]
+image [36,887 513x289]
+text 'LIVE' [461,1125 67x33]
+text 'Minecraft Tnt mod village' [36,1184 482x42]
+text 'live #7' [36,1233 123x42]
+text 'MR JERRY!' [36,1284 165x33]
+text '1.7K watching' [36,1322 225x36]
+image [621,887 513x289]
+text 'LIVE' [1046,1125 67x33]
+text '❇️中國漢堡-Chinese' [621,1184 319x42]
+text 'hamburger' [621,1233 207x42]
+text 'Chinese-style hamburger' [621,1284 364x33]
+text '8K watching' [621,1322 195x36]
+image [36,1427 513x289]
+text 'LIVE' [461,1665 67x33]
+text 'Trump Bombed Cuba, but' [36,1724 482x42]
+text 'Where's the Threat?' [36,1773 372x42]
+text 'Global South World' [36,1824 280x33]
+text '1.2K watching' [36,1862 225x36]
+image [621,1427 513x289]
+text 'LIVE' [1046,1665 67x33]
+text '*NEW* FORTNITE V-BUCK' [621,1724 484x42]
+text 'CUSTOM GAMES WITH…' [621,1773 460x42]
+text 'BobTV' [621,1824 98x33]
+text '419 watching' [621,1862 213x36]
+image [36,1967 513x289]
+text 'LIVE' [461,2205 67x33]
+text 'GB News: Watch GB News' [36,2264 490x42]
+text 'LIVE and FREE 24/7' [36,2313 371x42]
+text 'GBNews' [36,2364 127x33]
+text '3.5K watching' [36,2402 225x36]
+image [621,1967 513x289]
+text 'LIVE' [1046,2205 67x33]
+text 'YoTyan Battle' [621,2276 261x42]
+text 'YoTyan Battle' [621,2340 204x33]
+text '3.6K watching' [621,2390 225x36]
+text 'Channel groups' [1218,352 340x48]
+image [1287,504 54x54]
+text 'All' [1296,580 36x30]
+image [1576,510 42x42]
+text 'NEW' [1565,556 64x30]
+text 'Subscriptions' [1218,750 304x48]
+image [1529,751 60x60]
+image [2292,817 -72x-72]
+text 'Import from' [1278,856 209x39]
+image [1314,957 72x72]
+text 'Previous export' [1440,967 274x39]
+image [1314,1083 72x72]
+text 'YouTube' [1440,1093 155x39]
+text 'Export to' [1278,1204 157x39]
+image [1314,1305 72x72]
+text 'File' [1440,1315 61x39]
+text '¯\\_(ツ)_/¯' [1663,1576 183x42]
+text 'Nothing here but crickets' [1516,1644 476x42]
+text '¯\\_(ツ)_/¯' [2833,1238 183x42]
+text 'Nothing here but crickets' [2686,1306 476x42]
+text 'Recommended Lives' [216,56 392x42]
+path #8a000000 [64,35 -56x0]
+path #8a000000 [64,19 -56x0]
+path #8a000000 [64,51 -56x0]
+image [954,48 72x72]
+image [1074,48 72x72]
+text 'What's New' [156,176 315x60]
+text '### New Features' [156,284 395x48]
+text '' [156,340 0x48]
+text '- Significantly improved subsc' [156,396 769x48]
+text 'update speed and reduced memor' [156,452 751x48]
+text 'usage' [156,509 129x48]
+text '- Added support for sorting co' [156,565 810x48]
+text '- Added support for YouTube St' [156,621 758x48]
+text 'Volume (enable in Advanced Set' [156,677 809x48]
+text '- Downloaded files now embed t' [156,734 855x48]
+text 'title, uploader, and thumbnail' [156,790 619x48]
+text '- Added support for embedding' [156,846 659x48]
+text 'SponsorBlock segments as chapt' [156,902 826x48]
+text 'downloaded files' [156,959 362x48]
+text '' [156,1015 0x48]
+text '### Bug Fixes' [156,1071 307x48]
+text '' [156,1127 0x48]
+text '- Fixed an issue where all You' [156,1184 728x48]
+text 'videos failed to play under ce' [156,1240 716x48]
+text 'conditions' [156,1296 221x48]
+text '- Fixed an issue where downloa' [156,1352 750x48]
+text 'YouTube videos could sometimes' [156,1409 855x48]
+text 'the wrong audio track' [156,1465 463x48]
+text '- Fixed abnormal player page U' [156,1521 801x48]
+text 'certain conditions' [156,1577 380x48]
+text '- Fixed audio/video out-of-syn' [156,1634 846x48]
+text 'the player under certain condi' [156,1690 734x48]
+text '- Fixed an issue where backgro' [156,1746 729x48]
+text 'playback volume failed to rest' [156,1802 822x48]
+text 'receiving a notification' [156,1859 482x48]
+text '- Fixed an issue where long-pr' [156,1915 818x48]
+text 'fast-forward during a livestre' [156,1971 811x48]
+text 'cause abnormal playback speed' [156,2027 687x48]
+text '- Fixed an issue where YouTube' [156,2084 790x48]
+text 'quality dropped to the lowest ' [156,2140 779x48]
+text 'and could not be switched unde' [156,2196 849x48]
+text 'conditions' [156,2253 221x48]
+text '- Fixed an issue where channel' [156,2309 779x48]
+text 'icons could sometimes change' [156,2365 659x48]
+text 'unexpectedly' [156,2421 282x48]
+text '- Fixed abnormal thumbnail dis' [156,2478 815x48]
+text 'NicoNico' [156,2534 194x48]
+text '- Fixed several crashes occurr' [156,2590 824x48]
+text 'specific conditions' [156,2646 398x48]
+text '' [156,2703 0x48]
+text '### Behavior Changes' [156,2759 485x48]
+text '' [156,2815 0x48]
+text '- Improved error display and w' [156,2871 774x48]
+text '- Improved thumbnail display f' [156,2928 854x48]
+text 'videos' [156,2984 137x48]
+text '- Collapsed parent comments of' [156,3040 835x48]
+text 'by default' [156,3096 213x48]
+text '- Removed the now-unavailable ' [156,3153 800x48]
+text 'SponsorBlock' [156,3209 293x48]
+text 'OK' [938,2045 56x42]
+text 'Enable update checker' [156,946 617x60]
+text 'Do you want to enable update c' [156,1054 836x48]
+text 'You can disable it in settings' [156,1110 621x48]
+text 'NO' [745,1274 59x42]
+text 'OK' [938,1274 56x42]
+text 'Announcement' [156,834 415x60]
+text '## 261221' [156,942 234x48]
+text 'We identified an issue causing' [156,998 642x48]
+text 'unexpected content in the feed' [156,1054 800x48]
+text 'been fixed in 5.7.1. Please up' [156,1110 849x48]
+text 'latest version.' [156,1167 298x48]
+text '' [156,1223 0x48]
+text 'OK' [938,1387 56x42]

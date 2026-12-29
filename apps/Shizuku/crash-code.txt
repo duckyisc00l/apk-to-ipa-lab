@@ -1,0 +1,242 @@
+## rikka.shizuku.se.a
+# Application moe.shizuku.manager.ShizukuApplication: java.lang.NoClassDefFoundError: dalvik/system/VMRuntime
+  public static java.lang.Object a(java.lang.Object, java.lang.String, java.lang.Object...);
+    Code:
+       0: aload_0
+       1: ifnull        26
+       4: ldc           #159                // class dalvik/system/VMRuntime
+       6: aload_0
+       7: invokevirtual #163                // Method java/lang/Class.isInstance:(Ljava/lang/Object;)Z
+      10: ifeq          16
+      13: goto          26
+      16: new           #165                // class java/lang/IllegalArgumentException
+      19: dup
+      20: ldc           #167                // String this object is not an instance of the given class
+      22: invokespecial #170                // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+      25: athrow
+      26: ldc           #172                // class rikka/shizuku/je
+      28: ldc           #174                // String invoke
+      30: iconst_1
+      31: anewarray     #24                 // class java/lang/Class
+      34: dup
+      35: iconst_0
+      36: ldc           #176                // class "[Ljava/lang/Object;"
+      38: aastore
+      39: invokevirtual #28                 // Method java/lang/Class.getDeclaredMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+      42: astore        14
+      44: aload         14
+      46: iconst_1
+      47: invokevirtual #117                // Method java/lang/reflect/AccessibleObject.setAccessible:(Z)V
+      50: getstatic     #36                 // Field a:Lsun/misc/Unsafe;
+      53: astore        15
+      55: aload         15
+      57: ldc           #159                // class dalvik/system/VMRuntime
+      59: getstatic     #107                // Field d:J
+      62: invokevirtual #129                // Method sun/misc/Unsafe.getLong:(Ljava/lang/Object;J)J
+      65: lstore        8
+      67: lload         8
+      69: lconst_0
+      70: lcmp
+      71: ifeq          416
+      74: aload         15
+      76: lload         8
+      78: invokevirtual #180                // Method sun/misc/Unsafe.getInt:(J)I
+      81: istore        5
+      83: iconst_0
+      84: istore_3
+      85: iload_3
+      86: iload         5
+      88: if_icmpge     406
+      91: iload_3
+      92: i2l
+      93: lstore        6
+      95: getstatic     #131                // Field e:J
+      98: lstore        10
+     100: getstatic     #133                // Field f:J
+     103: lstore        12
+     105: getstatic     #36                 // Field a:Lsun/misc/Unsafe;
+     108: aload         14
+     110: getstatic     #91                 // Field b:J
+     113: lload         12
+     115: lload         6
+     117: lload         10
+     119: lmul
+     120: lload         8
+     122: ladd
+     123: ladd
+     124: invokevirtual #184                // Method sun/misc/Unsafe.putLong:(Ljava/lang/Object;JJ)V
+     127: aload_1
+     128: aload         14
+     130: invokevirtual #187                // Method java/lang/reflect/Method.getName:()Ljava/lang/String;
+     133: invokevirtual #190                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     136: ifeq          400
+     139: aload         14
+     141: invokevirtual #194                // Method java/lang/reflect/Method.getParameterTypes:()[Ljava/lang/Class;
+     144: astore        15
+     146: getstatic     #199                // Field rikka/shizuku/me.a:I
+     149: istore        4
+     151: aload         15
+     153: arraylength
+     154: aload_2
+     155: arraylength
+     156: if_icmpeq     162
+     159: goto          400
+     162: iconst_0
+     163: istore        4
+     165: iload         4
+     167: aload         15
+     169: arraylength
+     170: if_icmpge     392
+     173: aload         15
+     175: iload         4
+     177: aaload
+     178: invokevirtual #203                // Method java/lang/Class.isPrimitive:()Z
+     181: ifeq          359
+     184: aload         15
+     186: iload         4
+     188: aaload
+     189: astore        16
+     191: aload         16
+     193: getstatic     #209                // Field java/lang/Integer.TYPE:Ljava/lang/Class;
+     196: if_acmpne     212
+     199: aload_2
+     200: iload         4
+     202: aaload
+     203: instanceof    #205                // class java/lang/Integer
+     206: ifne          212
+     209: goto          400
+     212: aload         16
+     214: getstatic     #212                // Field java/lang/Byte.TYPE:Ljava/lang/Class;
+     217: if_acmpne     233
+     220: aload_2
+     221: iload         4
+     223: aaload
+     224: instanceof    #211                // class java/lang/Byte
+     227: ifne          233
+     230: goto          400
+     233: aload         16
+     235: getstatic     #215                // Field java/lang/Character.TYPE:Ljava/lang/Class;
+     238: if_acmpne     254
+     241: aload_2
+     242: iload         4
+     244: aaload
+     245: instanceof    #214                // class java/lang/Character
+     248: ifne          254
+     251: goto          400
+     254: aload         16
+     256: getstatic     #218                // Field java/lang/Boolean.TYPE:Ljava/lang/Class;
+     259: if_acmpne     275
+     262: aload_2
+     263: iload         4
+     265: aaload
+     266: instanceof    #217                // class java/lang/Boolean
+     269: ifne          275
+     272: goto          400
+     275: aload         16
+     277: getstatic     #221                // Field java/lang/Double.TYPE:Ljava/lang/Class;
+     280: if_acmpne     296
+     283: aload_2
+     284: iload         4
+     286: aaload
+     287: instanceof    #220                // class java/lang/Double
+     290: ifne          296
+     293: goto          400
+     296: aload         16
+     298: getstatic     #224                // Field java/lang/Float.TYPE:Ljava/lang/Class;
+     301: if_acmpne     317
+     304: aload_2
+     305: iload         4
+     307: aaload
+     308: instanceof    #223                // class java/lang/Float
+     311: ifne          317
+     314: goto          400
+     317: aload         16
+     319: getstatic     #227                // Field java/lang/Long.TYPE:Ljava/lang/Class;
+     322: if_acmpne     338
+     325: aload_2
+     326: iload         4
+     328: aaload
+     329: instanceof    #226                // class java/lang/Long
+     332: ifne          338
+     335: goto          400
+     338: aload         16
+     340: getstatic     #230                // Field java/lang/Short.TYPE:Ljava/lang/Class;
+     343: if_acmpne     386
+     346: aload_2
+     347: iload         4
+     349: aaload
+     350: instanceof    #229                // class java/lang/Short
+     353: ifne          386
+     356: goto          400
+     359: aload_2
+     360: iload         4
+     362: aaload
+     363: astore        16
+     365: aload         16
+     367: ifnull        386
+     370: aload         15
+     372: iload         4
+     374: aaload
+     375: aload         16
+     377: invokevirtual #163                // Method java/lang/Class.isInstance:(Ljava/lang/Object;)Z
+     380: ifne          386
+     383: goto          400
+     386: iinc          4, 1
+     389: goto          165
+     392: aload         14
+     394: aload_0
+     395: aload_2
+     396: invokestatic  #34                 // Method lab/Compat.java_lang_reflect_Method__invoke:(Ljava/lang/reflect/Method;Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+     399: areturn
+     400: iinc          3, 1
+     403: goto          85
+     406: new           #232                // class java/lang/NoSuchMethodException
+     409: dup
+     410: ldc           #234                // String Cannot find matching method
+     412: invokespecial #235                // Method java/lang/NoSuchMethodException."<init>":(Ljava/lang/String;)V
+     415: athrow
+     416: new           #232                // class java/lang/NoSuchMethodException
+     419: dup
+     420: ldc           #234                // String Cannot find matching method
+     422: invokespecial #235                // Method java/lang/NoSuchMethodException."<init>":(Ljava/lang/String;)V
+     425: athrow
+}
+
+## rikka.shizuku.Hn.f
+# start moe.shizuku.manager.MainActivity: java.lang.NullPointerException: Cannot invoke "android.content.SharedPreferences.getBoolean(String, boolean)" because "<
+  public static java.lang.String f(rikka.shizuku.b2);
+    Code:
+       0: getstatic     #174                // Field rikka/shizuku/xn.a:Landroid/content/SharedPreferences;
+       3: astore_2
+       4: aload_0
+       5: ldc           #176                // class android/app/UiModeManager
+       7: invokevirtual #180                // Method android/content/Context.getSystemService:(Ljava/lang/Class;)Ljava/lang/Object;
+      10: checkcast     #176                // class android/app/UiModeManager
+      13: invokevirtual #183                // Method android/app/UiModeManager.getCurrentModeType:()I
+      16: bipush        6
+      18: if_icmpne     26
+      21: iconst_1
+      22: istore_1
+      23: goto          28
+      26: iconst_0
+      27: istore_1
+      28: aload_2
+      29: ldc           #185                // String black_night_theme
+      31: iload_1
+      32: invokeinterface #191,  3          // InterfaceMethod android/content/SharedPreferences.getBoolean:(Ljava/lang/String;Z)Z
+      37: ifeq          59
+      40: aload_0
+      41: invokevirtual #194                // Method rikka/shizuku/b2.getResources:()Landroid/content/res/Resources;
+      44: invokevirtual #200                // Method android/content/res/Resources.getConfiguration:()Landroid/content/res/Configuration;
+      47: getfield      #205                // Field android/content/res/Configuration.uiMode:I
+      50: bipush        32
+      52: iand
+      53: ifle          59
+      56: ldc           #207                // String BLACK
+      58: areturn
+      59: getstatic     #174                // Field rikka/shizuku/xn.a:Landroid/content/SharedPreferences;
+      62: ldc           #209                // String light_theme
+      64: ldc           #211                // String DEFAULT
+      66: invokeinterface #213,  3          // InterfaceMethod android/content/SharedPreferences.getString:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      71: areturn
+  ...

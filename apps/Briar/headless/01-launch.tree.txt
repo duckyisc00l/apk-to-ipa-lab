@@ -1,0 +1,28 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fff2f2f2
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view TapSafeFrameLayout [0,0 1170x2289]
+              view FrameLayout #fragmentContainer [0,0 1170x2289]
+                scroll ScrollView [0,0 1170x2289]
+                  view ConstraintLayout [0,0 1170x2289]
+                    image AppCompatImageView #logo [96,636 978x384] img=splash_screen.png
+                    label MaterialTextView #intro [48,1116 1074x50] "Welcome to Briar"
+                    view TextInputLayout #nickname_entry_wrapper [48,1214 1074x199]
+                      view FrameLayout [0,0 1074x144]
+                        edit TextInputEditText #nickname_entry [0,0 1074x144] hint="Choose your nickname"
+                      view LinearLayout [0,144 1074x55]
+                        view FrameLayout [12,12 1050x43]
+                    button MaterialButton #info_button [488,1413 634x144] "MORE INFORMATION"
+                      image [48,45 54x54] img=ic_info_white.png tint=#ff418cd8
+                    button MaterialButton #next [48,2097 1074x144] "NEXT"
+
+# drawn (screen position and size)
+image [439,636 291x384]
+text 'Welcome to Briar' [424,1113 321x42]
+text 'Choose your nickname' [60,1246 548x54]
+text 'MORE INFORMATION' [614,1453 458x48]
+image [536,1458 54x54]
+text 'NEXT' [525,2137 120x48]

@@ -1,0 +1,63 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view ConstraintLayout [0,0 1170x2289] bg=#ffb71c1c
+              view ViewPager2 #view_pager [0,0 1170x2169]
+                canvas RecyclerViewImpl [0,0 1170x2169]
+                  view FrameLayout [0,0 1170x2169]
+                    view ConstraintLayout [0,0 1170x2169]
+                      image AppCompatImageView #headerImageView [430,48 310x311] img=icon.png
+                      label MaterialTextView #headerTextView [48,407 1074x315] "Welcome to AdAway!"
+                      label MaterialTextView #summaryTextView [48,770 1074x211] "AdAway provides two ad blocking methods. Pick the one you like:"
+                      view CardView #rootCardView [48,1029 513x771]
+                      view ConstraintLayout #rootMethodLayout [48,1029 513x771]
+                        image AppCompatImageView #rootMethodImageView [161,48 192x192] img=ic_superuser_24dp.png tint=#8a000000
+                        label MaterialTextView #rootMethodTextView [148,264 217x99] "Root based\nad blocking"
+                        image AppCompatImageView #rootListImageView1 [48,411 72x72] img=ic_add_circle_outline_24dp.png tint=#8a000000
+                        label MaterialTextView #rootListTextView1 [144,422 321x50] "Faster"
+                        image AppCompatImageView #rootListImageView2 [48,531 72x72] img=ic_add_circle_outline_24dp.png tint=#8a000000
+                        label MaterialTextView #rootListTextView2 [144,542 321x50] "Battery friendly"
+                        image AppCompatImageView #rootListImageView3 [48,651 72x72] img=ic_remove_circle_outline_24dp.png tint=#8a000000
+                        label MaterialTextView #rootListTextView3 [144,662 321x50] "Root required"
+                      view CardView #vpnCardView [609,1029 513x771]
+                      view ConstraintLayout #vpnMethodLayout [609,1029 513x771]
+                        image AppCompatImageView #vpnMethodImageView [161,48 192x192] img=ic_vpn_key_24dp.png tint=#8a000000
+                        label MaterialTextView #vpnMethodTextView [148,264 217x99] "VPN based\nad blocking"
+                        image AppCompatImageView #vpnListimageView1 [48,411 72x72] img=ic_remove_circle_outline_24dp.png tint=#8a000000
+                        label MaterialTextView #vpnListtextView1 [144,422 321x50] "Slower"
+                        image AppCompatImageView #vpnListImageView2 [48,531 72x72] img=ic_remove_circle_outline_24dp.png tint=#8a000000
+                        label MaterialTextView #vpnListTextView2 [144,518 321x99] "Run in background"
+                        image AppCompatImageView #vpnListImageView3 [48,651 72x72] img=ic_add_circle_outline_24dp.png tint=#8a000000
+                        label MaterialTextView #vpnListTextView3 [144,662 321x50] "Compatibility"
+              view LinearLayout #dotsLayout [483,2169 204x96]
+                image AppCompatImageView #dot1ImageView [24,30 36x36] bg=#ffffffff alpha=0.7 transform=1.2/1.2/0.0
+                image AppCompatImageView #dot2ImageView [84,30 36x36] alpha=0.5
+                image AppCompatImageView #dot3ImageView [144,30 36x36] alpha=0.5
+
+# drawn (screen position and size)
+image [430,49 310x310]
+text 'Welcome to AdAway!' [48,404 398x42]
+text 'AdAway provides two ad blockin' [48,767 1063x42]
+text 'you like:' [48,816 153x42]
+image [209,1077 192x192]
+text 'Root based' [196,1290 213x42]
+text 'ad blocking' [196,1339 217x42]
+image [96,1440 72x72]
+text 'Faster' [192,1448 119x42]
+image [96,1560 72x72]
+text 'Battery friendly' [192,1568 284x42]
+image [96,1680 72x72]
+text 'Root required' [192,1688 253x42]
+image [770,1077 192x192]
+text 'VPN based' [757,1290 208x42]
+text 'ad blocking' [757,1339 217x42]
+image [657,1440 72x72]
+text 'Slower' [753,1448 127x42]
+image [657,1560 72x72]
+text 'Run in' [753,1544 118x42]
+text 'background' [753,1593 224x42]
+image [657,1680 72x72]
+text 'Compatibility' [753,1688 253x42]

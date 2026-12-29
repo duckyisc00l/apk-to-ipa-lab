@@ -1,0 +1,39 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            scroll ScrollView [0,0 1170x2289]
+              view LinearLayout [0,0 1170x724]
+                view FrameLayout [0,24 1170x602]
+                  view CardView [48,96 1074x458]
+                    view RelativeLayout [0,0 1074x458]
+                      label AppCompatTextView #title [0,90 1074x277] "Log in to your account" bg=#ff0c609c
+                      view TextInputLayout #username_container [48,150 978x157]
+                        view FrameLayout [0,13 978x144]
+                          edit TextInputEditText #login_username [0,0 978x144] hint=""
+                      view TextInputLayout #password_container [48,355 978x55]
+                        view FrameLayout [0,13 978x42]
+                          edit TextInputEditText #login_password [0,0 978x42] hint=""
+                          view EndCompoundLayout [822,0 156x42]
+                            view FrameLayout [0,0 156x42]
+                              image CheckableImageButton #text_input_end_icon [12,0 144x42] img=design_ic_visibility.png tint=#8a000000
+                      view LinearLayout #buttonFrame [48,157 978x144]
+                        button AppCompatButton #sign_up_button [0,0 465x144] "SIGN UP" bg=#ff00376d
+                        button AppCompatButton #login_button [513,0 465x144] "LOG IN" bg=#ff00376d
+                      label HtmlTextView #forgot_password [0,349 1074x50] "Forgot Password?"
+                      label HtmlTextView #skip_login [0,447 1074x0] "Skip"
+                  image AppCompatImageView [489,0 192x192] bg=#ffd7e8fb
+                  image AppCompatImageView [522,24 126x126] img=commons_logo.png
+                label HtmlTextView #about_privacy_policy [457,626 255x50] "Privacy policy"
+
+# drawn (screen position and size)
+text 'Log in to your account' [227,301 717x72]
+image [981,488 42x42]
+text 'SIGN UP' [249,321 159x42]
+text 'LOG IN' [776,321 132x42]
+text 'Forgot Password?' [414,466 341x42]
+text 'Skip' [544,564 81x42]
+image [538,48 94x126]
+text 'Privacy policy' [457,623 257x42]

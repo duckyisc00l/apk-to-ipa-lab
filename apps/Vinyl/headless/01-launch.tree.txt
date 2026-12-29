@@ -1,0 +1,31 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view ConstraintLayout #mi_frame [0,0 1170x2289] bg=#ffcfd8dc
+              canvas FadeableViewPager #mi_pager [0,0 1170x1926]
+                view ParallaxLinearLayout [0,0 1170x1926]
+                  image AppCompatImageView #mi_image [393,48 384x1537] img=icon_web.png
+                  label AppCompatTextView #mi_title [48,1681 1074x50] "Vinyl Music Player"
+                  label AppCompatTextView #mi_description [48,1779 1074x99] "Welcome to Vinyl Music Player, a beautiful and lightweight music player for Android. "
+                view ParallaxLinearLayout [1170,0 1170x1926]
+                  image AppCompatImageView #mi_image [1058,48 810x1537] img=tutorial_queue_swipe_up.png
+                  label AppCompatTextView #mi_title [48,1681 1074x50] "Playing queue"
+                  label AppCompatTextView #mi_description [48,1779 1074x99] "Swipe the card in the now playing screen up to reveal the full playing queue."
+              canvas InkPageIndicator #mi_pager_indicator [216,2142 738x30]
+              view TextSwitcher #mi_button_cta [401,1950 368x144]
+                button AppCompatButton [0,0 368x144] "GET STARTED" bg=#ffffffff
+
+# drawn (screen position and size)
+image [393,625 384x384]
+text 'Vinyl Music Player' [413,1678 347x42]
+text 'Welcome to Vinyl Music Player,' [146,1776 877x42]
+text 'lightweight music player for A' [235,1825 704x42]
+image [2228,97 810x1440]
+text 'Playing queue' [1623,1678 264x42]
+text 'Swipe the card in the now play' [1220,1776 1065x42]
+text 'full playing queue.' [1584,1825 342x42]
+path #ffa7b5bb [570,2142 84x30]
+text 'GET STARTED' [449,1994 272x42]

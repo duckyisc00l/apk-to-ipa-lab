@@ -1,0 +1,61 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas DrawerLayout #drawer [0,0 1170x2289]
+              canvas CoordinatorLayout #snackbar [0,0 1170x2289]
+                canvas CoordinatorLayout #fragment_holder [0,0 1170x2289]
+                  view LinearLayout [0,0 1170x2289]
+                    view MaterialToolbar #toolbar [0,0 1170x168]
+                      image AppCompatImageButton [0,0 72x168] img=ic_navigation_menu.png tint=#8a000000
+                      label AppCompatTextView [216,48 208x71] "Profiles"
+                      canvas ActionMenuView [858,0 312x168]
+                        label ActionMenuItemView [0,36 120x96]
+                          image [24,12 72x72] img=ic_action_note_add.png tint=#8a000000
+                        label ActionMenuItemView [120,36 120x96]
+                          image [24,12 72x72] img=ic_file_file_upload.png tint=#8a000000
+                        canvas SearchView #action_search [240,48 72x72]
+                          view LinearLayout #search_bar [0,0 72x72]
+                            image AppCompatImageView #search_button [0,0 72x72] img=abc_ic_search_api_material.png tint=#8a000000
+                    canvas RecyclerView #list [0,168 1170x2121]
+                      view LinearLayout #content [0,0 1170x144]
+                        view LinearLayout #container [48,0 1122x144]
+                          label MaterialTextView [0,47 834x50] "example.shadowsocks.org:8388"
+                          image AppCompatImageView #edit [834,0 144x144] img=ic_image_edit.png tint=#8a000000 alpha=0.5
+                          image AppCompatImageView #share [978,0 144x144] img=ic_social_share.png tint=#8a000000
+                        view RelativeLayout [48,144 1122x0]
+                image ServiceButton #fab [501,1952 168x168] drawn
+                view StatsBar #stats [0,2301 1170x253]
+                  view GridLayout [0,0 1170x253]
+                    label MaterialTextView #tx [48,48 528x50] "▲ 0 B"
+                    label MaterialTextView #txRate [609,48 513x50] "0 B/s"
+                    label MaterialTextView #rx [48,98 528x50] "▼ 0 B"
+                    label MaterialTextView #rxRate [609,98 513x50] "0 B/s"
+                    label MaterialTextView #status [48,148 1074x57] "Not connected"
+
+# drawn (screen position and size)
+image [0,48 72x72]
+text 'Profiles' [216,44 208x60]
+image [882,48 72x72]
+image [1002,48 72x72]
+image [1098,48 72x72]
+text 'example.shadowsocks.org:8388' [48,212 611x42]
+image [918,204 72x72]
+image [1062,204 72x72]
+image [549,2000 72x72]
+path #44000000 [0,2307 1170x253]
+path #0 [1170,2307 0x0]
+path #0 [1170,2560 0x0]
+path #0 [0,2560 0x0]
+path #0 [0,2307 0x0]
+path #0 [464,2307 24x24]
+path #0 [682,2307 24x24]
+path #ffffffff [0,2301 1170x253]
+path #ff90a4ae [0,2301 1170x253]
+text '▲ 0 B' [48,2346 114x42]
+text '0 B/s' [1024,2346 98x42]
+text '▼ 0 B' [48,2396 114x42]
+text '0 B/s' [1024,2396 98x42]
+text 'Not connected' [48,2446 313x48]

@@ -1,0 +1,23 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view ActionBarOverlayLayout #decor_content_parent [0,0 1170x2289]
+          view i3 [0,0 0x0]
+          view ContentFrameLayout [0,0 1170x2289]
+            view ComposeView [0,0 1170x2289]
+              canvas cc [0,0 1170x2289]
+          view ActionBarContainer #action_bar_container [0,0 1170x168]
+            view Toolbar #action_bar [0,0 1170x168]
+              view RelativeLayout [0,0 1170x168]
+                image AppCompatImageView [538,31 93x105] img=session_logo.png
+              canvas ActionMenuView [1170,0 0x168]
+
+# drawn (screen position and size)
+text 'Privacy in your pocket.' [186,52 798x78]
+text 'Welcome to Session 👋' [156,697 497x48]
+text 'Create account' [442,1822 286x42]
+text 'I have an account' [422,2014 326x42]
+text 'By using this service, you agr' [259,2147 650x33]
+text 'of Service and  and Privacy Po' [341,2187 486x33]
+image [538,31 93x105]

@@ -1,0 +1,51 @@
+view FrameLayout [0,0 2289x1170] bg=#ffffffff
+  view  [0,0 2289x1170] bg=#ff141218
+    view LinearLayout [0,0 2289x1170]
+      view FrameLayout [0,0 2289x1170]
+        view FitWindowsLinearLayout #action_bar_root [0,0 2289x1170]
+          view ContentFrameLayout [0,0 2289x1170]
+            canvas CoordinatorLayout [0,0 2289x1170] bg=#ff000000
+              view RelativeLayout #root [0,0 2289x1170]
+                view FrameLayout #main_frame [0,0 2289x1170]
+                  view ConstraintLayout #preview_container [0,0 2289x1170]
+                    view PreviewView #preview [365,0 1560x1170] bg=#ff000000
+                      surface SurfaceView [0,0 1440x1080] transform=1.0833334/1.0833334/0.0
+                      view z21 [0,0 1560x1170] bg=#ffffffff alpha=0.0
+                    view View #bottom_overlay [0,1170 2289x0] bg=#ff000000
+                    canvas CustomGrid #preview_grid [365,0 1560x1170]
+                view LinearLayout [0,696 2289x0]
+                  view FrameLayout [0,0 763x0]
+                  view View [763,0 763x0]
+                  view View [1526,0 763x0]
+                view LinearLayout #three_buttons [0,720 2289x288]
+                  view FrameLayout #flip_camera_circle [0,48 763x192]
+                    image v6 #flip_camera_icon [285,0 192x192] bg=#33000000
+                    image v6 [285,0 192x192]
+                    image v6 #flip_camera_icon_content [333,48 96x96] img=flip_camera.png
+                  view FrameLayout [763,18 763x252]
+                    image t6 #capture_button [255,0 252x252]
+                  view FrameLayout #third_option [1526,0 763x288]
+                    image v6 #white_option_circle [285,48 192x192] bg=#ffffffff
+                    image ShapeableImageView #image_preview [285,48 192x192] bg=#33000000
+                    image v6 #third_circle [285,48 192x192]
+                hscroll BottomTabLayout #camera_mode_tabs [0,1080 2289x90] scrolled=272,0
+                  view gb1 [0,0 2832x90]
+                    view jb1 [1008,0 272x90]
+                      label ip0 [48,20 176x50] "QR SCAN"
+                    view jb1 [1280,0 272x90]
+                      label ip0 [51,20 170x50] "CAMERA"
+                    view jb1 [1552,0 272x90]
+                      label ip0 [77,20 118x50] "VIDEO"
+                view FrameLayout [2163,48 78x78]
+                  image v6 #cancel_button [0,0 78x78]
+                image t6 #settings_option [1044,0 201x144] bg=#ff141218
+              view Snackbar$SnackbarLayout [24,1012 2241x134]
+                view SnackbarContentLayout [24,0 2193x134]
+                  label ip0 #snackbar_text [24,0 2145x134] "Failed to load extensions manager due to OS or hardware issue. Extensions modes are unavailable. Try rebooting."
+
+# drawn (screen position and size)
+image [333,816 96x96]
+text 'QR SCAN' [784,1097 176x42]
+text 'CAMERA' [1059,1097 170x42]
+text 'VIDEO' [1357,1097 118x42]
+text 'Failed to load extensions mana' [72,1051 2131x42]

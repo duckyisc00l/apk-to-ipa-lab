@@ -1,0 +1,43 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fff9f9ff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view FrameLayout #root_view [0,0 1170x2289] bg=#fff9f9ff
+              view FragmentContainerView #main_host_container [0,0 1170x2289] bg=#fff9f9ff
+                view FragmentContainerView #main_host_container [0,0 1170x2289]
+                  view LinearLayout #player_fragment [0,0 1170x2289] bg=#fff9f9ff
+                    canvas CoordinatorLayout [0,0 1170x2289] bg=#fff9f9ff
+                      view SwipeRefreshLayout #swipe_refresh_collection_layout [0,0 1170x2289]
+                        canvas RecyclerView #podcast_list [0,0 1170x2289]
+                          view ConstraintLayout [0,0 1170x240]
+                            button MaterialButton #card_add_new_podcast [24,48 752x144] "ADD PODCAST"
+                              image [48,45 54x54] img=ic_add_18dp.png tint=#ff43474e
+                            button MaterialButton #card_settings [800,48 346x144] "SETTINGS"
+                              image [48,45 54x54] img=ic_settings_24dp.png tint=#ff43474e
+                      view ConstraintLayout #onboarding_layout [0,0 1170x1215]
+                        label MaterialTextView #onboarding_headline [403,288 365x85] "Get Started"
+                        image e7 #arrow_left [235,295 72x72] img=ic_arrow_upward_24dp.png tint=#ff191c20
+                        image e7 #arrow_right [864,295 72x72] img=ic_arrow_upward_24dp.png tint=#ff191c20
+                        image e7 #app_icon [478,517 216x216] drawn
+                        label MaterialTextView #app_name [378,781 417x99] "Escapepod"
+                        label MaterialTextView #app_description [484,880 205x43] "Podcast App"
+                        label MaterialTextView #hypercritical_quote_1 [389,1067 395x50] "Nothing is so perfect"
+                        label MaterialTextView #hypercritical_quote_2 [271,1117 632x50] "that it can't be complained about."
+              view LinearLayout #playback_controls_container [0,2265 1170x0]
+
+# drawn (screen position and size)
+text 'ADD PODCAST' [284,92 285x42]
+image [72,93 54x54]
+text 'SETTINGS' [902,92 196x42]
+image [848,93 54x54]
+text 'Get Started' [403,283 365x72]
+image [235,295 72x72]
+image [864,295 72x72]
+image [424,463 324x324]
+image [424,463 324x324]
+text 'Escapepod' [378,775 416x84]
+text 'Podcast App' [484,877 206x36]
+text 'Nothing is so perfect' [389,1064 395x42]
+text 'that it can't be complained ab' [271,1114 633x42]

@@ -1,0 +1,35 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ff101010
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view FragmentContainerView #fragment_container [0,0 1170x2289]
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,898 1002x493] bg=#ffffffff
+      view LinearLayout [0,0 1002x493]
+        view FrameLayout [0,0 1002x493]
+          view FitWindowsFrameLayout #action_bar_root [0,0 1002x493]
+            view ContentFrameLayout [0,0 1002x493]
+              canvas AlertDialogLayout #parentPanel [0,0 1002x493]
+                view LinearLayout #topPanel [0,0 1002x128]
+                  view LinearLayout #title_template [0,0 1002x104]
+                    label DialogTitle #alertTitle [72,54 858x50] "WebView not supported"
+                  view Space #titleDividerNoCustom [0,104 1002x24]
+                view FrameLayout #contentPanel [0,128 1002x197]
+                  view NestedScrollView #scrollView [0,0 1002x197]
+                    view LinearLayout [0,0 1002x197]
+                      label AppCompatTextView [0,0 1002x197] "WebViews are not supported by this device.\nInstall a compatible WebView implementation or switch to a supported device."
+                scroll ScrollView #buttonPanel [0,325 1002x168]
+                  view ButtonBarLayout [0,0 1002x168]
+                    button ph [36,12 413x144] "OPEN SETTINGS" bg=#ffd6d7d7
+                    button ph [647,12 319x144] "CLOSE APP" bg=#ffd6d7d7
+
+# drawn (screen position and size)
+text 'WebView not supported' [156,949 451x42]
+text 'WebViews are not supported by ' [156,1023 820x42]
+text 'Install a compatible WebView' [156,1072 557x42]
+text 'implementation or switch to a ' [156,1121 770x42]
+text 'device.' [156,1171 132x42]
+text 'OPEN SETTINGS' [168,1279 316x42]
+text 'CLOSE APP' [779,1279 221x42]

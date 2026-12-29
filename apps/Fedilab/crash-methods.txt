@@ -1,0 +1,321 @@
+== com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.getBoundFields
+  private java.util.Map<java.lang.String, com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$BoundField> getBoundFields(com.google.gson.Gson, com.google.gson.reflect.TypeToken<?>, java.lang.Class<?>, boolean, boolean);
+    Code:
+       0: new           #142                // class java/util/LinkedHashMap
+       3: dup
+       4: invokespecial #143                // Method java/util/LinkedHashMap."<init>":()V
+       7: astore        18
+       9: aload_3
+      10: invokevirtual #149                // Method java/lang/Class.isInterface:()Z
+      13: ifeq          19
+      16: aload         18
+      18: areturn
+      19: aload_3
+      20: astore        13
+      22: aload_2
+      23: astore        14
+      25: iload         4
+      27: istore        10
+      29: aload         13
+      31: ldc           #4                  // class java/lang/Object
+      33: if_acmpeq     580
+      36: aload         13
+      38: invokevirtual #153                // Method java/lang/Class.getDeclaredFields:()[Ljava/lang/reflect/Field;
+      41: astore        19
+      43: iload         10
+      45: istore        4
+      47: aload         13
+      49: aload_3
+      50: if_acmpeq     148
+      53: iload         10
+      55: istore        4
+      57: aload         19
+      59: arraylength
+      60: ifle          148
+      63: aload_0
+      64: getfield      #47                 // Field reflectionFilters:Ljava/util/List;
+      67: aload         13
+      69: invokestatic  #157                // Method com/google/gson/internal/ReflectionAccessFilterHelper.getFilterResult:(Ljava/util/List;Ljava/lang/Class;)Lcom/google/gson/ReflectionAccessFilter$FilterResult;
+      72: astore_2
+      73: aload_2
+      74: getstatic     #163                // Field com/google/gson/ReflectionAccessFilter$FilterResult.BLOCK_ALL:Lcom/google/gson/ReflectionAccessFilter$FilterResult;
+      77: if_acmpeq     99
+      80: aload_2
+      81: getstatic     #166                // Field com/google/gson/ReflectionAccessFilter$FilterResult.BLOCK_INACCESSIBLE:Lcom/google/gson/ReflectionAccessFilter$FilterResult;
+      84: if_acmpne     93
+      87: iconst_1
+      88: istore        4
+      90: goto          148
+      93: iconst_0
+      94: istore        4
+      96: goto          148
+      99: new           #79                 // class java/lang/StringBuilder
+     102: dup
+     103: ldc           #168                // String ReflectionAccessFilter does not permit using reflection for
+     105: invokespecial #169                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+     108: astore_1
+     109: aload_1
+     110: aload         13
+     112: invokevirtual #172                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     115: pop
+     116: aload_1
+     117: ldc           #174                // String  (supertype of
+     119: invokevirtual #84                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     122: pop
+     123: aload_1
+     124: aload_3
+     125: invokevirtual #172                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     128: pop
+     129: aload_1
+     130: ldc           #176                // String ). Register a TypeAdapter for this type or adjust the access filter.
+     132: invokevirtual #84                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     135: pop
+     136: new           #88                 // class com/google/gson/JsonIOException
+     139: dup
+     140: aload_1
+     141: invokevirtual #92                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     144: invokespecial #95                 // Method com/google/gson/JsonIOException."<init>":(Ljava/lang/String;)V
+     147: athrow
+     148: aload         19
+     150: arraylength
+     151: istore        6
+     153: iconst_0
+     154: istore        7
+     156: iload         7
+     158: iload         6
+     160: if_icmpge     546
+     163: aload         19
+     165: iload         7
+     167: aaload
+     168: astore        15
+     170: aload_0
+     171: aload         15
+     173: iconst_1
+     174: invokespecial #180                // Method includeField:(Ljava/lang/reflect/Field;Z)Z
+     177: istore        11
+     179: aload_0
+     180: aload         15
+     182: iconst_0
+     183: invokespecial #180                // Method includeField:(Ljava/lang/reflect/Field;Z)Z
+     186: istore        10
+     188: iload         11
+     190: ifne          201
+     193: iload         10
+     195: ifne          201
+     198: goto          454
+     201: aconst_null
+     202: astore        12
+     204: iload         5
+     206: ifeq          311
+     209: aload         15
+     211: invokevirtual #113                // Method java/lang/reflect/Field.getModifiers:()I
+     214: invokestatic  #65                 // Method java/lang/reflect/Modifier.isStatic:(I)Z
+     217: ifeq          228
+     220: aconst_null
+     221: astore_2
+     222: iconst_0
+     223: istore        10
+     225: goto          313
+     228: aload         13
+     230: aload         15
+     232: invokestatic  #184                // Method com/google/gson/internal/reflect/ReflectionHelper.getAccessor:(Ljava/lang/Class;Ljava/lang/reflect/Field;)Ljava/lang/reflect/Method;
+== com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.create
+  public <T> com.google.gson.TypeAdapter<T> create(com.google.gson.Gson, com.google.gson.reflect.TypeToken<T>);
+    Code:
+       0: aload_2
+       1: invokevirtual #104                // Method com/google/gson/reflect/TypeToken.getRawType:()Ljava/lang/Class;
+       4: astore        4
+       6: ldc           #4                  // class java/lang/Object
+       8: aload         4
+      10: invokevirtual #315                // Method java/lang/Class.isAssignableFrom:(Ljava/lang/Class;)Z
+      13: ifne          18
+      16: aconst_null
+      17: areturn
+      18: aload_0
+      19: getfield      #47                 // Field reflectionFilters:Ljava/util/List;
+      22: aload         4
+      24: invokestatic  #157                // Method com/google/gson/internal/ReflectionAccessFilterHelper.getFilterResult:(Ljava/util/List;Ljava/lang/Class;)Lcom/google/gson/ReflectionAccessFilter$FilterResult;
+      27: astore        5
+      29: aload         5
+      31: getstatic     #163                // Field com/google/gson/ReflectionAccessFilter$FilterResult.BLOCK_ALL:Lcom/google/gson/ReflectionAccessFilter$FilterResult;
+      34: if_acmpeq     107
+      37: aload         5
+      39: getstatic     #166                // Field com/google/gson/ReflectionAccessFilter$FilterResult.BLOCK_INACCESSIBLE:Lcom/google/gson/ReflectionAccessFilter$FilterResult;
+      42: if_acmpne     50
+      45: iconst_1
+      46: istore_3
+      47: goto          52
+      50: iconst_0
+      51: istore_3
+      52: aload         4
+      54: invokestatic  #318                // Method com/google/gson/internal/reflect/ReflectionHelper.isRecord:(Ljava/lang/Class;)Z
+      57: ifeq          81
+      60: new           #19                 // class com/google/gson/internal/bind/ReflectiveTypeAdapterFactory$RecordAdapter
+      63: dup
+      64: aload         4
+      66: aload_0
+      67: aload_1
+      68: aload_2
+      69: aload         4
+      71: iload_3
+      72: iconst_1
+      73: invokespecial #320                // Method getBoundFields:(Lcom/google/gson/Gson;Lcom/google/gson/reflect/TypeToken;Ljava/lang/Class;ZZ)Ljava/util/Map;
+      76: iload_3
+      77: invokespecial #323                // Method com/google/gson/internal/bind/ReflectiveTypeAdapterFactory$RecordAdapter."<init>":(Ljava/lang/Class;Ljava/util/Map;Z)V
+      80: areturn
+      81: new           #16                 // class com/google/gson/internal/bind/ReflectiveTypeAdapterFactory$FieldReflectionAdapter
+      84: dup
+      85: aload_0
+      86: getfield      #39                 // Field constructorConstructor:Lcom/google/gson/internal/ConstructorConstructor;
+      89: aload_2
+      90: invokevirtual #328                // Method com/google/gson/internal/ConstructorConstructor.get:(Lcom/google/gson/reflect/TypeToken;)Lcom/google/gson/internal/ObjectConstructor;
+      93: aload_0
+      94: aload_1
+      95: aload_2
+      96: aload         4
+      98: iload_3
+      99: iconst_0
+     100: invokespecial #320                // Method getBoundFields:(Lcom/google/gson/Gson;Lcom/google/gson/reflect/TypeToken;Ljava/lang/Class;ZZ)Ljava/util/Map;
+     103: invokespecial #331                // Method com/google/gson/internal/bind/ReflectiveTypeAdapterFactory$FieldReflectionAdapter."<init>":(Lcom/google/gson/internal/ObjectConstructor;Ljava/util/Map;)V
+     106: areturn
+     107: new           #79                 // class java/lang/StringBuilder
+     110: dup
+     111: ldc           #168                // String ReflectionAccessFilter does not permit using reflection for
+     113: invokespecial #169                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+     116: astore_1
+     117: aload_1
+     118: aload         4
+     120: invokevirtual #172                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     123: pop
+     124: aload_1
+     125: ldc_w         #333                // String . Register a TypeAdapter for this type or adjust the access filter.
+     128: invokevirtual #84                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     131: pop
+     132: new           #88                 // class com/google/gson/JsonIOException
+     135: dup
+     136: aload_1
+     137: invokevirtual #92                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     140: invokespecial #95                 // Method com/google/gson/JsonIOException."<init>":(Ljava/lang/String;)V
+     143: athrow
+}
+== com.google.gson.Gson.getAdapter
+  public <T> com.google.gson.TypeAdapter<T> getAdapter(com.google.gson.reflect.TypeToken<T>);
+    Code:
+       0: aload_1
+       1: ldc_w         #572                // String type must not be null
+       4: invokestatic  #578                // Method j$/util/Objects.requireNonNull:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+       7: pop
+       8: aload_0
+       9: getfield      #138                // Field typeTokenCache:Ljava/util/concurrent/ConcurrentMap;
+      12: aload_1
+      13: invokeinterface #582,  2          // InterfaceMethod java/util/concurrent/ConcurrentMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      18: checkcast     #529                // class com/google/gson/TypeAdapter
+      21: astore_3
+      22: aload_3
+      23: ifnull        28
+      26: aload_3
+      27: areturn
+      28: aload_0
+      29: getfield      #133                // Field threadLocalAdapterResults:Ljava/lang/ThreadLocal;
+      32: invokevirtual #585                // Method java/lang/ThreadLocal.get:()Ljava/lang/Object;
+      35: checkcast     #587                // class java/util/Map
+      38: astore        4
+      40: aload         4
+      42: ifnonnull     68
+      45: new           #589                // class java/util/HashMap
+      48: dup
+      49: invokespecial #590                // Method java/util/HashMap."<init>":()V
+      52: astore        4
+      54: aload_0
+      55: getfield      #133                // Field threadLocalAdapterResults:Ljava/lang/ThreadLocal;
+      58: aload         4
+      60: invokevirtual #594                // Method java/lang/ThreadLocal.set:(Ljava/lang/Object;)V
+      63: iconst_1
+      64: istore_2
+      65: goto          88
+      68: aload         4
+      70: aload_1
+      71: invokeinterface #595,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      76: checkcast     #529                // class com/google/gson/TypeAdapter
+      79: astore_3
+      80: aload_3
+      81: ifnull        86
+      84: aload_3
+      85: areturn
+      86: iconst_0
+      87: istore_2
+      88: new           #16                 // class com/google/gson/Gson$FutureTypeAdapter
+      91: astore        6
+      93: aload         6
+      95: invokespecial #596                // Method com/google/gson/Gson$FutureTypeAdapter."<init>":()V
+      98: aload         4
+     100: aload_1
+     101: aload         6
+     103: invokeinterface #600,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     108: pop
+     109: aload_0
+     110: getfield      #382                // Field factories:Ljava/util/List;
+     113: invokeinterface #604,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     118: astore        7
+     120: aconst_null
+     121: astore_3
+     122: aload         7
+     124: invokeinterface #609,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     129: ifeq          180
+     132: aload         7
+     134: invokeinterface #612,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     139: checkcast     #614                // class com/google/gson/TypeAdapterFactory
+     142: aload_0
+     143: aload_1
+     144: invokeinterface #618,  3          // InterfaceMethod com/google/gson/TypeAdapterFactory.create:(Lcom/google/gson/Gson;Lcom/google/gson/reflect/TypeToken;)Lcom/google/gson/TypeAdapter;
+     149: astore        5
+     151: aload         5
+     153: astore_3
+     154: aload         5
+     156: ifnull        122
+     159: aload         6
+     161: aload         5
+     163: invokevirtual #621                // Method com/google/gson/Gson$FutureTypeAdapter.setDelegate:(Lcom/google/gson/TypeAdapter;)V
+     166: aload         4
+     168: aload_1
+     169: aload         5
+     171: invokeinterface #600,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     176: pop
+     177: aload         5
+     179: astore_3
+     180: iload_2
+     181: ifeq          191
+     184: aload_0
+     185: getfield      #133                // Field threadLocalAdapterResults:Ljava/lang/ThreadLocal;
+     188: invokevirtual #624                // Method java/lang/ThreadLocal.remove:()V
+     191: aload_3
+     192: ifnull        214
+     195: iload_2
+     196: ifeq          212
+     199: aload_0
+     200: getfield      #138                // Field typeTokenCache:Ljava/util/concurrent/ConcurrentMap;
+     203: aload         4
+     205: invokeinterface #628,  2          // InterfaceMethod java/util/concurrent/ConcurrentMap.putAll:(Ljava/util/Map;)V
+     210: aload_3
+     211: areturn
+     212: aload_3
+     213: areturn
+     214: new           #435                // class java/lang/StringBuilder
+     217: dup
+     218: ldc_w         #630                // String GSON (2.10.1) cannot handle
+     221: invokespecial #536                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+     224: astore_3
+     225: aload_3
+     226: aload_1
+     227: invokevirtual #633                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     230: pop
+     231: new           #447                // class java/lang/IllegalArgumentException
+     234: dup
+     235: aload_3
+     236: invokevirtual #451                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     239: invokespecial #452                // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+     242: athrow
+     243: astore_1
+     244: iload_2
+     245: ifeq          255
+     248: aload_0

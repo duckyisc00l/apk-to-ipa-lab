@@ -1,0 +1,24 @@
+## j61.<init>
+# Application.onCreate: java.lang.NoClassDefFoundError: Could not initialize class org.maplibre.nativeffi.internal.memory.NativeMemory
+  public j61();
+    Code:
+       0: aload_0
+       1: invokespecial #10                 // Method java/lang/Object."<init>":()V
+       4: ldc2_w        #11                 // long 4100l
+       7: invokestatic  #17                 // Method org/maplibre/nativeffi/internal/memory/NativeMemory.a:(J)J
+      10: lstore_1
+      11: aload_0
+      12: lload_1
+      13: putfield      #19                 // Field a:J
+      16: new           #21                 // class i61
+      19: dup
+      20: lload_1
+      21: iconst_0
+      22: invokespecial #24                 // Method i61."<init>":(JB)V
+      25: astore_3
+      26: getstatic     #30                 // Field jt6.d:Ljt6;
+      29: aload_0
+      30: aload_3
+      31: invokevirtual #33                 // Method jt6.a:(Ljava/lang/Object;Ljava/lang/Runnable;)V
+      34: return
+}

@@ -1,0 +1,76 @@
+COVERAGE: 98.9% of the app's 8681 uses of the Android framework are provided by the runtime
+
+## Missing Android classes (uses)
+- android.widget.Magnifier (16)
+- android.widget.Magnifier$Builder (7)
+- android.text.Annotation (3)
+- android.view.inputmethod.DeleteRangeGesture (3)
+- android.view.inputmethod.SelectRangeGesture (3)
+- android.view.translation.ViewTranslationRequest$Builder (3)
+- android.view.ScrollCaptureTarget (2)
+- android.view.inputmethod.DeleteGesture (2)
+- android.view.inputmethod.InsertGesture (2)
+- android.view.inputmethod.RemoveSpaceGesture (2)
+- android.view.inputmethod.SelectGesture (2)
+- android.app.AppComponentFactory (1)
+- android.os.NetworkOnMainThreadException (1)
+- android.text.GraphemeClusterSegmentFinder (1)
+- android.text.style.TtsSpan$Builder (1)
+- android.text.style.TtsSpan$VerbatimBuilder (1)
+- android.view.ActionMode$Callback2 (1)
+- android.view.ScrollCaptureSession (1)
+- android.view.inputmethod.HandwritingGesture (1)
+- android.view.inputmethod.JoinOrSplitGesture (1)
+- android.view.translation.TranslationRequestValue (1)
+- android.view.translation.TranslationResponseValue (1)
+- android.view.translation.ViewTranslationResponse (1)
+
+## Missing methods and fields in classes the runtime has (uses)
+- android.view.View.dispatchGenericMotionEvent(Landroid/view/MotionEvent;)Z (4)
+- android.view.View.getClipToOutline()Z (3)
+- android.text.TextPaint.getTextRunCursor(Ljava/lang/CharSequence;IIZII)I (2)
+- android.app.Activity.onMultiWindowModeChanged(ZLandroid/content/res/Configuration;)V (1)
+- android.app.Activity.onPictureInPictureModeChanged(ZLandroid/content/res/Configuration;)V (1)
+- android.content.ContentResolver.openTypedAssetFile(Landroid/net/Uri;Ljava/lang/String;Landroid/os/Bundle;Landroid/os/CancellationSignal;)Landroid/content/res/AssetFileDescriptor; (1)
+- android.graphics.Canvas.drawBitmap([IIIIIIIZLandroid/graphics/Paint;)V (1)
+- android.graphics.Canvas.drawColor(JLandroid/graphics/BlendMode;)V (1)
+- android.graphics.Canvas.drawDoubleRoundRect(Landroid/graphics/RectF;[FLandroid/graphics/RectF;[FLandroid/graphics/Paint;)V (1)
+- android.graphics.Canvas.drawGlyphs([II[FIILandroid/graphics/fonts/Font;Landroid/graphics/Paint;)V (1)
+- android.graphics.Canvas.drawPatch(Landroid/graphics/NinePatch;Landroid/graphics/Rect;Landroid/graphics/Paint;)V (1)
+- android.graphics.Canvas.drawPatch(Landroid/graphics/NinePatch;Landroid/graphics/RectF;Landroid/graphics/Paint;)V (1)
+- android.graphics.Canvas.drawPosText([CII[FLandroid/graphics/Paint;)V (1)
+- android.graphics.Canvas.drawTextOnPath([CIILandroid/graphics/Path;FFLandroid/graphics/Paint;)V (1)
+- android.graphics.Canvas.drawTextRun(Landroid/graphics/text/MeasuredText;IIIIFFZLandroid/graphics/Paint;)V (1)
+- android.graphics.Canvas.getDrawFilter()Landroid/graphics/DrawFilter; (1)
+- android.graphics.Canvas.quickReject(Landroid/graphics/Path;)Z (1)
+- android.graphics.RenderNode.setRenderEffect(Landroid/graphics/RenderEffect;)Z (1)
+- android.graphics.drawable.Icon.createWithAdaptiveBitmapContentUri(Landroid/net/Uri;)Landroid/graphics/drawable/Icon; (1)
+- android.graphics.drawable.Icon.getResPackage()Ljava/lang/String; (1)
+- android.graphics.drawable.Icon.getUri()Landroid/net/Uri; (1)
+- android.graphics.drawable.Icon.setTintMode(Landroid/graphics/PorterDuff$Mode;)Landroid/graphics/drawable/Icon; (1)
+- android.text.Layout.getRangeForRect(Landroid/graphics/RectF;Landroid/text/SegmentFinder;Landroid/text/Layout$TextInclusionStrategy;)[I (1)
+- android.view.ActionMode.invalidateContentRect()V (1)
+- android.view.View.resetPivot()V (1)
+- android.view.View.setRenderEffect(Landroid/graphics/RenderEffect;)V (1)
+- android.view.View.startActionMode(Landroid/view/ActionMode$Callback;I)Landroid/view/ActionMode; (1)
+- android.view.ViewConfiguration.getScaledHandwritingGestureLineMargin()I (1)
+- android.view.ViewConfiguration.getScaledHandwritingSlop()I (1)
+- android.view.ViewParent.onDescendantInvalidated(Landroid/view/View;Landroid/view/View;)V (1)
+- android.view.ViewParent.requestSendAccessibilityEvent(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)Z (1)
+- android.view.ViewStructure.setAutofillId(Landroid/view/autofill/AutofillId;I)V (1)
+- android.view.contentcapture.ContentCaptureSession.newViewStructure(Landroid/view/View;)Landroid/view/ViewStructure; (1)
+- android.view.inputmethod.InputMethodManager.startStylusHandwriting(Landroid/view/View;)V (1)
+
+## Missing uses by package
+- android.widget: 23
+- android.view: 20
+- android.view.inputmethod: 17
+- android.graphics: 12
+- android.text: 7
+- android.view.translation: 6
+- android.graphics.drawable: 4
+- android.app: 3
+- android.text.style: 2
+- android.content: 1
+- android.os: 1
+- android.view.contentcapture: 1

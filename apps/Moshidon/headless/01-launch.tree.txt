@@ -1,0 +1,54 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289]
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FragmentStackContainer #fragment_wrap [0,0 1170x2289]
+          view FragmentContainer [0,0 1170x2289]
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,120 1002x2049] bg=#ffffffff
+      view LinearLayout [0,0 1002x2049]
+        view FrameLayout [0,0 1002x2049]
+          view FragmentRootLinearLayout #appkit_loader_root [0,0 1002x2049] bg=#ff1c1b1f
+            view Toolbar #toolbar [0,0 1002x168]
+              view LinearLayout [0,0 1002x168]
+                label TextView [0,0 99x168] "‹"
+                label TextView [99,48 903x71]
+                view LinearLayout [1002,0 0x168]
+              view FrameLayout [0,0 0x0]
+                image ImageView [0,0 0x0] img=logo.png tint=#ffe6e1e5
+            view FrameLayout #appkit_loader_content [0,168 1002x1639]
+              view RecursiveSwipeRefreshLayout #refresh_layout [0,0 1002x1639]
+                view FrameLayout #content_wrap [0,0 1002x1639]
+                  canvas UsableRecyclerView #list [0,0 1002x1639]
+                    view LinearLayout [0,0 1002x762]
+                      view RelativeLayout [0,0 1002x186]
+                        view LinearLayout #buttons [954,15 0x0]
+                        image ImageView #avatar [48,48 138x138] drawn
+                        view HeaderSubtitleLinearLayout #name_wrap [222,70 708x57]
+                          label TextView #name [0,0 216x57] "Moshidon"
+                          label TextView #extra_text [240,0 0x50]
+                        view HeaderSubtitleLinearLayout #time_and_username [222,127 708x50]
+                          label TextView #username [0,0 228x50] "@moshidon"
+                      label TextView [48,222 906x85] "Welcome!"
+                      label TextView [0,343 1002x129] "To get started, please enter your home instance’s domain name below."
+                      view View [0,520 1002x2]
+                      edit EditText #search_edit [48,570 906x168] hint="example.social"
+                        image [12,54 60x60] img=ic_fluent_globe_20_regular.png
+                    view Space [0,762 1002x24]
+                    view FrameLayout [0,786 1002x0]
+            view View [0,1807 1002x2]
+            view LinearLayout #button_bar [0,1809 1002x240]
+              button Button #btn_next [48,48 906x144] "Next"
+
+# drawn (screen position and size)
+text '‹' [120,145 27x90]
+image [-79,93 327x54]
+image [97,301 208x208]
+text 'Moshidon' [306,355 216x48]
+text '@moshidon' [306,412 229x42]
+text 'Welcome!' [132,505 318x72]
+text 'To get started, please enter y' [132,628 820x48]
+text 'instance’s domain name below.' [132,700 669x48]
+text 'example.social' [240,890 361x54]
+image [144,912 60x60]
+text 'Next' [541,2021 88x42]

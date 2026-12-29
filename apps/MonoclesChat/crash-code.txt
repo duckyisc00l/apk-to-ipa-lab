@@ -1,0 +1,27 @@
+## eu.siacs.conversations.services.AbstractQuickConversationsService.hasDeclaredReadContacts
+# Handler: java.lang.NullPointerException
+  private static boolean hasDeclaredReadContacts(android.content.Context);
+    Code:
+       0: aload_0
+       1: invokevirtual #34                 // Method android/content/Context.getPackageManager:()Landroid/content/pm/PackageManager;
+       4: aload_0
+       5: invokevirtual #38                 // Method android/content/Context.getPackageName:()Ljava/lang/String;
+       8: sipush        4096
+      11: invokevirtual #44                 // Method android/content/pm/PackageManager.getPackageInfo:(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
+      14: getfield      #50                 // Field android/content/pm/PackageInfo.requestedPermissions:[Ljava/lang/String;
+      17: astore_0
+      18: aload_0
+      19: invokestatic  #56                 // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+      22: new           #58                 // class eu/siacs/conversations/xmpp/bind/Bind2$$ExternalSyntheticLambda0
+      25: dup
+      26: iconst_4
+      27: invokespecial #61                 // Method eu/siacs/conversations/xmpp/bind/Bind2$$ExternalSyntheticLambda0."<init>":(B)V
+      30: invokestatic  #67                 // Method com/google/common/collect/Maps.any:(Ljava/lang/Iterable;Lcom/google/common/base/Predicate;)Z
+      33: ireturn
+      34: astore_0
+      35: iconst_0
+      36: ireturn
+    Exception table:
+       from    to  target type
+           0    18    34   Class android/content/pm/PackageManager$NameNotFoundException
+  ...

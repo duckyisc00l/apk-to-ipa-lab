@@ -1,0 +1,65 @@
+AUTOSTUB: 15 classes generated from android.jar (188 members, 34 overrides left to the runtime superclass), 45 members added to runtime classes
+
+## Generated classes
+- android.accessibilityservice.AccessibilityServiceInfo
+- android.app.AppComponentFactory
+- android.app.PictureInPictureUiState
+- android.graphics.drawable.AnimatedStateListDrawable
+- android.graphics.drawable.ColorStateListDrawable
+- android.graphics.text.PositionedGlyphs
+- android.graphics.text.TextRunShaper
+- android.media.MediaDrm
+- android.service.quicksettings.Tile
+- android.service.quicksettings.TileService
+- android.text.method.NumberKeyListener
+- android.view.RoundedCorner
+- android.view.textclassifier.TextClassificationManager
+- android.view.textclassifier.TextClassifier
+- android.widget.AbsListView$SelectionBoundsAdjuster
+
+## Added members
+- android.app.Activity.requestDragAndDropPermissions(Landroid/view/DragEvent;)Landroid/view/DragAndDropPermissions;
+- android.app.Activity.onMultiWindowModeChanged(ZLandroid/content/res/Configuration;)V
+- android.app.Activity.onPictureInPictureModeChanged(ZLandroid/content/res/Configuration;)V
+- android.app.Activity.onPictureInPictureUiStateChanged(Landroid/app/PictureInPictureUiState;)V
+- android.content.pm.ResolveInfo.specificIndex:I
+- android.graphics.Bitmap.createBitmap(Landroid/graphics/Picture;)Landroid/graphics/Bitmap;
+- android.graphics.Paint.isElegantTextHeight()Z
+- android.graphics.drawable.Drawable.createFromXmlInner(Landroid/content/res/Resources;Lorg/xmlpull/v1/XmlPullParser;Landroid/util/AttributeSet;Landroid/content/res/Resources$Theme;)Landroid/graphics/drawable/Drawable;
+- android.graphics.drawable.Drawable.isProjected()Z
+- android.graphics.drawable.DrawableWrapper.hasFocusStateSpecified()Z
+- android.graphics.drawable.Icon.getResPackage()Ljava/lang/String;
+- android.graphics.drawable.Icon.getUri()Landroid/net/Uri;
+- android.graphics.drawable.Icon.setTintMode(Landroid/graphics/PorterDuff$Mode;)Landroid/graphics/drawable/Icon;
+- android.graphics.drawable.Icon.createWithAdaptiveBitmapContentUri(Landroid/net/Uri;)Landroid/graphics/drawable/Icon;
+- android.text.method.MetaKeyKeyListener.adjustMetaAfterKeypress(Landroid/text/Spannable;)V
+- android.view.Display.getRoundedCorner(I)Landroid/view/RoundedCorner;
+- android.view.KeyEvent.getKeyData(Landroid/view/KeyCharacterMap$KeyData;)Z
+- android.view.MenuItem.setAlphabeticShortcut(CI)Landroid/view/MenuItem;
+- android.view.MenuItem.setNumericShortcut(CI)Landroid/view/MenuItem;
+- android.view.View.onDragEvent(Landroid/view/DragEvent;)Z
+- android.view.View.buildDrawingCache()V
+- android.view.View.getDrawingCache()Landroid/graphics/Bitmap;
+- android.view.View.destroyDrawingCache()V
+- android.view.View.onGenericMotionEvent(Landroid/view/MotionEvent;)Z
+- android.view.View.onTrackballEvent(Landroid/view/MotionEvent;)Z
+- android.view.View.onProvideAutofillStructure(Landroid/view/ViewStructure;I)V
+- android.view.View.onProvideAutofillVirtualStructure(Landroid/view/ViewStructure;I)V
+- android.view.View.dispatchProvideAutofillStructure(Landroid/view/ViewStructure;I)V
+- android.view.View.setAnimationMatrix(Landroid/graphics/Matrix;)V
+- android.view.ViewGroup.startActionModeForChild(Landroid/view/View;Landroid/view/ActionMode$Callback;I)Landroid/view/ActionMode;
+- android.view.ViewGroup.dispatchProvideAutofillStructure(Landroid/view/ViewStructure;I)V
+- android.view.Window$Callback.onProvideKeyboardShortcuts(Ljava/util/List;Landroid/view/Menu;I)V
+- android.view.Window$Callback.onPointerCaptureChanged(Z)V
+- android.view.WindowInsets.getRoundedCorner(I)Landroid/view/RoundedCorner;
+- android.view.inputmethod.EditorInfo.contentMimeTypes:[Ljava/lang/String;
+- android.widget.AbsListView.layoutChildren()V
+- android.widget.EditText.onTextContextMenuItem(I)Z
+- android.widget.PopupWindow.setEnterTransition(Landroid/transition/Transition;)V
+- android.widget.PopupWindow.setExitTransition(Landroid/transition/Transition;)V
+- android.widget.TextView.getTextClassifier()Landroid/view/textclassifier/TextClassifier;
+- android.widget.TextView.setTextClassifier(Landroid/view/textclassifier/TextClassifier;)V
+- org.conscrypt.Conscrypt.getApplicationProtocol(Ljavax/net/ssl/SSLSocket;)Ljava/lang/String;
+- org.conscrypt.Conscrypt.setUseSessionTickets(Ljavax/net/ssl/SSLSocket;Z)V
+- org.conscrypt.Conscrypt.setApplicationProtocols(Ljavax/net/ssl/SSLSocket;[Ljava/lang/String;)V
+- org.conscrypt.Conscrypt.setHostnameVerifier(Ljavax/net/ssl/TrustManager;Lorg/conscrypt/ConscryptHostnameVerifier;)V

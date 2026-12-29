@@ -1,0 +1,119 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas DrawerLayout #drawer_layout [0,0 1170x2289]
+              view ConstraintLayout [0,0 1170x2289]
+                view Toolbar #toolbar [0,0 1170x168] bg=#ff212121
+                  label l5 [216,59 186x50] "Periodical"
+                  image f4 [0,0 72x168] drawn
+                  canvas ActionMenuView [1170,0 0x168]
+                view RelativeLayout #mainview [0,168 1170x2121] bg=#ff000000
+                  view LinearLayout #monthselector [0,0 1170x144]
+                    button d3 #buttonprev [0,0 162x144] bg=#ffc6c6cd
+                      image [48,24 96x96] img=ic_arrow_back_black_32dp.png
+                    button d3 #buttontoday [162,0 162x144] bg=#ffc6c6cd
+                      image [48,24 96x96] img=ic_today_black_32dp.png
+                    button d3 #buttonnext [324,0 162x144] bg=#ffc6c6cd
+                      image [48,24 96x96] img=ic_arrow_forward_black_32dp.png
+                    button d3 #buttoninfo [486,0 162x144] bg=#ffc6c6cd
+                      image [48,24 96x96] img=ic_list_black_32dp.png
+                    label l5 #displaydate [648,0 522x64] "December 2026"
+                  view ViewFlipper #mainwidget [0,144 1170x1977]
+                    view TableLayout #calendar [0,0 1170x1977]
+                      view TableRow #rowcaldays0 [0,0 1170x899]
+                        label l5 #daylabel0_0 [0,0 168x899] "SU"
+                        label l5 #daylabel0_1 [168,0 167x899] "MO"
+                        label l5 #daylabel0_2 [335,0 167x899] "TU"
+                        label l5 #daylabel0_3 [502,0 167x899] "WE"
+                        label l5 #daylabel0_4 [669,0 167x899] "TH"
+                        label l5 #daylabel0_5 [836,0 167x899] "FR"
+                        label l5 #daylabel0_6 [1003,0 167x899] "SA"
+                      view TableRow #rowcal0107 [0,899 1170x180]
+                        button CalendarCell #cal03 [338,3 161x174] "1" bg=#ff000000
+                        button CalendarCell #cal04 [505,3 161x174] "2" bg=#ff000000
+                        button CalendarCell #cal05 [672,3 161x174] "3" bg=#ff000000
+                        button CalendarCell #cal06 [839,3 161x174] "4" bg=#ff000000
+                        button CalendarCell #cal07 [1006,3 161x174] "5" bg=#ff000000
+                      view TableRow #rowcal0814 [0,1079 1170x180]
+                        button CalendarCell #cal08 [3,3 162x174] "6" bg=#ff000000
+                        button CalendarCell #cal09 [171,3 161x174] "7" bg=#ff000000
+                        button CalendarCell #cal10 [338,3 161x174] "8" bg=#ff000000
+                        button CalendarCell #cal11 [505,3 161x174] "9" bg=#ff000000
+                        button CalendarCell #cal12 [672,3 161x174] "10" bg=#ff000000
+                        button CalendarCell #cal13 [839,3 161x174] "11" bg=#ff000000
+                        button CalendarCell #cal14 [1006,3 161x174] "12" bg=#ff000000
+                      view TableRow #rowcal1521 [0,1259 1170x180]
+                        button CalendarCell #cal15 [3,3 162x174] "13" bg=#ff000000
+                        button CalendarCell #cal16 [171,3 161x174] "14" bg=#ff000000
+                        button CalendarCell #cal17 [338,3 161x174] "15" bg=#ff000000
+                        button CalendarCell #cal18 [505,3 161x174] "16" bg=#ff000000
+                        button CalendarCell #cal19 [672,3 161x174] "17" bg=#ff000000
+                        button CalendarCell #cal20 [839,3 161x174] "18" bg=#ff000000
+                        button CalendarCell #cal21 [1006,3 161x174] "19" bg=#ff000000
+                      view TableRow #rowcal2228 [0,1439 1170x180]
+                        button CalendarCell #cal22 [3,3 162x174] "20" bg=#ff000000
+                        button CalendarCell #cal23 [171,3 161x174] "21" bg=#ff000000
+                        button CalendarCell #cal24 [338,3 161x174] "22" bg=#ff000000
+                        button CalendarCell #cal25 [505,3 161x174] "23" bg=#ff000000
+                        button CalendarCell #cal26 [672,3 161x174] "24" bg=#ff000000
+                        button CalendarCell #cal27 [839,3 161x174] "25" bg=#ff000000
+                        button CalendarCell #cal28 [1006,3 161x174] "26" bg=#ff000000
+                      view TableRow #rowcal2935 [0,1619 1170x179]
+                        button CalendarCell #cal29 [3,3 162x173] "27" bg=#ff000000
+                        button CalendarCell #cal30 [171,3 161x173] "28" bg=#ff000000
+                        button CalendarCell #cal31 [338,3 161x173] "29" bg=#ff000000
+                        button CalendarCell #cal32 [505,3 161x173] "30" bg=#ff000000
+                        button CalendarCell #cal33 [672,3 161x173] "31" bg=#ff000000
+                      view TableRow #rowcal3642 [0,1798 1170x179]
+
+# drawn (screen position and size)
+text 'Periodical' [216,56 187x42]
+path #8a000000 [64,35 -56x0]
+path #8a000000 [64,19 -56x0]
+path #8a000000 [64,51 -56x0]
+image [48,192 96x96]
+image [210,192 96x96]
+image [372,192 96x96]
+image [534,192 96x96]
+text 'December 2026' [718,164 382x54]
+text 'SU' [50,726 68x54]
+text 'MO' [210,726 84x54]
+text 'TU' [385,726 68x54]
+text 'WE' [547,726 77x54]
+text 'TH' [718,726 70x54]
+text 'FR' [888,726 63x54]
+text 'SA' [1052,726 69x54]
+text '1' [407,1273 24x42]
+text '2' [574,1273 24x42]
+text '3' [741,1273 24x42]
+text '4' [908,1273 24x42]
+text '5' [1075,1273 24x42]
+text '6' [72,1453 24x42]
+text '7' [240,1453 24x42]
+text '8' [407,1453 24x42]
+text '9' [574,1453 24x42]
+text '10' [729,1453 48x42]
+text '11' [896,1453 48x42]
+text '12' [1063,1453 48x42]
+text '13' [60,1633 48x42]
+text '14' [228,1633 48x42]
+text '15' [395,1633 48x42]
+text '16' [562,1633 48x42]
+text '17' [729,1633 48x42]
+text '18' [896,1633 48x42]
+text '19' [1063,1633 48x42]
+text '20' [60,1813 48x42]
+text '21' [228,1813 48x42]
+text '22' [395,1813 48x42]
+text '23' [562,1813 48x42]
+text '24' [729,1813 48x42]
+text '25' [896,1813 48x42]
+text '26' [1063,1813 48x42]
+text '27' [60,1993 48x42]
+text '28' [228,1993 48x42]
+text '29' [395,1993 48x42]
+text '30' [562,1993 48x42]
+text '31' [729,1993 48x42]

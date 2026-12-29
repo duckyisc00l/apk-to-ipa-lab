@@ -1,0 +1,34 @@
+## uc0.s
+# uncaught on main: java.lang.NoSuchFieldException: privateFlags
+  public boolean s(java.lang.String);
+    Code:
+       0: aload_1
+       1: invokevirtual #216                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       4: pop
+       5: aload_0
+       6: aload_1
+       7: invokestatic  #764                // Method o:(Luc0;Ljava/lang/String;)Landroid/content/pm/ApplicationInfo;
+      10: astore_1
+      11: aload_1
+      12: ifnull        49
+      15: ldc_w         #306                // class android/content/pm/ApplicationInfo
+      18: ldc_w         #769                // String privateFlags
+      21: invokevirtual #772                // Method java/lang/Class.getField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+      24: aload_1
+      25: invokevirtual #483                // Method java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      28: astore_1
+      29: aload_1
+      30: invokevirtual #216                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      33: pop
+      34: aload_1
+      35: checkcast     #774                // class java/lang/Integer
+      38: invokevirtual #777                // Method java/lang/Integer.intValue:()I
+      41: iconst_1
+      42: iand
+      43: iconst_1
+      44: if_icmpne     49
+      47: iconst_1
+      48: ireturn
+      49: iconst_0
+      50: ireturn
+  ...

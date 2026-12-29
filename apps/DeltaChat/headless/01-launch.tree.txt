@@ -1,0 +1,28 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ffffffff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view ActionBarOverlayLayout #decor_content_parent [0,0 1170x2289]
+          view d3 [0,0 0x0]
+          view ContentFrameLayout [0,0 1170x2289]
+            view FrameLayout [0,0 1170x2289]
+              view View #status_bar_background [0,0 1170x0] bg=#ff415e6b
+              view LinearLayout #content_container [0,0 1170x2289]
+                view Space [0,0 1170x260]
+                image AppCompatImageView #welcome_icon [0,260 1170x1168] img=intro1.png
+                label AppCompatTextView #welcome_header [0,1428 1170x126] "Secure Decentralized Chat"
+                view LinearLayout [267,1614 635x384]
+                  button c8 #signup_button [0,0 635x144] "CREATE NEW PROFILE" bg=#ff4c6e7d
+                  button c8 #signin_button [0,192 635x144] "I ALREADY HAVE A PROFILE"
+                view Space [0,2028 1170x261]
+          view ActionBarContainer #action_bar_container [0,0 1170x168]
+            view Toolbar #action_bar [0,0 1170x168]
+              label AppCompatTextView [48,48 615x71] "Welcome to Delta Chat"
+              canvas ActionMenuView [1170,0 0x168]
+
+# drawn (screen position and size)
+image [96,355 978x978]
+text 'Secure Decentralized Chat' [193,1448 784x66]
+text 'CREATE NEW PROFILE' [368,1658 433x42]
+text 'I ALREADY HAVE A PROFILE' [315,1850 538x42]
+text 'Welcome to Delta Chat' [48,44 615x60]

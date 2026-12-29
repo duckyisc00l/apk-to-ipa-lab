@@ -1,0 +1,126 @@
+== org.apache.commons.compress.archivers.zip.ZipFile.positionAtEndOfCentralDirectoryRecord
+  private void positionAtEndOfCentralDirectoryRecord();
+    Code:
+       0: aload_0
+       1: ldc2_w        #245                // long 22l
+       4: ldc2_w        #247                // long 65557l
+       7: getstatic     #251                // Field org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.EOCD_SIG:[B
+      10: invokespecial #255                // Method tryToLocateSignature:(JJ[B)Z
+      13: ifeq          17
+      16: return
+      17: new           #241                // class java/util/zip/ZipException
+      20: dup
+      21: ldc_w         #257                // String archive is not a ZIP archive
+      24: invokespecial #244                // Method java/util/zip/ZipException."<init>":(Ljava/lang/String;)V
+      27: athrow
+
+== org.apache.commons.compress.archivers.zip.ZipFile.positionAtCentralDirectory
+  private void positionAtCentralDirectory();
+    Code:
+       0: aload_0
+       1: invokespecial #203                // Method positionAtEndOfCentralDirectoryRecord:()V
+       4: aload_0
+       5: getfield      #163                // Field archive:Ljava/io/RandomAccessFile;
+       8: invokevirtual #207                // Method java/io/RandomAccessFile.getFilePointer:()J
+      11: lstore_2
+      12: iconst_0
+      13: istore        4
+      15: lload_2
+      16: ldc2_w        #208                // long 20l
+      19: lcmp
+      20: ifle          28
+      23: iconst_1
+      24: istore_1
+      25: goto          30
+      28: iconst_0
+      29: istore_1
+      30: iload_1
+      31: ifeq          77
+      34: aload_0
+      35: getfield      #163                // Field archive:Ljava/io/RandomAccessFile;
+      38: astore        5
+      40: aload         5
+      42: aload         5
+      44: invokevirtual #207                // Method java/io/RandomAccessFile.getFilePointer:()J
+      47: ldc2_w        #208                // long 20l
+      50: lsub
+      51: invokevirtual #213                // Method java/io/RandomAccessFile.seek:(J)V
+      54: aload_0
+      55: getfield      #163                // Field archive:Ljava/io/RandomAccessFile;
+      58: aload_0
+      59: getfield      #127                // Field WORD_BUF:[B
+      62: invokevirtual #190                // Method java/io/RandomAccessFile.readFully:([B)V
+      65: getstatic     #216                // Field org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.ZIP64_EOCD_LOC_SIG:[B
+      68: aload_0
+      69: getfield      #127                // Field WORD_BUF:[B
+      72: invokestatic  #222                // Method java/util/Arrays.equals:([B[B)Z
+      75: istore        4
+      77: iload         4
+      79: ifne          99
+      82: iload_1
+      83: ifeq          92
+      86: aload_0
+      87: bipush        16
+      89: invokespecial #225                // Method skipBytes:(I)V
+      92: aload_0
+      93: invokespecial #228                // Method positionAtCentralDirectory32:()V
+      96: goto          103
+      99: aload_0
+     100: invokespecial #231                // Method positionAtCentralDirectory64:()V
+     103: return
+
+== org.apache.commons.compress.archivers.zip.ZipFile.populateFromCentralDirectory
+  private java.util.Map<org.apache.commons.compress.archivers.zip.ZipArchiveEntry, org.apache.commons.compress.archivers.zip.ZipFile$NameAndComment> populateFromCentralDirectory();
+    Code:
+       0: new           #116                // class java/util/HashMap
+       3: dup
+       4: invokespecial #183                // Method java/util/HashMap."<init>":()V
+       7: astore        5
+       9: aload_0
+      10: invokespecial #186                // Method positionAtCentralDirectory:()V
+      13: aload_0
+      14: getfield      #163                // Field archive:Ljava/io/RandomAccessFile;
+      17: aload_0
+      18: getfield      #127                // Field WORD_BUF:[B
+      21: invokevirtual #190                // Method java/io/RandomAccessFile.readFully:([B)V
+      24: aload_0
+      25: getfield      #127                // Field WORD_BUF:[B
+      28: invokestatic  #93                 // Method org/apache/commons/compress/archivers/zip/ZipLong.getValue:([B)J
+      31: lstore_3
+      32: lload_3
+      33: lstore_1
+      34: lload_3
+      35: getstatic     #95                 // Field CFH_SIG:J
+      38: lcmp
+      39: ifeq          64
+      42: aload_0
+      43: invokespecial #194                // Method startsWithLocalFileHeader:()Z
+      46: ifne          54
+      49: lload_3
+      50: lstore_1
+      51: goto          64
+      54: new           #107                // class java/io/IOException
+      57: dup
+      58: ldc           #196                // String central directory is empty, can\'t expand corrupt archive.
+      60: invokespecial #197                // Method java/io/IOException."<init>":(Ljava/lang/String;)V
+      63: athrow
+      64: lload_1
+      65: getstatic     #95                 // Field CFH_SIG:J
+      68: lcmp
+      69: ifne          100
+      72: aload_0
+      73: aload         5
+      75: invokespecial #200                // Method readCentralDirectoryEntry:(Ljava/util/Map;)V
+      78: aload_0
+      79: getfield      #163                // Field archive:Ljava/io/RandomAccessFile;
+      82: aload_0
+      83: getfield      #127                // Field WORD_BUF:[B
+      86: invokevirtual #190                // Method java/io/RandomAccessFile.readFully:([B)V
+      89: aload_0
+      90: getfield      #127                // Field WORD_BUF:[B
+      93: invokestatic  #93                 // Method org/apache/commons/compress/archivers/zip/ZipLong.getValue:([B)J
+      96: lstore_1
+      97: goto          64
+     100: aload         5
+     102: areturn
+

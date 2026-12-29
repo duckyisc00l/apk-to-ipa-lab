@@ -1,0 +1,70 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffffbfe
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas CoordinatorLayout #main_coordinator [0,0 1170x2289]
+              view MySearchMenu #main_menu [0,0 1170x192] bg=#fffffbfe
+                view FrameLayout #search_bar_container [0,0 1170x192]
+                  view RelativeLayout #toolbar_container [48,24 1074x144] bg=#ff9a82db
+                    image AppCompatImageView #top_toolbar_search_icon [0,0 120x144] img=ic_search_vector.png tint=#ff333333
+                    edit u #top_toolbar_search [120,0 582x144] hint="Search"
+                    view MaterialToolbar #top_toolbar [702,0 360x144]
+                      canvas ActionMenuView [48,0 312x144]
+                        label ActionMenuItemView #create_new_contact [0,24 120x96]
+                          image [24,12 72x72] img=ic_plus_vector.png tint=#ff333333
+                        label ActionMenuItemView #change_view_type [120,24 120x96]
+                          image [24,12 72x72] img=ic_change_view_vector.png tint=#ff333333
+                        image i [240,36 72x72] img=ic_three_dots_vector.png tint=#ff333333
+              view ConstraintLayout #main_holder [0,192 1170x2097]
+                canvas MyViewPager #view_pager [0,0 1170x1905]
+                  view ContactsFragment #contacts_fragment [0,0 1170x1905]
+                    view RelativeLayout #fragment_wrapper [0,0 1170x258]
+                      label MyTextView #fragment_placeholder [0,0 1170x105] "No contacts found" alpha=0.8
+                      label MyTextView #fragment_placeholder_2 [329,105 512x153] "Create new contact"
+                      view FastScrollerView #letter_fastscroller [1074,0 96x144]
+                      view FastScrollerThumbView #letter_fastscroller_thumb [858,0 168x144]
+                        view FrameLayout #fast_scroller_thumb [0,0 168x168] bg=#ff9a82db
+                          label a #fast_scroller_thumb_text [0,0 168x168]
+                          image AppCompatImageView #fast_scroller_thumb_icon [0,0 168x168]
+                  view FavoritesFragment #favorites_fragment [1170,0 1170x1905]
+                    view RelativeLayout #fragment_wrapper [0,0 1170x144]
+                      label MyTextView #fragment_placeholder [0,0 1170x105] "No contacts found" alpha=0.8
+                      view FastScrollerView #letter_fastscroller [1074,0 96x144]
+                      view FastScrollerThumbView #letter_fastscroller_thumb [858,0 168x144]
+                        view FrameLayout #fast_scroller_thumb [0,0 168x168] bg=#ff9a82db
+                          label a #fast_scroller_thumb_text [0,0 168x168]
+                          image AppCompatImageView #fast_scroller_thumb_icon [0,0 168x168]
+                image MyFloatingActionButton #main_dialpad_button [942,1689 168x168] img=ic_dialpad_vector.png tint=#ffffffff
+                hscroll TabLayout #main_tabs_holder [0,1905 1170x192] bg=#fff6edff
+                  view g [0,0 1170x192]
+                    view k [0,0 390x192]
+                      view LinearLayout #tab_item_holder [133,36 124x156]
+                        image AppCompatImageView #tab_item_icon [20,0 84x84] img=ic_person_vector.png tint=#ff9a82db
+                        label a #tab_item_label [0,84 124x72] "Contacts"
+                    view k [390,0 390x192]
+                      view LinearLayout #tab_item_holder [132,36 125x156]
+                        image AppCompatImageView #tab_item_icon [20,0 84x84] img=ic_star_outline_vector.png tint=#ff21005d
+                        label a #tab_item_label [0,84 125x72] "Favorites"
+                    view k [780,0 390x192]
+                      view LinearLayout #tab_item_holder [118,36 154x156]
+                        image AppCompatImageView #tab_item_icon [35,0 84x84] img=ic_clock_vector.png tint=#ff21005d
+                        label a #tab_item_label [0,84 154x72] "Call History"
+
+# drawn (screen position and size)
+image [96,60 72x72]
+text 'Search' [180,60 167x54]
+image [822,60 72x72]
+image [942,60 72x72]
+image [1038,60 72x72]
+text 'No contacts found' [388,237 396x48]
+text 'Create new contact' [377,342 416x48]
+text 'No contacts found' [1558,237 396x48]
+image [990,1929 72x72]
+image [153,2133 84x84]
+text 'Contacts' [133,2227 124x30]
+image [542,2133 84x84]
+text 'Favorites' [522,2227 124x30]
+image [933,2133 84x84]
+text 'Call History' [898,2227 153x30]

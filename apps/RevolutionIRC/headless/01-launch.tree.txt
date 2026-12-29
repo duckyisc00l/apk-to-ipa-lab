@@ -1,0 +1,26 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas LockableDrawerLayout #drawer_layout [0,0 1170x2289]
+              view RelativeLayout [0,0 1170x2289]
+                view FrameLayout #fake_toolbar [0,0 1170x168] bg=#ff3f51b5
+                view FrameLayout #content_frame [0,0 1170x2289]
+                  view RelativeLayout #main_content [0,0 1170x2289]
+                    view AppBarLayout #appbar [0,0 1170x168]
+                      view Toolbar #toolbar [0,0 1170x168] bg=#ff3f51b5
+                        label AppCompatTextView [216,59 273x50] "Revolution IRC"
+                        image AppCompatImageButton [0,0 72x168] drawn
+                        canvas ActionMenuView [1170,0 0x168]
+                          image OverflowMenuButton [0,84 0x0]
+                    canvas RecyclerView #server_list [0,168 1170x2121]
+                    image FloatingActionButton #fab [954,2073 168x168] img=ic_add_white.png
+
+# drawn (screen position and size)
+text 'Revolution IRC' [216,56 273x42]
+path #8a000000 [64,35 -56x0]
+path #8a000000 [64,19 -56x0]
+path #8a000000 [64,51 -56x0]
+image [1002,2121 72x72]

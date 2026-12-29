@@ -1,0 +1,49 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fff2f2f2
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view ConstraintLayout [0,0 1170x2289] bg=#ffffffff
+              canvas SwipeRestrictingViewPager #viewPager [0,0 1170x2289]
+                view ConstraintLayout #onboardingWelcomePageContainer [0,0 1170x2289]
+                  image LottieAnimationView #logoAnimation [465,308 240x240] drawn
+                  label MaterialTextView #welcomeTitle [48,608 1074x288] "Welcome to DuckDuckGo!"
+                  image LottieAnimationView #backgroundPrimary [0,1007 1170x1282] drawn
+                  image LottieAnimationView #welcomeScreenWalkingDax [-48,1155 602x822] drawn alpha=0.0
+                  view Space #undecoratedBand [0,2289 1170x0]
+
+# drawn (screen position and size)
+path #ffef5c2b [477,320 216x217]
+path #ffdddddd [533,371 67x187]
+path #ffffffff [549,456 84x101]
+path #ffdddddd [543,355 36x21]
+path #ffffffff [543,355 43x16]
+path #ffffffff [536,369 80x120]
+path #ff3ba82b [562,473 63x38]
+path #ff4bb93b [586,473 39x28]
+path #ff4bb93b [564,481 21x27]
+path #ffffcc33 [570,416 77x45]
+path #ff132f7d [598,403 12x12]
+path #ff132f7d [552,406 14x14]
+path #ff132f7d [594,388 14x4]
+path #ff132f7d [545,390 16x8]
+path #ffffffff [490,333 190x190]
+path #ffffffff [490,333 190x190]
+path #ffff0000 [490,333 190x190]
+text 'Welcome to' [234,599 702x132]
+text 'DuckDuckGo!' [189,731 793x132]
+path #ffc8e3ff [-105,1396 1411x496]
+path #ff4d9dff [168,1655 632x235]
+path #ffcfebda [-118,1787 1609x293]
+path #7f368599 [92,1932 529x70]
+path #7f77b6e8 [708,1240 970x244]
+path #ff13735d [-80,1579 470x280]
+path #ff3d9582 [218,1711 29x125]
+path #ff3d9582 [140,1595 29x231]
+path #ff3d9582 [-15,1703 38x92]
+path #ff3d9582 [16,1740 24x32]
+path #ff3d9582 [44,1682 124x88]
+path #ff000000 [153,1821 403x51]
+path #ff000000 [-34,1781 153x34]
+path #ff000000 [566,1870 31x3]

@@ -1,0 +1,42 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffbfcfe
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view FragmentContainerView #fragment_container [0,0 1170x2289]
+              view LinearLayout [0,0 1170x2289]
+                scroll ScrollView [0,0 1170x2049]
+                  view RelativeLayout [0,0 1170x1829]
+                    view View [0,0 1170x432] bg=#ff4c626b
+                    image AppCompatImageView [0,0 1170x432] img=drawer_image.png
+                    label MaterialTextView [0,0 1170x432] "Add Media Center"
+                    label MaterialTextView #add_host_message [0,432 1170x1397] "Let's start by adding a media center. \nMake sure that Kodi is running and properly configured. Specifically check the following under Kodi's Settings: \n\nSelect Services, then Control and: \n1. Enable Allow remote control via HTTP; \n2. Enable both options Allow remote control from applications on this system and Allow remote control from applications on other systems; \n\nSelect Services, then General and: \n1. Enable Announce services to other systems; \n\nYou can get additional help here. \n\nWhen you're ready press Next. "
+                view RelativeLayout #include_wizard_button_bar [0,2049 1170x240]
+                  button MaterialButton #previous [48,48 254x144] "CANCEL"
+                  button MaterialButton #next [841,48 281x144] "NEXT"
+                    image [48,45 54x54] img=ic_round_navigate_next_24.png tint=#ffffffff
+
+# drawn (screen position and size)
+image [0,-112 1170x655]
+text 'Add Media Center' [96,284 335x42]
+text 'Let's start by adding a media ' [96,525 692x42]
+text 'Make sure that Kodi is running' [96,597 817x42]
+text 'configured. Specifically check' [96,669 934x42]
+text 'Kodi's Settings: ' [96,742 303x42]
+text '' [96,814 0x42]
+text 'Select Services, then Control ' [96,886 638x42]
+text '1. Enable Allow remote control' [96,958 771x42]
+text '2. Enable both options Allow r' [96,1031 925x42]
+text 'applications on this system an' [96,1103 861x42]
+text 'control from applications on o' [96,1175 834x42]
+text '' [96,1247 0x42]
+text 'Select Services, then General ' [96,1319 643x42]
+text '1. Enable Announce services to' [96,1392 886x42]
+text '' [96,1464 0x42]
+text 'You can get additional help he' [96,1536 625x42]
+text '' [96,1608 0x42]
+text 'When you're ready press Next. ' [96,1681 574x42]
+text 'CANCEL' [96,2141 158x42]
+text 'NEXT' [967,2141 107x42]
+image [889,2142 54x54]

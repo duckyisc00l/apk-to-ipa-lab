@@ -1,0 +1,155 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view LinearLayout [0,0 1170x2289]
+              view LeftInset [0,0 0x2289] bg=#ff9fd385
+              view LinearLayout [0,0 1170x2289]
+                view TopInset [0,0 1170x0] bg=#ff9fd385
+                canvas CoordinatorLayout #coordinator [0,0 1170x2289]
+                  view LinearLayout [0,0 1170x2289]
+                    view SplitPaneLayout #pane_layout [0,0 1170x2121]
+                      view RelativeLayout #mainMap [0,0 1170x2114]
+                        surface Map #map_view [0,0 1170x2114] bg=#fffcfae1
+                        image FloatingActionButton #floatingLock [24,24 156x174] img=locked_opaque.png
+                        image FloatingActionButton #layers [1014,0 156x174] img=ic_view_headline_black_36dp.png
+                        image FloatingActionButton #follow [0,970 156x174] img=ic_gps_fixed_black_36dp.png alpha=0.9
+                        view ZoomControls #zoom_controls [858,1940 312x174]
+                          view LinearLayout [0,0 312x174]
+                            image FloatingActionButton #zoom_out [0,0 156x174] img=ic_remove_white_36dp.png alpha=0.9
+                            image FloatingActionButton #zoom_in [156,0 156x174] img=ic_add_white_36dp.png alpha=0.9
+                        image FloatingActionButton #simpleButton [950,1702 204x222] img=ic_action_new_holo_dark.png alpha=0.9
+                      canvas RecyclerView #pane2 [0,2128 1170x-7] bg=#ff008577
+                    view FrameLayout #bottomBar [0,2121 1170x168] bg=#fff5f5f5
+                      canvas ActionMenuView #bottomToolbar [0,0 1170x168] bg=#fff5f5f5
+                        label ActionMenuItemView #menu_gps [0,59 195x50]
+                          image [49,-23 96x96] img=ic_action_location_found_holo_light.png
+                        label ActionMenuItemView #menu_transfer [195,59 195x50] drawn
+                        label ActionMenuItemView #menu_config [390,59 195x50]
+                          image [49,-23 96x96] img=ic_action_settings_holo_light.png
+                        label ActionMenuItemView #menu_tools [585,59 195x50]
+                          image [49,-23 96x96] img=spanner_light.png
+                        label ActionMenuItemView #menu_find [780,59 195x50]
+                          image [49,-23 96x96] img=ic_menu_search_holo_light.png
+                        label ActionMenuItemView #menu_help [975,59 195x50]
+                          image [49,-23 96x96] img=ic_action_help_holo_light.png
+                        image l [1170,84 0x0]
+                view BottomInset [0,2289 1170x0] bg=#ff9fd385
+              view RightInset [1170,0 0x2289] bg=#ff9fd385
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,120 1002x2049] bg=#ffffffff
+      view LinearLayout [0,0 1002x2049]
+        view FrameLayout [0,0 1002x2049]
+          view FitWindowsLinearLayout [0,0 1002x2049]
+            label f1 #title [0,0 1002x104]
+            view ContentFrameLayout [0,104 1002x1945]
+              view LinearLayout [0,0 1002x1945]
+                view LinearLayout [0,0 1002x1363]
+                  label TextView [0,0 1002x98] "Welcome"
+                  view LinearLayout [0,98 1002x1265]
+                    canvas ExtendedViewPager #pager [0,0 1002x1265]
+                      view LinearLayout #welcome_page [0,0 1002x1265]
+                        scroll ScrollView [72,0 858x1265]
+                          label f1 #welcome_message [0,0 858x1476] "Thank you for installing Vespucci. \n\nVespucci is a powerful tool for editing OpenStreetMap. It supports nearly everything on mobile that you can accomplish with a desktop editor, this however comes with a certain level of complexity. The help pages on the device or online will answer most questions, if you need more support we recommend asking on Openstreetmaps community forum. \n\nTo get started you need to know three things: \n\n• tapping the lock icon in the upper left corner will switch between locked (no editing) and unlocked mode. \n• to add a new object tap the large green button and select what you want to add from the menu, then tap the position you want to locate it at. \n• to open the nearby point of interest display drag the handle above the bottom menu bar up. \n\nOn the next page you can set some initial preferences that will make your journey with Vespucci more pleasant."
+                      view LinearLayout #settings_page [1002,0 1002x1265]
+                        scroll ScrollView [72,0 858x1265]
+                          view RelativeLayout [0,0 858x1647]
+                            label f1 #settings_tab_text [0,0 830x245] "To improve your initial experience we can configure some options right now, you can skip this step and set individual preferences later if you want to."
+                            label f1 #use_imagery_text [0,245 452x147] "Display aerial imagery\nfor your current location"
+                            button SwitchCompat #use_imagery [686,245 144x147]
+                            label f1 #use_imagery_explanation [0,392 858x254] "Aerial imagery sources are provided by third parties and it is unavoidable that they can access your current network address and the location you are viewing. If you have privacy concerns don't select this and we will display the standard OpenStreetMap map as the background."
+                            label f1 #auto_download_text [0,646 543x98] "Automatically download data"
+                            button SwitchCompat #auto_download [686,646 144x98]
+                            label f1 #auto_download_explanation [0,744 858x278] "Automatically downloading OpenStreetMap data can cause significant mobile traffic.\n        If you are using a metered connection you might prefer to not enable this and manually download data for the area you want to work on.\n    "
+                            label f1 #pen_setup_text [0,1022 635x98] "Configure for pen or mouse usage"
+                            button SwitchCompat #pen_setup [686,1022 144x98]
+                            label f1 #pen_setup_explanation [0,1120 858x151] "If you are using a pen, a mouse or other pointing device, selecting this option will make editing more efficient."
+                            label f1 #authorize_text [0,1271 268x98] "Authorize now"
+                            button SwitchCompat #authorize [686,1271 144x98]
+                            label f1 #authorize_explanation [0,1369 858x278] "You need to authorize Vespucci to upload to your OpenStreetMap account. If you have your login and password handy you can start that automatically when you have completed this form, otherwise the process will start automatically the first time you upload edits."
+                view LinearLayout [0,1363 1002x582]
+                  button AppCompatButton [347,57 607x144] "READ THE INTRODUCTION" bg=#ffd6d7d7
+                  button AppCompatButton [762,219 192x144] "SKIP" bg=#ffd6d7d7
+                  button AppCompatButton [751,381 203x144] "NEXT" bg=#ffd6d7d7
+
+# drawn (screen position and size)
+image [0,2040 72x72]
+text '© OpenStreetMap contributors, ' [72,2058 650x36]
+path #ff0000ff [539,643 90x120]
+image [66,75 54x54]
+image [1056,51 108x108]
+image [42,1021 108x108]
+image [900,1991 108x108]
+image [1056,1991 108x108]
+image [1016,1777 96x96]
+image [49,2157 96x96]
+image [244,2157 96x96]
+image [439,2157 96x96]
+image [634,2157 96x96]
+image [829,2157 96x96]
+image [1024,2157 96x96]
+text 'Welcome' [156,221 175x42]
+text 'Thank you for installing Vespu' [156,367 647x42]
+text '' [156,416 0x42]
+text 'Vespucci is a powerful tool fo' [156,465 712x42]
+text 'OpenStreetMap. It supports nea' [156,515 850x42]
+text 'on mobile that you can accompl' [156,564 786x42]
+text 'desktop editor, this however c' [156,613 794x42]
+text 'certain level of complexity. T' [156,662 798x42]
+text 'on the device or online will a' [156,712 752x42]
+text 'questions, if you need more su' [156,761 742x42]
+text 'recommend asking on Openstreet' [156,810 746x42]
+text 'community forum. ' [156,859 362x42]
+text '' [156,908 0x42]
+text 'To get started you need to kno' [156,958 853x42]
+text '' [156,1007 0x42]
+text '' [156,1056 0x42]
+text '• tapping the lock icon in the' [156,1105 854x42]
+text 'will switch between locked (no' [156,1155 813x42]
+text 'unlocked mode. ' [156,1204 310x42]
+text '• to add a new object tap the ' [156,1253 754x42]
+text 'button and select what you wan' [156,1302 847x42]
+text 'the menu, then tap the positio' [156,1351 822x42]
+text 'locate it at. ' [156,1401 221x42]
+text '• to open the nearby point of ' [156,1450 831x42]
+text 'drag the handle above the bott' [156,1499 826x42]
+text 'up. ' [156,1548 69x42]
+text '' [156,1598 0x42]
+text 'On the next page you can set s' [156,1647 775x42]
+text 'preferences that will make you' [156,1696 829x42]
+text 'Vespucci more pleasant.' [156,1745 466x42]
+text 'To improve your initial experi' [1158,367 776x42]
+text 'configure some options right n' [1158,416 804x42]
+text 'skip this step and set individ' [1158,465 828x42]
+text 'later if you want to.' [1158,515 362x42]
+text 'Display aerial imagery' [1158,612 415x42]
+text 'for your current location' [1158,661 453x42]
+text 'Aerial imagery sources are pro' [1158,712 818x36]
+text 'and it is unavoidable that the' [1158,754 744x36]
+text 'current network address and th' [1158,796 781x36]
+text 'viewing. If you have privacy c' [1158,838 848x36]
+text 'and we will display the standa' [1158,881 849x36]
+text 'as the background.' [1158,923 306x36]
+text 'Automatically download data' [1158,1013 544x42]
+text 'Automatically downloading Open' [1158,1088 841x36]
+text 'cause significant mobile traff' [1158,1130 503x36]
+text 'If you are using a metered con' [1158,1172 763x36]
+text 'prefer to not enable this and ' [1158,1214 852x36]
+text 'for the area you want to work ' [1158,1257 526x36]
+text '' [1158,1299 0x36]
+text 'Configure for pen or mouse usa' [1158,1389 636x42]
+text 'If you are using a pen, a mous' [1158,1464 762x36]
+text 'device, selecting this option ' [1158,1506 807x36]
+text 'efficient.' [1158,1548 140x36]
+text 'Authorize now' [1158,1638 269x42]
+text 'You need to authorize Vespucci' [1158,1713 783x36]
+text 'OpenStreetMap account. If you ' [1158,1755 810x36]
+text 'password handy you can start t' [1158,1797 779x36]
+text 'when you have completed this f' [1158,1839 798x36]
+text 'process will start automatical' [1158,1882 778x36]
+text 'upload edits.' [1158,1924 208x36]
+text 'READ THE INTRODUCTION' [479,1688 511x42]
+text 'SKIP' [896,1850 91x42]
+text 'NEXT' [883,2012 107x42]

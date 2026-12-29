@@ -1,0 +1,33 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view LinearLayout [0,0 1170x2289]
+          view FrameLayout [0,0 1170x168]
+            canvas ScoreView #scoreView [0,0 1170x168]
+          view FrameLayout [0,168 1170x2121]
+            view GLFieldView #glFieldView [0,0 1170x2121]
+            view LinearLayout #buttonPanel [156,400 857x1320]
+              view LinearLayout #selectTableRow [48,24 761x180]
+                image ImageButton #previousTableButton [0,0 180x180] img=ic_baseline_arrow_left_60.png
+                label TextView #selectTableLabel [180,36 401x107] "Select Table" bg=#22ffffff
+                image ImageButton #nextTableButton [581,0 180x180] img=ic_baseline_arrow_right_60.png
+              view TableLayout [215,204 426x1116]
+                check CheckBox #unlimitedBallsToggle [0,0 426x144] "Unlimited Balls" (off)
+                button Button #startGameButton [0,156 426x144] "START GAME" bg=#ffd6d7d7
+                button Button #highScoreButton [0,372 426x144] "HIGH SCORES" bg=#ffd6d7d7
+                button Button #aboutButton [0,540 426x144] "HELP" bg=#ffd6d7d7
+                button Button #preferencesButton [0,708 426x144] "PREFERENCES" bg=#ffd6d7d7
+                button Button #quitButton [0,924 426x144] "QUIT" bg=#ffd6d7d7
+
+# drawn (screen position and size)
+text 'Touch to start' [357,35 456x72]
+image [204,592 180x180]
+text 'Select Table' [420,642 329x60]
+image [785,592 180x180]
+text 'Unlimited Balls' [503,816 283x42]
+text 'START GAME' [455,972 259x42]
+text 'HIGH SCORES' [450,1188 268x42]
+text 'HELP' [532,1356 104x42]
+text 'PREFERENCES' [442,1524 283x42]
+text 'QUIT' [537,1740 94x42]

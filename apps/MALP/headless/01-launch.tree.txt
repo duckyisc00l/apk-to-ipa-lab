@@ -1,0 +1,118 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ff000000
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas DrawerLayout #drawer_layout [0,0 1170x2289]
+              canvas CoordinatorLayout #main_coordinator_layout [0,0 1170x2289]
+                view AppBarLayout #appbar [0,0 1170x192]
+                  view CollapsingToolbarLayout #collapsing_toolbar [0,0 1170x192]
+                    view MaterialToolbar #toolbar [0,0 1170x192]
+                      label AppCompatTextView [84,57 227x78] "Profiles"
+                      image AppCompatImageButton [0,12 72x168] drawn
+                      canvas ActionMenuView [1050,12 120x168]
+                        label ActionMenuItemView #action_add [0,36 120x96]
+                          image [24,12 72x72] img=ic_add_black_24dp.png tint=#ff1c1b1f
+                view FrameLayout #fragment_container [0,192 1170x1905]
+                  view LinearLayout [0,0 1170x1905] bg=#fff1ecf1
+                    scroll ListView #main_listview [0,0 1170x1905]
+                view LinearLayout [1122,2097 0x0]
+              view FrameLayout #now_playing_dragger [0,0 1170x2289]
+                view NowPlayingView #now_playing_layout [0,0 1170x2289]
+                  view RelativeLayout #now_playing_headerLayout [0,2097 1170x192] bg=#fffcf8fc
+                    image AppCompatImageView #now_playing_topCover [0,0 192x192] img=cover_placeholder_128dp.png tint=#ff1c1b1f
+                    view LinearLayout #now_playing_header_textLayout [192,0 834x192]
+                      view LinearLayout [24,42 0x57]
+                        label MaterialTextView #now_playing_trackName [0,0 0x57]
+                      view LinearLayout [24,99 0x50]
+                        label MaterialTextView #now_playing_track_additional_info [0,0 0x50]
+                    view LinearLayout #now_playing_layout_dragged_down [1026,0 144x192]
+                      image AppCompatImageButton #now_playing_topPlayPauseButton [0,24 144x144] img=ic_play_arrow_48dp.png tint=#ff1c1b1f
+                  view RelativeLayout #now_playing_bodyLayout [0,2289 1170x0]
+                    view ViewSwitcher #now_playing_view_switcher [0,0 1170x1711] bg=#fff1ecf1
+                      scroll ScrollView #now_playing_view_cover_layout [0,0 1170x1711]
+                        view LinearLayout [0,0 1170x589]
+                          view LinearLayout [0,0 348x589]
+                            label MaterialTextView [48,0 252x63] "Track No.:"
+                            label MaterialTextView #now_playing_text_track_no [48,63 252x50]
+                            label MaterialTextView [48,137 252x39] "Playlist No.:"
+                            label MaterialTextView #now_playing_text_playlist_no [48,176 252x50]
+                            label MaterialTextView [48,250 252x39] "Bitrate:"
+                            label MaterialTextView #now_playing_text_bitrate [48,289 252x50]
+                            label MaterialTextView [48,363 252x39] "Audio properties:"
+                            label MaterialTextView #now_playing_text_audio_properties [48,402 252x50]
+                            label MaterialTextView [48,476 252x39] "Track URI:"
+                            label MaterialTextView #now_playing_text_track_uri [48,515 252x50]
+                    view LinearLayout #now_playing_control_layout [0,1711 1170x578] bg=#fff1ecf1
+                      view RelativeLayout #now_playing_seekBarLayout [0,0 96x74] bg=#fffcf8fc
+                        label MaterialTextView #now_playing_elapsedTime [48,24 0x50]
+                        label MaterialTextView #now_playing_duration [48,24 0x50]
+                      view LinearLayout #volume_control_layout [0,74 1170x144] bg=#fffcf8fc
+                        view LinearLayout #volume_seekbar_layout [0,0 1170x144]
+                          image AppCompatImageView #volume_icon [48,0 144x144] img=ic_volume_high_black_48dp.png tint=#ff1c1b1f
+                          seek AppCompatSeekBar #volume_seekbar [192,12 930x120]
+                      view LinearLayout #now_playing_buttonLayout [0,218 1170x168] bg=#fffcf8fc
+                        image AppCompatImageButton #now_playing_bottomRepeatButton [0,0 195x144] img=ic_repeat_24dp.png tint=#ff1c1b1f
+                        image AppCompatImageButton #now_playing_bottomPreviousButton [195,0 195x144] img=ic_skip_previous_48dp.png tint=#ff1c1b1f
+                        image AppCompatImageButton #now_playing_bottomPlayPauseButton [390,0 195x144] img=ic_play_circle_fill_48dp.png tint=#ff1c1b1f
+                        image AppCompatImageButton #now_playing_bottomStopButton [585,0 195x144] img=ic_stop_black_48dp.png tint=#ff1c1b1f
+                        image AppCompatImageButton #now_playing_bottomNextButton [780,0 195x144] img=ic_skip_next_48dp.png tint=#ff1c1b1f
+                        image AppCompatImageButton #now_playing_bottomRandomButton [975,0 195x144] img=ic_shuffle_24dp.png tint=#ff1c1b1f
+                    view RelativeLayout [0,1639 1170x144]
+                      seek AppCompatSeekBar #now_playing_seekBar [-49,12 1268x120]
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,661 1002x966]
+      view LinearLayout [0,0 1002x966]
+        view FrameLayout [0,0 1002x966]
+          view FitWindowsFrameLayout #action_bar_root [0,0 1002x966]
+            view ContentFrameLayout [0,0 1002x966]
+              canvas AlertDialogLayout #parentPanel [0,0 1002x966]
+                view LinearLayout #topPanel [0,0 1002x98]
+                  view LinearLayout #title_template [0,0 327x50]
+                    label DialogTitle #alertTitle [0,0 327x50] "No profiles found"
+                  view Space #titleDividerNoCustom [0,50 1002x48]
+                view FrameLayout #contentPanel [0,98 1002x640]
+                  view NestedScrollView #scrollView [0,0 1002x640]
+                    view LinearLayout [0,0 1002x640]
+                      label MaterialTextView [0,0 1002x640] "This application is a remote control for MPD. If you don't know MPD this application is probably useless for you, sorry :).\n\nTo use this application add a new profile with a add button in the upper right corner.\nThis application may or may not work with Mopidy as this is an MPD client, no support provided for Mopidy.\n\nIf you would like an music player based on the same interface, try Odyssey (https://gitlab.com/gateship-one/odyssey)."
+                scroll ScrollView #buttonPanel [0,738 1002x228]
+                  view ButtonBarLayout [0,0 1002x228]
+                    view Space #spacer [72,186 642x0]
+                    button MaterialButton [738,42 192x144] "OK"
+
+# drawn (screen position and size)
+text 'Profiles' [84,52 227x66]
+path #ff1c1b1f [64,47 -56x0]
+path #ff1c1b1f [64,31 -56x0]
+path #ff1c1b1f [64,63 -56x0]
+image [1074,60 72x72]
+image [0,2097 192x192]
+image [1026,2121 144x144]
+text 'Track No.:' [48,2311 151x33]
+text 'Playlist No.:' [48,2424 173x33]
+text 'Bitrate:' [48,2537 109x33]
+text 'Audio properties:' [48,2650 253x33]
+text 'Track URI:' [48,2763 152x33]
+image [48,4074 144x144]
+image [62,4254 72x72]
+image [221,4218 144x144]
+image [416,4218 144x144]
+image [611,4218 144x144]
+image [806,4218 144x144]
+image [1037,4254 72x72]
+text 'No profiles found' [84,658 327x42]
+text 'This application is a remote c' [156,756 840x42]
+text 'If you don't know MPD this app' [156,805 765x42]
+text 'probably useless for you, sorr' [156,854 618x42]
+text '' [156,904 0x42]
+text 'To use this application add a ' [156,953 854x42]
+text 'a add button in the upper righ' [156,1002 713x42]
+text 'This application may or may no' [156,1051 799x42]
+text 'Mopidy as this is an MPD clien' [156,1101 813x42]
+text 'provided for Mopidy.' [156,1150 386x42]
+text '' [156,1199 0x42]
+text 'If you would like an music pla' [156,1248 793x42]
+text 'the same interface, try Odysse' [156,1297 590x42]
+text '(https://gitlab.com/gateship-o' [156,1347 823x42]
+text 'OK' [891,1485 55x42]

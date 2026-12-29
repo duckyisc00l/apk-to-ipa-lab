@@ -1,0 +1,44 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view RelativeLayout [0,0 1170x2289]
+              canvas ViewPager #view_pager [0,0 1170x2289]
+                view RelativeLayout [0,0 1170x2289] bg=#ff0274b2
+                  view LinearLayout [75,808 1020x673]
+                    label AppCompatTextView [308,0 403x106] "Welcome!"
+                    image AppCompatImageView [330,181 360x360]
+                    label AppCompatTextView [0,616 1020x57] "Welcome to Privacy Friendly Sudoku!"
+                view RelativeLayout [1170,0 1170x2289] bg=#ff0274b2
+                  view LinearLayout [2,810 1165x669]
+                    label AppCompatTextView [338,0 489x106] "Game mode"
+                    view LinearLayout [360,181 444x300]
+                      image AppCompatImageView [0,114 72x72] img=ic_keyboard_arrow_left_black_24dp.png tint=#ff000000
+                      image AppCompatImageView [72,0 300x300] img=icon_default_9x9.png
+                      image AppCompatImageView [372,114 72x72] img=ic_keyboard_arrow_right_black_24dp.png tint=#ff000000
+                    label AppCompatTextView [0,556 1165x113] "Swipe or press the arrow buttons on the left and right to change the game mode."
+              view LinearLayout #layoutDots [0,2139 1170x90]
+                label TextView [532,0 35x90] "•"
+                label TextView [567,0 35x90] "•"
+                label TextView [602,0 35x90] "•"
+              view View [0,2136 1170x3] bg=#ffffffff alpha=0.5
+              button AppCompatButton #btn_next [967,2145 203x144] "NEXT"
+              button AppCompatButton #btn_skip [0,2145 192x144] "SKIP"
+
+# drawn (screen position and size)
+text 'Welcome!' [383,802 402x90]
+image [405,989 360x360]
+text 'Welcome to Privacy Friendly Su' [195,1421 782x48]
+text 'Game mode' [1510,804 489x90]
+image [1532,1105 72x72]
+image [1604,991 300x300]
+image [1904,1105 72x72]
+text 'Swipe or press the arrow butto' [1292,1363 928x48]
+text 'and right to change the game m' [1372,1419 771x48]
+text '•' [532,2131 35x105]
+text '•' [567,2131 35x105]
+text '•' [602,2131 35x105]
+text 'NEXT' [1015,2189 107x42]
+text 'SKIP' [50,2189 91x42]

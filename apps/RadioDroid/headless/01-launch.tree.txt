@@ -1,0 +1,103 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ffffffff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view LinearLayout #main_content [0,0 1170x2289]
+              canvas DrawerLayout #drawerLayout [0,0 1170x2121] bg=#ffffffff
+                canvas CoordinatorLayout #coordinatorLayout [0,0 1170x2121]
+                  view AppBarLayout #app_bar_layout [0,0 1170x312]
+                    view CollapsingToolbarLayout #collapsible_toolbar [0,0 1170x312]
+                      view LinearLayout [0,0 1170x312]
+                        view Toolbar #my_awesome_toolbar [0,0 1170x168] bg=#ff125688
+                          progress ProgressBar #progressBarLoading [315,33 102x102]
+                          label AppCompatTextView [48,48 225x71] "Stations"
+                          canvas ActionMenuView [978,0 192x168]
+                            canvas SearchView #action_search [0,48 72x72]
+                              view LinearLayout #search_bar [0,0 72x72]
+                                image AppCompatImageView #search_button [0,0 72x72] img=abc_ic_search_api_material.png tint=#8a000000
+                            label ActionMenuItemView #action_set_sleep_timer [72,36 120x96]
+                              image [24,12 72x72] img=ic_hourglass_empty_black_24dp.png
+                        hscroll TabLayout #tabs [0,168 1170x144]
+                          view SlidingTabIndicator [0,0 2256x144]
+                            view TabView [0,0 216x144]
+                              label AppCompatTextView [56,47 103x50] "Local"
+                            view TabView [216,0 250x144]
+                              label AppCompatTextView [36,47 178x50] "Top Click"
+                            view TabView [466,0 246x144]
+                              label AppCompatTextView [36,47 174x50] "Top Vote"
+                            view TabView [712,0 361x144]
+                              label AppCompatTextView [36,47 289x50] "Changed Lately"
+                            view TabView [1073,0 216x144]
+                              label AppCompatTextView [38,47 140x50] "Playing"
+                            view TabView [1289,0 216x144]
+                              label AppCompatTextView [60,47 96x50] "Tags"
+                            view TabView [1505,0 255x144]
+                              label AppCompatTextView [36,47 183x50] "Countries"
+                            view TabView [1760,0 280x144]
+                              label AppCompatTextView [36,47 208x50] "Languages"
+                            view TabView [2040,0 216x144]
+                              label AppCompatTextView [43,47 130x50] "Search"
+                  view FrameLayout #containerView [0,312 1170x1953]
+                    view LinearLayout [0,0 1170x1953]
+                      canvas ViewPager #viewpager [0,0 1170x1953] bg=#ffffffff
+                        view SwipeRefreshLayout #swiperefresh [0,0 1170x1953]
+                          view FrameLayout [0,0 1170x1953]
+                            canvas RecyclerView #recyclerViewStations [0,0 1170x0]
+                        view SwipeRefreshLayout #swiperefresh [1170,0 1170x1953]
+                          view FrameLayout [0,0 1170x1953]
+                            canvas RecyclerView #recyclerViewStations [0,0 1170x0]
+                  view LinearLayout #bottom_sheet [0,1953 1170x2121]
+                    view FrameLayout #fragment_player_small [0,0 1170x168]
+                      view ConstraintLayout [0,0 1170x168] bg=#ffffffff
+                        view View [0,0 1170x3] bg=#ffe5e5e5
+                        image AppCompatImageView #playerRadioImage [12,30 108x108] img=ic_launcher.png
+                        label AppCompatTextView #textViewStationName [144,63 894x43]
+                        image AppCompatImageButton #buttonPlay [1038,30 108x108] img=ic_play_circle.png tint=#ff1d6293
+                    view FrameLayout #fragment_player_full [0,168 1170x1953]
+              view BottomNavigationView #bottom_navigation [0,2121 1170x168]
+                view BottomNavigationMenuView [0,0 1170x168]
+                  view BottomNavigationItemView #nav_item_stations [0,0 289x168]
+                    view FrameLayout #navigation_bar_item_icon_container [108,24 72x72]
+                      image AppCompatImageView #navigation_bar_item_icon_view [0,0 72x72] img=ic_list_24dp.png tint=#ffe1e1e1
+                    view BaselineLayout #navigation_bar_item_labels_group [78,102 133x66]
+                      label AppCompatTextView #navigation_bar_item_large_label_view [0,0 133x43] "Stations"
+                  view BottomNavigationItemView #nav_item_starred [289,0 221x168]
+                    view FrameLayout #navigation_bar_item_icon_container [74,48 72x72]
+                      image AppCompatImageView #navigation_bar_item_icon_view [0,0 72x72] img=ic_star_black_24dp.png tint=#ffe1e1e1
+                    view BaselineLayout #navigation_bar_item_labels_group [36,125 148x43]
+                  view BottomNavigationItemView #nav_item_history [510,0 220x168]
+                    view FrameLayout #navigation_bar_item_icon_container [74,48 72x72]
+                      image AppCompatImageView #navigation_bar_item_icon_view [0,0 72x72] img=ic_restore_black_24dp.png tint=#ffe1e1e1
+                    view BaselineLayout #navigation_bar_item_labels_group [52,125 116x43]
+                  view BottomNavigationItemView #nav_item_alarm [730,0 220x168]
+                    view FrameLayout #navigation_bar_item_icon_container [74,48 72x72]
+                      image AppCompatImageView #navigation_bar_item_icon_view [0,0 72x72] img=ic_access_alarms_black_24dp.png tint=#ffe1e1e1
+                    view BaselineLayout #navigation_bar_item_labels_group [62,125 96x43]
+                  view BottomNavigationItemView #nav_item_settings [950,0 220x168]
+                    view FrameLayout #navigation_bar_item_icon_container [74,48 72x72]
+                      image AppCompatImageView #navigation_bar_item_icon_view [0,0 72x72] img=ic_tune_24dp.png tint=#ffe1e1e1
+                    view BaselineLayout #navigation_bar_item_labels_group [43,125 133x43]
+
+# drawn (screen position and size)
+text 'Stations' [48,44 225x60]
+image [978,48 72x72]
+image [1074,48 72x72]
+text 'Local' [56,212 103x42]
+text 'Top Click' [252,212 179x42]
+text 'Top Vote' [502,212 174x42]
+text 'Changed Lately' [748,212 288x42]
+text 'Playing' [1111,212 140x42]
+text 'Tags' [1349,212 95x42]
+text 'Countries' [1541,212 184x42]
+text 'Languages' [1796,212 206x42]
+text 'Search' [2083,212 130x42]
+image [12,1983 108x108]
+image [1038,1983 108x108]
+image [108,2145 72x72]
+text 'Stations' [78,2220 134x36]
+image [363,2169 72x72]
+image [584,2169 72x72]
+image [804,2169 72x72]
+image [1024,2169 72x72]

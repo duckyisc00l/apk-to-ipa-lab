@@ -1,0 +1,24 @@
+view FrameLayout [0,0 2289x1170] bg=#ffffffff
+  view  [0,0 2289x1170] bg=#ffeeeeee
+    view LinearLayout [0,0 2289x1170]
+      view FrameLayout [0,0 2289x1170]
+        view FitWindowsLinearLayout #action_bar_root [0,0 2289x1170]
+          view ContentFrameLayout [0,0 2289x1170]
+            view RelativeLayout [0,0 2289x1170] bg=#ffffffff
+              view ConstraintLayout [0,0 2289x702]
+                view LinearLayout [0,0 2289x702]
+                  image AppCompatImageView [1009,83 270x270] img=ic_download.png tint=#ff249cf2
+                  label AppCompatTextView #head_message [0,401 2289x71] "Download the world overview map"
+                  label AppCompatTextView #download_message [48,520 2193x99] "Before you start using the app, please download the world overview map to your device.\nIt will use 62 MB of storage."
+              view LinearLayout #button_container [0,702 2289x468]
+                check AppCompatCheckBox #chb_download_country [48,0 655x144] "Download Greater London?" (off)
+                canvas LinearProgressIndicator #progressbar [72,192 2145x12]
+                button AppCompatButton #btn_download_resources [72,252 2145x144] "DOWNLOAD"
+
+# drawn (screen position and size)
+image [1009,83 270x270]
+text 'Download the world overview ma' [685,397 920x60]
+text 'Before you start using the app' [321,517 1641x42]
+text 'It will use 62 MB of storage.' [884,566 521x42]
+text 'Download Greater London?' [180,746 508x42]
+text 'DOWNLOAD' [1032,998 226x42]

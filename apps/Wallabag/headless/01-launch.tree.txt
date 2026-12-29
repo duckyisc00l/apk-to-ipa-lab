@@ -1,0 +1,38 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view ActionBarOverlayLayout #decor_content_parent [0,0 1170x2289]
+          view NoSystemUiLayoutFlagView [0,0 0x0]
+          view ContentFrameLayout [0,0 1170x2289]
+            view LinearLayout [0,0 1170x2289]
+              scroll ScrollView [0,0 1170x0]
+                view LinearLayout [0,0 1170x1000]
+                  view LinearLayout [0,90 1170x351]
+                    image AppCompatImageView #imageView [409,0 351x351] img=welcome.png
+                  label AppCompatTextView [60,501 1050x50] "Welcome to wallabag."
+                  label AppCompatTextView [60,671 1050x50] "Set up a connection using the wizard first."
+                  label AppCompatTextView [60,841 1050x99] "(You can re-run the connection wizard from "Settings" at any time.)"
+              view View [0,0 1170x3]
+              view LinearLayout [0,3 1170x2289]
+                button AppCompatButton #prev_button [0,0 583x144] "SKIP" bg=#ffd6d7d7
+                view View [583,0 3x2289]
+                button AppCompatButton #next_button [586,0 584x144] "NEXT" bg=#ffd6d7d7
+          view ActionBarContainer #action_bar_container [0,0 1170x168]
+            view Toolbar #action_bar [0,0 1170x168]
+              label AppCompatTextView [216,59 169x50] "wallabag"
+              image AppCompatImageButton [0,0 72x168] drawn
+              canvas ActionMenuView [1170,0 0x168]
+
+# drawn (screen position and size)
+image [409,90 351x351]
+text 'Welcome to wallabag.' [378,498 414x42]
+text 'Set up a connection using the ' [189,668 793x42]
+text '(You can re-run the connection' [79,838 1009x42]
+text 'at any time.)' [467,887 237x42]
+image [0,0 1170x3]
+text 'SKIP' [246,47 91x42]
+image [583,3 3x2289]
+text 'NEXT' [825,47 107x42]
+text 'wallabag' [216,56 169x42]
+image [0,48 72x72]

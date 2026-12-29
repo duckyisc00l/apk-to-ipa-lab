@@ -1,0 +1,79 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffffbfe
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view ConstraintLayout [0,0 1170x2289]
+              canvas CoordinatorLayout #app_bar_main [0,0 1170x2097]
+                view AppBarLayout #app_bar_layout [0,0 1170x192]
+                  view MaterialToolbar #toolbar [0,0 1170x192]
+                    label ig [48,57 116x78] "Hail"
+                    canvas ActionMenuView [930,12 240x168]
+                      label ActionMenuItemView #action_search [0,36 120x96]
+                        image [24,12 72x72] img=ic_outline_search.png tint=#ff49454f
+                      label ActionMenuItemView #action_multiselect [120,36 120x96]
+                        image [24,12 72x72] img=ic_outline_select_all.png tint=#ff1c1b1f
+                      image e3 [240,84 0x0]
+                view ConstraintLayout #content_main [0,192 1170x1905]
+                  view FragmentContainerView #nav_host_fragment [0,0 1170x1905]
+                    view FragmentContainerView #nav_host_fragment [0,0 1170x1905]
+                      view LinearLayout [0,0 1170x1905]
+                        view ViewPager2 #pager [0,0 1170x1905]
+                          canvas ht2 [0,0 1170x1905]
+                            view FrameLayout [0,0 1170x1905]
+                              view FrameLayout [0,0 1170x1905]
+                                label MaterialTextView #empty [0,0 1170x1905] "Nothing here"
+                                view SwipeRefreshLayout #refresh [0,0 1170x1905]
+                                  canvas RecyclerView #recycler_view [0,0 1170x1905]
+                button ExtendedFloatingActionButton #fab [954,1881 168x168]
+                  image [48,48 72x72] img=ic_round_frozen.png tint=#ff21005d
+              view BottomNavigationView #bottom_nav [0,2049 1170x240]
+                view wn [0,0 1170x240]
+                  view vn #nav_home [0,0 293x240]
+                    view LinearLayout #navigation_bar_item_content_container [50,36 192x204]
+                      view FrameLayout #navigation_bar_item_icon_container [0,0 192x96]
+                        view View #navigation_bar_item_active_indicator_view [0,0 192x96]
+                        view LinearLayout #navigation_bar_item_inner_content_container [60,12 72x72]
+                          image cf #navigation_bar_item_icon_view [0,0 72x72] img=ic_round_frozen.png tint=#ff49454f
+                      view BaselineLayout #navigation_bar_item_labels_group [48,108 95x96]
+                        label MaterialTextView #navigation_bar_item_large_label_view [0,0 95x48] "Home"
+                  view vn #nav_apps [293,0 293x240]
+                    view LinearLayout #navigation_bar_item_content_container [50,36 192x204]
+                      view FrameLayout #navigation_bar_item_icon_container [0,0 192x96]
+                        view View #navigation_bar_item_active_indicator_view [0,0 192x96] alpha=0.0 transform=0.4/1.0/0.0
+                        view LinearLayout #navigation_bar_item_inner_content_container [60,12 72x72]
+                          image cf #navigation_bar_item_icon_view [0,0 72x72] img=ic_baseline_android.png tint=#ff49454f
+                      view BaselineLayout #navigation_bar_item_labels_group [54,108 83x96]
+                        label MaterialTextView #navigation_bar_item_small_label_view [0,0 83x48] "Apps"
+                  view vn #nav_settings [586,0 292x240]
+                    view LinearLayout #navigation_bar_item_content_container [50,36 192x204]
+                      view FrameLayout #navigation_bar_item_icon_container [0,0 192x96]
+                        view View #navigation_bar_item_active_indicator_view [0,0 192x96] alpha=0.0 transform=0.4/1.0/0.0
+                        view LinearLayout #navigation_bar_item_inner_content_container [60,12 72x72]
+                          image cf #navigation_bar_item_icon_view [0,0 72x72] img=ic_outline_settings.png tint=#ff49454f
+                      view BaselineLayout #navigation_bar_item_labels_group [29,108 134x96]
+                        label MaterialTextView #navigation_bar_item_small_label_view [0,0 134x48] "Settings"
+                  view vn #nav_about [878,0 292x240]
+                    view LinearLayout #navigation_bar_item_content_container [50,36 192x204]
+                      view FrameLayout #navigation_bar_item_icon_container [0,0 192x96]
+                        view View #navigation_bar_item_active_indicator_view [0,0 192x96] alpha=0.0 transform=0.4/1.0/0.0
+                        view LinearLayout #navigation_bar_item_inner_content_container [60,12 72x72]
+                          image cf #navigation_bar_item_icon_view [0,0 72x72] img=ic_outline_info.png tint=#ff49454f
+                      view BaselineLayout #navigation_bar_item_labels_group [47,108 97x96]
+                        label MaterialTextView #navigation_bar_item_small_label_view [0,0 97x48] "About"
+
+# drawn (screen position and size)
+text 'Hail' [48,52 116x66]
+image [954,60 72x72]
+image [1074,60 72x72]
+text 'Nothing here' [450,1113 272x48]
+image [1002,1929 72x72]
+image [110,2097 72x72]
+text 'Home' [98,2193 95x36]
+image [403,2097 72x72]
+text 'Apps' [397,2193 83x36]
+image [696,2097 72x72]
+text 'Settings' [665,2193 133x36]
+image [988,2097 72x72]
+text 'About' [975,2193 97x36]

@@ -1,0 +1,85 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ffffffff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view ConstraintLayout #mainConstraintLayout [0,0 1170x2289]
+              view View #top_background [0,0 1170x96] bg=#ffe8def8
+              hscroll HorizontalScrollView #inputHorizontalScrollView [0,96 1170x316] bg=#ffe8def8
+                edit x #input [0,0 1146x316] bg=#ffe8def8
+              hscroll HorizontalScrollView #resultDisplayHorizontalScrollView [0,412 1170x183] bg=#ffe8def8
+                view LinearLayout [0,0 1170x183]
+                  label a #resultDisplay [1110,0 60x183] bg=#ffe8def8
+              view SlidingUpPanelLayout #sliding_layout [0,595 1170x1694]
+                view ConstraintLayout #constraintLayout2 [0,123 1170x1571]
+                  view TableLayout #tableLayout [0,0 1170x1571]
+                    view TableRow [24,36 1122x218]
+                      button MaterialButton #squareButton [15,21 0x176] "√" bg=#ffffffff
+                      button MaterialButton #piButton [45,21 0x176] "π" bg=#ffffffff
+                      image z #exponentButton [75,21 0x108] bg=#ffffffff img=exponent.png tint=#ff000000
+                      button MaterialButton #factorialButton [105,21 0x176] "!" bg=#ffffffff
+                      image z #scientistModeSwitchButton [120,0 0x72] bg=#ffe8def8 img=ic_baseline_keyboard_arrow_down_24.png tint=#ff000000
+                    view TableRow [24,257 1122x0]
+                      button MaterialButton #clearButton [15,21 0x0] "AC" bg=#ffffd8e4
+                      button MaterialButton #parenthesesButton [45,21 0x0] "(‎ ‎ )" bg=#ffe8def8
+                      button MaterialButton #divideBy100Button [75,21 0x0] "%" bg=#ffe8def8
+                      button MaterialButton #divideButton [105,21 0x0] "÷" bg=#ffe8def8
+                    view TableRow [24,257 1122x0]
+                      button MaterialButton #sevenButton [15,21 0x0] "7" bg=#fff4eff4
+                      button MaterialButton #eightButton [45,21 0x0] "8" bg=#fff4eff4
+                      button MaterialButton #nineButton [75,21 0x0] "9" bg=#fff4eff4
+                      button MaterialButton #multiplyButton [105,21 0x0] "×" bg=#ffe8def8
+                    view TableRow [24,257 1122x725]
+                      button MaterialButton #fourButton [15,21 0x683] "4" bg=#fff4eff4
+                      button MaterialButton #fiveButton [45,21 0x683] "5" bg=#fff4eff4
+                      button MaterialButton #sixButton [75,21 0x683] "6" bg=#fff4eff4
+                      button MaterialButton #subtractButton [105,21 0x683] "−" bg=#ffe8def8
+                    view TableRow [24,982 1122x725]
+                      button MaterialButton #oneButton [15,21 0x683] "1" bg=#fff4eff4
+                      button MaterialButton #twoButton [45,21 0x683] "2" bg=#fff4eff4
+                      button MaterialButton #threeButton [75,21 0x683] "3" bg=#fff4eff4
+                      button MaterialButton #addButton [105,21 0x683] "+" bg=#ffe8def8
+                    view TableRow [24,1707 1122x725]
+                      button MaterialButton #zeroButton [15,21 0x683] "0" bg=#fff4eff4
+                      image z #pointButton [45,21 0x683] bg=#fff4eff4 img=dot.png tint=#ff000000
+                      image z #backspaceButton [75,21 0x683] bg=#fff4eff4 img=backspace.png tint=#ff000000
+                      button MaterialButton #equalsButton [105,21 0x683] "=" bg=#ffeaddff
+                view ConstraintLayout #constraintLayout3 [0,-1571 1170x1694] bg=#ffe8def8
+                  canvas RecyclerView #history_recylcle_view [0,0 1170x1541] bg=#fff6edff
+                  view View #history_sliding_layout_button [0,1541 1170x153]
+                  view View #sliding_layout_button [540,1637 90x12] bg=#ff000000
+              image z #menuButton [1074,24 72x72] img=ic_baseline_more_vert_24.png tint=#ff000000
+
+# drawn (screen position and size)
+text '√' [65,812 46x78]
+text 'π' [94,812 48x78]
+image [171,901 -144x-144]
+text '!' [168,812 20x78]
+image [144,790 0x0]
+text 'A' [60,892 56x84]
+text 'C' [61,990 54x84]
+text '(' [103,793 29x84]
+text '‎' [118,892 0x84]
+text '‎' [118,990 0x84]
+text ')' [103,1088 30x84]
+text '%' [117,941 62x84]
+text '÷' [151,933 54x96]
+text '7' [64,941 48x84]
+text '8' [94,941 48x84]
+text '9' [124,941 48x84]
+text '×' [152,933 51x96]
+text '4' [64,1282 48x84]
+text '5' [94,1282 48x84]
+text '6' [124,1282 48x84]
+text '−' [151,1274 54x96]
+text '1' [64,2007 48x84]
+text '2' [94,2007 48x84]
+text '3' [124,2007 48x84]
+text '+' [151,1999 54x96]
+text '0' [64,2732 48x84]
+image [141,2860 -144x-144]
+image [171,2860 -144x-144]
+text '=' [151,2724 53x96]
+image [1074,24 72x72]
+image [1074,24 72x72]

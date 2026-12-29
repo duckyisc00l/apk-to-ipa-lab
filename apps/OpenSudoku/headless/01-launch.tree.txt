@@ -1,0 +1,90 @@
+view FrameLayout [0,0 2289x1170] bg=#ffffffff
+  view  [0,0 2289x1170] bg=#fff5faf8
+    view LinearLayout [0,0 2289x1170]
+      view FrameLayout [0,0 2289x1170]
+        view FitWindowsLinearLayout #action_bar_root [0,0 2289x1170]
+          view ContentFrameLayout [0,0 2289x1170]
+            view LinearLayout [0,0 2289x1170] bg=#fff5faf8
+              view AppBarLayout #app_bar_layout [0,0 2289x192]
+                view MaterialToolbar #toolbar [0,0 2277x192]
+                  label l8 [48,32 636x127] "Open Sudoku"
+                  canvas ActionMenuView [2277,12 0x168]
+                    image z1 [0,84 0x0]
+              view NestedScrollView [0,192 2289x978]
+                view LinearLayout #title_screen_content [0,0 2289x990]
+                  view FrameLayout #home_art [48,0 2193x144]
+                    canvas HomeArtView #home_art_picture [1096,72 0x0] transform=1.0/1.0/-4.0
+                  view MaterialCardView #advent_button [48,144 2193x192]
+                    view LinearLayout [0,0 2193x192]
+                      image h7 [48,30 132x132] bg=#fffffbff img=ic_calendar_month.png tint=#ff8267b1
+                      view LinearLayout [222,46 1809x100]
+                        label sr0 #advent_title [0,0 1809x50] "Advent calendar"
+                        label sr0 #advent_subtitle [0,50 1809x50] "Still to do: day 25"
+                      image h7 [2073,60 72x72] img=ic_chevron_right.png tint=#fffffbff
+                  view LinearLayout [48,366 2193x168]
+                    button MaterialButton #random_unsolved_button [0,0 1081x168] "RANDOM"
+                      image [48,48 72x72] img=ic_shuffle.png tint=#ff436a63
+                    button MaterialButton #scan_puzzle_button [1111,0 1082x168] "SCAN"
+                      image [48,48 72x72] img=ic_photo_camera.png tint=#ff436a63
+                  view MaterialCardView #puzzle_lists_button [48,564 2193x192]
+                    view LinearLayout [0,0 2193x192]
+                      image h7 [48,30 132x132] img=ic_folder_open.png tint=#ff436a63
+                      view LinearLayout [222,46 1809x100]
+                        label sr0 [0,0 1809x50] "Puzzle Lists"
+                        label sr0 #puzzle_lists_subtitle [0,50 1809x50] "5 folders · 225 puzzles"
+                      image h7 [2073,60 72x72] img=ic_chevron_right.png tint=#ff436a63
+                  button MaterialButton #settings_button [48,786 2193x156] "Settings"
+                    image [48,42 72x72] img=ic_settings.png tint=#ff171d1b
+
+# drawn (screen position and size)
+text 'Open Sudoku' [48,24 636x108]
+text '5' [1140,256 8x11]
+text '2' [1140,256 8x11]
+text '6' [1140,256 8x11]
+text '1' [1140,256 8x11]
+text '6' [1140,256 8x11]
+text '9' [1140,256 8x11]
+text '4' [1140,256 8x11]
+text '4' [1140,256 8x11]
+text '9' [1140,256 8x11]
+text '8' [1140,256 8x11]
+text '3' [1140,256 8x11]
+text '6' [1140,256 8x11]
+text '2' [1140,256 8x11]
+text '4' [1140,256 8x11]
+text '8' [1140,256 8x11]
+text '8' [1140,256 8x11]
+text '3' [1140,256 8x11]
+text '2' [1140,256 8x11]
+text '1' [1140,256 8x11]
+text '5' [1140,256 8x11]
+text '9' [1140,256 8x11]
+text '1' [1140,256 8x11]
+text '2' [1140,256 8x11]
+text '9' [1140,256 8x11]
+text '7' [1140,256 8x11]
+text '3' [1140,256 8x11]
+text '5' [1140,256 8x11]
+text '2' [1140,256 8x11]
+text '4' [1140,256 8x11]
+text '2' [1140,256 8x11]
+text '9' [1140,256 8x11]
+text '5' [1140,256 8x11]
+text '6' [1140,256 8x11]
+text '1' [1140,256 8x11]
+text '9' [1140,256 8x11]
+text '7' [1140,256 8x11]
+image [123,393 78x78]
+text 'Advent calendar' [270,379 306x42]
+text 'Still to do: day 25' [270,429 324x42]
+image [2121,396 72x72]
+text 'RANDOM' [536,614 177x42]
+image [96,606 72x72]
+text 'SCAN' [1681,614 111x42]
+image [1207,606 72x72]
+image [120,810 84x84]
+text 'Puzzle Lists' [270,799 228x42]
+text '5 folders · 225 puzzles' [270,849 420x42]
+image [2121,816 72x72]
+text 'Settings' [1101,1028 159x42]
+image [96,1020 72x72]

@@ -1,0 +1,47 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas CoordinatorLayout [0,0 1170x2289]
+              view AppBarLayout [0,0 1170x498]
+                view CollapsingToolbarLayout [0,0 1170x498]
+                  view LinearLayout [0,0 1170x498]
+                    view Toolbar #toolbar [0,0 1170x168]
+                      label AppCompatTextView [48,59 241x50] "Choose Area"
+                      canvas ActionMenuView [1170,0 0x168]
+                    label AppCompatTextView #firstRunTextView [0,168 1170x330] "Welcome to Transportr!\n\nPlease select the transportation network from your area in order to continue. You can change this at any time."
+              canvas RecyclerView #list [0,498 1170x2289]
+                view ConstraintLayout #list_item_transport_continent [0,0 1170x192]
+                  image AppCompatImageView #contour [0,0 240x192] img=continent_asia.png tint=#ff757575
+                  label AppCompatTextView #name [264,24 107x144] "Asia"
+                  image AppCompatImageView #chevron [1074,60 72x72] img=ic_chevron_down.png tint=#ff757575 transform=1.0/1.0/180.0
+                  view View [0,191 1170x1] bg=#ff9e9e9e
+                view ConstraintLayout #list_item_transport_continent [0,192 1170x192]
+                  image AppCompatImageView #contour [0,0 240x192] img=continent_europe.png tint=#ff757575
+                  label AppCompatTextView #name [264,24 169x144] "Europe"
+                  image AppCompatImageView #chevron [1074,60 72x72] img=ic_chevron_down.png tint=#ff757575 transform=1.0/1.0/180.0
+                  view View [0,191 1170x1] bg=#ff9e9e9e
+                view ConstraintLayout #list_item_transport_continent [0,384 1170x192]
+                  image AppCompatImageView #contour [0,0 240x192] img=continent_north_america.png tint=#ff757575
+                  label AppCompatTextView #name [264,24 350x144] "North America"
+                  image AppCompatImageView #chevron [1074,60 72x72] img=ic_chevron_down.png tint=#ff757575 transform=1.0/1.0/180.0
+                  view View [0,191 1170x1] bg=#ff9e9e9e
+
+# drawn (screen position and size)
+text 'Choose Area' [48,56 239x42]
+text 'Welcome to Transportr!' [24,189 503x48]
+text '' [24,245 0x48]
+text 'Please select the transportati' [24,301 1081x48]
+text 'area in order to continue. You' [24,357 1116x48]
+text 'time.' [24,414 107x48]
+image [32,522 176x144]
+text 'Asia' [264,558 107x54]
+image [1146,630 -72x-72]
+image [28,714 183x144]
+text 'Europe' [264,750 169x54]
+image [1146,822 -72x-72]
+image [24,915 192x126]
+text 'North America' [264,942 349x54]
+image [1146,1014 -72x-72]
