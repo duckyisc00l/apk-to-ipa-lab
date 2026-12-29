@@ -1,0 +1,513 @@
+2026-12-29 10:57:23.231 Df MaterialFilesL[4167:4543] [com.apple.xpc:connection] [0x10d4169e0] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2026-12-29 10:57:23.569 Df MaterialFilesL[4167:4543] perf: probe on
+2026-12-29 10:57:23.649 A  MaterialFilesL[4167:4587] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-29 10:57:23.650 Df MaterialFilesL[4167:4543] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-29 10:57:23.656 Df MaterialFilesL[4167:4589] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2026-12-29 10:57:23.656 Df MaterialFilesL[4167:4579] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2026-12-29 10:57:23.656 Df MaterialFilesL[4167:4579] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2026-12-29 10:57:23.656 Df MaterialFilesL[4167:4589] [com.apple.xpc:connection] [0x10da04000] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-29 10:57:23.656 Df MaterialFilesL[4167:4579] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x10d40e390>
+2026-12-29 10:57:23.656 Df MaterialFilesL[4167:4579] [com.apple.runningboard:connection] Initializing connection
+2026-12-29 10:57:23.674 Df MaterialFilesL[4167:4579] [com.apple.runningboard:process] Removing all cached process handles
+2026-12-29 10:57:23.674 Df MaterialFilesL[4167:4579] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-12-29 10:57:23.674 Df MaterialFilesL[4167:4579] [com.apple.xpc:connection] [0x10da04140] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-29 10:57:23.675 Df MaterialFilesL[4167:458c] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-12-29 10:57:23.676 A  MaterialFilesL[4167:4587] (RunningBoardServices) didChangeInheritances
+2026-12-29 10:57:23.677 Df MaterialFilesL[4167:458c] [com.apple.runningboard:connection] Handshake succeeded
+2026-12-29 10:57:23.678 Df MaterialFilesL[4167:458c] [com.apple.runningboard:connection] Identity resolved as app<com.duckyisc00l.materialfilesl((null))>
+2026-12-29 10:57:23.679 Df MaterialFilesL[4167:4579] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x10d40e390>
+2026-12-29 10:57:23.679 Df MaterialFilesL[4167:4543] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
+2026-12-29 10:57:23.679 Df MaterialFilesL[4167:4579] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x10d8c8a80>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 304 (elapsed = 0).
+2026-12-29 10:57:23.679 Df MaterialFilesL[4167:4579] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UIApplicationSceneKeyboardSettings on FBSSceneSettings
+2026-12-29 10:57:23.679 Df MaterialFilesL[4167:4543] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.open
+2026-12-29 10:57:23.680 Df MaterialFilesL[4167:4543] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service
+2026-12-29 10:57:23.680 Df MaterialFilesL[4167:4579] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneOcclusionSettings> on FBSSceneSettings
+2026-12-29 10:57:23.681 Df MaterialFilesL[4167:4543] [com.apple.FrontBoard:Common] FBSWorkspace registering source: com.apple.frontboard.systemappservices
+2026-12-29 10:57:23.681 Df MaterialFilesL[4167:4579] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneInterfaceProtectionSettings> on FBSSceneSettings
+2026-12-29 10:57:23.682 Df MaterialFilesL[4167:4543] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x10d9acae0; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.workspace-service>
+2026-12-29 10:57:23.683 Df MaterialFilesL[4167:4579] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferencesHostSettingsExtension on FBSSceneSettings
+2026-12-29 10:57:23.683 Df MaterialFilesL[4167:4543] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x10d908be0 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
+2026-12-29 10:57:23.683 Df MaterialFilesL[4167:4579] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneSafeAreaSettingsExtension on FBSSceneSettings
+2026-12-29 10:57:23.684 Df MaterialFilesL[4167:4543] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x10d908be0 com.apple.frontboard.systemappservices> sent handshake
+2026-12-29 10:57:23.684 Df MaterialFilesL[4167:4579] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferenceClientSettingsExtension on FBSSceneClientSettings
+2026-12-29 10:57:23.685 Df MaterialFilesL[4167:4543] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x10d9ad000>
+2026-12-29 10:57:23.686 Df MaterialFilesL[4167:4579] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIHomeAffordanceHostSceneSettings> on FBSSceneSettings
+2026-12-29 10:57:23.688 Df MaterialFilesL[4167:4579] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISystemShellSceneHostingEnvironmentSettings on FBSSceneSettings
+2026-12-29 10:57:23.689 Df MaterialFilesL[4167:4579] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneRenderingEnvironmentSettings on FBSSceneSettings
+2026-12-29 10:57:23.689 Df MaterialFilesL[4167:4543] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x10da043c0> for initial
+2026-12-29 10:57:23.690 Df MaterialFilesL[4167:4579] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneRenderingEnvironmentClientSettings> on FBSSceneClientSettings
+2026-12-29 10:57:23.690 Df MaterialFilesL[4167:4543] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x10da043c0> for CADisplay KVO
+2026-12-29 10:57:23.690 Df MaterialFilesL[4167:4579] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneTransitioningHostSettings> on FBSSceneSettings
+2026-12-29 10:57:23.690 Df MaterialFilesL[4167:4579] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneFocusSystemSettings> on FBSSceneSettings
+2026-12-29 10:57:23.690 Df MaterialFilesL[4167:4579] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationSettingsExtension on FBSSceneSettings
+2026-12-29 10:57:23.690 Df MaterialFilesL[4167:4579] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationClientSettingsExtension on FBSSceneClientSettings
+2026-12-29 10:57:23.691 Df MaterialFilesL[4167:4579] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneWindowingControlClientSettings on FBSSceneClientSettings
+2026-12-29 10:57:23.692 Df MaterialFilesL[4167:4579] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingContentSizePreferenceClientSettings> on FBSSceneClientSettings
+2026-12-29 10:57:23.692 Df MaterialFilesL[4167:4579] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneHostingTraitCollectionPropagationSettings on FBSSceneSettings
+2026-12-29 10:57:23.692 Df MaterialFilesL[4167:4543] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2026-12-29 10:57:23.693 Df MaterialFilesL[4167:4579] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationSettings> on FBSSceneSettings
+2026-12-29 10:57:23.693 Df MaterialFilesL[4167:4543] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
+2026-12-29 10:57:23.693 Df MaterialFilesL[4167:4579] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationClientSettings> on FBSSceneClientSettings
+2026-12-29 10:57:23.694 Df MaterialFilesL[4167:4579] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingEventDeferringSettings> on FBSSceneSettings
+2026-12-29 10:57:23.694 Df MaterialFilesL[4167:4579] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneSettings
+2026-12-29 10:57:23.696 Df MaterialFilesL[4167:4579] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneClientSettings
+2026-12-29 10:57:23.697 Df MaterialFilesL[4167:4579] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingViewControllerPreferencePropagationClientSettings> on FBSSceneClientSettings
+2026-12-29 10:57:23.698 Df MaterialFilesL[4167:4579] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneZoomTransitionSettings> on FBSSceneSettings
+2026-12-29 10:57:23.699 Df MaterialFilesL[4167:4588] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
+2026-12-29 10:57:23.702 Df MaterialFilesL[4167:4588] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
+2026-12-29 10:57:23.713 Df MaterialFilesL[4167:4588] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneSettings setting counterpart class: UIApplicationSceneSettings
+2026-12-29 10:57:23.713 Df MaterialFilesL[4167:4588] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneClientSettings setting counterpart class: UIApplicationSceneClientSettings
+2026-12-29 10:57:23.714 Df MaterialFilesL[4167:4588] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
+2026-12-29 10:57:23.727 Df MaterialFilesL[4167:4543] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2026-12-29 10:57:23.727 Df MaterialFilesL[4167:4543] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-29 10:57:23.727 Df MaterialFilesL[4167:4543] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-29 10:57:23.727 Df MaterialFilesL[4167:4543] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-29 10:57:23.729 Df MaterialFilesL[4167:4543] [com.apple.UIKit:UpdateScheduler] Selected display: name=LCD (PurpleMain), id=1
+2026-12-29 10:57:23.734 Df MaterialFilesL[4167:4543] [com.apple.app_launch_measurement:ApplicationLaunch] alm_acquire_pageins_recording_assertion: acquired pageins recording assertion!
+2026-12-29 10:57:23.736 Df MaterialFilesL[4167:4543] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: Persistent SceneSession Map Update, expirationHandler: <__NSGlobalBlock__: 0x1e78c84e8>
+2026-12-29 10:57:23.736 Df MaterialFilesL[4167:4543] [com.apple.UIKit:BackgroundTask] Reusing background assertion <BKSProcessAssertion: 0x10d40e390>
+2026-12-29 10:57:23.737 Df MaterialFilesL[4167:4543] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x10d40e390>
+2026-12-29 10:57:23.737 Df MaterialFilesL[4167:4543] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x10dadc2c0>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 304 (elapsed = 0).
+2026-12-29 10:57:23.738 Df MaterialFilesL[4167:4543] [com.apple.UIKit:Application] Deactivation reason added: 5; deactivation reasons: 1024 -> 1056; animating application lifecycle event: 1
+2026-12-29 10:57:23.740 Df MaterialFilesL[4167:4543] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10d904200> (0AE3D6F6-0AA4-4EE3-A0CE-AD17632B4D46)
+2026-12-29 10:57:23.741 Df MaterialFilesL[4167:4543] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x10d904200> (0AE3D6F6-0AA4-4EE3-A0CE-AD17632B4D46)
+2026-12-29 10:57:23.743 Df MaterialFilesL[4167:4543] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10d904200> (0AE3D6F6-0AA4-4EE3-A0CE-AD17632B4D46)
+2026-12-29 10:57:23.743 Df MaterialFilesL[4167:4543] [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifier: 0x10dae0000>; with scene: <UIWindowScene: 0x10d904200>
+2026-12-29 10:57:23.744 Df MaterialFilesL[4167:4543] [com.apple.BacklightServices:scenes] 0x10da919e0 setDelegate:<0x10da91a70 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:com.duckyisc00l.materialfilesl-default
+2026-12-29 10:57:23.745 Df MaterialFilesL[4167:4543] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10d904200> (0AE3D6F6-0AA4-4EE3-A0CE-AD17632B4D46)
+2026-12-29 10:57:23.745 Df MaterialFilesL[4167:4543] [com.apple.UIKit:EventDeferring] [0x10dae0070] Initialized with scene: <UIWindowScene: 0x10d904200>; behavior: <_UIEventDeferringBehavior_iOS: 0x10d9ad940>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2026-12-29 10:57:23.745 Df MaterialFilesL[4167:4543] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2026-12-29 10:57:23.746 Df MaterialFilesL[4167:4543] [com.apple.xpc:connection] [0x10da04c80] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-29 10:57:23.753 Df MaterialFilesL[4167:4579] [com.apple.BackBoard:EventDelivery] BKSHIDEventObserver - connection activation
+2026-12-29 10:57:23.753 Df MaterialFilesL[4167:4543] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x10da8e400; process scope; status: target> was:none
+2026-12-29 10:57:23.753 Df MaterialFilesL[4167:4543] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2026-12-29 10:57:23.753 Df MaterialFilesL[4167:4543] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x10d904200; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.materialfilesl-default
+2026-12-29 10:57:23.753 Df MaterialFilesL[4167:4543] [com.apple.UIKit:EventDeferring] [0x10dae0070] Scene target of event deferring environments did update: scene: 0x10d904200; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-29 10:57:23.754 Df MaterialFilesL[4167:4543] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10d904200; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.materialfilesl-default
+2026-12-29 10:57:23.754 Df MaterialFilesL[4167:4543] [com.apple.UIKit:KeyWindow] Stack[KeyWindow] 0x10da92220: Taking no further action for migration from LastOneWins -> SystemShellManaged as there are no scenes
+2026-12-29 10:57:23.754 Df MaterialFilesL[4167:4543] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2026-12-29 10:57:23.754 Df MaterialFilesL[4167:4543] [com.apple.UIKit:KeyWindow] Key window needs update: 0; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x10d904200; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x0; reason: UIWindowScene: 0x10d904200: Window scene became target of keyboard environment
+2026-12-29 10:57:23.755 Df MaterialFilesL[4167:4543] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10d904200> (0AE3D6F6-0AA4-4EE3-A0CE-AD17632B4D46)
+2026-12-29 10:57:23.755 Df MaterialFilesL[4167:4543] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10d904200> (0AE3D6F6-0AA4-4EE3-A0CE-AD17632B4D46)
+2026-12-29 10:57:23.757 Df MaterialFilesL[4167:4543] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10d904200> (0AE3D6F6-0AA4-4EE3-A0CE-AD17632B4D46)
+2026-12-29 10:57:23.761 F  MaterialFilesL[4167:4543] [com.apple.runtime-issues:UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-29 10:57:23.761 A  MaterialFilesL[4167:4543] (libsystem_trace.dylib) Activity for state dumps
+2026-12-29 10:57:23.762 Df MaterialFilesL[4167:4543] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10d904200> (0AE3D6F6-0AA4-4EE3-A0CE-AD17632B4D46)
+2026-12-29 10:57:23.762 Df MaterialFilesL[4167:4543] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.materialfilesl-default  persistentID: 0AE3D6F6-0AA4-4EE3-A0CE-AD17632B4D46
+2026-12-29 10:57:23.763 Df MaterialFilesL[4167:4543] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 1056
+2026-12-29 10:57:23.763 Df MaterialFilesL[4167:4543] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1056 -> 3104; animating application lifecycle event: 1
+2026-12-29 10:57:23.764 Df MaterialFilesL[4167:4543] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-29 10:57:23.770 Df MaterialFilesL[4167:4543] [com.apple.xpc:connection] [0x10da05400] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2026-12-29 10:57:23.772 Df MaterialFilesL[4167:4543] (UIKitCore) You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-29 10:57:24.225 A  MaterialFilesL[4167:4543] (libsystem_containermanager.dylib) container_create_or_lookup_app_group_path_by_app_group_identifier
+2026-12-29 10:57:24.225 Df MaterialFilesL[4167:4543] [com.apple.containermanager:xpc] Requesting app group container lookup; identifier = group.com.duckyisc00l.materialfilesl, euid = 501, uid = 501, platform = 7
+2026-12-29 10:57:24.241 Df MaterialFilesL[4167:4543] [com.apple.containermanager:sandbox] Consumed sandbox extension; path = [/Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Shared/AppGroup/8D4A95AA-7C9A-452A-9E9E-7061D48979C9], handle = 0
+2026-12-29 10:57:24.241 Df MaterialFilesL[4167:4543] [com.apple.containermanager:unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: success
+2026-12-29 10:57:24.242 Df MaterialFilesL[4167:4543] droid: data in the app group group.com.duckyisc00l.materialfilesl
+2026-12-29 10:57:24.243 Df MaterialFilesL[4167:458e] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 2
+2026-12-29 10:57:24.246 Df MaterialFilesL[4167:458e] [com.apple.UIKit:BackgroundTask] Ending task with identifier 2 and description: <_UIBackgroundTaskInfo: 0x10dadc2c0>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 304 (elapsed = 0), _expireHandler: <__NSGlobalBlock__: 0x1e78c84e8>
+2026-12-29 10:57:24.247 Df MaterialFilesL[4167:458e] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x10d40e390> (used by background task with identifier 2: <_UIBackgroundTaskInfo: 0x10dadc2c0>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 304 (elapsed = 0))
+2026-12-29 10:57:24.451 Df MaterialFilesL[4167:4543] droid: start me.zhanghai.android.files density 3.0 screen 1206x2334
+2026-12-29 10:57:24.679 Df MaterialFilesL[4167:4543] SLF4J(W): No SLF4J providers were found.
+2026-12-29 10:57:24.679 Df MaterialFilesL[4167:4543] SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+2026-12-29 10:57:24.679 Df MaterialFilesL[4167:4543] SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+2026-12-29 10:57:24.720 Df MaterialFilesL[4167:458c] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2026-12-29 10:57:24.720 Df MaterialFilesL[4167:458c] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x10d8c8a80>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 304 (elapsed = 1), _expireHandler: (null)
+2026-12-29 10:57:24.721 Df MaterialFilesL[4167:458c] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x10d40e390> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x10d8c8a80>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 304 (elapsed = 1))
+2026-12-29 10:57:24.721 Df MaterialFilesL[4167:458c] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x10d40e390> for task identifier: 1
+2026-12-29 10:57:24.916 A  MaterialFilesL[4167:458c] (RunningBoardServices) didChangeInheritances
+2026-12-29 10:57:25.826 Df MaterialFilesL[4167:4586] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@1247ac00)
+2026-12-29 10:57:25.830 Df MaterialFilesL[4167:4543] D/ShizukuProvider: Initialize Sui: false
+2026-12-29 10:57:25.864 Df MaterialFilesL[4167:4586] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@124ef810)
+2026-12-29 10:57:25.869 Df MaterialFilesL[4167:4543] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-29 10:57:25.877 Df MaterialFilesL[4167:4543] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-29 10:57:25.877 Df MaterialFilesL[4167:4543] droid-check: reflection stack arguments ok
+2026-12-29 10:57:25.880 Df MaterialFilesL[4167:4543] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-29 10:57:25.882 Df MaterialFilesL[4167:4543] [com.apple.UIKit:Orientation] <UIWindowScene: 0x10d904200> (0AE3D6F6-0AA4-4EE3-A0CE-AD17632B4D46) Scene updated orientation preferences: none -> ( Pu )
+2026-12-29 10:57:25.898 Df MaterialFilesL[4167:4543] [com.apple.UIKit:KeyWindow] Key window API is scene-level: YES
+2026-12-29 10:57:25.898 Df MaterialFilesL[4167:4543] [com.apple.UIKit:KeyWindow] UIWindowScene: 0x10d904200: Window became key in scene: UIWindow: 0x10da48000; contextId: 0xADB4EC79: reason: UIWindowScene: 0x10d904200: Window requested to become key in scene: 0x10da48000
+2026-12-29 10:57:25.898 Df MaterialFilesL[4167:4543] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x10d904200; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x10da48000; reason: UIWindowScene: 0x10d904200: Window requested to become key in scene: 0x10da48000
+2026-12-29 10:57:25.898 Df MaterialFilesL[4167:4543] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x10da48000; contextId: 0xADB4EC79; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.materialfilesl-default
+2026-12-29 10:57:25.898 Df MaterialFilesL[4167:4543] [com.apple.UIKit:EventDeferring] [0x10dae0070] Begin local event deferring requested for token: 0x10da8d680; environments: 1; reason: UIWindowScene: 0x10d904200: Begin event deferring in keyboardFocus for window: 0x10da48000
+2026-12-29 10:57:25.900 Df MaterialFilesL[4167:458e] [com.apple.BackBoard:EventDelivery] BKSHIDEventDeliveryManager - connection activation
+2026-12-29 10:57:25.905 Df MaterialFilesL[4167:458c] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x10da8e400; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.materialfilesl-default; status: ancestor> was:target
+2026-12-29 10:57:25.910 Df MaterialFilesL[4167:4543] [com.apple.UserNotifications:Connections] [com.duckyisc00l.materialfilesl] Creating a user notification center
+2026-12-29 10:57:25.913 Df MaterialFilesL[4167:4543] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3104 -> 2080; animating application lifecycle event: 1
+2026-12-29 10:57:25.914 Df MaterialFilesL[4167:4543] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2026-12-29 10:57:25.914 Df MaterialFilesL[4167:4543] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2026-12-29 10:57:25.915 Df MaterialFilesL[4167:4543] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2026-12-29 10:57:25.918 Df MaterialFilesL[4167:458e] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-29 10:57:25.919 Df MaterialFilesL[4167:458e] [com.apple.xpc:session] [0x10da61040] Session created.
+2026-12-29 10:57:25.919 Df MaterialFilesL[4167:458e] [com.apple.xpc:session] [0x10da61040] Session created from connection [0x112818dc0]
+2026-12-29 10:57:25.919 Df MaterialFilesL[4167:458e] [com.apple.xpc:connection] [0x112818dc0] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-29 10:57:25.920 Df MaterialFilesL[4167:4543] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10d904200> (0AE3D6F6-0AA4-4EE3-A0CE-AD17632B4D46)
+2026-12-29 10:57:25.920 Df MaterialFilesL[4167:458e] [com.apple.xpc:session] [0x10da61040] Session activated
+2026-12-29 10:57:26.023 Df MaterialFilesL[4167:4543] [com.apple.xpc:connection] [0x112818280] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2026-12-29 10:57:26.031 A  MaterialFilesL[4167:458e] (RunningBoardServices) didChangeInheritances
+2026-12-29 10:57:26.072 Df MaterialFilesL[4167:4543] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [9890CC83-BC29-43C5-A6A4-66E90DED3E35] (reporting strategy default)>
+2026-12-29 10:57:26.072 Df MaterialFilesL[4167:4543] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [8A04BF8D-DD94-4A54-9EAA-296FB0DED1EC] (reporting strategy default)>
+2026-12-29 10:57:26.072 Df MaterialFilesL[4167:4543] [com.apple.network:activity] Set activity <nw_activity 50:1 [9890CC83-BC29-43C5-A6A4-66E90DED3E35] (reporting strategy default)> as the global parent
+2026-12-29 10:57:26.072 Df MaterialFilesL[4167:4543] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2026-12-29 10:57:26.072 Df MaterialFilesL[4167:4543] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2026-12-29 10:57:26.072 Df MaterialFilesL[4167:4543] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-12-29 10:57:26.074 Df MaterialFilesL[4167:4543] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.materialfilesl-default  persistentID: 0AE3D6F6-0AA4-4EE3-A0CE-AD17632B4D46
+2026-12-29 10:57:26.074 Df MaterialFilesL[4167:4543] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10d904200> (0AE3D6F6-0AA4-4EE3-A0CE-AD17632B4D46)
+2026-12-29 10:57:26.075 Sd MaterialFilesL[4167:0] (21AB2359-DEEC-3444-94FE-B7257E43BE34) IOHIDManager State
+{
+    DispatchQueue = 0;
+    RunLoop = 1;
+    createOptions = 0;
+    isOpen = 0;
+    openOptions = 0;
+}
+2026-12-29 10:57:26.075 Df MaterialFilesL[4167:4543] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2026-12-29 10:57:26.085 Df MaterialFilesL[4167:4543] health: phone check on (take a screenshot to see the report)
+2026-12-29 10:57:26.150 Df MaterialFilesL[4167:4543] D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+2026-12-29 10:57:26.175 Df MaterialFilesL[4167:4543] perf: image pb#ffffffff -> menu_icon_control_normal_24dp.png
+2026-12-29 10:57:26.267 Df MaterialFilesL[4167:4543] perf: image pb#ffffffff -> close_icon_control_normal_24dp.png
+2026-12-29 10:57:26.348 Df MaterialFilesL[4167:4543] perf: image pb#ffffffff -> close_icon_control_normal_24dp.png
+2026-12-29 10:57:26.359 Df MaterialFilesL[4167:4543] I/FloatingActionButton: Setting a custom background is not supported.
+2026-12-29 10:57:26.393 Df MaterialFilesL[4167:4543] perf: image FloatingActionButton#7f09022a -> add_icon_white_24dp.png
+2026-12-29 10:57:26.409 Df MaterialFilesL[4167:4543] I/FloatingActionButton: Setting a custom background is not supported.
+2026-12-29 10:57:26.411 Df MaterialFilesL[4167:4543] perf: image FloatingActionButton#7f090226 -> directory_icon_white_24dp.png
+2026-12-29 10:57:26.413 Df MaterialFilesL[4167:4543] I/FloatingActionButton: Setting a custom background is not supported.
+2026-12-29 10:57:26.415 Df MaterialFilesL[4167:4543] perf: image FloatingActionButton#7f090226 -> file_icon_white_24dp.png
+2026-12-29 10:57:26.426 Df MaterialFilesL[4167:4543] perf: image rb#7f090082 -> arrow_end_icon_white_24dp.png
+2026-12-29 10:57:26.435 Df MaterialFilesL[4167:4543] droid: resume me.zhanghai.android.files.filelist.FileListActivity
+2026-12-29 10:57:26.446 Df MaterialFilesL[4167:4543] perf: image rb#7f09022e -> abc_ic_search_api_material.png
+2026-12-29 10:57:26.447 Df MaterialFilesL[4167:4543] perf: image rb#7f090231 -> abc_ic_go_search_api_material.png
+2026-12-29 10:57:26.447 Df MaterialFilesL[4167:4543] perf: image rb#7f09022f -> abc_ic_clear_material.png
+2026-12-29 10:57:26.447 Df MaterialFilesL[4167:4543] perf: image rb#7f090235 -> abc_ic_voice_search_api_material.png
+2026-12-29 10:57:26.447 Df MaterialFilesL[4167:4543] perf: image rb#7f090232 -> abc_ic_search_api_material.png
+2026-12-29 10:57:26.486 Df MaterialFilesL[4167:4589] [com.apple.xpc:connection] [0x112819b80] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2026-12-29 10:57:26.507 Df MaterialFilesL[4167:45ee] droid-missing: android.system.Os.socketpair()
+2026-12-29 10:57:26.527 Df MaterialFilesL[4167:45f1] droid-missing: android.system.Os.write()
+2026-12-29 10:57:26.878 Df MaterialFilesL[4167:459a] perf: main thread busy 795 ms, at: CgCanvas.str:222 < CgCanvas.width:230 < IosBackend$9.width:149 < Painter.measure0:192 < Painter.measure:184 < IosBackend.measureText:197 < TextView.lab$measure:65982 < TextView.onMeasure:648 < View.measure:752 < Toolbar.s < Toolbar.onMeasure < View.measure:752 < ViewGroup.measureChildWithMargins:309 < FrameLayout.onMeasure:49 < View.measure:752 < PersistentBarLayout.onMeasure < View.measure:752 < ViewGroup.measureChildWithMargins:309 < FrameLayout.onMeasure:49 < View.measure:752 < DrawerLayout.onMeasure < View.measure:752 < ViewGroup.measureChildWithMargins:309 < FrameLayout.onMeasure:49 < View.measure:752 < ViewGroup.measureChildWithMargins:309 < FrameLayout.onMeasure:49 < ContentFrameLayout.onMeasure
+2026-12-29 10:57:26.889 Df MaterialFilesL[4167:4543] perf: first text measure on the main thread 438 ms
+2026-12-29 10:57:26.891 Df MaterialFilesL[4167:4543] perf: image image -> search_icon_control_normal_24dp.png
+2026-12-29 10:57:26.892 Df MaterialFilesL[4167:4543] perf: image image -> sort_icon_control_normal_24dp.png
+2026-12-29 10:57:26.984 Df MaterialFilesL[4167:4543] perf: image rb#7f090136 -> device_icon_white_24dp.png
+2026-12-29 10:57:26.988 Df MaterialFilesL[4167:4543] perf: image rb#7f090136 -> sd_card_icon_white_24dp.png
+2026-12-29 10:57:26.990 Df MaterialFilesL[4167:4543] perf: image rb#7f090136 -> add_icon_white_24dp.png
+2026-12-29 10:57:26.992 Df MaterialFilesL[4167:4543] perf: image rb#7f090136 -> camera_icon_white_24dp.png
+2026-12-29 10:57:26.995 Df MaterialFilesL[4167:4543] perf: image rb#7f090136 -> download_icon_white_24dp.png
+2026-12-29 10:57:26.996 Df MaterialFilesL[4167:4543] perf: image rb#7f090136 -> video_icon_white_24dp.png
+2026-12-29 10:57:26.999 Df MaterialFilesL[4167:4543] perf: image rb#7f090136 -> audio_icon_white_24dp.png
+2026-12-29 10:57:27.001 Df MaterialFilesL[4167:4543] perf: image rb#7f090136 -> image_icon_white_24dp.png
+2026-12-29 10:57:27.003 Df MaterialFilesL[4167:4543] perf: image rb#7f090136 -> directory_icon_white_24dp.png
+2026-12-29 10:57:27.004 Df MaterialFilesL[4167:4543] perf: image rb#7f090136 -> shared_directory_icon_white_24dp.png
+2026-12-29 10:57:27.005 Df MaterialFilesL[4167:4543] perf: image rb#7f090136 -> settings_icon_white_24dp.png
+2026-12-29 10:57:27.006 Df MaterialFilesL[4167:4543] perf: image rb#7f090136 -> about_icon_white_24dp.png
+2026-12-29 10:57:27.006 Df MaterialFilesL[4167:4543] frames: display link silent, using timers at 60 Hz
+2026-12-29 10:57:27.007 Df MaterialFilesL[4167:4543] [com.apple.UIKit:EventDeferring] [0x10dae0070] Scene target of event deferring environments did update: scene: 0x10d904200; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-29 10:57:27.007 Df MaterialFilesL[4167:4543] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10d904200; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.materialfilesl-default
+2026-12-29 10:57:27.117 Df MaterialFilesL[4167:4543] [com.apple.CoreAnalytics:client] No XPC connection in Simulator
+2026-12-29 10:57:27.258 Df MaterialFilesL[4167:4586] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-29 10:57:27.272 Df MaterialFilesL[4167:4543] [com.apple.FrontBoard:SceneExtension] Realizing settings extension SBUISecureRenderingSettingsExtension on FBSSceneSettings
+2026-12-29 10:57:27.285 Df MaterialFilesL[4167:4543] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10d904200> (0AE3D6F6-0AA4-4EE3-A0CE-AD17632B4D46)
+2026-12-29 10:57:27.288 Df MaterialFilesL[4167:4543] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10d904200> (0AE3D6F6-0AA4-4EE3-A0CE-AD17632B4D46)
+2026-12-29 10:57:27.289 Df MaterialFilesL[4167:4543] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.materialfilesl-default  persistentID: 0AE3D6F6-0AA4-4EE3-A0CE-AD17632B4D46
+2026-12-29 10:57:27.290 Df MaterialFilesL[4167:4543] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2026-12-29 10:57:27.290 Df MaterialFilesL[4167:4543] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-12-29 10:57:27.292 Df MaterialFilesL[4167:4543] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2026-12-29 10:57:27.306 Df MaterialFilesL[4167:4543] perf: first frame 12507 ms after launch, 3742 ms after main()
+2026-12-29 10:57:27.307 Df MaterialFilesL[4167:4543] perf: startup (ms after main): app delegate 143, didFinishLaunching 211, native libraries 445, droid start 886, Application made 887, providers 2302, Application.onCreate 2311, window 2336, FileListActivity resumed 2871, FileListActivity.onCreate 2871, first frame 3742
+2026-12-29 10:57:27.308 Df MaterialFilesL[4167:4543] perf: stall 1231 ms = app code (taps, posts) 920 ms (inflating 268 ms, 26 layouts), frame pass 0 ms (measure+layout 555 ms), drawing 262 ms (66 views), other 47 ms
+2026-12-29 10:57:27.308 Df MaterialFilesL[4167:4543] perf:   by view class (own ms x calls): nb 443 ms (measure 439.3 x2, layout 0.0 x1, create 2.5 x1, attach 1.5 x1); NavigationRecyclerView 102 ms (measure 0.0 x2, layout 102.7 x1); OverlayToolbar 95 ms (create 95.7 x1, attach 0.2 x1); BreadcrumbLayout 55 ms (measure 0.0 x2, layout 0.0 x1, create 27.9 x1, attach 27.5 x1); ThemedSpeedDialView 38 ms (measure 0.0 x2, layout 0.0 x1, create 37.8 x1, attach 0.2 x1); dr1 12 ms (measure 2.7 x14, layout 0.0 x13, create 8.2 x16, attach 1.1 x16); CoordinatorAppBarLayout 10 ms (measure 0.0 x2, layout 0.1 x1, create 7.9 x1, attach 2.3 x1); CrossfadeSubtitleToolbar 10 ms (measure 0.0 x2, layout 0.0 x1, create 9.6 x1, attach 0.3 x1)
+2026-12-29 10:57:27.308 Df MaterialFilesL[4167:4543] perf: 1 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 1231.0 ms, runtime work 0 us avg, 0 us max | so far 1 s drawing, 1 stalls, 1 over 50 ms, longest 1231.0 ms, work max 0 us
+2026-12-29 10:57:27.309 Df MaterialFilesL[4167:4543] perf: flat views 59, turned real: children 3, touches 5, fade or turn 2, moving 0, overlap 0, used directly 0
+2026-12-29 10:57:27.338 Df MaterialFilesL[4167:4543] perf: image ForegroundImageButton#7f090178 -> more_vertical_icon_white_24dp.png
+2026-12-29 10:57:27.340 Df MaterialFilesL[4167:4543] droid-missing: android.widget.TextView.isSingleLine()
+2026-12-29 10:57:27.340 Df MaterialFilesL[4167:4586] netcheck: KeyStore BKS ok (0 entries)
+2026-12-29 10:57:27.342 Df MaterialFilesL[4167:4543] perf: image DisabledAlphaImageView#7f090136 -> file_directory_icon.png
+2026-12-29 10:57:27.348 Df MaterialFilesL[4167:4543] perf: image ForegroundImageButton#7f090178 -> more_vertical_icon_white_24dp.png
+2026-12-29 10:57:27.349 Df MaterialFilesL[4167:4543] perf: image DisabledAlphaImageView#7f090136 -> file_directory_icon.png
+2026-12-29 10:57:27.353 Df MaterialFilesL[4167:4543] perf: image ForegroundImageButton#7f090178 -> more_vertical_icon_white_24dp.png
+2026-12-29 10:57:27.354 Df MaterialFilesL[4167:4543] perf: image DisabledAlphaImageView#7f090136 -> file_directory_icon.png
+2026-12-29 10:57:27.355 Df MaterialFilesL[4167:4592] perf: warmed the main font in 2095 ms (background, from main())
+2026-12-29 10:57:27.357 Df MaterialFilesL[4167:4543] perf: image ForegroundImageButton#7f090178 -> more_vertical_icon_white_24dp.png
+2026-12-29 10:57:27.358 Df MaterialFilesL[4167:4543] perf: image DisabledAlphaImageView#7f090136 -> file_directory_icon.png
+2026-12-29 10:57:27.360 Df MaterialFilesL[4167:4543] perf: image ForegroundImageButton#7f090178 -> more_vertical_icon_white_24dp.png
+2026-12-29 10:57:27.361 Df MaterialFilesL[4167:4543] perf: image DisabledAlphaImageView#7f090136 -> file_directory_icon.png
+2026-12-29 10:57:27.362 Df MaterialFilesL[4167:4543] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-29 10:57:27.362 Df MaterialFilesL[4167:4543] perf: stall 56 ms = app code (taps, posts) 52 ms (inflating 22 ms, 5 layouts), frame pass 37 ms (measure+layout 34 ms), drawing 0 ms (0 views), other 0 ms
+2026-12-29 10:57:27.363 Df MaterialFilesL[4167:4543] perf:   by view class (own ms x calls): RecyclerView 11 ms (measure 0.0 x1, layout 11.5 x1); DisabledAlphaImageView 8 ms (measure 0.0 x10, layout 0.0 x10, create 5.9 x25, attach 2.5 x25); dr1 4 ms (measure 0.9 x5, layout 0.0 x5, create 3.3 x5, attach 0.6 x5); ForegroundImageButton 3 ms (measure 0.0 x5, layout 0.0 x5, create 1.1 x5, attach 2.7 x5); AutoGoneTextView 2 ms (create 1.7 x5, attach 0.3 x5); FrameLayout 1 ms (measure 0.0 x8, layout 1.1 x8, create 0.1 x5, attach 0.6 x5)
+2026-12-29 10:57:27.363 Df MaterialFilesL[4167:4543] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-12-29 10:57:27.376 Df MaterialFilesL[4167:4543] [com.apple.UIKit:KeyboardSceneDelegate] forceReloadInputViews
+2026-12-29 10:57:27.376 Df MaterialFilesL[4167:4543] [com.apple.UIKit:KeyboardSceneDelegate] Reloading input views for key-window scene responder: <(null): 0x0; > force:Y
+2026-12-29 10:57:27.377 Df MaterialFilesL[4167:4543] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2026-12-29 10:57:27.396 Df MaterialFilesL[4167:45a6] [com.apple.network:] networkd_settings_read_from_file_locked initialized networkd settings by reading plist directly
+2026-12-29 10:57:27.397 Df MaterialFilesL[4167:45a6] [com.apple.network:] networkd_settings_read_from_file_locked initialized networkd settings by reading plist directly
+2026-12-29 10:57:27.398 Df MaterialFilesL[4167:45a6] [com.apple.network:path] nw_path_libinfo_path_check [BE53CD57-81B7-4882-87A5-7432D88ECD08 Hostname#ad0687a7:0 tcp, legacy-socket, attribution: developer]
+	libinfo check path: satisfied (Path is satisfied), interface: en0
+2026-12-29 10:57:27.432 Df MaterialFilesL[4167:4543] [com.apple.network:activity] <nw_activity 50:1 [9890CC83-BC29-43C5-A6A4-66E90DED3E35] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 6378ms
+2026-12-29 10:57:27.433 Df MaterialFilesL[4167:4543] [com.apple.network:activity] <nw_activity 50:2 [8A04BF8D-DD94-4A54-9EAA-296FB0DED1EC] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 6378ms
+2026-12-29 10:57:27.433 Df MaterialFilesL[4167:4543] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [9890CC83-BC29-43C5-A6A4-66E90DED3E35] (global parent) (reporting strategy default) complete (reason success)>
+2026-12-29 10:57:27.433 Df MaterialFilesL[4167:4543] [com.apple.network:activity] Unset the global parent activity
+2026-12-29 10:57:27.433 Df MaterialFilesL[4167:4543] [com.apple.app_launch_measurement:ApplicationLaunch] alm_release_pageins_recording_assertion: releasing pageins recording assertion
+2026-12-29 10:57:27.744 Df MaterialFilesL[4167:4586] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-29 10:57:28.310 Df MaterialFilesL[4167:4543] perf: 56 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 56.2 ms, runtime work 968 us avg, 37791 us max | so far 2 s drawing, 2 stalls, 2 over 50 ms, longest 1231.0 ms, work max 37791 us
+2026-12-29 10:57:28.322 Df MaterialFilesL[4167:4543] perf: flat views 94, turned real: children 3, touches 5, fade or turn 3, moving 0, overlap 0, used directly 0
+2026-12-29 10:57:28.387 Df MaterialFilesL[4167:4543] ax: check ok, 19 views hold painted text, 24 elements
+2026-12-29 10:57:28.441 Df MaterialFilesL[4167:4543] droid: window focus -> android.app.Activity$1 (held 2007 ms for its threads)
+2026-12-29 10:57:29.310 Df MaterialFilesL[4167:4543] perf: 8 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.6 ms, runtime work 173 us avg, 396 us max | so far 3 s drawing, 2 stalls, 2 over 50 ms, longest 1231.0 ms, work max 37791 us
+2026-12-29 10:57:30.976 Df MaterialFilesL[4167:4543] perf: text input warmed in 58 ms
+2026-12-29 10:57:30.976 Df MaterialFilesL[4167:4543] perf: stall 64 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 64 ms
+2026-12-29 10:57:31.132 Df MaterialFilesL[4167:4592] perf: warmed fallback fonts in 776 ms (background), each ms: 122 134 20 14 8 39 0 6 15 10 3 6 4 6 3 0 0 0
+2026-12-29 10:57:31.482 Df MaterialFilesL[4167:45e6] perf: warmed 88 view classes in 21 ms (background)
+2026-12-29 10:57:31.962 Df MaterialFilesL[4167:479c] D/ProfileInstaller: Installing profile for me.zhanghai.android.files
+2026-12-29 10:57:35.582 Df MaterialFilesL[4167:4543] perf: stall 53 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 53 ms
+2026-12-29 10:57:38.562 Df MaterialFilesL[4167:4543] perf: startup at 15 s (ms after main): app delegate 143, didFinishLaunching 211, native libraries 445, droid start 886, Application made 887, providers 2302, Application.onCreate 2311, window 2336, FileListActivity resumed 2871, FileListActivity.onCreate 2871, text input warmed 7414
+2026-12-29 10:57:45.890 Df MaterialFilesL[4167:45da] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:65665)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 10:57:45.894 Df MaterialFilesL[4167:45da] droid-thread: pool-1-thread-6 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at v60.s0(Unknown Source)
+    at me.zhanghai.android.files.provider.linux.LinuxPath.a(Unknown Source)
+    at me.zhanghai.android.files.provider.common.ByteStringListPath.F(Unknown Source)
+    at rr3.<init>(Unknown Source)
+    at rm1.b(Unknown Source)
+    at tk2.h(Unknown Source)
+    at ud.j(Unknown Source)
+    at wk2.y(Unknown Source)
+    at wk2.b(Unknown Source)
+    at y90.run(Unknown Source)
+2026-12-29 10:57:45.895 Df MaterialFilesL[4167:45da] droid-thread: FileProvider.CallbackThread WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at android.os.HandlerThread.run(HandlerThread.java:1400)
+2026-12-29 10:57:45.896 Df MaterialFilesL[4167:45da] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:293)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 10:57:45.896 Df MaterialFilesL[4167:45da] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java)
+2026-12-29 10:57:45.897 Df MaterialFilesL[4167:45da] droid-thread: pool-1-thread-5 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:426)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:5006)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 10:57:45.897 Df MaterialFilesL[4167:45da] droid-thread: pool-1-thread-2 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:426)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:5006)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 10:57:45.897 Df MaterialFilesL[4167:45da] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:7)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:565)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 10:57:45.898 Df MaterialFilesL[4167:45da] droid-thread: AbstractPathObservable.Notifier WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at android.os.HandlerThread.run(HandlerThread.java:1400)
+2026-12-29 10:57:45.898 Df MaterialFilesL[4167:45da] droid-thread: pool-1-thread-3 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at v60.s0(Unknown Source)
+    at me.zhanghai.android.files.provider.linux.LinuxPath.a(Unknown Source)
+    at me.zhanghai.android.files.provider.common.ByteStringListPath.F(Unknown Source)
+    at rr3.<init>(Unknown Source)
+    at rm1.b(Unknown Source)
+    at tk2.h(Unknown Source)
+    at ud.j(Unknown Source)
+    at wk2.y(Unknown Source)
+    at wk2.b(Unknown Source)
+    at y90.run(Unknown Source)
+2026-12-29 10:57:45.898 Df MaterialFilesL[4167:45da] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:213)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 10:57:45.898 Df MaterialFilesL[4167:45da] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:15328)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:94)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 10:57:45.899 Df MaterialFilesL[4167:45da] droid-thread: pool-1-thread-4 BLOCKED
+    at k6.b(Unknown Source)
+    at k6.run(Unknown Source)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1109)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 10:57:45.899 Df MaterialFilesL[4167:45da] droid-thread: pool-1-thread-1 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:426)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:5006)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 10:58:15.911 Df MaterialFilesL[4167:45da] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:65665)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 10:58:15.921 Df MaterialFilesL[4167:45da] droid-thread: pool-1-thread-6 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at v60.s0(Unknown Source)
+    at me.zhanghai.android.files.provider.linux.LinuxPath.a(Unknown Source)
+    at me.zhanghai.android.files.provider.common.ByteStringListPath.F(Unknown Source)
+    at rr3.<init>(Unknown Source)
+    at rm1.b(Unknown Source)
+    at tk2.h(Unknown Source)
+    at ud.j(Unknown Source)
+    at wk2.y(Unknown Source)
+    at wk2.b(Unknown Source)
+    at y90.run(Unknown Source)
+2026-12-29 10:58:15.924 Df MaterialFilesL[4167:45da] droid-thread: FileProvider.CallbackThread WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at android.os.HandlerThread.run(HandlerThread.java:1400)
+2026-12-29 10:58:15.924 Df MaterialFilesL[4167:45da] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:293)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 10:58:15.925 Df MaterialFilesL[4167:45da] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java)
+2026-12-29 10:58:15.926 Df MaterialFilesL[4167:45da] droid-thread: pool-1-thread-5 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:426)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:5006)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 10:58:15.927 Df MaterialFilesL[4167:45da] droid-thread: pool-1-thread-2 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:426)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:5006)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 10:58:15.927 Df MaterialFilesL[4167:45da] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:7)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:565)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 10:58:15.927 Df MaterialFilesL[4167:45da] droid-thread: AbstractPathObservable.Notifier WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at android.os.HandlerThread.run(HandlerThread.java:1400)
+2026-12-29 10:58:15.928 Df MaterialFilesL[4167:45da] droid-thread: pool-1-thread-3 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at v60.s0(Unknown Source)
+    at me.zhanghai.android.files.provider.linux.LinuxPath.a(Unknown Source)
+    at me.zhanghai.android.files.provider.common.ByteStringListPath.F(Unknown Source)
+    at rr3.<init>(Unknown Source)
+    at rm1.b(Unknown Source)
+    at tk2.h(Unknown Source)
+    at ud.j(Unknown Source)
+    at wk2.y(Unknown Source)
+    at wk2.b(Unknown Source)
+    at y90.run(Unknown Source)
+2026-12-29 10:58:15.928 Df MaterialFilesL[4167:45da] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:213)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 10:58:15.928 Df MaterialFilesL[4167:45da] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:15328)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:94)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 10:58:15.929 Df MaterialFilesL[4167:45da] droid-thread: pool-1-thread-4 BLOCKED
+    at k6.b(Unknown Source)
+    at k6.run(Unknown Source)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1109)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 10:58:15.929 Df MaterialFilesL[4167:45da] droid-thread: pool-1-thread-1 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:426)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:5006)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 10:58:45.312 Df MaterialFilesL[4167:4543] [com.apple.KeyboardArbiter:Client] RX sceneBecameFocused:(null)
