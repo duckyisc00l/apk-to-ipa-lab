@@ -1,0 +1,80 @@
+APK2IPA missing-parts feedback v1
+app: Binary Eye | package de.markusfisch.android.binaryeye | version 1.77.4 | sdk 21-37
+converter: 573c50866a | 2026-12-29 19:59 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52601673811
+summary: 0 Android parts called but not translated; 3 native libraries; 99.4% of Android uses covered
+verdict: Stopped by: nothing; it ran with no errors and no missing parts on the test run.
+reached-not-called:
+  android.drm.DrmManagerClient.release()
+  android.media.MediaDrm.release()
+  android.net.wifi.WifiManager.removeNetworkSuggestions()
+  android.app.Activity.requestDragAndDropPermissions()
+  android.graphics.Paint.isElegantTextHeight()
+  android.hardware.camera2.params.DynamicRangeProfiles.getSupportedProfiles()
+  android.media.ToneGenerator.<init>
+  android.media.ToneGenerator.release()
+  android.net.wifi.WifiEnterpriseConfig.setAnonymousIdentity()
+  android.net.wifi.WifiEnterpriseConfig.setEapMethod()
+  android.net.wifi.WifiEnterpriseConfig.setIdentity()
+  android.net.wifi.WifiEnterpriseConfig.setPassword()
+  android.net.wifi.WifiEnterpriseConfig.setPhase2Method()
+  android.view.KeyEvent.getKeyData()
+  android.view.WindowInsets.getRoundedCorner()
+  android.widget.TextView.getTextClassifier()
+  android.widget.TextView.setTextClassifier()
+  android.accessibilityservice.AccessibilityServiceInfo.getSettingsActivityName()
+  android.app.Activity.onMultiWindowModeChanged()
+  android.content.ClipDescription.setExtras()
+  android.content.Intent$ShortcutIconResource.fromContext()
+  android.content.pm.ComponentInfo.getIconResource()
+  android.content.res.Resources.parseBundleExtra()
+  android.graphics.drawable.AnimatedStateListDrawable.addTransition()
+  android.graphics.drawable.Drawable.createFromXmlInner()
+  android.graphics.drawable.DrawableContainer$DrawableContainerState.getChild()
+  android.graphics.drawable.DrawableContainer$DrawableContainerState.getChildCount()
+  android.graphics.drawable.Icon.createWithAdaptiveBitmapContentUri()
+  android.graphics.drawable.Icon.getResPackage()
+  android.graphics.drawable.Icon.getUri()
+  android.graphics.drawable.Icon.setTintMode()
+  android.graphics.text.PositionedGlyphs.getFont()
+  android.graphics.text.PositionedGlyphs.glyphCount()
+  android.graphics.text.TextRunShaper.shapeTextRun()
+  android.hardware.camera2.CameraDevice.createReprocessableCaptureSession()
+  android.hardware.camera2.CameraDevice.createReprocessableCaptureSessionByConfigurations()
+  android.hardware.camera2.params.DynamicRangeProfiles.getProfileCaptureRequestConstraints()
+  android.hardware.camera2.params.SessionConfiguration.getInputConfiguration()
+  android.hardware.camera2.params.SessionConfiguration.setInputConfiguration()
+  android.media.ImageWriter.dequeueInputImage()
+  ... and 42 more
+missing-classes:
+  android.net.wifi.WifiConfiguration (45)
+  android.net.wifi.WifiEnterpriseConfig (11)
+  android.media.ToneGenerator (8)
+  android.net.wifi.WifiNetworkSuggestion$Builder (8)
+  android.media.ImageWriter (5)
+  android.drm.DrmManagerClient (4)
+  android.media.MediaDrm (4)
+  android.hardware.camera2.params.DynamicRangeProfiles (3)
+  android.net.wifi.WifiNetworkSuggestion (3)
+  android.view.ScrollFeedbackProvider (3)
+  android.accessibilityservice.AccessibilityServiceInfo (2)
+  android.graphics.drawable.AnimatedStateListDrawable (2)
+  android.graphics.drawable.DrawableContainer$DrawableContainerState (2)
+  android.graphics.text.PositionedGlyphs (2)
+  android.app.AppComponentFactory (1)
+  android.content.Intent$ShortcutIconResource (1)
+  android.graphics.text.TextRunShaper (1)
+  android.view.PixelCopy (1)
+  android.view.RoundedCorner (1)
+  android.view.textclassifier.TextClassificationManager (1)
+  android.view.textclassifier.TextClassifier (1)
+java:
+  backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+native:
+  libimage_processing_util_jni.so
+  libsurface_util_jni.so
+  libzxingcpp_android.so
+iphone-parts:
+  Share target
+kept-to-apple:
+  Quick settings tile
+end

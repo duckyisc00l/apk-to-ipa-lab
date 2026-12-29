@@ -1,0 +1,679 @@
+{
+ "app": {
+  "package": "de.markusfisch.android.binaryeye",
+  "label": "Binary Eye",
+  "version": "1.77.4",
+  "version_code": "189",
+  "min_sdk": "21",
+  "target_sdk": "37",
+  "name": "FeatBinaryEye"
+ },
+ "when": "2026-12-29 19:59 UTC",
+ "run": "https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52601673811",
+ "commit": "573c50866a",
+ "route": "droid (Android-lite)",
+ "coverage_percent": 99.4,
+ "called_missing": [],
+ "called_missing_before_ai": null,
+ "ai_filled_called": [],
+ "reached_not_called": [
+  {
+   "member": "android.drm.DrmManagerClient.release()",
+   "desc": "()V",
+   "callers": [
+    "a20.close",
+    "ol0.o",
+    "b20.close",
+    "vi.B"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm.release()",
+   "desc": "()V",
+   "callers": [
+    "a20.close",
+    "ol0.o",
+    "b20.close",
+    "vi.B"
+   ]
+  },
+  {
+   "member": "android.net.wifi.WifiManager.removeNetworkSuggestions()",
+   "desc": "(Ljava/util/List;)I",
+   "callers": [
+    "cv1.m",
+    "g2.b",
+    "g2.n"
+   ]
+  },
+  {
+   "member": "android.app.Activity.requestDragAndDropPermissions()",
+   "desc": "(Landroid/view/DragEvent;)Landroid/view/DragAndDropPermissions;",
+   "callers": [
+    "r7.a",
+    "r7.b"
+   ]
+  },
+  {
+   "member": "android.graphics.Paint.isElegantTextHeight()",
+   "desc": "()Z",
+   "callers": [
+    "x21.hashCode",
+    "x21.toString"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.params.DynamicRangeProfiles.getSupportedProfiles()",
+   "desc": "()Ljava/util/Set;",
+   "callers": [
+    "f2.j",
+    "z20.c"
+   ]
+  },
+  {
+   "member": "android.media.ToneGenerator.<init>",
+   "desc": "(II)V",
+   "callers": [
+    "r11.d",
+    "cu0.h"
+   ]
+  },
+  {
+   "member": "android.media.ToneGenerator.release()",
+   "desc": "()V",
+   "callers": [
+    "cu0.h",
+    "cu0.t0"
+   ]
+  },
+  {
+   "member": "android.net.wifi.WifiEnterpriseConfig.setAnonymousIdentity()",
+   "desc": "(Ljava/lang/String;)V",
+   "callers": [
+    "up0.a",
+    "up0.b"
+   ]
+  },
+  {
+   "member": "android.net.wifi.WifiEnterpriseConfig.setEapMethod()",
+   "desc": "(I)V",
+   "callers": [
+    "up0.a",
+    "up0.b"
+   ]
+  },
+  {
+   "member": "android.net.wifi.WifiEnterpriseConfig.setIdentity()",
+   "desc": "(Ljava/lang/String;)V",
+   "callers": [
+    "up0.a",
+    "up0.b"
+   ]
+  },
+  {
+   "member": "android.net.wifi.WifiEnterpriseConfig.setPassword()",
+   "desc": "(Ljava/lang/String;)V",
+   "callers": [
+    "up0.a",
+    "up0.b"
+   ]
+  },
+  {
+   "member": "android.net.wifi.WifiEnterpriseConfig.setPhase2Method()",
+   "desc": "(I)V",
+   "callers": [
+    "up0.a",
+    "up0.b"
+   ]
+  },
+  {
+   "member": "android.view.KeyEvent.getKeyData()",
+   "desc": "(Landroid/view/KeyCharacterMap$KeyData;)Z",
+   "callers": [
+    "qv0.g",
+    "qv0.h"
+   ]
+  },
+  {
+   "member": "android.view.WindowInsets.getRoundedCorner()",
+   "desc": "(I)Landroid/view/RoundedCorner;",
+   "callers": [
+    "ch.l",
+    "ch.s"
+   ]
+  },
+  {
+   "member": "android.widget.TextView.getTextClassifier()",
+   "desc": "()Landroid/view/textclassifier/TextClassifier;",
+   "callers": [
+    "h7.getTextClassifier",
+    "p8.getTextClassifier"
+   ]
+  },
+  {
+   "member": "android.widget.TextView.setTextClassifier()",
+   "desc": "(Landroid/view/textclassifier/TextClassifier;)V",
+   "callers": [
+    "h7.setTextClassifier",
+    "p8.setTextClassifier"
+   ]
+  },
+  {
+   "member": "android.accessibilityservice.AccessibilityServiceInfo.getSettingsActivityName()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "ru0.b"
+   ]
+  },
+  {
+   "member": "android.app.Activity.onMultiWindowModeChanged()",
+   "desc": "(ZLandroid/content/res/Configuration;)V",
+   "callers": [
+    "androidx.activity.a.onMultiWindowModeChanged"
+   ]
+  },
+  {
+   "member": "android.content.ClipDescription.setExtras()",
+   "desc": "(Landroid/os/PersistableBundle;)V",
+   "callers": [
+    "b2.m"
+   ]
+  },
+  {
+   "member": "android.content.Intent$ShortcutIconResource.fromContext()",
+   "desc": "(Landroid/content/Context;I)Landroid/content/Intent$ShortcutIconResource;",
+   "callers": [
+    "k51.onClick"
+   ]
+  },
+  {
+   "member": "android.content.pm.ComponentInfo.getIconResource()",
+   "desc": "()I",
+   "callers": [
+    "kk1.a"
+   ]
+  },
+  {
+   "member": "android.content.res.Resources.parseBundleExtra()",
+   "desc": "(Ljava/lang/String;Landroid/util/AttributeSet;Landroid/os/Bundle;)V",
+   "callers": [
+    "l31.d"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.AnimatedStateListDrawable.addTransition()",
+   "desc": "(IILandroid/graphics/drawable/Drawable;Z)V",
+   "callers": [
+    "av0.a"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Drawable.createFromXmlInner()",
+   "desc": "(Landroid/content/res/Resources;Lorg/xmlpull/v1/XmlPullParser;Landroid/util/AttributeSet;Landroid/content/res/Resources$Theme;)Landroid/graphics/drawable/Drawable;",
+   "callers": [
+    "bq.a"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.DrawableContainer$DrawableContainerState.getChild()",
+   "desc": "(I)Landroid/graphics/drawable/Drawable;",
+   "callers": [
+    "ls.s"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.DrawableContainer$DrawableContainerState.getChildCount()",
+   "desc": "()I",
+   "callers": [
+    "ls.s"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.createWithAdaptiveBitmapContentUri()",
+   "desc": "(Landroid/net/Uri;)Landroid/graphics/drawable/Icon;",
+   "callers": [
+    "k2.b"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.getResPackage()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "bs.f"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.getUri()",
+   "desc": "()Landroid/net/Uri;",
+   "callers": [
+    "bs.m"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.setTintMode()",
+   "desc": "(Landroid/graphics/PorterDuff$Mode;)Landroid/graphics/drawable/Icon;",
+   "callers": [
+    "mh1.a"
+   ]
+  },
+  {
+   "member": "android.graphics.text.PositionedGlyphs.getFont()",
+   "desc": "(I)Landroid/graphics/fonts/Font;",
+   "callers": [
+    "ch.f"
+   ]
+  },
+  {
+   "member": "android.graphics.text.PositionedGlyphs.glyphCount()",
+   "desc": "()I",
+   "callers": [
+    "ch.a"
+   ]
+  },
+  {
+   "member": "android.graphics.text.TextRunShaper.shapeTextRun()",
+   "desc": "(Ljava/lang/CharSequence;IIIIFFZLandroid/graphics/Paint;)Landroid/graphics/text/PositionedGlyphs;",
+   "callers": [
+    "ch.g"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.CameraDevice.createReprocessableCaptureSession()",
+   "desc": "(Landroid/hardware/camera2/params/InputConfiguration;Ljava/util/List;Landroid/hardware/camera2/CameraCaptureSession$StateCallback;Landroid/os/Handler;)V",
+   "callers": [
+    "jm.n"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.CameraDevice.createReprocessableCaptureSessionByConfigurations()",
+   "desc": "(Landroid/hardware/camera2/params/InputConfiguration;Ljava/util/List;Landroid/hardware/camera2/CameraCaptureSession$StateCallback;Landroid/os/Handler;)V",
+   "callers": [
+    "km.n"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.params.DynamicRangeProfiles.getProfileCaptureRequestConstraints()",
+   "desc": "(J)Ljava/util/Set;",
+   "callers": [
+    "z20.a"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.params.SessionConfiguration.getInputConfiguration()",
+   "desc": "()Landroid/hardware/camera2/params/InputConfiguration;",
+   "callers": [
+    "og1.e"
+   ]
+  },
+  {
+   "member": "android.hardware.camera2.params.SessionConfiguration.setInputConfiguration()",
+   "desc": "(Landroid/hardware/camera2/params/InputConfiguration;)V",
+   "callers": [
+    "og1.h"
+   ]
+  },
+  {
+   "member": "android.media.ImageWriter.dequeueInputImage()",
+   "desc": "()Landroid/media/Image;",
+   "callers": [
+    "v3.c"
+   ]
+  },
+  {
+   "member": "android.media.ImageWriter.newInstance()",
+   "desc": "(Landroid/view/Surface;I)Landroid/media/ImageWriter;",
+   "callers": [
+    "v3.o"
+   ]
+  },
+  {
+   "member": "android.media.ImageWriter.queueInputImage()",
+   "desc": "(Landroid/media/Image;)V",
+   "callers": [
+    "v3.r"
+   ]
+  },
+  {
+   "member": "android.media.ToneGenerator.startTone()",
+   "desc": "(I)Z",
+   "callers": [
+    "cu0.h"
+   ]
+  },
+  {
+   "member": "android.media.ToneGenerator.startTone()",
+   "desc": "(II)Z",
+   "callers": [
+    "r11.d"
+   ]
+  },
+  {
+   "member": "android.net.wifi.WifiManager.addNetwork()",
+   "desc": "(Landroid/net/wifi/WifiConfiguration;)I",
+   "callers": [
+    "av1.j"
+   ]
+  },
+  {
+   "member": "android.net.wifi.WifiManager.addNetworkSuggestions()",
+   "desc": "(Ljava/util/List;)I",
+   "callers": [
+    "cv1.a"
+   ]
+  },
+  {
+   "member": "android.net.wifi.WifiManager.disconnect()",
+   "desc": "()Z",
+   "callers": [
+    "av1.j"
+   ]
+  },
+  {
+   "member": "android.net.wifi.WifiManager.enableNetwork()",
+   "desc": "(IZ)Z",
+   "callers": [
+    "av1.j"
+   ]
+  },
+  {
+   "member": "android.net.wifi.WifiManager.getConfiguredNetworks()",
+   "desc": "()Ljava/util/List;",
+   "callers": [
+    "av1.j"
+   ]
+  },
+  {
+   "member": "android.net.wifi.WifiManager.getNetworkSuggestions()",
+   "desc": "()Ljava/util/List;",
+   "callers": [
+    "i2.o"
+   ]
+  },
+  {
+   "member": "android.net.wifi.WifiManager.reconnect()",
+   "desc": "()Z",
+   "callers": [
+    "av1.j"
+   ]
+  },
+  {
+   "member": "android.net.wifi.WifiManager.removeNetwork()",
+   "desc": "(I)Z",
+   "callers": [
+    "av1.j"
+   ]
+  },
+  {
+   "member": "android.net.wifi.WifiNetworkSuggestion.getSsid()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "i2.n"
+   ]
+  },
+  {
+   "member": "android.net.wifi.WifiNetworkSuggestion$Builder.build()",
+   "desc": "()Landroid/net/wifi/WifiNetworkSuggestion;",
+   "callers": [
+    "cv1.g"
+   ]
+  },
+  {
+   "member": "android.net.wifi.WifiNetworkSuggestion$Builder.setIsHiddenSsid()",
+   "desc": "(Z)Landroid/net/wifi/WifiNetworkSuggestion$Builder;",
+   "callers": [
+    "cv1.o"
+   ]
+  },
+  {
+   "member": "android.net.wifi.WifiNetworkSuggestion$Builder.setSsid()",
+   "desc": "(Ljava/lang/String;)Landroid/net/wifi/WifiNetworkSuggestion$Builder;",
+   "callers": [
+    "cv1.n"
+   ]
+  },
+  {
+   "member": "android.net.wifi.WifiNetworkSuggestion$Builder.setWpa2EnterpriseConfig()",
+   "desc": "(Landroid/net/wifi/WifiEnterpriseConfig;)Landroid/net/wifi/WifiNetworkSuggestion$Builder;",
+   "callers": [
+    "cv1.d"
+   ]
+  },
+  {
+   "member": "android.net.wifi.WifiNetworkSuggestion$Builder.setWpa2Passphrase()",
+   "desc": "(Ljava/lang/String;)Landroid/net/wifi/WifiNetworkSuggestion$Builder;",
+   "callers": [
+    "cv1.e"
+   ]
+  },
+  {
+   "member": "android.net.wifi.WifiNetworkSuggestion$Builder.setWpa3EnterpriseConfig()",
+   "desc": "(Landroid/net/wifi/WifiEnterpriseConfig;)Landroid/net/wifi/WifiNetworkSuggestion$Builder;",
+   "callers": [
+    "cv1.s"
+   ]
+  },
+  {
+   "member": "android.net.wifi.WifiNetworkSuggestion$Builder.setWpa3Passphrase()",
+   "desc": "(Ljava/lang/String;)Landroid/net/wifi/WifiNetworkSuggestion$Builder;",
+   "callers": [
+    "cv1.t"
+   ]
+  },
+  {
+   "member": "android.os.Vibrator.vibrate()",
+   "desc": "(Landroid/os/VibrationEffect;Landroid/os/VibrationAttributes;)V",
+   "callers": [
+    "f2.k"
+   ]
+  },
+  {
+   "member": "android.text.method.MetaKeyKeyListener.adjustMetaAfterKeypress()",
+   "desc": "(Landroid/text/Spannable;)V",
+   "callers": [
+    "p60.onKeyDown"
+   ]
+  },
+  {
+   "member": "android.view.MenuItem.setAlphabeticShortcut()",
+   "desc": "(CI)Landroid/view/MenuItem;",
+   "callers": [
+    "zh0.d"
+   ]
+  },
+  {
+   "member": "android.view.MenuItem.setNumericShortcut()",
+   "desc": "(CI)Landroid/view/MenuItem;",
+   "callers": [
+    "zh0.h"
+   ]
+  },
+  {
+   "member": "android.view.PixelCopy.request()",
+   "desc": "(Landroid/view/SurfaceView;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V",
+   "callers": [
+    "b2.q"
+   ]
+  },
+  {
+   "member": "android.view.RoundedCorner.getRadius()",
+   "desc": "()I",
+   "callers": [
+    "ch.c"
+   ]
+  },
+  {
+   "member": "android.view.ScrollFeedbackProvider.createProvider()",
+   "desc": "(Landroid/view/View;)Landroid/view/ScrollFeedbackProvider;",
+   "callers": [
+    "rc1.<init>"
+   ]
+  },
+  {
+   "member": "android.view.ScrollFeedbackProvider.onScrollLimit()",
+   "desc": "(IIIZ)V",
+   "callers": [
+    "rc1.onScrollLimit"
+   ]
+  },
+  {
+   "member": "android.view.ScrollFeedbackProvider.onScrollProgress()",
+   "desc": "(IIII)V",
+   "callers": [
+    "rc1.onScrollProgress"
+   ]
+  },
+  {
+   "member": "android.view.ViewGroup.startActionModeForChild()",
+   "desc": "(Landroid/view/View;Landroid/view/ActionMode$Callback;I)Landroid/view/ActionMode;",
+   "callers": [
+    "androidx.appcompat.widget.ActionBarContainer.startActionModeForChild"
+   ]
+  },
+  {
+   "member": "android.view.Window$Callback.onPointerCaptureChanged()",
+   "desc": "(Z)V",
+   "callers": [
+    "hv1.a"
+   ]
+  },
+  {
+   "member": "android.view.Window$Callback.onProvideKeyboardShortcuts()",
+   "desc": "(Ljava/util/List;Landroid/view/Menu;I)V",
+   "callers": [
+    "gv1.a"
+   ]
+  },
+  {
+   "member": "android.view.accessibility.AccessibilityNodeInfo.getExpandedState()",
+   "desc": "()I",
+   "callers": [
+    "n2.b"
+   ]
+  },
+  {
+   "member": "android.view.accessibility.AccessibilityNodeInfo.getSupplementalDescription()",
+   "desc": "()Ljava/lang/CharSequence;",
+   "callers": [
+    "n2.c"
+   ]
+  },
+  {
+   "member": "android.view.textclassifier.TextClassificationManager.getTextClassifier()",
+   "desc": "()Landroid/view/textclassifier/TextClassifier;",
+   "callers": [
+    "f8.a"
+   ]
+  },
+  {
+   "member": "android.widget.AbsListView.layoutChildren()",
+   "desc": "()V",
+   "callers": [
+    "u10.b"
+   ]
+  },
+  {
+   "member": "android.widget.EditText.onTextContextMenuItem()",
+   "desc": "(I)Z",
+   "callers": [
+    "h7.onTextContextMenuItem"
+   ]
+  },
+  {
+   "member": "android.widget.ImageView.getImageTintMode()",
+   "desc": "()Landroid/graphics/PorterDuff$Mode;",
+   "callers": [
+    "k7.a"
+   ]
+  },
+  {
+   "member": "android.widget.PopupWindow.setEnterTransition()",
+   "desc": "(Landroid/transition/Transition;)V",
+   "callers": [
+    "bw0.a"
+   ]
+  },
+  {
+   "member": "android.widget.PopupWindow.setExitTransition()",
+   "desc": "(Landroid/transition/Transition;)V",
+   "callers": [
+    "bw0.b"
+   ]
+  },
+  {
+   "member": "android.widget.TextView.onDragEvent()",
+   "desc": "(Landroid/view/DragEvent;)Z",
+   "callers": [
+    "h7.onDragEvent"
+   ]
+  },
+  {
+   "member": "android.widget.TextView.setPrivateImeOptions()",
+   "desc": "(Ljava/lang/String;)V",
+   "callers": [
+    "androidx.appcompat.widget.SearchView.setSearchableInfo"
+   ]
+  }
+ ],
+ "missing_classes": [
+  "android.net.wifi.WifiConfiguration (45)",
+  "android.net.wifi.WifiEnterpriseConfig (11)",
+  "android.media.ToneGenerator (8)",
+  "android.net.wifi.WifiNetworkSuggestion$Builder (8)",
+  "android.media.ImageWriter (5)",
+  "android.drm.DrmManagerClient (4)",
+  "android.media.MediaDrm (4)",
+  "android.hardware.camera2.params.DynamicRangeProfiles (3)",
+  "android.net.wifi.WifiNetworkSuggestion (3)",
+  "android.view.ScrollFeedbackProvider (3)",
+  "android.accessibilityservice.AccessibilityServiceInfo (2)",
+  "android.graphics.drawable.AnimatedStateListDrawable (2)",
+  "android.graphics.drawable.DrawableContainer$DrawableContainerState (2)",
+  "android.graphics.text.PositionedGlyphs (2)",
+  "android.app.AppComponentFactory (1)",
+  "android.content.Intent$ShortcutIconResource (1)",
+  "android.graphics.text.TextRunShaper (1)",
+  "android.view.PixelCopy (1)",
+  "android.view.RoundedCorner (1)",
+  "android.view.textclassifier.TextClassificationManager (1)",
+  "android.view.textclassifier.TextClassifier (1)"
+ ],
+ "java_gaps": [
+  "backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)"
+ ],
+ "java_used_at_run_time": [],
+ "play_services": [],
+ "native_libraries": [
+  "libimage_processing_util_jni.so",
+  "libsurface_util_jni.so",
+  "libzxingcpp_android.so"
+ ],
+ "native_translation": [
+  "libimage_processing_util_jni.so: code 25 KB, data 18 KB, 52 pointers, 6 exports, ADRP re-aimed 107, canary loads 0, thread pointer stubs 11, unwind table fixes 0",
+  "  note: Java functions called the Android way (stack arguments in 8-byte slots, small return values widened): 5",
+  "libsurface_util_jni.so: code 2 KB, data 2 KB, 11 pointers, 1 exports, ADRP re-aimed 11, canary loads 0, thread pointer stubs 1, unwind table fixes 0",
+  "libzxingcpp_android.so: code 1303 KB, data 59 KB, 1227 pointers, 7 exports, ADRP re-aimed 618, canary loads 0, thread pointer stubs 380, unwind table fixes 19",
+  "  note: x18 (cleared by Apple's kernel): 2 instructions moved to stubs that keep it per thread",
+  "  note: Java functions called the Android way (stack arguments in 8-byte slots, small return values widened): 2",
+  "imports: 86 bound (58 shim), 0 missing"
+ ],
+ "native_methods_hit": [],
+ "errors_caught": [],
+ "first_error": "",
+ "hung": [],
+ "bytecode_problems": [],
+ "ai": {
+  "enabled": false,
+  "status": "off"
+ },
+ "ai_classes": [],
+ "ios": null,
+ "became_iphone_parts": [
+  "Share target: an entry in the iPhone share sheet, which runs the app's sharing screen. Work it starts after the sheet closes (a long upload) may be stopped by iPhone. It carries its own copy of the app's program (about 45 MB more in the IPA)."
+ ],
+ "iphone_keeps_to_apple": [
+  "Quick settings tile: iPhone's Control Center takes no tiles from this app."
+ ],
+ "summary": "0 Android parts called but not translated; 3 native libraries; 99.4% of Android uses covered",
+ "verdict": "Stopped by: nothing; it ran with no errors and no missing parts on the test run.",
+ "feedback": "APK2IPA missing-parts feedback v1\napp: Binary Eye | package de.markusfisch.android.binaryeye | version 1.77.4 | sdk 21-37\nconverter: 573c50866a | 2026-12-29 19:59 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52601673811\nsummary: 0 Android parts called but not translated; 3 native libraries; 99.4% of Android uses covered\nverdict: Stopped by: nothing; it ran with no errors and no missing parts on the test run.\nreached-not-called:\n  android.drm.DrmManagerClient.release()\n  android.media.MediaDrm.release()\n  android.net.wifi.WifiManager.removeNetworkSuggestions()\n  android.app.Activity.requestDragAndDropPermissions()\n  android.graphics.Paint.isElegantTextHeight()\n  android.hardware.camera2.params.DynamicRangeProfiles.getSupportedProfiles()\n  android.media.ToneGenerator.<init>\n  android.media.ToneGenerator.release()\n  android.net.wifi.WifiEnterpriseConfig.setAnonymousIdentity()\n  android.net.wifi.WifiEnterpriseConfig.setEapMethod()\n  android.net.wifi.WifiEnterpriseConfig.setIdentity()\n  android.net.wifi.WifiEnterpriseConfig.setPassword()\n  android.net.wifi.WifiEnterpriseConfig.setPhase2Method()\n  android.view.KeyEvent.getKeyData()\n  android.view.WindowInsets.getRoundedCorner()\n  android.widget.TextView.getTextClassifier()\n  android.widget.TextView.setTextClassifier()\n  android.accessibilityservice.AccessibilityServiceInfo.getSettingsActivityName()\n  android.app.Activity.onMultiWindowModeChanged()\n  android.content.ClipDescription.setExtras()\n  android.content.Intent$ShortcutIconResource.fromContext()\n  android.content.pm.ComponentInfo.getIconResource()\n  android.content.res.Resources.parseBundleExtra()\n  android.graphics.drawable.AnimatedStateListDrawable.addTransition()\n  android.graphics.drawable.Drawable.createFromXmlInner()\n  android.graphics.drawable.DrawableContainer$DrawableContainerState.getChild()\n  android.graphics.drawable.DrawableContainer$DrawableContainerState.getChildCount()\n  android.graphics.drawable.Icon.createWithAdaptiveBitmapContentUri()\n  android.graphics.drawable.Icon.getResPackage()\n  android.graphics.drawable.Icon.getUri()\n  android.graphics.drawable.Icon.setTintMode()\n  android.graphics.text.PositionedGlyphs.getFont()\n  android.graphics.text.PositionedGlyphs.glyphCount()\n  android.graphics.text.TextRunShaper.shapeTextRun()\n  android.hardware.camera2.CameraDevice.createReprocessableCaptureSession()\n  android.hardware.camera2.CameraDevice.createReprocessableCaptureSessionByConfigurations()\n  android.hardware.camera2.params.DynamicRangeProfiles.getProfileCaptureRequestConstraints()\n  android.hardware.camera2.params.SessionConfiguration.getInputConfiguration()\n  android.hardware.camera2.params.SessionConfiguration.setInputConfiguration()\n  android.media.ImageWriter.dequeueInputImage()\n  ... and 42 more\nmissing-classes:\n  android.net.wifi.WifiConfiguration (45)\n  android.net.wifi.WifiEnterpriseConfig (11)\n  android.media.ToneGenerator (8)\n  android.net.wifi.WifiNetworkSuggestion$Builder (8)\n  android.media.ImageWriter (5)\n  android.drm.DrmManagerClient (4)\n  android.media.MediaDrm (4)\n  android.hardware.camera2.params.DynamicRangeProfiles (3)\n  android.net.wifi.WifiNetworkSuggestion (3)\n  android.view.ScrollFeedbackProvider (3)\n  android.accessibilityservice.AccessibilityServiceInfo (2)\n  android.graphics.drawable.AnimatedStateListDrawable (2)\n  android.graphics.drawable.DrawableContainer$DrawableContainerState (2)\n  android.graphics.text.PositionedGlyphs (2)\n  android.app.AppComponentFactory (1)\n  android.content.Intent$ShortcutIconResource (1)\n  android.graphics.text.TextRunShaper (1)\n  android.view.PixelCopy (1)\n  android.view.RoundedCorner (1)\n  android.view.textclassifier.TextClassificationManager (1)\n  android.view.textclassifier.TextClassifier (1)\njava:\n  backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)\nnative:\n  libimage_processing_util_jni.so\n  libsurface_util_jni.so\n  libzxingcpp_android.so\niphone-parts:\n  Share target\nkept-to-apple:\n  Quick settings tile\nend"
+}
