@@ -1,0 +1,22 @@
+## tx0.e
+# Service.onDestroy: java.lang.IllegalStateException: Method handleLifecycleEvent must be called on the main thread
+  public final void e(java.lang.String);
+    Code:
+       0: aload_0
+       1: getfield      #32                 // Field b:Z
+       4: ifeq          40
+       7: invokestatic  #268                // Method sa.r:()Lsa;
+      10: getfield      #271                // Field sa.e:Lsw;
+      13: invokevirtual #276                // Method sw.s:()Z
+      16: ifne          40
+      19: new           #278                // class java/lang/IllegalStateException
+      22: dup
+      23: ldc_w         #280                // String Method
+      26: aload_1
+      27: ldc_w         #282                // String  must be called on the main thread
+      30: invokestatic  #287                // Method u1.b:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      33: invokevirtual #291                // Method java/lang/Object.toString:()Ljava/lang/String;
+      36: invokespecial #293                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+      39: athrow
+      40: return
+  ...

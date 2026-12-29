@@ -1,0 +1,31 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffef7ff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view ActionBarOverlayLayout #decor_content_parent [0,0 1170x2289]
+          view NoSystemUiLayoutFlagView [0,0 0x0]
+          view ContentFrameLayout [0,0 1170x2289]
+            scroll ScrollView [0,0 1170x2289]
+              view LinearLayout [0,0 1170x1694]
+                image AppCompatImageView #imageView [405,96 360x360] img=ic_twotone_free_breakfast_120.png tint=#ff1c1b1f
+                label MaterialTextView #status [429,504 311x78] "Turned off"
+                label MaterialTextView #hint1 [72,654 1026x197] "This app provides a tile in the quick settings (the place that holds the toggles for e.g. Wi-Fi and Bluetooth) that allows you to keep the display awake without having to change the device settings."
+                label MaterialTextView #hint2 [75,875 1019x99] "Coffee can be stopped by clicking on the tile or the notification or when the screen is turned off manually."
+                button MaterialButton #toggle_coffee [48,1046 1074x144] "TOGGLE COFFEE"
+                button MaterialButton #add_toggle_to_home [48,1214 1074x144] "ADD TOGGLE TO HOME SCREEN"
+                button MaterialButton #add_tile [48,1382 1074x144] "ADD TILE"
+                button MaterialButton #settings [48,1550 1074x144] "SETTINGS"
+
+# drawn (screen position and size)
+image [405,96 360x360]
+text 'Turned off' [429,500 310x66]
+text 'This app provides a tile in th' [72,651 1025x42]
+text 'that holds the toggles for e.g' [112,700 947x42]
+text 'that allows you to keep the di' [116,749 935x42]
+text 'having to change the device se' [234,799 702x42]
+text 'Coffee can be stopped by click' [107,872 950x42]
+text 'notification or when the scree' [75,921 1019x42]
+text 'TOGGLE COFFEE' [426,1090 319x42]
+text 'ADD TOGGLE TO HOME SCREEN' [279,1258 613x42]
+text 'ADD TILE' [498,1426 175x42]
+text 'SETTINGS' [486,1594 198x42]

@@ -1,0 +1,33 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 948 calls, 30 methods
+- backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x85
+- fixed  java/io/File.toPath()Llab/nio/file/Path;  x2
+- fixed  java/lang/Boolean.hashCode(Z)I  x91
+- fixed  java/lang/Byte.hashCode(B)I  x14
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Character.hashCode(C)I  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x29
+- fixed  java/lang/Integer.compareUnsigned(II)I  x5
+- fixed  java/lang/Integer.divideUnsigned(II)I  x1
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x137
+- fixed  java/lang/Integer.toUnsignedString(I)Ljava/lang/String;  x2
+- fixed  java/lang/Long.compareUnsigned(JJ)I  x19
+- fixed  java/lang/Long.divideUnsigned(JJ)J  x1
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x469
+- fixed  java/lang/Long.toUnsignedString(J)Ljava/lang/String;  x2
+- fixed  java/lang/Math.addExact(JJ)J  x4
+- fixed  java/lang/Math.multiplyExact(II)I  x1
+- fixed  java/lang/Math.multiplyExact(JJ)J  x5
+- fixed  java/lang/ProcessBuilder.start()Ljava/lang/Process; (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/Runtime.exec([Ljava/lang/String;)Ljava/lang/Process; (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/Short.hashCode(S)I (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/System.exit(I)V (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x58
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale; (in the rt jar, but missing at run time)  x1
+- fixed  java/util/Locale.getScript()Ljava/lang/String; (in the rt jar, but missing at run time)  x2
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String; (in the rt jar, but missing at run time)  x9
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Objects.nonNull(Ljava/lang/Object;)Z  x2

@@ -1,0 +1,99 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas CoordinatorLayout #coordinator_layout [0,0 1170x2289] bg=#ffffffff
+              view ConstraintLayout #onboarding_menu_layout [0,0 1170x2289]
+                view ViewPager2 #container [0,0 1170x2118]
+                  canvas ViewPager2$RecyclerViewImpl [0,0 1170x2118]
+                    scroll ScrollView [0,0 1170x2118]
+                      view LinearLayout [0,0 1170x1778]
+                        label MaterialTextView [371,48 428x216] "Welcome"
+                        label LinkedTextView [48,264 1074x345] "Thanks for installing my app! QuickWeather is FREE and Open Source and only available on Google Play, , F-Droid, and my , and my GitHub. If you installed this app from another source, please uninstall it and install the Play Store, F-Droid, or GitHub version.. If you installed this app from another source, please uninstall it and install the Play Store, F-Droid, or GitHub version."
+                        label MaterialTextView [242,705 685x216] "Special Thanks"
+                        label LinkedTextView [48,921 1074x444] ""QuickWeather is made possible by:\n • "OpenWeatherMap and  and Open-Meteo"\n • ""\n • "Dripicons - Weather" by Amit Jakhu\n • "" by Amit Jakhu\n • "RainViewer"\n • ""\n • "ListDragView ( (license) by Magnus Woxblom) by Magnus Woxblom"
+                        label MaterialTextView [405,1365 360x216] "Policies"
+                        label LinkedTextView [48,1581 1074x197] "• QuickWeather is free software licensed under the GNU General Public License"\n • Check out the ""\n • Check out the "Privacy Policy"
+                view View #divider [0,2118 1170x3] bg=#99000000
+                view FrameLayout #navigation [0,2121 1170x168]
+                  view LinearLayout #indicators [501,72 168x24]
+                    image ImageView [0,0 24x24] bg=#de000000
+                    image ImageView [48,0 24x24] bg=#61000000
+                    image ImageView [96,0 24x24] bg=#61000000
+                    image ImageView [144,0 24x24] bg=#61000000
+                  image AppCompatImageButton #button_next [954,0 168x168] img=ic_chevron_right_white_24dp.png tint=#99000000
+              view ConstraintLayout #advanced_menu_layout [0,2289 1170x2289]
+                view FrameLayout #advanced_top_menu [0,0 1170x50]
+                  label MaterialTextView #button_advanced_close [1016,0 106x50] "Close"
+                view View #advanced_divider [0,50 1170x3] bg=#99000000
+                view FrameLayout #advanced_menu_frame [0,53 1170x2236]
+                  canvas CoordinatorLayout #viewpager_coordinator [0,0 1170x2236]
+                    scroll ScrollView [0,0 1170x2236]
+                      view TableLayout [0,0 1170x1292]
+                        view TableRow [48,0 1074x216]
+                          label MaterialTextView [0,0 1050x216] "Advanced Settings"
+                        view TableRow [48,216 1074x146]
+                          label MaterialTextView [0,0 380x64] "Language"
+                          button MaterialButton #button_app_language [404,0 670x146] "SYSTEM DEFAULT"
+                        view TableRow [48,362 1074x146]
+                          label MaterialTextView [0,0 380x64] "Translation"
+                          button MaterialButton #button_translation_settings [404,0 670x146] "SETTINGS"
+                        view TableRow [48,508 1074x244]
+                          label MaterialTextView [0,0 380x127] "Radar\nImage Quality"
+                          button MaterialButton #button_radar_high [404,0 646x146] "HIGH"
+                          button MaterialButton #button_radar_low [1074,0 0x244] "LOW"
+                        view TableRow [48,752 1074x540]
+                          label MaterialTextView [0,0 380x64] "Weather Details"
+                          button MaterialButton #button_details_expand_enabled [404,0 646x146] "EXPANDED"
+                          button MaterialButton #button_details_expand_disabled [1074,0 0x540] "MINIMIZED"
+
+# drawn (screen position and size)
+text 'Welcome' [371,89 428x102]
+text 'Thanks for installing my app! ' [48,261 1050x42]
+text 'Open Source and only available' [48,310 1055x42]
+text 'and my , and my GitHub. If you' [48,359 1009x42]
+text 'another source, please uninsta' [48,409 1001x42]
+text 'Store, F-Droid, or GitHub vers' [48,458 1070x42]
+text 'from another source, please un' [48,507 1013x42]
+text 'Play Store, F-Droid, or GitHub' [48,556 699x42]
+text 'Special Thanks' [242,746 688x102]
+text '"QuickWeather is made possible' [48,918 671x42]
+text '• "OpenWeatherMap and  and Ope' [48,967 799x42]
+text '• ""' [48,1016 50x42]
+text '• "Dripicons - Weather" by Ami' [48,1066 698x42]
+text '• "" by Amit Jakhu' [48,1115 330x42]
+text '• "RainViewer"' [48,1164 261x42]
+text '• ""' [48,1213 50x42]
+text '• "ListDragView ( (license) by' [48,1263 959x42]
+text 'Magnus Woxblom' [48,1312 341x42]
+text 'Policies' [405,1406 360x102]
+text '• QuickWeather is free softwar' [48,1578 1043x42]
+text 'General Public License"' [48,1627 438x42]
+text '• Check out the ""' [48,1676 320x42]
+text '• Check out the "Privacy Polic' [48,1726 566x42]
+image [1002,2169 72x72]
+text 'Close' [1016,2286 105x42]
+text 'Advanced Settings' [48,2383 851x102]
+text 'Language' [118,2554 240x54]
+text 'SYSTEM DEFAULT' [611,2603 352x42]
+text 'Translation' [101,2700 274x54]
+text 'SETTINGS' [688,2749 198x42]
+text 'Radar' [167,2846 143x54]
+text 'Image Quality' [72,2910 333x54]
+text 'HIGH' [725,2895 100x42]
+text 'L' [1160,2895 22x42]
+text 'O' [1156,2944 29x42]
+text 'W' [1152,2994 37x42]
+text 'Weather Details' [48,3090 380x54]
+text 'EXPANDED' [668,3139 214x42]
+text 'M' [1152,3139 37x42]
+text 'I' [1165,3189 11x42]
+text 'N' [1156,3238 30x42]
+text 'I' [1165,3287 11x42]
+text 'M' [1152,3336 37x42]
+text 'I' [1165,3386 11x42]
+text 'Z' [1158,3435 25x42]
+text 'E' [1159,3484 24x42]
+text 'D' [1157,3533 27x42]

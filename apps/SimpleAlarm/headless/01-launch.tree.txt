@@ -1,0 +1,141 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ff1c1e20
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view ActionBarOverlayLayout #decor_content_parent [0,0 1170x2289]
+          view ContentFrameLayout [0,168 1170x2121]
+            canvas CoordinatorLayout [0,0 1170x2121]
+              view FrameLayout #main_fragment_container [0,0 1170x2121]
+                canvas CoordinatorLayout [0,0 1170x2121]
+                  scroll ListView #list_fragment_list [45,0 1080x1905]
+                    view FrameLayout [0,0 1080x362]
+                      view LinearLayout [0,0 1080x360]
+                        view LinearLayout #list_row_digital_clock_container [0,39 720x282]
+                          view DigitalClock #list_row_digital_clock [0,50 380x176]
+                            label AppCompatTextView #digital_clock_time [0,0 289x176] "8:30"
+                            label AppCompatTextView #digital_clock_am_pm [289,0 91x71] "AM"
+                          label AppCompatTextView #list_row_daysOfWeek [0,226 436x56] "Mon, Tue, Wed, Thu, Fri"
+                        view LinearLayout [720,0 360x360]
+                          view DontPressWithParentLayout #list_row_on_off_checkbox_container [0,0 360x180]
+                            view View [0,0 78x180]
+                            switch Switch #list_row_on_off_switch [78,0 204x180] (off)
+                            view View [282,0 78x180]
+                          view LinearLayout #details_button_container [0,180 360x180]
+                            view View [0,0 144x180]
+                            view RelativeLayout [144,54 72x72]
+                              image AppCompatImageView #details_button_textview [0,0 72x72] img=ic_baseline_more_horiz_24.png tint=#ffaaaaaa
+                              image AppCompatImageView #details_button_check [0,0 72x72] img=ic_baseline_check_24.png tint=#ffaaaaaa alpha=0.0
+                            view View [216,0 144x180]
+                      view View [0,360 1080x2] bg=#1f000000
+                    view FrameLayout [0,362 1080x360]
+                      view LinearLayout [0,0 1080x360]
+                        view LinearLayout #list_row_digital_clock_container [0,39 720x282]
+                          view DigitalClock #list_row_digital_clock [0,50 380x176]
+                            label AppCompatTextView #digital_clock_time [0,0 289x176] "9:00"
+                            label AppCompatTextView #digital_clock_am_pm [289,0 91x71] "AM"
+                          label AppCompatTextView #list_row_daysOfWeek [0,226 157x56] "Sat, Sun"
+                        view LinearLayout [720,0 360x360]
+                          view DontPressWithParentLayout #list_row_on_off_checkbox_container [0,0 360x180]
+                            view View [0,0 78x180]
+                            switch Switch #list_row_on_off_switch [78,0 204x180] (off)
+                            view View [282,0 78x180]
+                          view LinearLayout #details_button_container [0,180 360x180]
+                            view View [0,0 144x180]
+                            view RelativeLayout [144,54 72x72]
+                              image AppCompatImageView #details_button_textview [0,0 72x72] img=ic_baseline_more_horiz_24.png tint=#ffaaaaaa
+                              image AppCompatImageView #details_button_check [0,0 72x72] img=ic_baseline_check_24.png tint=#ffaaaaaa alpha=0.0
+                            view View [216,0 144x180]
+                  image FloatingActionButton #fab [918,1653 168x168] bg=#ffa15501 img=ic_baseline_add_24.png
+                  view LinearLayout #bottom_drawer_container [0,1905 1170x2121] bg=#ff1c1e20
+                    view AppBarLayout #bottom_drawer_content [0,0 1170x2121] bg=#ff1c1e20
+                      view Toolbar #bottom_drawer_toolbar [0,0 1170x216] bg=#ff1c1e20
+                        view LinearLayout [0,47 1170x122]
+                          image AppCompatImageView [513,0 144x72] img=ic_baseline_horizontal_rule_24.png tint=#de000000 alpha=0.8
+                          view FrameLayout [0,72 1170x50]
+                            view LinearLayout #list_activity_info_fragment [0,0 1170x50]
+                              view TextSwitcher #info_fragment_text_view_remaining_time [585,0 0x50]
+                                label AppCompatTextView [0,0 0x50]
+                      view LinearLayout [0,216 1170x1905]
+                        label AppCompatTextView #appearance_arrows_text [90,0 348x86] "Layout style"
+                        hscroll HorizontalScrollView [90,86 990x1819]
+                          view LinearLayout #appearance_row_layout [0,0 600x1819]
+                            view LinearLayout [15,15 150x150]
+                              view RelativeLayout #appearance_fragment_layout_container [0,0 150x150] bg=#ff1c1e20
+                                image AppCompatImageView #appearance_fragment_layout_check_button [42,42 108x108] img=ic_baseline_check_24.png tint=#ffdddddd alpha=0.0
+                                label AppCompatTextView #appearance_fragment_layout_text [15,0 76x46] "8:30"
+                            view View [180,0 30x1819]
+                            view LinearLayout [225,15 150x150]
+                              view RelativeLayout #appearance_fragment_layout_container [0,0 150x150] bg=#ff1c1e20
+                                image AppCompatImageView #appearance_fragment_layout_check_button [42,42 108x108] img=ic_baseline_check_24.png tint=#ffdddddd alpha=0.0
+                                label AppCompatTextView #appearance_fragment_layout_text [15,0 98x60] "8:30"
+                            view View [390,0 30x1819]
+                            view LinearLayout [435,15 150x150]
+                              view RelativeLayout #appearance_fragment_layout_container [0,0 150x150] bg=#ff1c1e20
+                                image AppCompatImageView #appearance_fragment_layout_check_button [42,42 108x108] img=ic_baseline_check_24.png tint=#ffdddddd
+                                label AppCompatTextView #appearance_fragment_layout_text [15,0 117x71] "8:30"
+                        label AppCompatTextView [90,1905 340x0] "Interface theme"
+                        hscroll HorizontalScrollView [90,1905 990x0]
+                          view LinearLayout #appearance_row_0 [0,36 1020x0]
+                            view LinearLayout [0,0 180x0]
+                              view RelativeLayout #appearance_fragment_theme_button_container [15,15 150x150] bg=#ff131d23
+                                image AppCompatImageView #appearance_fragment_fab_image [84,84 45x45] bg=#ff4eac9c
+                                image AppCompatImageButton #appearance_fragment_theme_button [21,21 108x108] bg=#ff131d23 img=ic_baseline_check_24.png
+                              label AppCompatTextView #appearance_fragment_theme_text [34,180 112x0] "Neon"
+                            view View [180,0 30x0]
+                            view LinearLayout [210,0 180x0]
+                              view RelativeLayout #appearance_fragment_theme_button_container [15,15 150x150] bg=#ff1c1e20
+                                image AppCompatImageView #appearance_fragment_fab_image [84,84 45x45] bg=#ff6200ee
+                                image AppCompatImageButton #appearance_fragment_theme_button [21,21 108x108] bg=#ff1c1e20 img=ic_baseline_check_24.png
+                              label AppCompatTextView #appearance_fragment_theme_text [37,180 106x0] "Light"
+                            view View [390,0 30x0]
+                            view LinearLayout [420,0 180x0]
+                              view RelativeLayout #appearance_fragment_theme_button_container [15,15 150x150] bg=#ff121212
+                                image AppCompatImageView #appearance_fragment_fab_image [84,84 45x45] bg=#ffbb86fc
+                                image AppCompatImageButton #appearance_fragment_theme_button [21,21 108x108] bg=#ff121212 img=ic_baseline_check_24.png
+                              label AppCompatTextView #appearance_fragment_theme_text [30,180 120x0] "Synth"
+                            view View [600,0 30x0]
+                            view LinearLayout [630,0 180x0]
+                              view RelativeLayout #appearance_fragment_theme_button_container [15,15 150x150] bg=#ff1c1e20
+                                image AppCompatImageView #appearance_fragment_fab_image [84,84 45x45] bg=#ffa15501
+                                image AppCompatImageButton #appearance_fragment_theme_button [21,21 108x108] bg=#ff1c1e20 img=ic_baseline_check_24.png tint=#ffdddddd
+                              label AppCompatTextView #appearance_fragment_theme_text [5,180 169x0] "Deus Ex"
+                            view View [810,0 30x0]
+                            view LinearLayout [840,0 180x0]
+                              view RelativeLayout #appearance_fragment_theme_button_container [15,15 150x150] bg=#ff1d2733
+                                image AppCompatImageView #appearance_fragment_fab_image [84,84 45x45] bg=#ff5fa3de
+                                image AppCompatImageButton #appearance_fragment_theme_button [21,21 108x108] bg=#ff1d2733 img=ic_baseline_check_24.png
+                              label AppCompatTextView #appearance_fragment_theme_text [26,180 128x0] "Abyss"
+          view ActionBarContainer #action_bar_container [0,0 1170x168]
+            view Toolbar #action_bar [0,0 1170x168]
+              label AppCompatTextView [48,59 134x50] "Alarms"
+              canvas ActionMenuView [1170,0 0x168]
+                image OverflowMenuButton [0,84 0x0]
+
+# drawn (screen position and size)
+text '8:30' [45,246 289x150]
+text 'AM' [334,253 91x60]
+text 'Mon, Tue, Wed, Thu, Fri' [45,436 435x42]
+image [909,402 72x72]
+text '9:00' [45,608 289x150]
+text 'AM' [334,615 91x60]
+text 'Sat, Sun' [45,798 155x42]
+image [909,764 72x72]
+image [966,1869 72x72]
+image [513,2120 144x72]
+text 'Layout style' [150,2304 227x42]
+text '8:30' [120,2387 76x39]
+text '8:30' [330,2386 99x51]
+image [585,2450 72x72]
+text '8:30' [540,2386 117x60]
+text 'Interface theme' [108,4209 300x42]
+image [144,4284 72x72]
+text 'Neon' [124,4407 112x48]
+image [354,4284 72x72]
+text 'Light' [337,4407 107x48]
+image [564,4284 72x72]
+text 'Synth' [540,4407 120x48]
+image [774,4284 72x72]
+text 'Deus Ex' [725,4407 169x48]
+image [984,4284 72x72]
+text 'Abyss' [956,4407 129x48]
+text 'Alarms' [48,56 134x42]

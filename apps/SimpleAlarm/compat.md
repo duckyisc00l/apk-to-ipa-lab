@@ -1,0 +1,139 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 1070 calls, 79 methods
+- backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x692
+- fixed  com/google/common/cache/LocalCache.compute(Ljava/lang/Object;Llab/j8/function/BiFunction;)Ljava/lang/Object;  x3
+- fixed  com/google/common/collect/AbstractBiMap.replaceAll(Llab/j8/function/BiFunction;)V  x2
+- fixed  com/google/common/collect/BiMap.replaceAll(Llab/j8/function/BiFunction;)V  x1
+- fixed  com/google/common/collect/Collections2$FilteredCollection.removeIf(Llab/j8/function/Predicate;)Z  x2
+- fixed  com/google/common/collect/HashBiMap.forEach(Llab/j8/function/BiConsumer;)V  x1
+- fixed  com/google/common/collect/ImmutableList.forEach(Llab/j8/function/Consumer;)V  x6
+- fixed  com/google/common/collect/ImmutableList.spliterator()Llab/j8/Spliterator;  x7
+- fixed  com/google/common/collect/ImmutableList.stream()Llab/j8/stream/Stream;  x2
+- fixed  com/google/common/collect/ImmutableMap.forEach(Llab/j8/function/BiConsumer;)V  x3
+- fixed  com/google/common/collect/ImmutableSet.spliterator()Llab/j8/Spliterator;  x3
+- fixed  com/google/common/collect/ImmutableSet.stream()Llab/j8/stream/Stream;  x2
+- fixed  com/google/common/collect/RegularImmutableBiMap.forEach(Llab/j8/function/BiConsumer;)V  x1
+- fixed  com/google/common/collect/Sets$1.stream()Llab/j8/stream/Stream;  x1
+- fixed  java/io/BufferedReader.lines()Llab/j8/stream/Stream;  x1
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Iterable.forEach(Llab/j8/function/Consumer;)V  x5
+- fixed  java/lang/Iterable.spliterator()Llab/j8/Spliterator;  x6
+- fixed  java/lang/ProcessBuilder.start()Ljava/lang/Process; (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/Runtime.exec([Ljava/lang/String;)Ljava/lang/Process; (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/Runtime.exit(I)V (in the rt jar, but missing at run time)  x2
+- fixed  java/lang/System.exit(I)V (in the rt jar, but missing at run time)  x3
+- fixed  java/lang/ThreadLocal.withInitial(Llab/j8/function/Supplier;)Ljava/lang/ThreadLocal;  x1
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x182
+- fixed  java/util/Arrays.stream([DII)Llab/j8/stream/DoubleStream;  x1
+- fixed  java/util/Arrays.stream([III)Llab/j8/stream/IntStream;  x1
+- fixed  java/util/Arrays.stream([JII)Llab/j8/stream/LongStream;  x1
+- fixed  java/util/Collection.forEach(Llab/j8/function/Consumer;)V  x8
+- fixed  java/util/Collection.parallelStream()Llab/j8/stream/Stream;  x1
+- fixed  java/util/Collection.removeIf(Llab/j8/function/Predicate;)Z  x5
+- fixed  java/util/Collection.spliterator()Llab/j8/Spliterator;  x10
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x5
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;Ljava/util/Comparator;)Ljava/util/Comparator;  x1
+- fixed  java/util/Comparator.nullsFirst(Ljava/util/Comparator;)Ljava/util/Comparator;  x1
+- fixed  java/util/Comparator.nullsLast(Ljava/util/Comparator;)Ljava/util/Comparator;  x1
+- fixed  java/util/Comparator.reversed()Ljava/util/Comparator;  x1
+- fixed  java/util/EnumMap.forEach(Llab/j8/function/BiConsumer;)V  x2
+- fixed  java/util/EnumMap.merge(Ljava/lang/Object;Ljava/lang/Object;Llab/j8/function/BiFunction;)Ljava/lang/Object;  x1
+- fixed  java/util/EnumSet.forEach(Llab/j8/function/Consumer;)V  x1
+- fixed  java/util/EnumSet.spliterator()Llab/j8/Spliterator;  x1
+- fixed  java/util/Iterator.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  java/util/List.removeIf(Llab/j8/function/Predicate;)Z  x2
+- fixed  java/util/List.replaceAll(Llab/j8/function/UnaryOperator;)V  x1
+- fixed  java/util/List.sort(Ljava/util/Comparator;)V  x1
+- fixed  java/util/List.spliterator()Llab/j8/Spliterator;  x2
+- fixed  java/util/List.stream()Llab/j8/stream/Stream;  x9
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale; (in the rt jar, but missing at run time)  x2
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x1
+- fixed  java/util/Locale.getScript()Ljava/lang/String; (in the rt jar, but missing at run time)  x2
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String; (in the rt jar, but missing at run time)  x1
+- fixed  java/util/Map.compute(Ljava/lang/Object;Llab/j8/function/BiFunction;)Ljava/lang/Object;  x1
+- fixed  java/util/Map.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x1
+- fixed  java/util/Map.computeIfPresent(Ljava/lang/Object;Llab/j8/function/BiFunction;)Ljava/lang/Object;  x1
+- fixed  java/util/Map.forEach(Llab/j8/function/BiConsumer;)V  x10
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x4
+- fixed  java/util/Map.merge(Ljava/lang/Object;Ljava/lang/Object;Llab/j8/function/BiFunction;)Ljava/lang/Object;  x1
+- fixed  java/util/Map.putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x4
+- fixed  java/util/Map.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x2
+- fixed  java/util/Map.replace(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Map.replace(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Z  x1
+- fixed  java/util/Map.replaceAll(Llab/j8/function/BiFunction;)V  x3
+- fixed  java/util/NavigableMap.replaceAll(Llab/j8/function/BiFunction;)V  x1
+- fixed  java/util/NavigableSet.forEach(Llab/j8/function/Consumer;)V  x2
+- fixed  java/util/NavigableSet.parallelStream()Llab/j8/stream/Stream;  x1
+- fixed  java/util/NavigableSet.spliterator()Llab/j8/Spliterator;  x1
+- fixed  java/util/NavigableSet.stream()Llab/j8/stream/Stream;  x1
+- fixed  java/util/Set.forEach(Llab/j8/function/Consumer;)V  x5
+- fixed  java/util/Set.parallelStream()Llab/j8/stream/Stream;  x2
+- fixed  java/util/Set.spliterator()Llab/j8/Spliterator;  x17
+- fixed  java/util/Set.stream()Llab/j8/stream/Stream;  x8
+- fixed  java/util/concurrent/ConcurrentHashMap.compute(Ljava/lang/Object;Llab/j8/function/BiFunction;)Ljava/lang/Object;  x3
+- fixed  java/util/concurrent/ConcurrentHashMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/concurrent/ConcurrentHashMap.newKeySet()Llab/j8/KeySetView;  x1
+- fixed  java/util/regex/Matcher.end(Ljava/lang/String;)I  x1
+- fixed  java/util/regex/Matcher.group(Ljava/lang/String;)Ljava/lang/String;  x1
+- fixed  java/util/regex/Matcher.start(Ljava/lang/String;)I  x1
+- fixed  javax/net/ssl/SSLServerSocket.getSSLParameters()Ljavax/net/ssl/SSLParameters;  x1
+- fixed  javax/net/ssl/SSLServerSocket.setSSLParameters(Ljavax/net/ssl/SSLParameters;)V  x1
+- NO HELPER  java/lang/reflect/Constructor.getAnnotatedParameterTypes()[Ljava/lang/reflect/AnnotatedType;  x1
+- NO HELPER  java/lang/reflect/Constructor.getAnnotatedReturnType()Ljava/lang/reflect/AnnotatedType;  x1
+- NO HELPER  java/lang/reflect/Method.getAnnotatedParameterTypes()[Ljava/lang/reflect/AnnotatedType;  x1
+- NO HELPER  java/lang/reflect/Method.getAnnotatedReturnType()Ljava/lang/reflect/AnnotatedType;  x1
+- NO HELPER  javax/net/ssl/SSLParameters.setEndpointIdentificationAlgorithm(Ljava/lang/String;)V  x2
+- class not in rt  java/lang/instrument/Instrumentation  x1
+- class not in rt  javax/annotation/MatchesPattern  x2
+- class not in rt  javax/annotation/MatchesPattern$Checker  x1
+- class not in rt  javax/annotation/Nonnegative$Checker  x1
+- class not in rt  javax/annotation/Nonnull$Checker  x1
+- class not in rt  javax/annotation/RegEx$Checker  x1
+- class not in rt  javax/annotation/meta/When  x4
+- class not in rt  javax/annotation/processing/AbstractProcessor  x3
+- class not in rt  javax/annotation/processing/Filer  x2
+- class not in rt  javax/annotation/processing/Messager  x6
+- class not in rt  javax/annotation/processing/ProcessingEnvironment  x10
+- class not in rt  javax/annotation/processing/RoundEnvironment  x6
+- class not in rt  javax/lang/model/SourceVersion  x2
+- class not in rt  javax/lang/model/element/AnnotationMirror  x16
+- class not in rt  javax/lang/model/element/AnnotationValue  x11
+- class not in rt  javax/lang/model/element/AnnotationValueVisitor  x2
+- class not in rt  javax/lang/model/element/Element  x38
+- class not in rt  javax/lang/model/element/ElementKind  x16
+- class not in rt  javax/lang/model/element/ExecutableElement  x46
+- class not in rt  javax/lang/model/element/Name  x6
+- class not in rt  javax/lang/model/element/PackageElement  x4
+- class not in rt  javax/lang/model/element/TypeElement  x56
+- class not in rt  javax/lang/model/element/TypeParameterElement  x5
+- class not in rt  javax/lang/model/element/VariableElement  x7
+- class not in rt  javax/lang/model/type/ArrayType  x9
+- class not in rt  javax/lang/model/type/DeclaredType  x32
+- class not in rt  javax/lang/model/type/ErrorType  x1
+- class not in rt  javax/lang/model/type/ExecutableType  x17
+- class not in rt  javax/lang/model/type/IntersectionType  x2
+- class not in rt  javax/lang/model/type/NoType  x2
+- class not in rt  javax/lang/model/type/PrimitiveType  x1
+- class not in rt  javax/lang/model/type/TypeKind  x27
+- class not in rt  javax/lang/model/type/TypeMirror  x51
+- class not in rt  javax/lang/model/type/TypeVariable  x12
+- class not in rt  javax/lang/model/type/WildcardType  x15
+- class not in rt  javax/lang/model/util/AbstractElementVisitor8  x1
+- class not in rt  javax/lang/model/util/ElementFilter  x5
+- class not in rt  javax/lang/model/util/Elements  x7
+- class not in rt  javax/lang/model/util/SimpleAnnotationValueVisitor8  x12
+- class not in rt  javax/lang/model/util/SimpleElementVisitor8  x2
+- class not in rt  javax/lang/model/util/SimpleTypeVisitor8  x10
+- class not in rt  javax/lang/model/util/Types  x28
+- class not in rt  javax/mail/Authenticator  x1
+- class not in rt  javax/mail/Multipart  x1
+- class not in rt  javax/mail/PasswordAuthentication  x1
+- class not in rt  javax/mail/Session  x1
+- class not in rt  javax/mail/Transport  x1
+- class not in rt  javax/mail/internet/InternetAddress  x2
+- class not in rt  javax/mail/internet/MimeBodyPart  x3
+- class not in rt  javax/mail/internet/MimeMessage  x7
+- class not in rt  javax/mail/internet/MimeMultipart  x1
+- class not in rt  javax/tools/FileObject  x4

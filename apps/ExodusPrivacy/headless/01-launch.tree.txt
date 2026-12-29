@@ -1,0 +1,149 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffff7fb
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas CoordinatorLayout #fragmentCoordinator [0,0 1170x2289]
+              view FragmentContainerView #fragmentContainerView [0,0 1170x2289]
+                view FragmentContainerView #fragmentContainerView [0,0 1170x2289]
+                  view ConstraintLayout [0,0 1170x2097]
+                    view MaterialToolbar #toolbarApps [0,0 1158x192]
+                      label s9 [48,57 151x78] "Apps"
+                      canvas ActionMenuView [966,12 192x168]
+                        canvas SearchView #action_search [0,48 72x72]
+                          view LinearLayout #search_bar [0,0 72x72]
+                            image c9 #search_button [0,0 72x72] img=abc_ic_search_api_material.png tint=#ff49454f
+                        label ActionMenuItemView #action_filter [72,36 120x96]
+                          image [24,12 72x72] img=ic_filter.png tint=#ff49454f
+                    view ShimmerFrameLayout #shimmerLayout [0,192 1170x2097]
+                      view LinearLayout #shimmerPlaceHolderLayout [0,0 1170x2097]
+                        view ConstraintLayout [30,15 1110x340]
+                          image ShapeableImageView #appIconIV [30,30 162x162] bg=#ffd9d9d9
+                          label MaterialTextView #appNameTV [228,30 852x50] bg=#ffd9d9d9
+                          label MaterialTextView #appVersionTV [228,92 300x50] bg=#ffd9d9d9
+                          check Chip #trackersChip [222,166 144x144] (off)
+                          check Chip #permsChip [396,166 144x144] (off)
+                        view ConstraintLayout [30,370 1110x340]
+                          image ShapeableImageView #appIconIV [30,30 162x162] bg=#ffd9d9d9
+                          label MaterialTextView #appNameTV [228,30 852x50] bg=#ffd9d9d9
+                          label MaterialTextView #appVersionTV [228,92 300x50] bg=#ffd9d9d9
+                          check Chip #trackersChip [222,166 144x144] (off)
+                          check Chip #permsChip [396,166 144x144] (off)
+                        view ConstraintLayout [30,725 1110x340]
+                          image ShapeableImageView #appIconIV [30,30 162x162] bg=#ffd9d9d9
+                          label MaterialTextView #appNameTV [228,30 852x50] bg=#ffd9d9d9
+                          label MaterialTextView #appVersionTV [228,92 300x50] bg=#ffd9d9d9
+                          check Chip #trackersChip [222,166 144x144] (off)
+                          check Chip #permsChip [396,166 144x144] (off)
+                        view ConstraintLayout [30,1080 1110x340]
+                          image ShapeableImageView #appIconIV [30,30 162x162] bg=#ffd9d9d9
+                          label MaterialTextView #appNameTV [228,30 852x50] bg=#ffd9d9d9
+                          label MaterialTextView #appVersionTV [228,92 300x50] bg=#ffd9d9d9
+                          check Chip #trackersChip [222,166 144x144] (off)
+                          check Chip #permsChip [396,166 144x144] (off)
+                        view ConstraintLayout [30,1435 1110x340]
+                          image ShapeableImageView #appIconIV [30,30 162x162] bg=#ffd9d9d9
+                          label MaterialTextView #appNameTV [228,30 852x50] bg=#ffd9d9d9
+                          label MaterialTextView #appVersionTV [228,92 300x50] bg=#ffd9d9d9
+                          check Chip #trackersChip [222,166 144x144] (off)
+                          check Chip #permsChip [396,166 144x144] (off)
+                        view ConstraintLayout [30,1790 1110x307]
+                          image ShapeableImageView #appIconIV [30,30 162x162] bg=#ffd9d9d9
+                          label MaterialTextView #appNameTV [228,30 852x247] bg=#ffd9d9d9
+                          label MaterialTextView #appVersionTV [228,42 300x235] bg=#ffd9d9d9
+                          check Chip #trackersChip [222,301 144x144] (off)
+                          check Chip #permsChip [396,301 144x144] (off)
+                        view ConstraintLayout [30,2112 1110x0]
+                          image ShapeableImageView #appIconIV [30,30 162x162] bg=#ffd9d9d9
+                          label MaterialTextView #appNameTV [228,30 852x0] bg=#ffd9d9d9
+                          label MaterialTextView #appVersionTV [228,42 300x0] bg=#ffd9d9d9
+                          check Chip #trackersChip [222,66 144x0] (off)
+                          check Chip #permsChip [396,66 144x0] (off)
+                        view ConstraintLayout [30,2127 1110x0]
+                          image ShapeableImageView #appIconIV [30,30 162x162] bg=#ffd9d9d9
+                          label MaterialTextView #appNameTV [228,30 852x0] bg=#ffd9d9d9
+                          label MaterialTextView #appVersionTV [228,42 300x0] bg=#ffd9d9d9
+                          check Chip #trackersChip [222,66 144x0] (off)
+                          check Chip #permsChip [396,66 144x0] (off)
+                        view ConstraintLayout [30,2142 1110x0]
+                          image ShapeableImageView #appIconIV [30,30 162x162] bg=#ffd9d9d9
+                          label MaterialTextView #appNameTV [228,30 852x0] bg=#ffd9d9d9
+                          label MaterialTextView #appVersionTV [228,42 300x0] bg=#ffd9d9d9
+                          check Chip #trackersChip [222,66 144x0] (off)
+                          check Chip #permsChip [396,66 144x0] (off)
+                        view ConstraintLayout [30,2157 1110x0]
+                          image ShapeableImageView #appIconIV [30,30 162x162] bg=#ffd9d9d9
+                          label MaterialTextView #appNameTV [228,30 852x0] bg=#ffd9d9d9
+                          label MaterialTextView #appVersionTV [228,42 300x0] bg=#ffd9d9d9
+                          check Chip #trackersChip [222,66 144x0] (off)
+                          check Chip #permsChip [396,66 144x0] (off)
+                    view SwipeRefreshLayout #swipeRefreshLayout [0,192 1170x1905]
+                      canvas RecyclerView #appListRV [0,0 1170x1905]
+                    image FloatingActionButton #updateReportsFAB [954,1881 168x168] img=ic_update.png tint=#ff5e386a
+              view BottomNavigationView #bottomNavView [0,2095 1170x194]
+                view ie [0,0 1170x194]
+                  view he #appsFragment [0,0 390x194]
+                    view LinearLayout #navigation_bar_item_content_container [111,18 168x176]
+                      view FrameLayout #navigation_bar_item_icon_container [0,0 168x96]
+                        view View #navigation_bar_item_active_indicator_view [0,0 168x96]
+                        view LinearLayout #navigation_bar_item_inner_content_container [48,12 72x72]
+                          image c9 #navigation_bar_item_icon_view [0,0 72x72] img=ic_apps.png tint=#ff4c444d
+                      view BaselineLayout #navigation_bar_item_labels_group [35,108 98x68]
+                        label MaterialTextView #navigation_bar_item_large_label_view [0,0 98x50] "Apps"
+                  view he #trackersFragment [390,0 390x194]
+                    view LinearLayout #navigation_bar_item_content_container [111,18 168x176]
+                      view FrameLayout #navigation_bar_item_icon_container [0,0 168x96]
+                        view View #navigation_bar_item_active_indicator_view [0,0 168x96] alpha=0.0 transform=0.4/1.0/0.0
+                        view LinearLayout #navigation_bar_item_inner_content_container [48,12 72x72]
+                          image c9 #navigation_bar_item_icon_view [0,0 72x72] img=ic_tracker.png tint=#ff4c444d
+                      view BaselineLayout #navigation_bar_item_labels_group [0,108 167x68]
+                        label MaterialTextView #navigation_bar_item_small_label_view [0,0 167x50] "Trackers"
+                  view he #aboutFragment [780,0 390x194]
+                    view LinearLayout #navigation_bar_item_content_container [111,18 168x176]
+                      view FrameLayout #navigation_bar_item_icon_container [0,0 168x96]
+                        view View #navigation_bar_item_active_indicator_view [0,0 168x96] alpha=0.0 transform=0.4/1.0/0.0
+                        view LinearLayout #navigation_bar_item_inner_content_container [48,12 72x72]
+                          image c9 #navigation_bar_item_icon_view [0,0 72x72] img=ic_information.png tint=#ff4c444d
+                      view BaselineLayout #navigation_bar_item_labels_group [26,108 115x68]
+                        label MaterialTextView #navigation_bar_item_small_label_view [0,0 115x50] "About"
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,858 1002x573]
+      view LinearLayout [0,0 1002x573]
+        view FrameLayout [0,0 1002x573]
+          view FitWindowsFrameLayout #action_bar_root [0,0 1002x573]
+            view ContentFrameLayout [0,0 1002x573]
+              canvas AlertDialogLayout #parentPanel [0,0 1002x573]
+                view LinearLayout #topPanel [0,0 1002x98]
+                  view LinearLayout #title_template [0,0 754x50]
+                    label MaterialTextView #alertTitle [0,0 754x50] "Allow Exodus to transmit required data?"
+                  view Space #titleDividerNoCustom [0,50 1002x48]
+                view FrameLayout #contentPanel [0,98 1002x247]
+                  view NestedScrollView #scrollView [0,0 1002x247]
+                    view LinearLayout [0,0 1002x247]
+                      label MaterialTextView [0,0 1002x247] "In order to run, this Application must collect and send data to Exodus Privacy servers which includes the list of applications installed on this device for tracker analysis. It doesn't contain any personal information."
+                scroll ScrollView #buttonPanel [0,345 1002x228]
+                  view ButtonBarLayout [0,0 1002x228]
+                    view Space #spacer [72,186 303x0]
+                    button p11 [399,42 249x144] "REJECT"
+                    button p11 [672,42 258x144] "ACCEPT"
+
+# drawn (screen position and size)
+text 'Apps' [48,52 151x66]
+image [966,60 72x72]
+image [1062,60 72x72]
+image [1002,1929 72x72]
+image [159,2125 72x72]
+text 'Apps' [146,2218 98x42]
+image [549,2125 72x72]
+text 'Trackers' [501,2218 167x42]
+image [939,2125 72x72]
+text 'About' [917,2218 115x42]
+text 'Allow Exodus to transmit requi' [84,855 753x42]
+text 'In order to run, this Applicat' [156,953 825x42]
+text 'and send data to Exodus Privac' [156,1002 758x42]
+text 'which includes the list of app' [156,1051 713x42]
+text 'installed on this device for t' [156,1101 849x42]
+text 'doesn't contain any personal i' [156,1150 785x42]
+text 'REJECT' [531,1289 153x42]
+text 'ACCEPT' [804,1289 161x42]

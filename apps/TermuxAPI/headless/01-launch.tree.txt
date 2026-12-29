@@ -1,0 +1,90 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view LinearLayout [0,0 1170x2289]
+              view LinearLayout #partial_primary_toolbar [0,0 1170x168]
+                view Toolbar #toolbar [0,0 1170x168] bg=#ffff0000
+                  label AppCompatTextView [48,59 220x50] "Termux:API"
+                  canvas ActionMenuView [1050,0 120x168]
+                    label ActionMenuItemView #menu_settings [0,36 120x96]
+                      image [24,12 72x72] img=ic_settings.png
+              scroll ScrollView [0,168 1170x2121]
+                view LinearLayout [0,0 1170x3970]
+                  label MaterialTextView #textview_plugin_info [48,48 1074x1081] "Termux:API is a plugin app for the Termux app that executes termux-api package commands. Check Termux app github https://github.com/termux/termux-app, Termux:API app github https://github.com/termux/termux-api and termux-api package github https://github.com/termux/termux-api-package for more info. \n\nThe Termux:API app requires `termux-api` apt package to function. Run `pkg install termux-api` to install it. \n\nNote that if Termux:API app crashes too many times, then android will mark the app as a bad process and you will need to manually start this activity again once for the api commands to start working again, otherwise the commands will hang. \n\nReports for some crashes may be shown when you restart Termux app."
+                  view View [48,1177 1074x3] bg=#1f000000
+                  label MaterialTextView #textview_battery_optimization_not_disabled_warning [48,1228 1074x836] "Android battery optimizations should be disabled for the Termux:API app so that termux-api script can start it from the background if its failing to do so. Do not worry, this will not drain battery, the app currently only runs commands when called from termux-api script. Check https://developer.android.com/about/versions/oreo/background and https://developer.android.com/guide/components/foreground-services#background-start-restrictions for more info. \n\nAlso check https://dontkillmyapp.com for info on vendor specific app killers. Depending on vendor you may need to do things like enable AutoStart, disable DuraSpeed, enable `Display pop-up windows while running in the background` for the app."
+                  button MaterialButton #btn_disable_battery_optimizations [692,2064 430x144] "ALREADY DISABLED" alpha=0.5
+                  view View [48,2256 1074x3] bg=#1f000000
+                  label MaterialTextView #textview_display_over_other_apps_not_granted_warning [48,2307 1074x295] "The display over other apps permission should be granted to Termux:API app for starting foreground activities from background. Check https://developer.android.com/guide/components/activities/background-starts for more info."
+                  button MaterialButton #button_grant_display_over_other_apps_permission [373,2602 749x144] "GRANT DRAW OVER APPS PERMISSION"
+                  view View [48,2842 1074x3] bg=#1f000000
+                  label MaterialTextView #textview_change_launcher_activity_state_details [48,2893 1074x885] "The Termux:API app does not require a require launcher activity/icon to function. You can optionally disable the launcher activity if you want and enable it again from the main activity if required.\n\nThe launcher activity is an alias for the current main activity of the app which can still be opened after disabling the launcher activity. The main activity can be opened from  Termux app settings  ->  Termux:API  ->  Open App  if the option has been implemented in your installed Termux app version. Otherwise, running the  am start com.termux.api/com.termux.api.activities.TermuxAPIMainActivity  command in the Termux app should open it.\n\nNote that on some devices the APIs may not function properly if the launcher activity is disabled."
+                  button MaterialButton #button_change_launcher_activity_state [595,3778 527x144] "DISABLE LAUNCHER ICON"
+
+# drawn (screen position and size)
+text 'Termux:API' [48,56 220x42]
+image [1074,48 72x72]
+text 'Termux:API is a plugin app for' [48,261 960x42]
+text 'executes termux-api package co' [48,310 915x42]
+text 'Termux app github' [48,360 357x42]
+text 'https://github.com/termux/term' [48,409 1067x42]
+text 'github https://github.com/term' [48,458 947x42]
+text 'termux-api package github' [48,507 505x42]
+text 'https://github.com/termux/term' [48,557 968x42]
+text 'more info. ' [48,606 203x42]
+text '' [48,655 0x42]
+text 'The Termux:API app requires `t' [48,704 1026x42]
+text 'to function. Run `pkg install ' [48,753 977x42]
+text '' [48,803 0x42]
+text 'Note that if Termux:API app cr' [48,852 999x42]
+text 'then android will mark the app' [48,901 1058x42]
+text 'will need to manually start th' [48,950 1075x42]
+text 'api commands to start working ' [48,1000 982x42]
+text 'commands will hang. ' [48,1049 414x42]
+text '' [48,1098 0x42]
+text 'Reports for some crashes may b' [48,1147 957x42]
+text 'restart Termux app.' [48,1196 371x42]
+text 'Android battery optimizations ' [48,1393 1061x42]
+text 'Termux:API app so that termux-' [48,1442 990x42]
+text 'from the background if its fai' [48,1492 1049x42]
+text 'this will not drain battery, t' [48,1541 985x42]
+text 'commands when called from term' [48,1590 1018x42]
+text 'https://developer.android.com/' [48,1639 1067x42]
+text 'kground and' [48,1689 236x42]
+text 'https://developer.android.com/' [48,1738 1071x42]
+text 'round-services#background-star' [48,1787 1027x42]
+text 'info. ' [48,1836 95x42]
+text '' [48,1885 0x42]
+text 'Also check https://dontkillmya' [48,1935 1065x42]
+text 'specific app killers. Dependin' [48,1984 1040x42]
+text 'to do things like enable AutoS' [48,2033 1007x42]
+text 'enable `Display pop-up windows' [48,2082 986x42]
+text 'background` for the app.' [48,2132 463x42]
+text 'ALREADY DISABLED' [740,2280 334x36]
+text 'The display over other apps pe' [48,2472 933x42]
+text 'granted to Termux:API app for ' [48,2522 946x42]
+text 'activities from background. Ch' [48,2571 644x42]
+text 'https://developer.android.com/' [48,2620 1074x42]
+text 'ties/background-starts for mor' [48,2669 700x42]
+text 'GRANT DRAW OVER APPS PERMISSIO' [421,2818 654x36]
+text 'The Termux:API app does not re' [48,3058 1045x42]
+text 'activity/icon to function. You' [48,3107 1038x42]
+text 'launcher activity if you want ' [48,3157 1067x42]
+text 'main activity if required.' [48,3206 455x42]
+text '' [48,3255 0x42]
+text 'The launcher activity is an al' [48,3304 975x42]
+text 'activity of the app which can ' [48,3353 923x42]
+text 'disabling the launcher activit' [48,3403 1044x42]
+text 'opened from  Termux app settin' [48,3452 999x42]
+text ' Open App  if the option has b' [48,3501 1020x42]
+text 'installed Termux app version. ' [48,3550 1070x42]
+text 'start' [48,3600 89x42]
+text 'com.termux.api/com.termux.api.' [48,3649 1075x42]
+text 'inActivity  command in the Ter' [48,3698 1029x42]
+text '' [48,3747 0x42]
+text 'Note that on some devices the ' [48,3796 1006x42]
+text 'properly if the launcher activ' [48,3846 803x42]
+text 'DISABLE LAUNCHER ICON' [643,3994 431x36]

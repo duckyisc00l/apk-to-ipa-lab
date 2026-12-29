@@ -1,0 +1,45 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ffffffff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view RelativeLayout [0,0 1170x2289]
+              canvas ViewPager #view_pager [0,0 1170x2289]
+                view RelativeLayout [0,0 1170x2289] bg=#ff0274b2
+                  view LinearLayout [0,0 1091x2289]
+                    label AppCompatTextView [344,569 403x106] "Welcome!"
+                    image AppCompatImageView #image1 [145,705 801x843] drawn
+                    label AppCompatTextView [0,1608 1091x127] "In the following slides you will learn how to play the Game 2048."
+                view RelativeLayout [1170,0 1170x2289] bg=#ff0274b2
+                  view LinearLayout [0,0 1143x2289]
+                    label AppCompatTextView [109,451 924x211] "Learn how to move the numbers!"
+                    image AppCompatImageView #image2 [153,692 837x831] drawn
+                    label AppCompatTextView [0,1583 1143x254] "To move all the numbers in the possible position in one direction, you have to swipe your finger in the same way."
+              view LinearLayout #layoutDots [0,2139 1170x90]
+                label TextView [515,0 35x90] "•"
+                label TextView [550,0 35x90] "•"
+                label TextView [585,0 35x90] "•"
+                label TextView [620,0 35x90] "•"
+              view View [0,2136 1170x3] bg=#ffffffff alpha=0.5
+              button AppCompatButton #btn_next [943,2145 203x144] "NEXT"
+              button AppCompatButton #btn_skip [24,2145 192x144] "SKIP"
+
+# drawn (screen position and size)
+text 'Welcome!' [344,563 402x90]
+image [145,726 802x802]
+text 'In the following slides you wi' [120,1604 851x54]
+text 'how to play the Game 2048.' [213,1668 666x54]
+text 'Learn how to move the' [1279,445 924x90]
+text 'numbers!' [1549,550 384x90]
+image [1334,692 816x831]
+text 'To move all the numbers in the' [1374,1580 736x54]
+text 'possible position in one direc' [1290,1643 903x54]
+text 'have to swipe your finger in t' [1294,1706 896x54]
+text 'way.' [1686,1769 111x54]
+text '•' [515,2131 35x105]
+text '•' [550,2131 35x105]
+text '•' [585,2131 35x105]
+text '•' [620,2131 35x105]
+text 'NEXT' [991,2189 107x42]
+text 'SKIP' [74,2189 91x42]

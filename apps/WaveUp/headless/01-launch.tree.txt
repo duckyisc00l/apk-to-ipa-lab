@@ -1,0 +1,124 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ffffffff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view ActionBarOverlayLayout #decor_content_parent [0,0 1170x2289]
+          view ActionBarOverlayLayout$NoSystemUiLayoutFlagView [0,0 0x0]
+          view ContentFrameLayout [0,0 1170x2289]
+            view LinearLayout [0,0 1170x2289] bg=#ff263238
+              view FrameLayout #settings [0,0 1170x2289] bg=#ffffffff
+                view LinearLayout [0,0 1170x2289]
+                  view FrameLayout [0,0 1170x2289]
+                    canvas RecyclerView #recycler_view [0,0 1170x2289]
+                      view LinearLayout [0,48 1170x98]
+                        view RelativeLayout [48,0 1074x98]
+                          label MaterialTextView [0,24 1074x50] "Service"
+                      view LinearLayout [0,146 1170x146]
+                        view RelativeLayout [48,0 882x146]
+                          label MaterialTextView [0,48 128x50] "Enable"
+                        view LinearLayout [930,0 192x146]
+                          button SwitchCompat #switchWidget [48,1 144x144]
+                      view LinearLayout [0,340 1170x98]
+                        view RelativeLayout [48,0 1074x98]
+                          label MaterialTextView [0,24 1074x50] "WaveUp modes"
+                      view LinearLayout [0,438 1170x245]
+                        view RelativeLayout [48,0 882x245]
+                          label MaterialTextView [0,48 222x50] "Wave mode"
+                          label MaterialTextView [0,98 745x99] "Turn on screen when you wave over the proximity sensor."
+                        view LinearLayout [930,0 192x245]
+                          button SwitchCompat #switchWidget [48,50 144x144]
+                      view LinearLayout [0,683 1170x343]
+                        view RelativeLayout [48,0 1074x343]
+                          label MaterialTextView [0,48 332x50] "Number of waves"
+                          label MaterialTextView [0,98 1004x197] "Number of times you have to wave over the proximity sensor (cover and uncover) to wake up your device.\n\nCurrent value: 2 (cover, uncover, cover, uncover)."
+                      view LinearLayout [0,1026 1170x245]
+                        view RelativeLayout [48,0 882x245]
+                          label MaterialTextView [0,48 251x50] "Pocket mode"
+                          label MaterialTextView [0,98 861x99] "Turn on screen when you take your phone out of your pocket or purse."
+                        view LinearLayout [930,0 192x245]
+                          button SwitchCompat #switchWidget [48,50 144x144]
+                      view LinearLayout [0,1319 1170x98]
+                        view RelativeLayout [48,0 1074x98]
+                          label MaterialTextView [0,24 1074x50] "Lock screen"
+                      view LinearLayout [0,1417 1170x245]
+                        view RelativeLayout [48,0 882x245]
+                          label MaterialTextView [0,48 228x50] "Lock screen"
+                          label MaterialTextView [0,98 829x99] "Turn off and lock screen when the proximity sensor is covered."
+                        view LinearLayout [930,0 192x245]
+                          button SwitchCompat #switchWidget [48,50 144x144]
+                      view LinearLayout [0,1662 1170x294]
+                        view RelativeLayout [48,0 882x294]
+                          label MaterialTextView [0,48 458x50] "Lock in landscape mode"
+                          label MaterialTextView [0,98 831x148] "Disable this to prevent locking when holding the device horizontally to view media for example."
+                        view LinearLayout [930,0 192x294]
+                          button SwitchCompat #switchWidget [48,75 144x144]
+                      view LinearLayout [0,1956 1170x245]
+                        view RelativeLayout [48,0 1074x245]
+                          label MaterialTextView [0,48 483x50] "Cover time before locking"
+                          label MaterialTextView [0,98 1069x99] "Period of time proximity sensor has to be covered before locking. Current value: 1 second."
+                      view LinearLayout [0,2201 1170x343]
+                        view RelativeLayout [48,0 1074x343]
+                          label MaterialTextView [0,48 415x50] "Vibrate before locking"
+                          label MaterialTextView [0,98 1007x197] "Notifies you of detection of proximity to avoid locking the phone accidentally.\n\nCurrent vibration time: Do not vibrate"
+          view ActionBarContainer #action_bar_container [0,0 1170x168]
+            view Toolbar #action_bar [0,0 1170x168]
+              label AppCompatTextView [48,48 222x71] "WaveUp"
+              canvas ActionMenuView [1170,0 0x168]
+                image ActionMenuPresenter$OverflowMenuButton [0,84 0x0]
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,954 1002x380]
+      view LinearLayout [0,0 1002x380]
+        view FrameLayout [0,0 1002x380]
+          view FitWindowsFrameLayout #action_bar_root [0,0 1002x380]
+            view ContentFrameLayout [0,0 1002x380]
+              canvas AlertDialogLayout #parentPanel [0,0 1002x380]
+                view LinearLayout #topPanel [0,0 1002x74]
+                  view LinearLayout #title_template [0,0 473x50]
+                    label DialogTitle #alertTitle [0,0 473x50] "Missing proximity sensor"
+                  view Space #titleDividerNoCustom [0,50 1002x24]
+                view FrameLayout #contentPanel [0,74 1002x148]
+                  view NestedScrollView #scrollView [0,0 1002x148]
+                    view LinearLayout [0,0 1002x148]
+                      label MaterialTextView [0,0 1002x148] "WaveUp can't run without a proximity sensor. Either your device doesn't have one or WaveUp isn't able to access it. Sorry!"
+                scroll ScrollView #buttonPanel [0,222 1002x158]
+                  view ButtonBarLayout [0,0 1002x158]
+                    view Space #spacer [24,152 762x0]
+                    button MaterialButton [786,6 192x146] "YES"
+
+# drawn (screen position and size)
+text 'Service' [48,69 136x42]
+text 'Enable' [48,191 127x42]
+text 'WaveUp modes' [48,361 294x42]
+text 'Wave mode' [48,483 220x42]
+text 'Turn on screen when you wave o' [48,533 739x42]
+text 'proximity sensor.' [48,582 327x42]
+text 'Number of waves' [48,728 330x42]
+text 'Number of times you have to wa' [48,778 1001x42]
+text 'sensor (cover and uncover) to ' [48,827 960x42]
+text '' [48,876 0x42]
+text 'Current value: 2 (cover, uncov' [48,926 906x42]
+text 'Pocket mode' [48,1071 248x42]
+text 'Turn on screen when you take y' [48,1121 855x42]
+text 'of your pocket or purse.' [48,1170 444x42]
+text 'Lock screen' [48,1340 225x42]
+text 'Lock screen' [48,1462 225x42]
+text 'Turn off and lock screen when ' [48,1512 826x42]
+text 'sensor is covered.' [48,1561 340x42]
+text 'Lock in landscape mode' [48,1707 456x42]
+text 'Disable this to prevent lockin' [48,1757 830x42]
+text 'the device horizontally to vie' [48,1806 756x42]
+text 'example.' [48,1855 171x42]
+text 'Cover time before locking' [48,2001 480x42]
+text 'Period of time proximity senso' [48,2051 1065x42]
+text 'locking. Current value: 1 seco' [48,2100 610x42]
+text 'Vibrate before locking' [48,2246 413x42]
+text 'Notifies you of detection of p' [48,2296 1010x42]
+text 'the phone accidentally.' [48,2345 436x42]
+text '' [48,2394 0x42]
+text 'Current vibration time: Do not' [48,2444 696x42]
+text 'WaveUp' [48,44 222x60]
+text 'Missing proximity sensor' [84,951 476x42]
+text 'WaveUp can't run without a pro' [156,1025 852x42]
+text 'Either your device doesn't hav' [156,1074 708x42]
+text 'WaveUp isn't able to access it' [156,1123 689x42]
+text 'YES' [929,1227 75x42]

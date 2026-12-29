@@ -1,0 +1,62 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view LinearLayout [0,0 1170x168] bg=#ff6200ee
+        image ImageView [12,0 168x168] img=ic_menu_white_24dp.png
+        label TextView [180,48 540x71] "Crossword"
+        view LinearLayout [720,0 438x168]
+          image ImageView [0,0 144x168] img=ic_share_white_24dp.png
+          image ImageView [144,0 144x168] img=ic_info_outline_white_24dp.png
+          label TextView [288,0 150x168] "⋮"
+      view FrameLayout [0,168 1170x2121]
+        view LinearLayout [24,0 1122x2121]
+          view LinearLayout [0,24 1122x144]
+            label TextView #chars [331,47 148x50] "Letters:"
+            view Spinner #spinner [503,0 96x144] bg=#a000000
+              label TextView [0,47 24x50] "7"
+            image ImageButton #clear [623,36 72x72] bg=#ff5d595c img=ic_clear_white_24dp.png
+            image ImageButton #search [719,36 72x72] bg=#ff5d595c img=ic_search_white_24dp.png
+          hscroll HorizontalScrollView #scroll [225,168 672x464]
+            view LinearLayout [0,24 672x440]
+              view LinearLayout #letters [0,0 672x220]
+                edit EditText #letter1 [0,0 96x220] hint="1"
+                edit EditText #letter2 [96,0 96x220] hint="2"
+                edit EditText #letter3 [192,0 96x220] hint="3"
+                edit EditText #letter4 [288,0 96x220] hint="4"
+                edit EditText #letter5 [384,0 96x220] hint="5"
+                edit EditText #letter6 [480,0 96x220] hint="6"
+                edit EditText #letter7 [576,0 96x220] hint="7"
+              view LinearLayout #contains [0,220 672x220]
+                edit EditText #letter31 [0,0 96x220] hint="1"
+                edit EditText #letter32 [96,0 96x220] hint="2"
+                edit EditText #letter33 [192,0 96x220] hint="3"
+                edit EditText #letter34 [288,0 96x220] hint="4"
+                edit EditText #letter35 [384,0 96x220] hint="5"
+                edit EditText #letter36 [480,0 96x220] hint="6"
+                edit EditText #letter37 [576,0 96x220] hint="7"
+          scroll ListView #list [0,632 1122x0]
+
+# drawn (screen position and size)
+image [60,48 72x72]
+text 'Crossword' [216,44 292x60]
+image [756,48 72x72]
+image [900,48 72x72]
+text '⋮' [1050,41 66x66]
+text 'Letters:' [355,236 149x42]
+text '7' [527,236 24x42]
+image [647,228 72x72]
+image [743,228 72x72]
+text '1' [261,387 72x126]
+text '2' [357,387 72x126]
+text '3' [453,387 72x126]
+text '4' [549,387 72x126]
+text '5' [645,387 72x126]
+text '6' [741,387 72x126]
+text '7' [837,387 72x126]
+text '1' [261,607 72x126]
+text '2' [357,607 72x126]
+text '3' [453,607 72x126]
+text '4' [549,607 72x126]
+text '5' [645,607 72x126]
+text '6' [741,607 72x126]
+text '7' [837,607 72x126]

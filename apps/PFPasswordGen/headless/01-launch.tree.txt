@@ -1,0 +1,48 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view RelativeLayout [0,0 1170x2289]
+              canvas ViewPager #view_pager [0,0 1170x2289]
+                view RelativeLayout [0,0 1170x2289] bg=#ff0274b2
+                  view LinearLayout [21,768 1127x752]
+                    label AppCompatTextView [362,0 403x106] "Welcome!"
+                    image AppCompatImageView [383,106 360x360]
+                    label AppCompatTextView [0,526 1127x226] "With Privacy Friendly Password Generator you can generate different passwords for all your accounts while remembering only one master password."
+                view RelativeLayout [1170,0 1170x2289] bg=#ff0274b2
+                  view LinearLayout [21,682 1127x925]
+                    label AppCompatTextView #textView [148,0 831x106] "Generate passwords"
+                    image AppCompatImageView [0,106 1127x360] img=ic_splash.png
+                    label AppCompatTextView [97,466 932x57] "Choose an account from the list."
+                    label AppCompatTextView [0,583 1127x169] "Invent a master password as your initial secret. Based on this master password all other passwords are generated."
+                    label AppCompatTextView [60,812 1006x113] "Copy the generated password to the website or service."
+              view LinearLayout #layoutDots [0,2139 1170x90]
+                label TextView [532,0 35x90] "•"
+                label TextView [567,0 35x90] "•"
+                label TextView [602,0 35x90] "•"
+              view View [0,2136 1170x3] bg=#ffffffff alpha=0.5
+              button AppCompatButton #btn_next [967,2145 203x144] "NEXT"
+              button AppCompatButton #btn_skip [0,2145 192x144] "SKIP"
+
+# drawn (screen position and size)
+text 'Welcome!' [383,762 402x90]
+image [404,874 360x360]
+text 'With Privacy Friendly Password' [141,1291 889x48]
+text 'you can generate different pas' [141,1347 875x48]
+text 'all your accounts while rememb' [141,1403 880x48]
+text 'one master password.' [141,1459 473x48]
+text 'Generate passwords' [1339,676 831x90]
+image [1575,788 360x360]
+text 'Choose an account from the lis' [1408,1145 692x48]
+text 'Invent a master password as yo' [1311,1262 846x48]
+text 'secret. Based on this master p' [1311,1318 890x48]
+text 'other passwords are generated.' [1311,1374 674x48]
+text 'Copy the generated password to' [1371,1491 771x48]
+text 'website or service.' [1371,1547 393x48]
+text '•' [532,2131 35x105]
+text '•' [567,2131 35x105]
+text '•' [602,2131 35x105]
+text 'NEXT' [1015,2189 107x42]
+text 'SKIP' [50,2189 91x42]

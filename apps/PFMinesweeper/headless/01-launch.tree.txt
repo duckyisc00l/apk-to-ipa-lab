@@ -1,0 +1,48 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view RelativeLayout [0,0 1170x2289]
+              canvas ViewPager #view_pager [0,0 1170x2289]
+                view RelativeLayout [0,0 1170x2289] bg=#ff0274b2
+                  view LinearLayout [6,727 1158x834]
+                    label AppCompatTextView [377,0 403x106] "Welcome!"
+                    image AppCompatImageView [399,106 360x360]
+                    label AppCompatTextView [0,496 1158x338] "Click on a field of the playing field to uncover it and reveal the content. There are mines hidden in some fields. \nThe number on a field indicates the number of mines in the eight surrounding fields. \nBut be careful, if you hit a mine, you lose!"
+                view RelativeLayout [1170,0 1170x2289] bg=#ff0274b2
+                  view LinearLayout [19,783 1132x722]
+                    label AppCompatTextView [237,0 657x106] "Mark The Mines"
+                    image AppCompatImageView [386,106 360x360]
+                    label AppCompatTextView [0,496 1132x226] "Use the button to toggle between marking and revealing fields. \nMark all fields with mines and uncover the rest to win the game!"
+              view LinearLayout #layoutDots [0,2139 1170x90]
+                label TextView [515,0 35x90] "•"
+                label TextView [550,0 35x90] "•"
+                label TextView [585,0 35x90] "•"
+                label TextView [620,0 35x90] "•"
+              view View [0,2136 1170x3] bg=#ffffffff alpha=0.5
+              button AppCompatButton #btn_next [943,2145 203x144] "NEXT"
+              button AppCompatButton #btn_skip [24,2145 192x144] "SKIP"
+
+# drawn (screen position and size)
+text 'Welcome!' [383,721 402x90]
+image [405,833 360x360]
+text 'Click on a field of the playin' [201,1220 772x48]
+text 'uncover it and reveal the cont' [126,1276 919x48]
+text 'mines hidden in some fields. ' [280,1332 613x48]
+text 'The number on a field indicate' [127,1389 920x48]
+text 'of mines in the eight surround' [164,1445 847x48]
+text 'But be careful, if you hit a m' [154,1501 866x48]
+text 'Mark The Mines' [1426,777 657x90]
+image [1575,889 360x360]
+text 'Use the button to toggle betwe' [1312,1276 892x48]
+text 'and revealing fields. ' [1539,1332 436x48]
+text 'Mark all fields with mines and' [1309,1389 894x48]
+text 'rest to win the game!' [1532,1445 448x48]
+text '•' [515,2131 35x105]
+text '•' [550,2131 35x105]
+text '•' [585,2131 35x105]
+text '•' [620,2131 35x105]
+text 'NEXT' [991,2189 107x42]
+text 'SKIP' [74,2189 91x42]

@@ -1,0 +1,169 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafdfb
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view ActionBarOverlayLayout #decor_content_parent [0,0 1170x2289]
+          view ContentFrameLayout [0,108 1170x2181]
+            canvas CoordinatorLayout [0,0 1170x2181] bg=#fffafdfb
+              view NestedScrollView [0,0 1170x2181]
+                view LinearLayout [0,0 1170x1269]
+                  view LinearLayout #gps_cont [24,12 1122x1098]
+                    view LinearLayout [0,0 1122x72]
+                      image AppCompatImageView [0,0 72x72] img=ic_mountain.png tint=#ff49454f
+                      label a #altitude_MSL [72,8 687x64] "--"
+                      image AppCompatImageView #map [882,0 72x72] img=map.png tint=#ff49454f
+                      image AppCompatImageView #copy [966,0 72x72] img=copy.png tint=#ff49454f
+                      image AppCompatImageView #share [1050,0 72x72] img=share.png tint=#ff49454f
+                    canvas StaticViewPager [321,72 480x480]
+                      canvas DeluxeSpeedView #deluxeSpeedView [0,0 480x480]
+                      view AltimeterView #altimeterView [480,0 480x480]
+                        view RelativeLayout [0,0 480x420]
+                          image AppCompatImageView #back [0,0 480x420] img=ic_altimeter_back.png tint=#ff54dbc8
+                          image AppCompatImageView #ticks [0,0 480x420] img=ic_altimeter_ticks2.png tint=#ff49454f
+                          image AppCompatImageView #numbers [0,0 480x420] img=ic_altimeter_numbers2.png tint=#ff49454f
+                          image AppCompatImageView #hand_10k [0,0 480x420] img=ic_altimeter_hand_10k.png tint=#ffbfbfbf
+                          image AppCompatImageView #hand_1k [0,0 480x420] img=ic_altimeter_hand_1k.png tint=#ffbfbfbf
+                          image AppCompatImageView #hand_100 [0,0 480x420] img=ic_altimeter_hand_100.png tint=#ffbfbfbf
+                    canvas CompassView #compass [0,507 1122x87]
+                    view LinearLayout [0,618 1122x87]
+                      image AppCompatImageView #lat_img [0,0 72x87] img=ic_latitude.png tint=#ff49454f
+                      label a #lat_v [72,11 489x64] "51.50073"
+                      image AppCompatImageView #lon_img [561,0 72x87] img=ic_longitude.png tint=#ff49454f
+                      label a #lng_v [633,11 489x64] "-0.12463"
+                    view LinearLayout [0,717 1122x81]
+                      image AppCompatImageView [0,0 72x81] img=ic_accuracy.png tint=#ff49454f
+                      label a #acc_v [72,8 1050x64] "8 m"
+                    view View [0,810 1122x3] bg=#ff54dbc8
+                    view LinearLayout [0,840 1122x78]
+                      image AppCompatImageView [0,0 72x78] img=ic_baseline_access_time_24.png tint=#ff49454f
+                      label a #time_v [72,7 489x64] "00:00"
+                      image AppCompatImageView [561,0 72x78] img=ic_distance.png tint=#ff49454f
+                      label a #dist [633,7 489x64] "0.00 km"
+                    view LinearLayout [0,930 1122x78]
+                      image AppCompatImageView [0,0 72x78] img=ic_speed_av.png tint=#ff49454f
+                      label a #speed_av [72,7 489x64] "0.0 km/h"
+                      image AppCompatImageView [561,0 72x78] img=ic_speed_max.png tint=#ff49454f
+                      label a #speed_max [633,7 489x64] "0.0 km/h"
+                    view LinearLayout [0,1020 1122x78]
+                      image AppCompatImageView [0,0 72x78] img=ic_mountain.png tint=#ff49454f
+                      label a #dist_up [72,7 489x64] "0 m↑"
+                      image AppCompatImageView [561,0 72x78] img=ic_mountain.png tint=#ff49454f
+                      label a #dist_down [633,7 489x64] "0 m↓"
+                  view LinearLayout #buttonLayout [24,1110 1122x159]
+                    button MaterialButton #reset [0,15 546x144] "0.0"
+                    button MaterialButton #record [576,15 546x144] "START"
+          view ActionBarContainer #action_bar_container [0,0 1170x108]
+            view Toolbar #action_bar [0,0 1170x108]
+              canvas ActionMenuView [1050,0 120x108]
+                label ActionMenuItemView #action_satview [0,6 120x96]
+                  image [24,12 72x72] img=satellite.png tint=#ff1c1b1f
+                image l [120,54 0x0]
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,775 1002x739] bg=#ffffffff
+      view LinearLayout [0,0 1002x739]
+        view FrameLayout [0,0 1002x739]
+          view LinearLayout [0,0 1002x739]
+            scroll ScrollView [0,60 1002x487]
+              label TextView [0,0 1002x487] "Google has announced that, starting in 2026/2027, all apps on certified Android devices will require the developer to submit personal identity details directly to Google. Since the developers of this app do not agree to this requirement, this app will no longer work on certified Android devices after that time."
+            view LinearLayout [0,547 1002x168]
+              button Button [24,24 297x144] "SOLUTION"
+              view View [321,95 203x1]
+              button Button [524,24 262x144] "DETAILS"
+              button Button [786,24 192x144] "OK"
+
+# drawn (screen position and size)
+image [32,135 56x57]
+text '--' [96,124 30x54]
+image [912,126 60x60]
+image [996,126 60x60]
+image [1080,126 60x60]
+path #ff49454f [462,518 20x-14]
+path #ff49454f [449,495 22x-10]
+path #ff49454f [440,471 23x-6]
+path #ff49454f [436,445 24x-2]
+path #ff49454f [436,419 24x2]
+path #ff49454f [440,393 23x6]
+path #ff49454f [449,369 22x10]
+path #ff49454f [462,346 20x14]
+path #ff49454f [479,326 17x17]
+path #ff49454f [499,309 14x20]
+path #ff49454f [522,296 10x22]
+path #ff49454f [546,287 6x23]
+path #ff49454f [572,283 2x24]
+path #ff49454f [598,283 -2x24]
+path #ff49454f [624,287 -6x23]
+path #ff49454f [648,296 -10x22]
+path #ff49454f [671,309 -14x20]
+path #ff49454f [691,326 -17x17]
+path #ff49454f [708,346 -20x14]
+path #ff49454f [721,369 -22x10]
+path #ff49454f [730,393 -23x6]
+path #ff49454f [734,419 -24x2]
+path #ff49454f [734,445 -24x-2]
+path #ff49454f [730,471 -23x-6]
+path #ff49454f [721,495 -22x-10]
+path #ff49454f [708,518 -20x-14]
+path #ff49454f [353,494 26x-7]
+path #ff49454f [353,370 26x7]
+path #ff49454f [415,262 19x19]
+path #ff49454f [523,200 7x26]
+path #ff49454f [647,200 -7x26]
+path #ff49454f [755,262 -19x19]
+path #ff49454f [817,370 -26x7]
+path #ff49454f [817,494 -26x-7]
+text '0' [443,591 14x-49]
+text '20' [386,511 31x-60]
+text '40' [373,401 56x-37]
+text '60' [417,299 67x-4]
+text '80' [506,233 60x31]
+text '100' [604,217 61x63]
+text '120' [709,255 21x85]
+text '140' [781,341 -24x84]
+text '160' [800,451 -63x61]
+text '180' [762,556 -85x21]
+text '0' [560,327 51x90]
+text 'km/h' [532,447 107x45]
+path #ff006b5f [415,602 42x-42]
+image [855,192 420x420]
+image [855,192 420x420]
+image [855,192 420x420]
+image [855,192 420x420]
+image [855,192 420x420]
+image [855,192 420x420]
+text 'W' [8,626 32x36]
+text 'NW' [276,626 58x36]
+text 'N' [572,626 26x36]
+text 'NE' [843,626 46x36]
+text 'E' [1136,626 20x36]
+image [24,761 57x57]
+text '51.50073' [96,745 224x54]
+image [585,761 57x57]
+text '-0.12463' [657,745 209x54]
+image [24,859 57x52]
+text '8 m' [96,841 90x54]
+image [24,974 57x57]
+text '00:00' [96,963 133x54]
+image [585,973 57x58]
+text '0.00 km' [657,963 192x54]
+image [24,1064 57x57]
+text '0.0 km/h' [96,1053 214x54]
+image [585,1064 57x57]
+text '0.0 km/h' [657,1053 214x54]
+image [24,1153 57x58]
+text '0 m↑' [96,1143 149x54]
+image [585,1153 57x58]
+text '0 m↓' [657,1143 149x54]
+text '0.0' [267,1277 61x42]
+text 'START' [807,1277 132x42]
+image [1074,18 72x72]
+text 'Google has announced that, sta' [156,832 822x48]
+text '2026/2027, all apps on certifi' [156,888 854x48]
+text 'devices will require the devel' [156,944 756x48]
+text 'submit personal identity detai' [156,1000 835x48]
+text 'to Google. Since the developer' [156,1057 815x48]
+text 'app do not agree to this requi' [156,1113 785x48]
+text 'this app will no longer work o' [156,1169 830x48]
+text 'Android devices after that tim' [156,1225 669x48]
+text 'SOLUTION' [156,1390 201x42]
+text 'DETAILS' [656,1390 166x42]
+text 'OK' [938,1390 56x42]

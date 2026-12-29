@@ -1,0 +1,75 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view ActionBarOverlayLayout #decor_content_parent [0,0 1170x2289]
+          view ActionBarOverlayLayout$NoSystemUiLayoutFlagView [0,0 0x0]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas MyDrawerLayout [0,0 1170x2289]
+              view MyLinearLayout [0,0 1170x2289]
+                view View [0,0 1170x3] bg=#ff007f7f
+                canvas MyCoordinatorLayout [0,3 1170x2286]
+                  view MyLinearLayout #move_up_cont [0,0 1170x2286]
+                    view SwipeRefreshLayout #refresh_layout [0,0 1170x2283]
+                      canvas RecyclerView #recycler_view [0,0 1170x2283]
+                        view LinearLayout [0,0 1170x216]
+                          view View #ref_indication_v [0,0 12x216] bg=#ffffc107
+                          view LinearLayout [12,0 1158x216]
+                            image AppCompatImageView #icon_v [24,36 144x144] img=lab-appicon.png
+                            view LinearLayout [168,0 990x216]
+                              label AppCompatTextView #pkg_label_v [27,27 936x50] "Permission Manager X"
+                              label AppCompatTextView #pkg_name_v [27,83 936x50] "com.mirfatif.permissionmanagerx (10042)"
+                              view MyLinearLayout [27,139 936x50]
+                                label AppCompatTextView #pkg_perm_count_v [0,0 933x50] "1/7"
+                                label AppCompatTextView #date_v [936,0 0x43]
+                    view MyLinearLayout #mov_cont [0,2283 1170x3]
+                      view View [0,0 1170x3] bg=#1a007f7f
+                      canvas MyCoordinatorLayout [0,3 1170x0]
+          view ActionBarContainer #action_bar_container [0,0 1170x168]
+            view Toolbar #action_bar [0,0 1170x168]
+              label AppCompatTextView [216,59 426x50] "Permission Manager X"
+              image AppCompatImageButton [0,0 72x168] drawn
+              canvas ActionMenuView [1098,0 72x168]
+                canvas MySearchView #action_search [0,48 72x72]
+                  view LinearLayout #search_bar [0,0 72x72]
+                    image AppCompatImageView #search_button [0,0 72x72] drawn
+  label TextView [163,1987 843x110] "Cannot read AppOps without root / ADB" bg=#e6323232
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,902 1002x484] bg=#fffafafa
+      view LinearLayout [0,0 1002x484]
+        view FrameLayout [0,0 1002x484]
+          view FitWindowsFrameLayout #action_bar_root [0,0 1002x484]
+            view ContentFrameLayout [0,0 1002x484]
+              canvas AlertDialogLayout #parentPanel [0,0 1002x484]
+                view LinearLayout #topPanel [0,0 1002x168]
+                  view MyLinearLayout [0,0 1002x144]
+                    label AppCompatTextView #title_v [72,71 762x50] "Privileges"
+                    image DialogHelpIcon #help_v [834,48 96x96] img=help.png tint=#8a000000
+                  view Space #titleDividerNoCustom [0,144 1002x24]
+                view FrameLayout #contentPanel [0,168 1002x148]
+                  view NestedScrollView #scrollView [0,0 1002x148]
+                    view LinearLayout [0,0 1002x148]
+                      label AppCompatTextView [0,0 1002x148] "Root or ADB access is required to get AppOp permissions and to change permissions state."
+                scroll ScrollView #buttonPanel [0,316 1002x168]
+                  view ButtonBarLayout [0,0 1002x168]
+                    button AppCompatButton [36,12 347x144] "DON'T REMIND" bg=#ffd6d7d7
+                    button AppCompatButton [774,12 192x144] "OK" bg=#ffd6d7d7
+
+# drawn (screen position and size)
+image [36,39 144x144]
+text 'Permission Manager X' [207,27 425x42]
+text 'com.mirfatif.permissionmanager' [207,83 809x42]
+text '1/7' [207,139 65x42]
+text 'Permission Manager X' [216,56 426x42]
+path #de000000 [64,35 -56x0]
+path #de000000 [64,19 -56x0]
+path #de000000 [64,51 -56x0]
+image [1098,48 72x72]
+text 'Cannot read AppOps without roo' [211,2014 747x42]
+text 'Privileges' [156,970 182x42]
+image [930,962 72x72]
+text 'Root or ADB access is required' [156,1067 833x42]
+text 'permissions and to change perm' [156,1116 757x42]
+text 'state.' [156,1165 108x42]
+text 'DON'T REMIND' [168,1274 287x42]
+text 'OK' [926,1274 56x42]
