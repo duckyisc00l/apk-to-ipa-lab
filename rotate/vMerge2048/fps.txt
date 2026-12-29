@@ -1,0 +1,15 @@
+-rw-r--r--@ 1 runner  staff  243315 Dec 29 11:30 /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/rotate/vMerge2048/sim-steps.mov
+IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/sim/fps.swift:9:25: warning: 'tracks(withMediaType:)' was deprecated in macOS 13.0: Use loadTracks(withMediaType:) instead
+ 7 | let url = URL(fileURLWithPath: CommandLine.arguments[1])
+ 8 | let asset = AVURLAsset(url: url)
+ 9 | guard let track = asset.tracks(withMediaType: .video).first, let reader = try? AVAssetReader(asset: asset) else { print("fps: no video"); exit(0) }
+   |                         `- warning: 'tracks(withMediaType:)' was deprecated in macOS 13.0: Use loadTracks(withMediaType:) instead
+10 | let out = AVAssetReaderTrackOutput(track: track, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA])
+11 | reader.add(out); reader.startReading()
+second 5: 12 new frames
+second 6: 1 new frames
+second 13: 13 new frames
+second 14: 1 new frames
+fps: median 13, p10 12, best 13 over 2 seconds of motion (55 frames decoded)
+fps.swift exit 0

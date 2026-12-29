@@ -1,0 +1,32 @@
+-rw-r--r--@ 1 runner  staff  5511757 Dec 29 11:28 /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/rotate/vKeePassDX/sim-steps.mov
+IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/sim/fps.swift:9:25: warning: 'tracks(withMediaType:)' was deprecated in macOS 13.0: Use loadTracks(withMediaType:) instead
+ 7 | let url = URL(fileURLWithPath: CommandLine.arguments[1])
+ 8 | let asset = AVURLAsset(url: url)
+ 9 | guard let track = asset.tracks(withMediaType: .video).first, let reader = try? AVAssetReader(asset: asset) else { print("fps: no video"); exit(0) }
+   |                         `- warning: 'tracks(withMediaType:)' was deprecated in macOS 13.0: Use loadTracks(withMediaType:) instead
+10 | let out = AVAssetReaderTrackOutput(track: track, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA])
+11 | reader.add(out); reader.startReading()
+second 0: 41 new frames
+second 1: 44 new frames
+second 2: 43 new frames
+second 3: 42 new frames
+second 4: 45 new frames
+second 5: 50 new frames
+second 6: 41 new frames
+second 7: 39 new frames
+second 8: 40 new frames
+second 9: 42 new frames
+second 10: 38 new frames
+second 11: 38 new frames
+second 12: 39 new frames
+second 13: 51 new frames
+second 14: 47 new frames
+second 15: 46 new frames
+second 16: 47 new frames
+second 17: 47 new frames
+second 18: 46 new frames
+second 19: 46 new frames
+second 20: 2 new frames
+fps: median 44, p10 39, best 51 over 20 seconds of motion (1193 frames decoded)
+fps.swift exit 0
