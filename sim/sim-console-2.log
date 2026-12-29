@@ -1,0 +1,55 @@
+2026-12-29 09:59:52.571 CPUInfoSoak[87194:924695] perf: probe on
+2026-12-29 09:59:52.693 CPUInfoSoak[87194:924880] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-29 09:59:52.693 CPUInfoSoak[87194:924880] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-29 09:59:52.712 CPUInfoSoak[87194:924880] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@f06e540)
+2026-12-29 09:59:52.713 CPUInfoSoak[87194:924880] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@f06e120)
+2026-12-29 09:59:52.825 CPUInfoSoak[87194:924695] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+lx-jni: field mNativePath J: not found
+lx: JNI_OnLoad libandroidx.graphics.path.so -> 0xffffffff
+lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+Exception occurred: java/lang/NoSuchFieldError
+lx: 3 translated libraries started
+lx: libandroidx.graphics.path.so code at 0x106bf0000, data at 0x107ec8000
+lx: libcpuinfo-libs.so code at 0x106bf4000, data at 0x107ed0000
+lx: libdatastore_shared_counter.so code at 0x106c00000, data at 0x107ed8000
+2026-12-29 09:59:52.834 CPUInfoSoak[87194:924880] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-29 09:59:52.836 CPUInfoSoak[87194:924880] netcheck: KeyStore BKS ok (0 entries)
+2026-12-29 09:59:52.902 CPUInfoSoak[87194:924880] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-29 09:59:52.938 CPUInfoSoak[87194:924695] droid: data in this app's own folder
+2026-12-29 09:59:52.970 CPUInfoSoak[87194:924695] droid: start com.kgurgul.cpuinfo density 3.0 screen 1206x2334
+2026-12-29 09:59:53.039 CPUInfoSoak[87194:924695] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+I/lx-jni: native first called: Java_com_kgurgul_cpuinfo_data_provider_CpuDataNativeProvider_initLibrary
+lx: /proc/cpuinfo written for a 64-bit app
+lx: open /sys/devices/system/cpu/cpu0/topology/core_siblings_list: No such file or directory
+lx: open /sys/devices/system/cpu/cpu1/topology/core_siblings_list: No such file or directory
+lx: open /sys/devices/system/cpu/cpu2/topology/core_siblings_list: No such file or directory
+2026-12-29 09:59:53.117 CPUInfoSoak[87194:924695] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-29 09:59:53.119 CPUInfoSoak[87194:924695] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-29 09:59:53.415 CPUInfoSoak[87194:924695] frames: display link silent, using timers at 60 Hz
+2026-12-29 09:59:53.439 CPUInfoSoak[87194:924695] droid: resume com.kgurgul.cpuinfo.HostActivity
+2026-12-29 09:59:53.494 CPUInfoSoak[87194:924695] perf: first text measure on the main thread 2 ms
+2026-12-29 09:59:53.540 CPUInfoSoak[87194:924695] droid: app resume (com.kgurgul.cpuinfo.HostActivity)
+2026-12-29 09:59:53.545 CPUInfoSoak[87194:924695] perf: flat views 3, turned real: children 2, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-29 09:59:53.547 CPUInfoSoak[87194:924695] perf: first frame 4432896 ms after launch, 976 ms after main()
+2026-12-29 09:59:53.548 CPUInfoSoak[87194:924695] perf: startup (ms after main): app delegate 76, didFinishLaunching 256, native libraries 264, droid start 400, Application made 401, providers 455, Application.onCreate 546, window 566, HostActivity resumed 869, HostActivity.onCreate 869, first frame 976
+2026-12-29 09:59:53.549 CPUInfoSoak[87194:924695] perf: stall 130 ms = app code (taps, posts) 95 ms (inflating 0 ms, 0 layouts), frame pass 2 ms (measure+layout 17 ms), drawing 70 ms (7 views), other 0 ms
+I/lx-jni: native first called: Java_com_kgurgul_cpuinfo_data_provider_CpuDataNativeProvider_getCpuName
+I/lx-jni: native first called: Java_com_kgurgul_cpuinfo_data_provider_CpuDataNativeProvider_getL1dCaches
+I/lx-jni: native first called: Java_com_kgurgul_cpuinfo_data_provider_CpuDataNativeProvider_getL1iCaches
+I/lx-jni: native first called: Java_com_kgurgul_cpuinfo_data_provider_CpuDataNativeProvider_getL2Caches
+I/lx-jni: native first called: Java_com_kgurgul_cpuinfo_data_provider_CpuDataNativeProvider_getL3Caches
+I/lx-jni: native first called: Java_com_kgurgul_cpuinfo_data_provider_CpuDataNativeProvider_getL4Caches
+2026-12-29 09:59:53.686 CPUInfoSoak[87194:925022] droid-crash: uncaught on DefaultDispatcher-worker-3: java.lang.NoSuchMethodError: sun.misc.Unsafe.getAndSetObject(Ljava/lang/Object;JLjava/lang/Object;)Ljava/lang/Object;
+	at b00.a(Unknown Source)
+	at b00.run(Unknown Source)
+2026-12-29 09:59:53.686 CPUInfoSoak[87194:924926] perf: warmed the main font in 45 ms (background, from main())
+I/lx-jni: native first called: Java_com_kgurgul_cpuinfo_data_provider_CpuDataNativeProvider_hasArmNeon
+2026-12-29 09:59:53.731 CPUInfoSoak[87194:924695] droid: window focus -> android.app.Activity$1 (held 292 ms for its threads)
+2026-12-29 09:59:53.830 CPUInfoSoak[87194:924695] perf: stall 66 ms = app code (taps, posts) 52 ms (inflating 0 ms, 0 layouts), frame pass 52 ms (measure+layout 49 ms), drawing 3 ms (1 views), other 0 ms
+2026-12-29 09:59:53.830 CPUInfoSoak[87194:924695] perf:   by view class (own ms x calls): h5 70 ms (measure 68.0 x10, layout 2.2 x9)
+objc[87194]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1120a0310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x112148398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-29 09:59:54.415 CPUInfoSoak[87194:924695] perf: 40 frames, main thread stalls 10 over 16.7 ms, 2 over 50 ms, longest 130.7 ms, runtime work 1978 us avg, 52105 us max | so far 1 s drawing, 10 stalls, 2 over 50 ms, longest 130.7 ms, work max 52105 us
+2026-12-29 09:59:57.125 CPUInfoSoak[87194:924926] perf: warmed fallback fonts in 433 ms (background), each ms: 7 2 2 4 1 1 0 1 0 3 0 0 0 4 0 0 0 0
+2026-12-29 09:59:58.180 CPUInfoSoak[87194:924695] perf: text input warmed in 22 ms
+2026-12-29 09:59:58.758 CPUInfoSoak[87194:925645] D/ProfileInstaller: Installing profile for com.kgurgul.cpuinfo
+2026-12-29 10:00:07.572 CPUInfoSoak[87194:924695] perf: startup at 15 s (ms after main): app delegate 76, didFinishLaunching 256, native libraries 264, droid start 400, Application made 401, providers 455, Application.onCreate 546, window 566, HostActivity resumed 869, HostActivity.onCreate 869, text input warmed 5610
