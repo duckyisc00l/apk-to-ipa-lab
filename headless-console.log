@@ -1,0 +1,15 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 17 of the app's libraries in memory
+bench: 22 Android functions they import aren't there: __libc_init AMediaCodec_queueSecureInputBuffer __get_h_errno AHardwareBuffer_sendHandleToUnixSocket AHardwareBuffer_recvHandleFromUnixSocket AMediaDrm_closeSession AMediaDrm_release AMediaCrypto_isCryptoSchemeSupported AMediaDrm_createByUUID AMediaDrm_setPropertyString AMediaDrm_setOnEventListener AMediaDrm_openSession AMediaCrypto_new AMediaDrm_getProvisionRequest AMediaDrm_getKeyRequest AMediaDrm_provideKeyResponse AMediaDrm_setPropertyByteArray AMediaCodecCryptoInfo_new AMediaCodecCryptoInfo_setPattern AMediaCrypto_delete AMediaCodecCryptoInfo_delete AMediaDrm_provideProvisionResponse
+bench: 17 native libraries; 78 native methods bound by name, 6 without a Java side here
+lx: signal 11 at libmozglue.so+0x105200, address 0xffc6684e1000, thread 3887
+ x0=b x1=ffc666e7cf98 x2=0 x3=0
+ x4=0 x5=0 x6=0 x7=0
+ x8=7b x9=3b9aca00 x10=28434230 x11=0
+ x12=0 x13=0 x14=0 x15=0
+ x16=ffc5db3d0e18 x17=ffc668377b00 x18=f x19=ffc6684e1000
+ x20=ffc6684e1000 x21=ffc5db3d8ec8 x22=ffc5db3d8e88 x23=5
+ x24=ffc666e7e8e0 x25=ffc634bcc758 x26=ffc62470af70 x27=ffc66002bfa0
+ x28=ffc66002bcf0 x29=ffc666e7d010 x30=ffc5db3851f0
+lx:   called from libmozglue.so+0x1051ec
+lx:   from libmozglue.so+0x104d64
