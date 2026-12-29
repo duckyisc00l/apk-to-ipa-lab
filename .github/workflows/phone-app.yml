@@ -209,7 +209,7 @@ jobs:
           e2e="${{ needs.resume.result }}"
           gh release create "phoneapp-build-${{ github.run_number }}" $files -R "${{ github.repository }}" --target "${{ github.sha }}" \
             --title "APK Lab for iPhone, build ${{ github.run_number }}" \
-            --notes "Unsigned IPA of the APK Lab iPhone app (phone-app/). Install with SideStore or LiveContainer, sign in with a GitHub token (repo + workflow), pick an APK or paste a link, and the IPA comes back. Nothing is converted on the phone. End-to-end simulator check: ${e2e:-skipped}."
+            --notes "Unsigned IPA of the APK Lab iPhone app (phone-app/). Install with SideStore or LiveContainer, sign in with a fine-grained GitHub token for your own copy of the lab (Actions and Contents, read and write), pick an APK or paste a link, and the IPA comes back. Nothing is converted on the phone. End-to-end simulator check: ${e2e:-skipped}."
       - name: Screenshots and logs on branch r-phone-app (readable without downloading artifacts)
         if: always()
         run: |
