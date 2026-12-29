@@ -1,0 +1,12 @@
+APK2IPA missing-parts feedback v1
+app: Signal Generator | package org.billthefarmer.siggen | version 1.37 | sdk 23-35
+converter: fb2c82b6e8 | 2026-12-29 19:22 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52595275082
+summary: 1 Android part called but not translated; 99.9% of Android uses covered
+verdict: Stopped by: nothing; it runs, and 1 Android part it used still do nothing. Fixable: yes, in the translator's Android runtime.
+called-missing:
+  BitmapShader x2
+reached-not-called:
+  android.content.Intent$ShortcutIconResource.fromContext()
+missing-classes:
+  android.content.Intent$ShortcutIconResource (1)
+end

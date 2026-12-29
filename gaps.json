@@ -1,0 +1,57 @@
+{
+ "app": {
+  "package": "org.billthefarmer.siggen",
+  "label": "Signal Generator",
+  "version": "1.37",
+  "version_code": "137",
+  "min_sdk": "23",
+  "target_sdk": "35",
+  "name": "SignalGenerator"
+ },
+ "when": "2026-12-29 19:22 UTC",
+ "run": "https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52595275082",
+ "commit": "fb2c82b6e8",
+ "route": "droid (Android-lite)",
+ "coverage_percent": 99.9,
+ "called_missing": [
+  {
+   "member": "BitmapShader",
+   "times": 2
+  }
+ ],
+ "called_missing_before_ai": null,
+ "ai_filled_called": [],
+ "reached_not_called": [
+  {
+   "member": "android.content.Intent$ShortcutIconResource.fromContext()",
+   "desc": "(Landroid/content/Context;I)Landroid/content/Intent$ShortcutIconResource;",
+   "callers": [
+    "org.billthefarmer.siggen.Shortcut.lambda$onCreate$2$org_billthefarmer_siggen_Shortcut"
+   ]
+  }
+ ],
+ "missing_classes": [
+  "android.content.Intent$ShortcutIconResource (1)"
+ ],
+ "java_gaps": [],
+ "java_used_at_run_time": [],
+ "play_services": [],
+ "native_libraries": [],
+ "native_translation": [],
+ "native_methods_hit": [],
+ "errors_caught": [],
+ "first_error": "",
+ "hung": [],
+ "bytecode_problems": [],
+ "ai": {
+  "enabled": false,
+  "status": "off"
+ },
+ "ai_classes": [],
+ "ios": null,
+ "became_iphone_parts": [],
+ "iphone_keeps_to_apple": [],
+ "summary": "1 Android part called but not translated; 99.9% of Android uses covered",
+ "verdict": "Stopped by: nothing; it runs, and 1 Android part it used still do nothing. Fixable: yes, in the translator's Android runtime.",
+ "feedback": "APK2IPA missing-parts feedback v1\napp: Signal Generator | package org.billthefarmer.siggen | version 1.37 | sdk 23-35\nconverter: fb2c82b6e8 | 2026-12-29 19:22 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52595275082\nsummary: 1 Android part called but not translated; 99.9% of Android uses covered\nverdict: Stopped by: nothing; it runs, and 1 Android part it used still do nothing. Fixable: yes, in the translator's Android runtime.\ncalled-missing:\n  BitmapShader x2\nreached-not-called:\n  android.content.Intent$ShortcutIconResource.fromContext()\nmissing-classes:\n  android.content.Intent$ShortcutIconResource (1)\nend"
+}
