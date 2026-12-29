@@ -1,0 +1,824 @@
+[
+ {
+  "libs": [],
+  "engine": "Web (Capacitor)",
+  "variant": "ionic",
+  "engine_id": "web-capacitor",
+  "tags": [
+   "web-capacitor",
+   "web",
+   "ionic"
+  ],
+  "evidence": [
+   "assets/capacitor.config.json"
+  ],
+  "route": {
+   "kind": "run unchanged",
+   "step": "2-5",
+   "what": "web folder assets/public in a Swift web view"
+  },
+  "arches": [],
+  "arm64": false,
+  "game": "capacitor__6c65726f79__Transmissionic",
+  "file": "Transmissionic-android-v1.8.0.apk",
+  "notes": [
+   "1 APK(s)"
+  ],
+  "root": "work/capacitor__6c65726f79__Transmissionic",
+  "protection": []
+ },
+ {
+  "libs": [],
+  "engine": "Web (Capacitor)",
+  "variant": "ionic",
+  "engine_id": "web-capacitor",
+  "tags": [
+   "web-capacitor",
+   "web",
+   "ionic"
+  ],
+  "evidence": [
+   "assets/capacitor.config.json"
+  ],
+  "route": {
+   "kind": "run unchanged",
+   "step": "2-5",
+   "what": "web folder assets/public in a Swift web view"
+  },
+  "arches": [],
+  "arm64": false,
+  "game": "capacitor__thenaim__ionic-tk-social-network",
+  "file": "app-release.apk",
+  "notes": [
+   "1 APK(s)"
+  ],
+  "root": "work/capacitor__thenaim__ionic-tk-social-network",
+  "protection": []
+ },
+ {
+  "libs": [
+   "libsqlc-native-driver.so"
+  ],
+  "engine": "Web (Cordova)",
+  "variant": "ionic",
+  "engine_id": "web-cordova",
+  "tags": [
+   "web-cordova",
+   "web",
+   "ionic"
+  ],
+  "evidence": [
+   "assets/www/index.html",
+   "assets/www/cordova.js"
+  ],
+  "route": {
+   "kind": "run unchanged",
+   "step": "2-5",
+   "what": "web folder assets/www in a Swift web view"
+  },
+  "arches": [
+   "arm64-v8a",
+   "armeabi",
+   "armeabi-v7a",
+   "x86",
+   "x86_64"
+  ],
+  "arm64": true,
+  "game": "cordova__VarunS2002__Ionic-Tic-Tac-Toe",
+  "file": "Tic-Tac-Toe-1.1.1.apk",
+  "notes": [
+   "1 APK(s)"
+  ],
+  "root": "work/cordova__VarunS2002__Ionic-Tic-Tac-Toe",
+  "protection": []
+ },
+ {
+  "libs": [
+   "libapp.so",
+   "libflutter.so"
+  ],
+  "engine": "Flutter",
+  "engine_id": "flutter",
+  "tags": [
+   "flutter"
+  ],
+  "evidence": [
+   "libapp.so",
+   "libflutter.so"
+  ],
+  "route": {
+   "kind": "run unchanged",
+   "step": "D",
+   "what": "the app's own compiled Dart and Flutter's engine, translated, on the Android-lite runtime"
+  },
+  "arches": [
+   "arm64-v8a",
+   "armeabi-v7a",
+   "x86_64"
+  ],
+  "arm64": true,
+  "game": "flutter__mantou132__nesbox",
+  "file": "nesbox.apk",
+  "notes": [
+   "1 APK(s)"
+  ],
+  "root": "work/flutter__mantou132__nesbox",
+  "protection": []
+ },
+ {
+  "libs": [
+   "libapp.so",
+   "libdartjni.so",
+   "libflutter.so"
+  ],
+  "engine": "Flutter",
+  "engine_id": "flutter",
+  "tags": [
+   "flutter"
+  ],
+  "evidence": [
+   "libapp.so",
+   "libflutter.so"
+  ],
+  "route": {
+   "kind": "run unchanged",
+   "step": "D",
+   "what": "the app's own compiled Dart and Flutter's engine, translated, on the Android-lite runtime"
+  },
+  "arches": [
+   "arm64-v8a"
+  ],
+  "arm64": true,
+  "game": "flutter__sidhant947__Puzzle",
+  "file": "app-arm64-v8a-release.apk",
+  "notes": [
+   "1 APK(s)"
+  ],
+  "root": "work/flutter__sidhant947__Puzzle",
+  "protection": []
+ },
+ {
+  "libs": [
+   "libSDL2.so",
+   "libandroidx.graphics.path.so",
+   "libmain.so"
+  ],
+  "engine": "native C/C++ (own engine)",
+  "engine_id": "native-cpp",
+  "tags": [
+   "native-cpp",
+   "sdl"
+  ],
+  "evidence": [
+   "libmain.so",
+   "NativeActivity in manifest"
+  ],
+  "route": {
+   "kind": "rewrite",
+   "step": "R",
+   "what": "own C/C++ engine compiled in; rewrite with its assets (open source: build its iOS port)"
+  },
+  "arches": [
+   "arm64-v8a"
+  ],
+  "arm64": true,
+  "game": "gamemaker__KliffDesaix__gmrunner",
+  "file": "gmrunner-0.3.2-android.apk",
+  "notes": [
+   "1 APK(s)"
+  ],
+  "root": "work/gamemaker__KliffDesaix__gmrunner",
+  "protection": []
+ },
+ {
+  "libs": [
+   "libandroidx.graphics.path.so",
+   "libgm8emulator.so"
+  ],
+  "engine": "GameMaker 8 (through an emulator)",
+  "engine_id": "gm8",
+  "tags": [
+   "gm8",
+   "gamemaker"
+  ],
+  "evidence": [
+   "libgm8emulator.so"
+  ],
+  "route": {
+   "kind": "run unchanged",
+   "step": "G",
+   "what": "GameMaker 8 data (runs through an emulator on Android)"
+  },
+  "arches": [
+   "arm64-v8a"
+  ],
+  "arm64": true,
+  "game": "gamemaker__Klisee__pokemon-reloaded-android",
+  "file": "pokemon-reloaded-1.1.0-arm64-v8a.apk",
+  "notes": [
+   "1 APK(s)"
+  ],
+  "root": "work/gamemaker__Klisee__pokemon-reloaded-android",
+  "protection": []
+ },
+ {
+  "libs": [
+   "libc++_shared.so",
+   "libgodot_android.so"
+  ],
+  "engine": "Godot",
+  "godot_version": "3.6.1.stable",
+  "variant": "Godot 3.6.1.stable",
+  "engine_id": "godot",
+  "tags": [
+   "godot",
+   "godot3"
+  ],
+  "evidence": [
+   "libgodot_android.so",
+   "version 3.6.1.stable"
+  ],
+  "route": {
+   "kind": "re-export",
+   "step": "E",
+   "what": "GDRE Tools recovers the project; export with the same Godot for iOS"
+  },
+  "arches": [
+   "arm64-v8a",
+   "armeabi-v7a"
+  ],
+  "arm64": true,
+  "game": "godot__HarmonyHoney__ROTA",
+  "file": "ROTA.apk",
+  "notes": [
+   "1 APK(s)"
+  ],
+  "root": "work/godot__HarmonyHoney__ROTA",
+  "protection": []
+ },
+ {
+  "libs": [
+   "libandroidx.graphics.path.so",
+   "libproot-loader.so",
+   "libproot-loader32.so",
+   "libproot.so"
+  ],
+  "engine": "native (Java/Kotlin only)",
+  "variant": "Kotlin + Jetpack Compose, helper libs: libandroidx.graphics.path.so libproot-loader.so libproot-loader32.so libproot.so",
+  "engine_id": "native-compose",
+  "tags": [
+   "native-compose",
+   "native",
+   "compose",
+   "kotlin"
+  ],
+  "evidence": [
+   "META-INF/androidx.compose.*",
+   "Kotlin"
+  ],
+  "route": {
+   "kind": "run unchanged",
+   "step": "D",
+   "what": "Kotlin + Jetpack Compose: the app's own code, Compose included, on the lab's Android-lite runtime (ci/droid, route-droid); rewrite in SwiftUI (R) only if coverage is too low"
+  },
+  "arches": [
+   "arm64-v8a"
+  ],
+  "arm64": true,
+  "game": "godot__godotengine__android-editor-buildenv-app",
+  "file": "gabe-picoos.apk",
+  "notes": [
+   "1 APK(s)"
+  ],
+  "root": "work/godot__godotengine__android-editor-buildenv-app",
+  "protection": []
+ },
+ {
+  "libs": [
+   "libgdx-freetype.so",
+   "libgdx.so"
+  ],
+  "engine": "libGDX",
+  "engine_id": "libgdx",
+  "tags": [
+   "libgdx"
+  ],
+  "evidence": [
+   "libgdx.so"
+  ],
+  "route": {
+   "kind": "rewrite",
+   "step": "R",
+   "what": "decompiled Java is the spec; art and sound drop in (open source: libGDX's iOS backend)"
+  },
+  "arches": [
+   "arm64-v8a",
+   "armeabi-v7a",
+   "x86",
+   "x86_64"
+  ],
+  "arm64": true,
+  "game": "libgdx__00-Evan__shattered-pixel-dungeon",
+  "file": "ShatteredPD-v4.0.4-Android.apk",
+  "notes": [
+   "1 APK(s)"
+  ],
+  "root": "work/libgdx__00-Evan__shattered-pixel-dungeon",
+  "protection": []
+ },
+ {
+  "libs": [
+   "libgdx.so"
+  ],
+  "engine": "libGDX",
+  "engine_id": "libgdx",
+  "tags": [
+   "libgdx"
+  ],
+  "evidence": [
+   "libgdx.so"
+  ],
+  "route": {
+   "kind": "rewrite",
+   "step": "R",
+   "what": "decompiled Java is the spec; art and sound drop in (open source: libGDX's iOS backend)"
+  },
+  "arches": [
+   "arm64-v8a",
+   "armeabi-v7a",
+   "x86",
+   "x86_64"
+  ],
+  "arm64": true,
+  "game": "libgdx__yairm210__Unciv",
+  "file": "Unciv-signed.apk",
+  "notes": [
+   "1 APK(s)"
+  ],
+  "root": "work/libgdx__yairm210__Unciv",
+  "protection": []
+ },
+ {
+  "libs": [
+   "libSDL2.so",
+   "libc++_shared.so",
+   "liblove.so",
+   "libmpg123.so",
+   "libopenal.so"
+  ],
+  "engine": "LOVE",
+  "engine_id": "love",
+  "tags": [
+   "love"
+  ],
+  "evidence": [
+   "liblove.so",
+   "assets/game.love"
+  ],
+  "route": {
+   "kind": "run unchanged",
+   "step": "E",
+   "what": "game.love on LOVE's iOS build"
+  },
+  "arches": [
+   "armeabi-v7a",
+   "x86"
+  ],
+  "arm64": false,
+  "game": "love2d__LIKO-12__LIKO-12",
+  "file": "LIKO-12_V1.0.1_Android.apk",
+  "notes": [
+   "1 APK(s)"
+  ],
+  "root": "work/love2d__LIKO-12__LIKO-12",
+  "protection": []
+ },
+ {
+  "libs": [
+   "https.so",
+   "libc++_shared.so",
+   "liblove.so",
+   "libmpg123.so",
+   "libopenal.so"
+  ],
+  "engine": "LOVE",
+  "engine_id": "love",
+  "tags": [
+   "love"
+  ],
+  "evidence": [
+   "liblove.so"
+  ],
+  "route": {
+   "kind": "run unchanged",
+   "step": "E",
+   "what": "game.love on LOVE's iOS build"
+  },
+  "arches": [
+   "arm64-v8a",
+   "armeabi-v7a"
+  ],
+  "arm64": true,
+  "game": "love2d__Oval-Tutu__bootstrap-love2d-project",
+  "file": "Template-0.1.2-release.apk",
+  "notes": [
+   "1 APK(s)"
+  ],
+  "root": "work/love2d__Oval-Tutu__bootstrap-love2d-project",
+  "protection": []
+ },
+ {
+  "libs": [
+   "libSDL3.so",
+   "libc++_shared.so",
+   "libmain.so"
+  ],
+  "engine": "native C/C++ (own engine)",
+  "engine_id": "native-cpp",
+  "tags": [
+   "native-cpp"
+  ],
+  "evidence": [
+   "libmain.so"
+  ],
+  "route": {
+   "kind": "rewrite",
+   "step": "R",
+   "what": "own C/C++ engine compiled in; rewrite with its assets (open source: build its iOS port)"
+  },
+  "arches": [
+   "arm64-v8a"
+  ],
+  "arm64": true,
+  "game": "online__Globulation2__glob2",
+  "file": "glob2-0.11.10.0-android-arm64-v8a.apk",
+  "notes": [
+   "1 APK(s)"
+  ],
+  "root": "work/online__Globulation2__glob2",
+  "protection": []
+ },
+ {
+  "libs": [
+   "libbim.so"
+  ],
+  "engine": "native C/C++ (own engine)",
+  "engine_id": "native-cpp",
+  "tags": [
+   "native-cpp"
+  ],
+  "evidence": [
+   "libbim.so",
+   "NativeActivity in manifest"
+  ],
+  "route": {
+   "kind": "rewrite",
+   "step": "R",
+   "what": "own C/C++ engine compiled in; rewrite with its assets (open source: build its iOS port)"
+  },
+  "arches": [
+   "arm64-v8a",
+   "armeabi-v7a",
+   "x86_64"
+  ],
+  "arm64": true,
+  "game": "online__j-jorge__bim",
+  "file": "bim-17.apk",
+  "notes": [
+   "1 APK(s)"
+  ],
+  "root": "work/online__j-jorge__bim",
+  "protection": []
+ },
+ {
+  "libs": [
+   "libbugsnag-ndk.so",
+   "libbugsnag-plugin-android-anr.so",
+   "libc++_shared.so",
+   "libfb.so",
+   "libfbjni.so",
+   "libfolly_futures.so",
+   "libfolly_json.so",
+   "libglog.so",
+   "libglog_init.so",
+   "libhermes-executor-common-debug.so",
+   "libhermes-executor-common-release.so",
+   "libhermes-executor-debug.so",
+   "libhermes-executor-release.so",
+   "libhermes-inspector.so",
+   "libimagepipeline.so",
+   "libjsc.so",
+   "libjscexecutor.so",
+   "libjsijniprofiler.so",
+   "libjsinspector.so",
+   "libnative-filters.so",
+   "libnative-imagetranscoder.so",
+   "libreact_codegen_reactandroidspec.so",
+   "libreact_nativemodule_core.so",
+   "libreactnativeblob.so",
+   "libreactnativejni.so",
+   "libreactnativeutilsjni.so",
+   "libreactperfloggerjni.so",
+   "libturbomodulejsijni.so",
+   "libyoga.so"
+  ],
+  "engine": "React Native",
+  "variant": "plain JS",
+  "rn_version": null,
+  "engine_id": "rn",
+  "tags": [
+   "rn",
+   "rn-plain"
+  ],
+  "evidence": [
+   "libreactnativejni.so",
+   "libjsc.so",
+   "assets/index.android.bundle"
+  ],
+  "route": {
+   "kind": "run unchanged",
+   "step": "D",
+   "what": "the app's own Java and React Native's native libraries (Hermes or JSC), translated, on the Android-lite runtime"
+  },
+  "arches": [
+   "arm64-v8a",
+   "armeabi",
+   "armeabi-v7a",
+   "x86",
+   "x86_64"
+  ],
+  "arm64": true,
+  "game": "react-native__devhubapp__devhub",
+  "file": "DevHub-0.102.0.apk",
+  "notes": [
+   "1 APK(s)"
+  ],
+  "root": "work/react-native__devhubapp__devhub",
+  "protection": []
+ },
+ {
+  "libs": [
+   "libc++_shared.so",
+   "libfabricjni.so",
+   "libfb.so",
+   "libfbjni.so",
+   "libfolly_runtime.so",
+   "libglog.so",
+   "libglog_init.so",
+   "libhermes.so",
+   "libhermes_executor.so",
+   "libhermesinstancejni.so",
+   "libimagepipeline.so",
+   "libjscinstance.so",
+   "libjserrorhandler.so",
+   "libjsi.so",
+   "libjsijniprofiler.so",
+   "libjsinspector.so",
+   "liblogger.so",
+   "libmapbufferjni.so",
+   "libnative-filters.so",
+   "libnative-imagetranscoder.so",
+   "libquickbase64.so",
+   "libquickjs-android-wrapper.so",
+   "libquickmd5.so",
+   "libreact_codegen_rncore.so",
+   "libreact_config.so",
+   "libreact_debug.so",
+   "libreact_nativemodule_core.so",
+   "libreact_newarchdefaults.so",
+   "libreact_render_animations.so",
+   "libreact_render_attributedstring.so",
+   "libreact_render_componentregistry.so",
+   "libreact_render_core.so",
+   "libreact_render_debug.so",
+   "libreact_render_graphics.so",
+   "libreact_render_imagemanager.so",
+   "libreact_render_leakchecker.so",
+   "libreact_render_mapbuffer.so",
+   "libreact_render_mounting.so",
+   "libreact_render_runtimescheduler.so",
+   "libreact_render_scheduler.so",
+   "libreact_render_telemetry.so",
+   "libreact_render_templateprocessor.so",
+   "libreact_render_textlayoutmanager.so",
+   "libreact_render_uimanager.so",
+   "libreact_utils.so",
+   "libreactnativeblob.so",
+   "libreactnativejni.so",
+   "libreactperfloggerjni.so",
+   "librninstance.so",
+   "librrc_image.so",
+   "librrc_legacyviewmanagerinterop.so",
+   "librrc_native.so",
+   "librrc_root.so",
+   "librrc_scrollview.so",
+   "librrc_text.so",
+   "librrc_textinput.so",
+   "librrc_unimplementedview.so",
+   "librrc_view.so",
+   "libruntimeexecutor.so",
+   "libturbomodulejsijni.so",
+   "libuimanagerjni.so",
+   "libyoga.so"
+  ],
+  "engine": "React Native",
+  "variant": "Hermes bytecode",
+  "rn_version": null,
+  "engine_id": "rn",
+  "tags": [
+   "rn",
+   "rn-hermes"
+  ],
+  "evidence": [
+   "libhermes.so",
+   "libreactnativejni.so",
+   "assets/index.android.bundle"
+  ],
+  "route": {
+   "kind": "run unchanged",
+   "step": "D",
+   "what": "the app's own Java and React Native's native libraries (Hermes or JSC), translated, on the Android-lite runtime"
+  },
+  "arches": [
+   "arm64-v8a"
+  ],
+  "arm64": true,
+  "game": "react-native__lyswhut__lx-music-mobile",
+  "file": "lx-music-mobile-v1.9.4-arm64-v8a.apk",
+  "notes": [
+   "1 APK(s)"
+  ],
+  "root": "work/react-native__lyswhut__lx-music-mobile",
+  "protection": []
+ },
+ {
+  "libs": [
+   "libONSPatch.so",
+   "libSDL2_mixer_xs35.so",
+   "libandroidx.graphics.path.so",
+   "libarchive_xp3_core.so",
+   "libartemis_audio_bridge.so",
+   "libartemis_loader.so",
+   "libcmvs_loader.so",
+   "libethornell_bridge.so",
+   "libgames_bridge.so",
+   "libgraphics_timer.so",
+   "libkrkr_bridge_v2.so",
+   "librfvp_bridge.so",
+   "libsena_bridge.so",
+   "libsiglus_bridge.so"
+  ],
+  "engine": "native C/C++ (own engine)",
+  "engine_id": "native-cpp",
+  "tags": [
+   "native-cpp"
+  ],
+  "evidence": [
+   "libartemis_loader.so",
+   "NativeActivity in manifest"
+  ],
+  "route": {
+   "kind": "rewrite",
+   "step": "R",
+   "what": "own C/C++ engine compiled in; rewrite with its assets (open source: build its iOS port)"
+  },
+  "arches": [
+   "arm64-v8a",
+   "armeabi-v7a",
+   "x86",
+   "x86_64"
+  ],
+  "arm64": true,
+  "game": "renpy__SIRENA-Core__Tyranor-Next",
+  "file": "app-release.apk",
+  "notes": [
+   "1 APK(s)"
+  ],
+  "root": "work/renpy__SIRENA-Core__Tyranor-Next",
+  "protection": []
+ },
+ {
+  "libs": [
+   "libandroidx.graphics.path.so",
+   "libdatastore_shared_counter.so",
+   "libnative_hook.so"
+  ],
+  "engine": "native (Java/Kotlin only)",
+  "variant": "Kotlin + Jetpack Compose, helper libs: libandroidx.graphics.path.so libdatastore_shared_counter.so libnative_hook.so",
+  "engine_id": "native-compose",
+  "tags": [
+   "native-compose",
+   "native",
+   "compose",
+   "kotlin"
+  ],
+  "evidence": [
+   "META-INF/androidx.compose.*",
+   "Kotlin"
+  ],
+  "route": {
+   "kind": "run unchanged",
+   "step": "D",
+   "what": "Kotlin + Jetpack Compose: the app's own code, Compose included, on the lab's Android-lite runtime (ci/droid, route-droid); rewrite in SwiftUI (R) only if coverage is too low"
+  },
+  "arches": [
+   "arm64-v8a"
+  ],
+  "arm64": true,
+  "game": "unity-il2cpp__PenguinAndy__il2Fusion",
+  "file": "il2Fusion-0.0.3-arm64-v8a-release.apk",
+  "notes": [
+   "1 APK(s)"
+  ],
+  "root": "work/unity-il2cpp__PenguinAndy__il2Fusion",
+  "protection": []
+ },
+ {
+  "libs": [
+   "libMonoPosixHelper.so",
+   "libbphysics.so",
+   "libmain.so",
+   "libmono-native.so",
+   "libmonobdwgc-2.0.so",
+   "libunity.so"
+  ],
+  "engine": "Unity",
+  "backend": "Mono",
+  "game_dlls": [
+   "Assembly-CSharp-firstpass.dll",
+   "Assembly-CSharp.dll",
+   "ICSharpCode.SharpZipLib.dll",
+   "Newtonsoft.Json.dll",
+   "RuntimeInspector.Runtime.dll",
+   "SimpleFileBrowser.Runtime.dll",
+   "Tayx.Graphy.dll",
+   "mod.invlife.dll",
+   "mod.selfkill.dll",
+   "mod.speedball.dll"
+  ],
+  "dlls_where": "Managed/",
+  "unity_version": "2021.3.33f1",
+  "version_from": "assets/bin/Data/data.unity3d",
+  "data_unity3d": true,
+  "variant": "Mono 2021.3.33f1",
+  "engine_id": "unity",
+  "tags": [
+   "unity",
+   "unity-mono"
+  ],
+  "evidence": [
+   "libunity.so",
+   "libmonobdwgc-2.0.so"
+  ],
+  "route": {
+   "kind": "re-export",
+   "step": "U",
+   "what": "recover the project and build it for iOS"
+  },
+  "arches": [
+   "armeabi-v7a"
+  ],
+  "arm64": false,
+  "game": "unity-il2cpp__imengyu__Ballance",
+  "file": "Ballance-1.0.7-android.apk",
+  "notes": [
+   "1 APK(s)"
+  ],
+  "root": "work/unity-il2cpp__imengyu__Ballance",
+  "protection": []
+ },
+ {
+  "libs": [
+   "gdbserver",
+   "libUE4.so",
+   "libgnustl_shared.so",
+   "libgvr.so"
+  ],
+  "engine": "Unreal",
+  "variant": "UE4",
+  "engine_id": "unreal",
+  "tags": [
+   "unreal",
+   "ue4"
+  ],
+  "evidence": [
+   "libUE4.so"
+  ],
+  "route": {
+   "kind": "rewrite",
+   "step": "X",
+   "what": "rebuild in Godot with the game's own assets"
+  },
+  "arches": [
+   "arm64-v8a"
+  ],
+  "arm64": true,
+  "game": "unreal__ankitpassi141__Wanderer-VR",
+  "file": "MadTitans_WandererVR.apk",
+  "notes": [
+   "OBB main.obb.png: zip, unpacked to all/obb/"
+  ],
+  "root": "work/unreal__ankitpassi141__Wanderer-VR",
+  "protection": []
+ }
+]
