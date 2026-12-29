@@ -1,0 +1,85 @@
+APK2IPA missing-parts feedback v1
+app: Etar | package ws.xsoh.etar | version 1.0.59 | sdk 24-37
+converter: ea1452c1e1 | 2026-12-29 20:25 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52606177840
+summary: 0 Android parts called but not translated; 99.4% of Android uses covered
+verdict: Stopped by: nothing; it ran with no errors and no missing parts on the test run.
+reached-not-called:
+  android.graphics.Region.<init>
+  android.graphics.drawable.Drawable.createFromXmlInner()
+  android.text.method.QwertyKeyListener.markAsReplaced()
+  android.text.util.Rfc822Token.<init>
+  android.text.util.Rfc822Token.getAddress()
+  android.text.util.Rfc822Tokenizer.tokenize()
+  android.util.MonthDisplayHelper.isWithinCurrentMonth()
+  android.view.ViewParent.requestSendAccessibilityEvent()
+  android.app.Activity.requestDragAndDropPermissions()
+  android.content.Loader.forceLoad()
+  android.graphics.RegionIterator.next()
+  android.location.GpsStatus.getSatellites()
+  android.util.MonthDisplayHelper.getColumnOf()
+  android.util.MonthDisplayHelper.getRowOf()
+  android.widget.ImageView.getImageTintMode()
+  android.app.Fragment.getTargetFragment()
+  android.app.Notification$ProgressStyle.addProgressPoint()
+  android.app.Notification$ProgressStyle.addProgressSegment()
+  android.content.ClipData.newIntent()
+  android.content.ClipData$Item.getHtmlText()
+  android.content.Loader.registerListener()
+  android.content.Loader.reset()
+  android.content.Loader.startLoading()
+  android.content.res.Resources.parseBundleExtra()
+  android.graphics.Color.convert()
+  android.graphics.Paint.isElegantTextHeight()
+  android.graphics.RegionIterator.<init>
+  android.location.GpsSatellite.getPrn()
+  android.os.flagging.AconfigPackage.getBooleanFlagValue()
+  android.text.util.Rfc822Token.getName()
+  android.util.MonthDisplayHelper.nextMonth()
+  android.util.MonthDisplayHelper.previousMonth()
+  android.view.KeyEvent.getKeyData()
+  android.view.Window.removeOnFrameMetricsAvailableListener()
+  android.widget.EditText.onTextContextMenuItem()
+  android.widget.TextView.getTextClassifier()
+  android.widget.TextView.setTextClassifier()
+  android.accessibilityservice.AccessibilityServiceInfo.getCapabilities()
+  android.accessibilityservice.AccessibilityServiceInfo.getSettingsActivityName()
+  android.accessibilityservice.AccessibilityServiceInfo.loadDescription()
+  ... and 260 more
+missing-classes:
+  android.text.util.Rfc822Token (28)
+  android.util.MonthDisplayHelper (21)
+  android.location.GnssStatus (15)
+  android.content.AsyncTaskLoader (13)
+  android.app.Notification$ProgressStyle (11)
+  android.text.util.Rfc822Tokenizer (11)
+  android.view.WindowInsetsAnimationController (10)
+  android.content.CursorLoader (9)
+  android.view.DisplayCutout$Builder (9)
+  android.view.FrameMetrics (9)
+  android.view.accessibility.AccessibilityNodeInfo$SelectionPosition (9)
+  android.location.GpsSatellite (8)
+  android.view.inspector.PropertyReader (8)
+  android.widget.QuickContactBadge (8)
+  android.icu.text.DateFormat$HourCycle (7)
+  android.view.accessibility.AccessibilityNodeInfo$StructuredDataInfo (6)
+  android.view.inspector.PropertyMapper (6)
+  android.graphics.RegionIterator (5)
+  android.text.DynamicLayout (5)
+  android.view.accessibility.AccessibilityNodeInfo$Selection (5)
+  android.accessibilityservice.AccessibilityServiceInfo (4)
+  android.app.Notification$ProgressStyle$Point (4)
+  android.app.Notification$ProgressStyle$Segment (4)
+  android.app.SharedElementCallback (4)
+  android.location.GpsStatus (4)
+  android.view.RoundedCorner (4)
+  android.view.ScrollFeedbackProvider (4)
+  android.app.Notification$MetricStyle (3)
+  android.database.AbstractWindowedCursor (3)
+  android.location.GnssMeasurementsEvent$Callback (3)
+  ... and 36 more
+java:
+  backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+  class not in rt  java/lang/instrument/Instrumentation  x1
+iphone-parts:
+  Home screen widgets
+end
