@@ -1,0 +1,596 @@
+2026-12-29 19:24:57.772 bAntennaPod[18910:60237] perf: probe on
+2026-12-29 19:24:58.100 bAntennaPod[18910:60237] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+lx: libconscrypt_jni.so: JNI_OnLoad waits for the app's System.loadLibrary
+lx: 1 translated libraries started
+lx: libconscrypt_jni.so code at 0x106ffc000, data at 0x108b24000
+2026-12-29 19:24:58.308 bAntennaPod[18910:60237] droid: data in the app group group.com.duckyisc00l.bantennapod
+2026-12-29 19:24:58.411 bAntennaPod[18910:60237] droid: language en (5 texts; phone: [en-US])
+2026-12-29 19:24:58.412 bAntennaPod[18910:60237] droid: locale en_US
+2026-12-29 19:24:58.509 bAntennaPod[18910:60237] droid: start de.danoeh.antennapod density 2.0 screen 750x1294
+2026-12-29 19:24:58.534 bAntennaPod[18910:60237] D/WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+2026-12-29 19:24:58.547 bAntennaPod[18910:60280] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-29 19:24:58.548 bAntennaPod[18910:60280] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-29 19:24:58.556 bAntennaPod[18910:60237] D/WM-PackageManagerHelper: androidx.work.impl.background.systemjob.SystemJobService enabled
+2026-12-29 19:24:58.556 bAntennaPod[18910:60237] D/WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+2026-12-29 19:24:58.558 bAntennaPod[18910:60280] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@169f80f0)
+2026-12-29 19:24:58.565 bAntennaPod[18910:60303] D/WM-ForceStopRunnable: The default process name was not specified.
+2026-12-29 19:24:58.566 bAntennaPod[18910:60280] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@16b268a0)
+2026-12-29 19:24:58.567 bAntennaPod[18910:60303] D/WM-ForceStopRunnable: Performing cleanup operations.
+2026-12-29 19:24:58.571 bAntennaPod[18910:60237] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-29 19:24:58.612 bAntennaPod[18910:60237] D/UserPreferences: Creating new instance of UserPreferences
+2026-12-29 19:24:58.613 bAntennaPod[18910:60237] D/UserPreferences: .nomedia file created
+2026-12-29 19:24:58.615 bAntennaPod[18910:60237] droid: Conscrypt replaced by the platform TLS
+2026-12-29 19:24:58.617 bAntennaPod[18910:60237] D/SleepTimerPreferences: Creating new instance of SleepTimerPreferences
+2026-12-29 19:24:58.621 bAntennaPod[18910:60237] D/UserPreferences: User data folder not writable or not set. Trying default.
+2026-12-29 19:24:58.624 bAntennaPod[18910:60237] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-29 19:24:58.625 bAntennaPod[18910:60237] droid-check: reflection stack arguments ok
+2026-12-29 19:24:58.628 bAntennaPod[18910:60305] D/WM-PackageManagerHelper: Skipping component enablement for androidx.work.impl.background.systemalarm.RescheduleReceiver
+2026-12-29 19:24:58.630 bAntennaPod[18910:60237] droid: content frame 0,20 375x647 of 375x667 points
+2026-12-29 19:24:58.725 bAntennaPod[18910:60280] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-29 19:24:58.726 bAntennaPod[18910:60280] netcheck: KeyStore BKS ok (0 entries)
+2026-12-29 19:24:58.899 bAntennaPod[18910:60307] droid: widgets: WidgetKit can't be told to reload (java.lang.UnsatisfiedLinkError: Library 'LabWidgets' not found); iPhone widgets refresh every 15 minutes
+2026-12-29 19:24:58.918 bAntennaPod[18910:60280] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-29 19:24:59.296 bAntennaPod[18910:60237] health: phone check on (take a screenshot to see the report)
+2026-12-29 19:24:59.297 bAntennaPod[18910:60237] frames: display link silent, using timers at 60 Hz
+2026-12-29 19:24:59.349 bAntennaPod[18910:60237] droid: resume de.danoeh.antennapod.activity.SplashActivity
+2026-12-29 19:24:59.357 bAntennaPod[18910:60237] perf: first text measure on the main thread 2 ms
+2026-12-29 19:24:59.393 bAntennaPod[18910:60237] perf: first frame 17641 ms after launch, 1623 ms after main()
+2026-12-29 19:24:59.394 bAntennaPod[18910:60237] perf: startup (ms after main): app delegate 95, didFinishLaunching 334, native libraries 356, droid start 739, Application made 740, providers 793, Application.onCreate 853, window 900, SplashActivity resumed 1580, SplashActivity.onCreate 1580, first frame 1623
+2026-12-29 19:24:59.394 bAntennaPod[18910:60237] perf: stall 100 ms = app code (taps, posts) 61 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 3 ms), drawing 96 ms (9 views), other 0 ms
+2026-12-29 19:24:59.439 bAntennaPod[18910:60291] perf: warmed the main font in 408 ms (background, from main())
+2026-12-29 19:24:59.484 bAntennaPod[18910:60237] droid: pause de.danoeh.antennapod.activity.SplashActivity
+2026-12-29 19:24:59.486 bAntennaPod[18910:60237] D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+2026-12-29 19:24:59.502 bAntennaPod[18910:60237] D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+2026-12-29 19:24:59.533 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a02b7 -> ic_home.png
+2026-12-29 19:24:59.536 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a02b7 -> ic_home.png
+2026-12-29 19:24:59.538 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a02b7 -> ic_playlist_play.png
+2026-12-29 19:24:59.540 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a02b7 -> ic_home.png
+2026-12-29 19:24:59.543 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a02b7 -> ic_playlist_play.png
+2026-12-29 19:24:59.544 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a02b7 -> ic_inbox.png
+2026-12-29 19:24:59.548 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a02b7 -> ic_home.png
+2026-12-29 19:24:59.550 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a02b7 -> ic_playlist_play.png
+2026-12-29 19:24:59.554 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a02b7 -> ic_inbox.png
+2026-12-29 19:24:59.555 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a02b7 -> ic_subscriptions.png
+2026-12-29 19:24:59.558 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a02b7 -> ic_home.png
+2026-12-29 19:24:59.560 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a02b7 -> ic_playlist_play.png
+2026-12-29 19:24:59.564 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a02b7 -> ic_inbox.png
+2026-12-29 19:24:59.566 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a02b7 -> ic_subscriptions.png
+2026-12-29 19:24:59.569 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a02b7 -> dots_vertical.png
+2026-12-29 19:24:59.574 bAntennaPod[18910:60237] D/NavDrawerFragment: saveLastNavFragment(tag: HomeFragment)
+2026-12-29 19:24:59.575 bAntennaPod[18910:60237] D/MainActivity: loadFragment(tag: HomeFragment, args: null)
+2026-12-29 19:24:59.619 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a006e -> ic_curved_arrow.png
+2026-12-29 19:24:59.619 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a006d -> ic_curved_arrow.png
+2026-12-29 19:24:59.704 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a00f9 -> ic_cancel.png
+2026-12-29 19:24:59.706 bAntennaPod[18910:60237] perf: image AppCompatImageView#ffffffff -> ic_arrow_right_white.png
+2026-12-29 19:24:59.716 bAntennaPod[18910:60237] E/ConstraintLayout: layout_constraintWidth_default="wrap" is deprecated.
+Use layout_width="WRAP_CONTENT" and layout_constrainedWidth="true" instead.
+2026-12-29 19:24:59.717 bAntennaPod[18910:60237] perf: image AppCompatImageButton#7f0a03ba -> ic_shuffle.png
+2026-12-29 19:24:59.734 bAntennaPod[18910:60237] E/ConstraintLayout: layout_constraintWidth_default="wrap" is deprecated.
+Use layout_width="WRAP_CONTENT" and layout_constrainedWidth="true" instead.
+2026-12-29 19:24:59.735 bAntennaPod[18910:60237] perf: image AppCompatImageButton#7f0a03ba -> ic_shuffle.png
+2026-12-29 19:24:59.740 bAntennaPod[18910:60237] E/ConstraintLayout: layout_constraintWidth_default="wrap" is deprecated.
+Use layout_width="WRAP_CONTENT" and layout_constrainedWidth="true" instead.
+2026-12-29 19:24:59.741 bAntennaPod[18910:60237] perf: image AppCompatImageButton#7f0a03ba -> ic_shuffle.png
+2026-12-29 19:24:59.746 bAntennaPod[18910:60237] E/ConstraintLayout: layout_constraintWidth_default="wrap" is deprecated.
+Use layout_width="WRAP_CONTENT" and layout_constrainedWidth="true" instead.
+2026-12-29 19:24:59.747 bAntennaPod[18910:60237] perf: image AppCompatImageButton#7f0a03ba -> ic_shuffle.png
+2026-12-29 19:24:59.751 bAntennaPod[18910:60237] E/ConstraintLayout: layout_constraintWidth_default="wrap" is deprecated.
+Use layout_width="WRAP_CONTENT" and layout_constrainedWidth="true" instead.
+2026-12-29 19:24:59.752 bAntennaPod[18910:60237] perf: image AppCompatImageButton#7f0a03ba -> ic_shuffle.png
+2026-12-29 19:24:59.756 bAntennaPod[18910:60237] perf: image AppCompatImageView#ffffffff -> ic_settings.png
+2026-12-29 19:24:59.799 bAntennaPod[18910:60237] perf: image AppCompatImageButton#ffffffff -> ic_arrow_down.png
+2026-12-29 19:24:59.803 bAntennaPod[18910:60237] perf: image PlayButton#7f0a00bc -> ic_play_48dp.png
+2026-12-29 19:24:59.804 bAntennaPod[18910:60237] perf: image AppCompatImageButton#7f0a00c2 -> ic_fast_rewind.png
+2026-12-29 19:24:59.804 bAntennaPod[18910:60237] perf: image AppCompatImageButton#7f0a00be -> ic_playback_speed.png
+2026-12-29 19:24:59.805 bAntennaPod[18910:60237] perf: image AppCompatImageButton#7f0a00b6 -> ic_fast_forward.png
+2026-12-29 19:24:59.806 bAntennaPod[18910:60237] perf: image AppCompatImageButton#7f0a00c6 -> ic_skip_48dp.png
+2026-12-29 19:24:59.810 bAntennaPod[18910:60237] perf: image PlayButton#7f0a00bc -> ic_play_48dp.png
+2026-12-29 19:24:59.814 bAntennaPod[18910:60237] D/ExternalPlayerFragment: Loading media info
+2026-12-29 19:24:59.815 bAntennaPod[18910:60237] droid: resume de.danoeh.antennapod.activity.MainActivity
+2026-12-29 19:24:59.815 bAntennaPod[18910:60237] D/MainActivity: handleNavIntent()
+2026-12-29 19:24:59.818 bAntennaPod[18910:60237] droid-missing: android.view.Window.getNavigationBarDividerColor()
+2026-12-29 19:24:59.824 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a038d -> ic_play_24dp.png
+2026-12-29 19:24:59.830 bAntennaPod[18910:60237] D/ApGlideModule: Free space on cache dir: 101318128762880, using image cache size: 262144000
+2026-12-29 19:24:59.854 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a038d -> ic_play_24dp.png
+2026-12-29 19:24:59.858 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a038d -> ic_play_24dp.png
+2026-12-29 19:24:59.862 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a0161 -> ic_drag_lighttheme.png
+2026-12-29 19:24:59.863 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a03f2 -> ic_inbox.png
+2026-12-29 19:24:59.864 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a0240 -> ic_videocam.png
+2026-12-29 19:24:59.864 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a023a -> ic_star.png
+2026-12-29 19:24:59.864 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a023f -> ic_playlist_play.png
+2026-12-29 19:24:59.872 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a0161 -> ic_drag_lighttheme.png
+2026-12-29 19:24:59.872 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a03f2 -> ic_inbox.png
+2026-12-29 19:24:59.872 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a0240 -> ic_videocam.png
+2026-12-29 19:24:59.872 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a023a -> ic_star.png
+2026-12-29 19:24:59.873 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a023f -> ic_playlist_play.png
+2026-12-29 19:24:59.875 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a038d -> ic_play_24dp.png
+2026-12-29 19:24:59.876 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a038d -> ic_play_24dp.png
+2026-12-29 19:24:59.877 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a038d -> ic_play_24dp.png
+2026-12-29 19:24:59.881 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a0161 -> ic_drag_lighttheme.png
+2026-12-29 19:24:59.882 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a03f2 -> ic_inbox.png
+2026-12-29 19:24:59.883 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a0240 -> ic_videocam.png
+2026-12-29 19:24:59.883 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a023a -> ic_star.png
+2026-12-29 19:24:59.883 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a023f -> ic_playlist_play.png
+2026-12-29 19:24:59.885 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a0161 -> ic_drag_lighttheme.png
+2026-12-29 19:24:59.885 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a03f2 -> ic_inbox.png
+2026-12-29 19:24:59.885 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a0240 -> ic_videocam.png
+2026-12-29 19:24:59.886 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a023a -> ic_star.png
+2026-12-29 19:24:59.886 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a023f -> ic_playlist_play.png
+2026-12-29 19:24:59.890 bAntennaPod[18910:60237] perf: image image -> ic_search.png
+2026-12-29 19:24:59.891 bAntennaPod[18910:60237] perf: image image -> ic_arrow_right_white.png
+2026-12-29 19:24:59.891 bAntennaPod[18910:60237] perf: image image -> ic_arrow_right_white.png
+2026-12-29 19:24:59.892 bAntennaPod[18910:60237] perf: image image -> ic_arrow_right_white.png
+2026-12-29 19:24:59.892 bAntennaPod[18910:60237] perf: image image -> ic_arrow_right_white.png
+2026-12-29 19:24:59.893 bAntennaPod[18910:60237] perf: image image -> ic_arrow_right_white.png
+2026-12-29 19:24:59.894 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a023e -> ic_error.png
+2026-12-29 19:24:59.895 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a022b -> ic_home.png
+2026-12-29 19:24:59.895 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a023e -> ic_error.png
+2026-12-29 19:24:59.896 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a022b -> ic_playlist_play.png
+2026-12-29 19:24:59.896 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a023e -> ic_error.png
+2026-12-29 19:24:59.896 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a022b -> ic_inbox.png
+2026-12-29 19:24:59.897 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a023e -> ic_error.png
+2026-12-29 19:24:59.897 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a022b -> ic_subscriptions.png
+2026-12-29 19:24:59.897 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a023e -> ic_error.png
+2026-12-29 19:24:59.898 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a022b -> ic_feed.png
+2026-12-29 19:24:59.900 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a023e -> ic_error.png
+2026-12-29 19:24:59.901 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a022b -> ic_download.png
+2026-12-29 19:24:59.902 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a023e -> ic_error.png
+2026-12-29 19:24:59.902 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a022b -> ic_history.png
+2026-12-29 19:24:59.903 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a023e -> ic_error.png
+2026-12-29 19:24:59.903 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a022b -> ic_star.png
+2026-12-29 19:24:59.903 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a023e -> ic_error.png
+2026-12-29 19:24:59.904 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a022b -> ic_chart_box.png
+2026-12-29 19:24:59.904 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a023e -> ic_error.png
+2026-12-29 19:24:59.904 bAntennaPod[18910:60237] perf: image AppCompatImageView#7f0a022b -> ic_add.png
+2026-12-29 19:24:59.904 bAntennaPod[18910:60237] perf: image AppCompatImageView#ffffffff -> ic_info.png
+2026-12-29 19:25:00.006 bAntennaPod[18910:60305] D/WM-SystemJobScheduler: Scheduling work ID c9f64676-99b2-49b0-86a7-ef1977afbf8bJob ID 0
+2026-12-29 19:25:00.006 bAntennaPod[18910:60305] D/WM-GreedyScheduler: Starting tracking for c9f64676-99b2-49b0-86a7-ef1977afbf8b
+2026-12-29 19:25:00.010 bAntennaPod[18910:60305] D/WM-SystemJobScheduler: Scheduling work ID 621bb2b0-44c5-43d3-801b-38234ab51a31Job ID 1
+2026-12-29 19:25:00.066 bAntennaPod[18910:60305] D/WM-GreedyScheduler: Starting tracking for c9f64676-99b2-49b0-86a7-ef1977afbf8b
+2026-12-29 19:25:00.089 bAntennaPod[18910:60237] perf: stall 609 ms = app code (taps, posts) 425 ms (inflating 175 ms, 62 layouts), frame pass 0 ms (measure+layout 86 ms), drawing 133 ms (231 views), other 50 ms
+2026-12-29 19:25:00.090 bAntennaPod[18910:60237] perf:   by view class (own ms x calls): MaterialTextView 52 ms (measure 23.3 x90, layout 0.0 x65, create 19.4 x122, attach 9.5 x122); MaterialToolbar 37 ms (measure 0.0 x2, layout 0.0 x1, create 36.7 x2, attach 0.3 x2); RecyclerView 28 ms (measure 17.3 x12, layout 6.7 x6, create 3.7 x6, attach 0.8 x6); AppCompatImageView 17 ms (measure 0.0 x50, layout 0.0 x42, create 6.8 x84, attach 10.4 x84); MaterialButton 15 ms (measure 0.0 x10, layout 0.5 x5, create 13.3 x9, attach 1.2 x9); BottomNavigationView 10 ms (measure 0.0 x2, layout 0.0 x1, create 10.1 x1, attach 0.0 x1); LinearLayout 7 ms (measure 0.1 x101, layout 0.9 x75, create 2.7 x81, attach 3.8 x81); AppCompatImageButton 5 ms (measure 0.0 x2, layout 0.0 x1, create 2.2 x9, attach 2.9 x9)
+2026-12-29 19:25:00.090 bAntennaPod[18910:60237] perf: flat views 300, turned real: children 14, touches 2, fade or turn 11, moving 0, overlap 0, used directly 0
+2026-12-29 19:25:00.111 bAntennaPod[18910:60237] D/WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=c9f64676-99b2-49b0-86a7-ef1977afbf8b, generation=0)
+2026-12-29 19:25:00.131 bAntennaPod[18910:60237] droid: 1 widget provider(s) drawing their iPhone widgets
+2026-12-29 19:25:00.132 bAntennaPod[18910:60237] D/PlayerWidget: Widget enabled
+2026-12-29 19:25:00.136 bAntennaPod[18910:60237] D/PlayerWidget: onUpdate() called with: context = [de.danoeh.antennapod.PodcastApp@168842d0], appWidgetManager = [android.appwidget.AppWidgetManager@18aebbe0], appWidgetIds = [[10, 11, 12]]
+2026-12-29 19:25:00.184 bAntennaPod[18910:60321] D/DBReader: Extracting Feedlist
+2026-12-29 19:25:00.194 bAntennaPod[18910:60326] D/DBReader: getRecentlyPublishedEpisodes() called with: offset=0, limit=2
+2026-12-29 19:25:00.265 bAntennaPod[18910:60237] perf: stall 77 ms = app code (taps, posts) 2 ms (inflating 0 ms, 0 layouts), frame pass 2 ms (measure+layout 2 ms), drawing 68 ms (8 views), other 3 ms
+2026-12-29 19:25:00.302 bAntennaPod[18910:60237] perf: 15 frames, main thread stalls 5 over 16.7 ms, 3 over 50 ms, longest 609.8 ms, runtime work 455 us avg, 2416 us max | so far 1 s drawing, 5 stalls, 3 over 50 ms, longest 609.8 ms, work max 2416 us
+2026-12-29 19:25:00.509 bAntennaPod[18910:60305] D/WM-GreedyScheduler: Starting tracking for c9f64676-99b2-49b0-86a7-ef1977afbf8b
+2026-12-29 19:25:00.531 bAntennaPod[18910:60326] D/DBReader: Extracting Feedlist
+2026-12-29 19:25:00.537 bAntennaPod[18910:60326] D/DBReader: getRecentlyPublishedEpisodes() called with: offset=0, limit=2
+2026-12-29 19:25:00.537 bAntennaPod[18910:60305] D/WM-SystemJobScheduler: Scheduling work ID d2e1f927-133a-461c-8e12-9d9a23b8398cJob ID 2
+2026-12-29 19:25:00.538 bAntennaPod[18910:60237] D/WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=d2e1f927-133a-461c-8e12-9d9a23b8398c, generation=0)
+2026-12-29 19:25:00.538 bAntennaPod[18910:60326] D/DBReader: Extracting Feedlist
+2026-12-29 19:25:00.538 bAntennaPod[18910:60305] D/WM-GreedyScheduler: Starting work for d2e1f927-133a-461c-8e12-9d9a23b8398c
+2026-12-29 19:25:00.539 bAntennaPod[18910:60305] D/WM-GreedyScheduler: Starting tracking for c9f64676-99b2-49b0-86a7-ef1977afbf8b
+2026-12-29 19:25:00.548 bAntennaPod[18910:60326] D/DBReader: Extracting Feedlist
+2026-12-29 19:25:00.562 bAntennaPod[18910:60318] D/DBReader: Extracting Feedlist
+2026-12-29 19:25:00.567 bAntennaPod[18910:60305] D/WM-Processor: Processor: processing WorkGenerationalId(workSpecId=c9f64676-99b2-49b0-86a7-ef1977afbf8b, generation=0)
+2026-12-29 19:25:00.582 bAntennaPod[18910:60303] D/WM-SystemJobScheduler: Scheduling work ID fe00b1ee-fd88-47dd-872f-5eb3068cff14Job ID 3
+2026-12-29 19:25:00.583 bAntennaPod[18910:60237] D/WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=fe00b1ee-fd88-47dd-872f-5eb3068cff14, generation=0)
+2026-12-29 19:25:00.584 bAntennaPod[18910:60303] D/WM-GreedyScheduler: Starting work for fe00b1ee-fd88-47dd-872f-5eb3068cff14
+2026-12-29 19:25:00.586 bAntennaPod[18910:60303] D/WM-GreedyScheduler: Starting tracking for c9f64676-99b2-49b0-86a7-ef1977afbf8b
+2026-12-29 19:25:00.588 bAntennaPod[18910:60303] D/WM-SystemJobScheduler: Scheduling work ID f0c99734-de3a-4a06-9284-a8993de0eebeJob ID 4
+2026-12-29 19:25:00.589 bAntennaPod[18910:60303] D/WM-GreedyScheduler: Starting tracking for c9f64676-99b2-49b0-86a7-ef1977afbf8b
+2026-12-29 19:25:00.590 bAntennaPod[18910:60303] D/WM-Processor: Processor cancelling fe00b1ee-fd88-47dd-872f-5eb3068cff14
+2026-12-29 19:25:00.590 bAntennaPod[18910:60303] D/WM-Processor: WorkerWrapper could not be found for fe00b1ee-fd88-47dd-872f-5eb3068cff14
+2026-12-29 19:25:00.591 bAntennaPod[18910:60303] D/WM-GreedyScheduler: Cancelling work ID fe00b1ee-fd88-47dd-872f-5eb3068cff14
+2026-12-29 19:25:00.599 bAntennaPod[18910:60303] D/WM-SystemJobScheduler: Scheduling work ID 19bb578d-dce4-483b-bc47-c18a3f17efb1Job ID 5
+2026-12-29 19:25:00.638 bAntennaPod[18910:60237] D/WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=19bb578d-dce4-483b-bc47-c18a3f17efb1, generation=0)
+2026-12-29 19:25:00.641 bAntennaPod[18910:60303] D/WM-GreedyScheduler: Starting work for 19bb578d-dce4-483b-bc47-c18a3f17efb1
+2026-12-29 19:25:00.641 bAntennaPod[18910:60303] D/WM-GreedyScheduler: Starting tracking for c9f64676-99b2-49b0-86a7-ef1977afbf8b
+2026-12-29 19:25:00.643 bAntennaPod[18910:60305] D/WM-Processor: Processor cancelling f0c99734-de3a-4a06-9284-a8993de0eebe
+2026-12-29 19:25:00.643 bAntennaPod[18910:60305] D/WM-Processor: WorkerWrapper could not be found for f0c99734-de3a-4a06-9284-a8993de0eebe
+2026-12-29 19:25:00.643 bAntennaPod[18910:60305] D/WM-GreedyScheduler: Cancelling work ID f0c99734-de3a-4a06-9284-a8993de0eebe
+2026-12-29 19:25:00.649 bAntennaPod[18910:60305] D/WM-SystemJobScheduler: Scheduling work ID 67f6e6ca-c27f-4ecc-866e-90d1ede40214Job ID 6
+2026-12-29 19:25:00.649 bAntennaPod[18910:60305] D/WM-GreedyScheduler: Starting tracking for c9f64676-99b2-49b0-86a7-ef1977afbf8b
+2026-12-29 19:25:00.653 bAntennaPod[18910:60305] D/WM-Processor: Processor: processing WorkGenerationalId(workSpecId=d2e1f927-133a-461c-8e12-9d9a23b8398c, generation=0)
+2026-12-29 19:25:00.666 bAntennaPod[18910:60305] D/WM-Processor: Work WorkGenerationalId(workSpecId=d2e1f927-133a-461c-8e12-9d9a23b8398c, generation=0) is already enqueued for processing
+2026-12-29 19:25:00.675 bAntennaPod[18910:60237] D/WM-WorkerWrapper: Starting work for de.danoeh.antennapod.net.download.service.feed.FeedUpdateWorker
+2026-12-29 19:25:00.679 bAntennaPod[18910:60305] W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=fe00b1ee-fd88-47dd-872f-5eb3068cff14, generation=0)
+2026-12-29 19:25:00.680 bAntennaPod[18910:60237] D/WM-SystemJobService: fe00b1ee-fd88-47dd-872f-5eb3068cff14 executed on JobScheduler
+2026-12-29 19:25:00.683 bAntennaPod[18910:60350] D/DBReader: Extracting Feedlist
+2026-12-29 19:25:00.689 bAntennaPod[18910:60305] W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=fe00b1ee-fd88-47dd-872f-5eb3068cff14, generation=0)
+2026-12-29 19:25:00.690 bAntennaPod[18910:60237] D/WM-SystemJobService: fe00b1ee-fd88-47dd-872f-5eb3068cff14 executed on JobScheduler
+2026-12-29 19:25:00.690 bAntennaPod[18910:60305] D/WM-StopWorkRunnable: StopWorkRunnable for fe00b1ee-fd88-47dd-872f-5eb3068cff14; Processor.stopWork = false
+2026-12-29 19:25:00.691 bAntennaPod[18910:60350] D/DBReader: Extracting Feedlist
+2026-12-29 19:25:00.691 bAntennaPod[18910:60305] D/WM-Processor: Processor: processing WorkGenerationalId(workSpecId=19bb578d-dce4-483b-bc47-c18a3f17efb1, generation=0)
+2026-12-29 19:25:00.692 bAntennaPod[18910:60350] D/AutoDownloadManager: autodownloadUndownloadedItems
+2026-12-29 19:25:00.692 bAntennaPod[18910:60305] D/WM-Processor: Work WorkGenerationalId(workSpecId=19bb578d-dce4-483b-bc47-c18a3f17efb1, generation=0) is already enqueued for processing
+2026-12-29 19:25:00.694 bAntennaPod[18910:60237] D/WM-WorkerWrapper: Starting work for de.danoeh.antennapod.storage.databasemaintenanceservice.DatabaseMaintenanceWorker
+2026-12-29 19:25:00.832 bAntennaPod[18910:60305] D/WM-ConstraintTracker: NetworkStateTracker24: initial state = NetworkState(isConnected=true, isValidated=true, isMetered=false, isNotRoaming=true)
+2026-12-29 19:25:00.833 bAntennaPod[18910:60305] D/WM-NetworkStateTracker: Registering network callback
+2026-12-29 19:25:00.833 bAntennaPod[18910:60237] D/WM-NetworkStateTracker: Network capabilities changed: android.net.NetworkCapabilities@15e6d4e0
+2026-12-29 19:25:00.838 bAntennaPod[18910:60305] D/WM-GreedyScheduler: Cancelling work ID fe00b1ee-fd88-47dd-872f-5eb3068cff14
+2026-12-29 19:25:00.845 bAntennaPod[18910:60305] D/WM-GreedyScheduler: Cancelling work ID fe00b1ee-fd88-47dd-872f-5eb3068cff14
+2026-12-29 19:25:00.854 bAntennaPod[18910:60237] D/WM-WorkerWrapper: Starting work for de.danoeh.antennapod.ui.widget.WidgetUpdaterWorker
+2026-12-29 19:25:00.854 bAntennaPod[18910:60305] I/WM-WorkerWrapper: Worker result SUCCESS for Work [ id=d2e1f927-133a-461c-8e12-9d9a23b8398c, tags={ de.danoeh.antennapod.storage.databasemaintenanceservice.DatabaseMaintenanceWorker } ]
+2026-12-29 19:25:00.855 bAntennaPod[18910:60237] D/WM-Processor: Processor d2e1f927-133a-461c-8e12-9d9a23b8398c executed; reschedule = false
+2026-12-29 19:25:00.855 bAntennaPod[18910:60237] D/WM-SystemJobService: d2e1f927-133a-461c-8e12-9d9a23b8398c executed on JobScheduler
+2026-12-29 19:25:00.857 bAntennaPod[18910:60305] D/WM-PackageManagerHelper: androidx.work.impl.background.systemalarm.RescheduleReceiver enabled
+2026-12-29 19:25:00.858 bAntennaPod[18910:60305] D/WM-GreedyScheduler: Cancelling work ID d2e1f927-133a-461c-8e12-9d9a23b8398c
+2026-12-29 19:25:00.859 bAntennaPod[18910:60305] D/WM-SystemJobScheduler: Scheduling work ID d2e1f927-133a-461c-8e12-9d9a23b8398cJob ID 2
+2026-12-29 19:25:00.860 bAntennaPod[18910:60305] I/WM-WorkerWrapper: Worker result SUCCESS for Work [ id=19bb578d-dce4-483b-bc47-c18a3f17efb1, tags={ de.danoeh.antennapod.ui.widget.WidgetUpdaterWorker } ]
+2026-12-29 19:25:00.861 bAntennaPod[18910:60237] D/WM-Processor: Processor 19bb578d-dce4-483b-bc47-c18a3f17efb1 executed; reschedule = false
+2026-12-29 19:25:00.861 bAntennaPod[18910:60237] D/WM-SystemJobService: 19bb578d-dce4-483b-bc47-c18a3f17efb1 executed on JobScheduler
+2026-12-29 19:25:00.862 bAntennaPod[18910:60305] D/WM-GreedyScheduler: Constraints met: Scheduling work ID WorkGenerationalId(workSpecId=c9f64676-99b2-49b0-86a7-ef1977afbf8b, generation=0)
+2026-12-29 19:25:00.863 bAntennaPod[18910:60305] D/WM-GreedyScheduler: Cancelling work ID 19bb578d-dce4-483b-bc47-c18a3f17efb1
+2026-12-29 19:25:00.865 bAntennaPod[18910:60305] D/WM-Processor: Work WorkGenerationalId(workSpecId=c9f64676-99b2-49b0-86a7-ef1977afbf8b, generation=0) is already enqueued for processing
+2026-12-29 19:25:00.967 bAntennaPod[18910:60303] D/WM-Processor: Processor cancelling 621bb2b0-44c5-43d3-801b-38234ab51a31
+2026-12-29 19:25:00.968 bAntennaPod[18910:60303] D/WM-Processor: WorkerWrapper could not be found for 621bb2b0-44c5-43d3-801b-38234ab51a31
+2026-12-29 19:25:00.968 bAntennaPod[18910:60303] D/WM-GreedyScheduler: Cancelling work ID 621bb2b0-44c5-43d3-801b-38234ab51a31
+2026-12-29 19:25:00.969 bAntennaPod[18910:60303] D/WM-SystemJobScheduler: Scheduling work ID f4825bfd-2dac-420a-ab2d-45fe2f2ea6c9Job ID 7
+2026-12-29 19:25:00.970 bAntennaPod[18910:60237] D/WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=f4825bfd-2dac-420a-ab2d-45fe2f2ea6c9, generation=0)
+2026-12-29 19:25:00.970 bAntennaPod[18910:60303] D/WM-GreedyScheduler: Starting tracking for f4825bfd-2dac-420a-ab2d-45fe2f2ea6c9
+2026-12-29 19:25:00.970 bAntennaPod[18910:60303] I/WM-WorkerWrapper: Worker result SUCCESS for Work [ id=c9f64676-99b2-49b0-86a7-ef1977afbf8b, tags={ de.danoeh.antennapod.net.download.service.feed.FeedUpdateWorker } ]
+2026-12-29 19:25:00.971 bAntennaPod[18910:60237] D/WM-Processor: Processor c9f64676-99b2-49b0-86a7-ef1977afbf8b executed; reschedule = false
+2026-12-29 19:25:00.971 bAntennaPod[18910:60237] D/WM-GreedyScheduler: Stopping tracking for WorkGenerationalId(workSpecId=c9f64676-99b2-49b0-86a7-ef1977afbf8b, generation=0)
+2026-12-29 19:25:00.978 bAntennaPod[18910:60237] D/WM-SystemJobService: c9f64676-99b2-49b0-86a7-ef1977afbf8b executed on JobScheduler
+2026-12-29 19:25:01.099 bAntennaPod[18910:60237] ax: check ok, 41 views hold painted text, 107 elements
+2026-12-29 19:25:01.100 bAntennaPod[18910:60303] D/WM-Processor: Processor: processing WorkGenerationalId(workSpecId=f4825bfd-2dac-420a-ab2d-45fe2f2ea6c9, generation=0)
+2026-12-29 19:25:01.100 bAntennaPod[18910:60303] D/WM-GreedyScheduler: Cancelling work ID c9f64676-99b2-49b0-86a7-ef1977afbf8b
+2026-12-29 19:25:01.101 bAntennaPod[18910:60303] D/WM-SystemJobScheduler: Scheduling work ID c9f64676-99b2-49b0-86a7-ef1977afbf8bJob ID 0
+2026-12-29 19:25:01.101 bAntennaPod[18910:60303] D/WM-GreedyScheduler: Starting tracking for f4825bfd-2dac-420a-ab2d-45fe2f2ea6c9
+2026-12-29 19:25:01.102 bAntennaPod[18910:60303] D/WM-NetworkStateTracker: Unregistering network callback
+2026-12-29 19:25:01.103 bAntennaPod[18910:60237] D/WM-WorkerWrapper: Starting work for de.danoeh.antennapod.net.sync.service.SyncService
+2026-12-29 19:25:01.104 bAntennaPod[18910:60303] D/WM-ConstraintTracker: NetworkStateTracker24: initial state = NetworkState(isConnected=true, isValidated=true, isMetered=false, isNotRoaming=true)
+2026-12-29 19:25:01.104 bAntennaPod[18910:60303] D/WM-NetworkStateTracker: Registering network callback
+2026-12-29 19:25:01.104 bAntennaPod[18910:60237] D/WM-NetworkStateTracker: Network capabilities changed: android.net.NetworkCapabilities@15410150
+2026-12-29 19:25:01.104 bAntennaPod[18910:60303] I/WM-WorkerWrapper: Worker result SUCCESS for Work [ id=f4825bfd-2dac-420a-ab2d-45fe2f2ea6c9, tags={ de.danoeh.antennapod.net.sync.service.SyncService } ]
+2026-12-29 19:25:01.105 bAntennaPod[18910:60237] D/WM-Processor: Processor f4825bfd-2dac-420a-ab2d-45fe2f2ea6c9 executed; reschedule = false
+2026-12-29 19:25:01.105 bAntennaPod[18910:60237] D/WM-GreedyScheduler: Stopping tracking for WorkGenerationalId(workSpecId=f4825bfd-2dac-420a-ab2d-45fe2f2ea6c9, generation=0)
+2026-12-29 19:25:01.105 bAntennaPod[18910:60237] D/WM-SystemJobService: f4825bfd-2dac-420a-ab2d-45fe2f2ea6c9 executed on JobScheduler
+2026-12-29 19:25:01.106 bAntennaPod[18910:60305] D/WM-GreedyScheduler: Cancelling work ID f4825bfd-2dac-420a-ab2d-45fe2f2ea6c9
+2026-12-29 19:25:01.108 bAntennaPod[18910:60305] D/WM-NetworkStateTracker: Unregistering network callback
+2026-12-29 19:25:01.161 bAntennaPod[18910:60237] perf: image ImageButton#7f0a00bc -> ic_widget_play.png
+2026-12-29 19:25:01.163 bAntennaPod[18910:60237] perf: image ImageButton#7f0a00be -> ic_widget_playback_speed.png
+2026-12-29 19:25:01.163 bAntennaPod[18910:60237] perf: image ImageButton#7f0a00c3 -> ic_widget_fast_rewind.png
+2026-12-29 19:25:01.164 bAntennaPod[18910:60237] perf: image ImageButton#7f0a00bd -> ic_widget_play.png
+2026-12-29 19:25:01.165 bAntennaPod[18910:60237] perf: image ImageButton#7f0a00b7 -> ic_widget_fast_forward.png
+2026-12-29 19:25:01.165 bAntennaPod[18910:60237] perf: image ImageButton#7f0a00c6 -> ic_widget_skip.png
+2026-12-29 19:25:01.267 bAntennaPod[18910:60237] droid: widget de_danoeh_antennapod_ui_widget_PlayerWidget-small drawn 340x340 px, 2 place(s) to tap, in 107 ms
+2026-12-29 19:25:01.267 bAntennaPod[18910:60237] perf: stall 112 ms = app code (taps, posts) 107 ms (inflating 5 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 1 ms (9 views), other 3 ms
+2026-12-29 19:25:01.318 bAntennaPod[18910:60237] perf: image ImageButton#7f0a00bc -> ic_widget_play.png
+2026-12-29 19:25:01.318 bAntennaPod[18910:60237] perf: image ImageButton#7f0a00be -> ic_widget_playback_speed.png
+2026-12-29 19:25:01.319 bAntennaPod[18910:60237] perf: image ImageButton#7f0a00c3 -> ic_widget_fast_rewind.png
+2026-12-29 19:25:01.319 bAntennaPod[18910:60237] perf: image ImageButton#7f0a00bd -> ic_widget_play.png
+2026-12-29 19:25:01.319 bAntennaPod[18910:60237] perf: image ImageButton#7f0a00b7 -> ic_widget_fast_forward.png
+2026-12-29 19:25:01.320 bAntennaPod[18910:60237] perf: image ImageButton#7f0a00c6 -> ic_widget_skip.png
+2026-12-29 19:25:01.374 bAntennaPod[18910:60237] droid: widget de_danoeh_antennapod_ui_widget_PlayerWidget-medium drawn 728x340 px, 2 place(s) to tap, in 89 ms
+2026-12-29 19:25:01.375 bAntennaPod[18910:60237] perf: stall 95 ms = app code (taps, posts) 89 ms (inflating 34 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (9 views), other 4 ms
+2026-12-29 19:25:01.375 bAntennaPod[18910:60237] perf:   by view class (own ms x calls): ImageButton 38 ms (measure 0.0 x16, layout 0.0 x2, create 34.9 x12, attach 3.2 x12); TextView 4 ms (measure 3.8 x4, layout 0.0 x2, create 0.2 x6, attach 0.1 x6); RecyclerView 3 ms (measure 0.7 x3, layout 2.6 x3); ImageView 1 ms (measure 0.0 x2, layout 0.0 x2, create 0.4 x6, attach 1.0 x6); LinearLayout 1 ms (measure 0.1 x37, layout 0.6 x36, create 0.1 x8, attach 0.1 x8)
+2026-12-29 19:25:01.375 bAntennaPod[18910:60237] perf: 51 frames, main thread stalls 2 over 16.7 ms, 2 over 50 ms, longest 112.8 ms, runtime work 128 us avg, 2714 us max | so far 2 s drawing, 7 stalls, 5 over 50 ms, longest 609.8 ms, work max 2714 us
+2026-12-29 19:25:01.393 bAntennaPod[18910:60237] perf: image ImageButton#7f0a00bc -> ic_widget_play.png
+2026-12-29 19:25:01.395 bAntennaPod[18910:60237] perf: image ImageButton#7f0a00be -> ic_widget_playback_speed.png
+2026-12-29 19:25:01.396 bAntennaPod[18910:60237] perf: image ImageButton#7f0a00c3 -> ic_widget_fast_rewind.png
+2026-12-29 19:25:01.396 bAntennaPod[18910:60237] perf: image ImageButton#7f0a00bd -> ic_widget_play.png
+2026-12-29 19:25:01.396 bAntennaPod[18910:60237] perf: image ImageButton#7f0a00b7 -> ic_widget_fast_forward.png
+2026-12-29 19:25:01.397 bAntennaPod[18910:60237] perf: image ImageButton#7f0a00c6 -> ic_widget_skip.png
+2026-12-29 19:25:01.470 bAntennaPod[18910:60237] droid: widget de_danoeh_antennapod_ui_widget_PlayerWidget-large drawn 728x764 px, 2 place(s) to tap, in 76 ms
+2026-12-29 19:25:01.472 bAntennaPod[18910:60237] perf: stall 79 ms = app code (taps, posts) 77 ms (inflating 3 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (9 views), other 1 ms
+2026-12-29 19:25:01.829 bAntennaPod[18910:60237] droid: window focus -> android.app.Activity$1 (held 2014 ms for its threads)
+2026-12-29 19:25:02.378 bAntennaPod[18910:60237] perf: 23 frames, main thread stalls 2 over 16.7 ms, 1 over 50 ms, longest 79.3 ms, runtime work 76 us avg, 343 us max | so far 3 s drawing, 9 stalls, 6 over 50 ms, longest 609.8 ms, work max 2714 us
+objc[18910]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x11a6b0310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x11a5d8398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-29 19:25:04.039 bAntennaPod[18910:60237] perf: text input warmed in 30 ms
+2026-12-29 19:25:05.442 bAntennaPod[18910:60237] perf: stall 157 ms = app code (taps, posts) 154 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 2 ms
+2026-12-29 19:25:05.991 bAntennaPod[18910:60504] D/ProfileInstaller: Installing profile for de.danoeh.antennapod
+2026-12-29 19:25:12.772 bAntennaPod[18910:60237] perf: startup at 15 s (ms after main): app delegate 95, didFinishLaunching 334, native libraries 356, droid start 739, Application made 740, providers 793, Application.onCreate 853, window 900, SplashActivity resumed 1580, SplashActivity.onCreate 1580, MainActivity resumed 2045, MainActivity.onCreate 2045, text input warmed 6269
+2026-12-29 19:25:16.290 bAntennaPod[18910:60291] perf: warmed fallback fonts in 13460 ms (background), each ms: 9239 2933 225 230 218 123 0 1 1 35 2 0 18 3 0 0 0 0
+2026-12-29 19:25:16.603 bAntennaPod[18910:60351] D/DownloadAlgorithm: Performing auto-dl of undownloaded episodes
+2026-12-29 19:25:16.790 bAntennaPod[18910:60351] I/APNullCleanupAlgorithm: performCleanup: Not removing anything
+2026-12-29 19:26:01.148 bAntennaPod[18910:60306] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:277)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:01.149 bAntennaPod[18910:60306] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:116)
+2026-12-29 19:26:01.149 bAntennaPod[18910:60306] droid-thread: RxComputationThreadPool-2 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java)
+    at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:778)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:01.149 bAntennaPod[18910:60306] droid-thread: WM.task-1 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:01.150 bAntennaPod[18910:60306] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:277)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:85)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:01.150 bAntennaPod[18910:60306] droid-thread: RxComputationThreadPool-3 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java)
+    at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:778)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:01.150 bAntennaPod[18910:60306] droid-thread: androidx.work-2 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:01.152 bAntennaPod[18910:60306] droid-thread: glide-active-resources WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:1253)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at com.bumptech.glide.load.engine.ActiveResources$2.run(Unknown Source)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1109)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at com.bumptech.glide.load.engine.ActiveResources$1$1.run(Unknown Source)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:01.152 bAntennaPod[18910:60306] droid-thread: Thread-22 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:01.152 bAntennaPod[18910:60306] droid-thread: lab-view-warm RUNNABLE
+    at java.lang.VMClassLoader.findClassInClasspathForLoader(Native Method)
+    at java.lang.PathClassLoader.findClass(PathClassLoader.java:193)
+    at java.lang.BootClassLoader.loadClass(ClassLoader.java:35840)
+    at java.lang.ClassLoader.loadClass(ClassLoader.java:507)
+    at java.lang.ClassLoader.loadClass(ClassLoader.java:475)
+    at java.lang.Class.classForName(Native Method)
+    at java.lang.Class.forName(Class.java:208)
+    at android.view.LayoutInflater.lab$warmClass(LayoutInflater.java:215)
+    at android.view.LayoutInflater.access$100(LayoutInflater.java:25228)
+    at android.view.LayoutInflater$2.run(LayoutInflater.java:197)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:01.153 bAntennaPod[18910:60306] droid-thread: androidx.work-1 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:01.153 bAntennaPod[18910:60306] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:15136)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:01.154 bAntennaPod[18910:60306] droid-thread: RxCachedWorkerPoolEvictor-1 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:2051)
+    at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java)
+    at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:778)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:01.154 bAntennaPod[18910:60306] droid-thread: RxComputationThreadPool-1 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java)
+    at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:778)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:01.155 bAntennaPod[18910:60306] droid-thread: WM.task-2 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:01.156 bAntennaPod[18910:60306] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:1253)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:0)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:01.165 bAntennaPod[18910:60306] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:277)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:04.836 bAntennaPod[18910:60320] perf: warmed 112 view classes in 46725 ms (background)
+2026-12-29 19:26:25.478 bAntennaPod[18910:60237] ax: first ask from accessibility, 3 elements
+2026-12-29 19:26:31.182 bAntennaPod[18910:60306] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:277)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:31.183 bAntennaPod[18910:60306] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:116)
+2026-12-29 19:26:31.184 bAntennaPod[18910:60306] droid-thread: RxComputationThreadPool-2 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java)
+    at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:778)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:31.185 bAntennaPod[18910:60306] droid-thread: WM.task-1 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:31.185 bAntennaPod[18910:60306] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:277)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:85)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:31.185 bAntennaPod[18910:60306] droid-thread: RxComputationThreadPool-3 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java)
+    at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:778)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:31.186 bAntennaPod[18910:60306] droid-thread: androidx.work-2 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:31.186 bAntennaPod[18910:60306] droid-thread: glide-active-resources WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:1253)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at com.bumptech.glide.load.engine.ActiveResources$2.run(Unknown Source)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1109)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at com.bumptech.glide.load.engine.ActiveResources$1$1.run(Unknown Source)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:31.186 bAntennaPod[18910:60306] droid-thread: Thread-22 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:31.186 bAntennaPod[18910:60306] droid-thread: androidx.work-1 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:31.187 bAntennaPod[18910:60306] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:15136)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:31.187 bAntennaPod[18910:60306] droid-thread: RxCachedWorkerPoolEvictor-1 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:2051)
+    at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java)
+    at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:778)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:31.188 bAntennaPod[18910:60306] droid-thread: RxComputationThreadPool-1 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java)
+    at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:778)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:31.188 bAntennaPod[18910:60306] droid-thread: WM.task-2 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:31.188 bAntennaPod[18910:60306] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:1253)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:0)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:31.189 bAntennaPod[18910:60306] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:277)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:6)
+2026-12-29 19:26:33.019 bAntennaPod[18910:60237] perf: stall 87 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 87 ms
