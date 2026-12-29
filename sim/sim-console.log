@@ -1,0 +1,267 @@
+2026-12-29 15:36:19.689 fKakuroPre[4044:18019] perf: probe on
+2026-12-29 15:36:19.861 fKakuroPre[4044:18441] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-29 15:36:19.861 fKakuroPre[4044:18441] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-29 15:36:19.890 fKakuroPre[4044:18441] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@e472540)
+2026-12-29 15:36:19.890 fKakuroPre[4044:18441] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@e472120)
+2026-12-29 15:36:19.927 fKakuroPre[4044:18019] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+I/lx-jni: native (Landroid/content/Context;[Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JI)V: 1 stack arguments moved into 8-byte slots
+I/lx-jni: native (JFIIIIIIIIIIIIIII[I[I[IIIIIIIII)V: 21 stack arguments moved into 8-byte slots
+lx: JNI_OnLoad libflutter.so -> 0x10004
+lx: 3 translated libraries started
+lx: libapp.so code at 0x105c18000, data at 0x107cac000
+lx: libdartjni.so code at 0x106008000, data at 0x107cb0000
+lx: libflutter.so code at 0x106028000, data at 0x107cb8000
+2026-12-29 15:36:20.066 fKakuroPre[4044:18441] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-29 15:36:20.069 fKakuroPre[4044:18441] netcheck: KeyStore BKS ok (0 entries)
+2026-12-29 15:36:20.133 fKakuroPre[4044:18441] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-29 15:36:20.206 fKakuroPre[4044:18019] droid: data in this app's own folder
+2026-12-29 15:36:20.228 fKakuroPre[4044:18019] droid: start com.sidhant.kakuro density 3.0 screen 1206x2334
+2026-12-29 15:36:20.249 fKakuroPre[4044:18019] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-29 15:36:20.257 fKakuroPre[4044:18019] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-29 15:36:20.257 fKakuroPre[4044:18019] droid-check: reflection stack arguments ok
+2026-12-29 15:36:20.257 fKakuroPre[4044:18019] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-29 15:36:20.515 fKakuroPre[4044:18019] perf: slow draw 106 ms in android.widget.FrameLayout#ffffffff 0x0
+2026-12-29 15:36:20.617 fKakuroPre[4044:18019] health: phone check on (take a screenshot to see the report)
+I/lx-jni: native first called: nativeUpdateRefreshRate(F)V
+I/lx-jni: native first called: nativePrefetchDefaultFontManager()V
+I/lx-jni: native first called: nativeInit(Landroid/content/Context;[Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JI)V
+lx: dlsym AHardwareBuffer_getId: not found
+lx: dlsym AHardwareBuffer_getId: not found
+lx: dlsym ASurfaceControl_createFromWindow: not found
+lx: dlsym ASurfaceControl_createFromWindow: not found
+lx: dlsym ASurfaceControl_release: not found
+lx: dlsym ASurfaceControl_release: not found
+lx: dlsym ASurfaceTransaction_apply: not found
+lx: dlsym ASurfaceTransaction_apply: not found
+lx: dlsym ASurfaceTransaction_create: not found
+lx: dlsym ASurfaceTransaction_create: not found
+lx: dlsym ASurfaceTransaction_delete: not found
+lx: dlsym ASurfaceTransaction_delete: not found
+lx: dlsym ASurfaceTransaction_reparent: not found
+lx: dlsym ASurfaceTransaction_reparent: not found
+lx: dlsym ASurfaceTransaction_setBuffer: not found
+lx: dlsym ASurfaceTransaction_setBuffer: not found
+lx: dlsym ASurfaceTransaction_setColor: not found
+lx: dlsym ASurfaceTransaction_setColor: not found
+lx: dlsym ASurfaceTransaction_setOnComplete: not found
+lx: dlsym ASurfaceTransaction_setOnComplete: not found
+lx: dlsym ASurfaceTransactionStats_getPreviousReleaseFenceFd: not found
+lx: dlsym ASurfaceTransactionStats_getPreviousReleaseFenceFd: not found
+lx: dlsym ASurfaceTransaction_fromJava: not found
+lx: dlsym ASurfaceTransaction_fromJava: not found
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/F9D91539-2D00-4AC3-85B2-9A225FD811CA/Documents/droid-data/files/flutter_callback_cache.json: No such file or directory
+I/lx: ALooper: main thread loop runs on the iOS main queue
+I/lx-jni: native first called: nativeAttach(Lio/flutter/embedding/engine/FlutterJNI;)J
+lx: /proc/cpuinfo written for a 64-bit app
+lx: open /product/etc/fonts_customization.xml: No such file or directory
+D/skia: [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+
+E/DartVM: warning: value specified for --old_gen_heap_size 2147483647 is larger than the physically addressable range, using 0(unlimited) instead.`
+
+lx: open /proc/sys/vm/max_map_count: No such file or directory
+I/flutter: [IMPORTANT:flutter/shell/common/shell.cc(528)] [Action Required]: Impeller opt-out deprecated.
+    The application opted out of Impeller by either using the
+    `--no-enable-impeller` flag or the
+    `io.flutter.embedding.android.EnableImpeller` `AndroidManifest.xml` entry.
+    These options are going to go away in an upcoming Flutter release. Remove
+    the explicit opt-out. If you need to opt-out, please report a bug describing
+    the issue.
+
+    https://github.com/flutter/flutter/issues/new?template=02_bug.yml
+
+
+I/lx: EGL: OpenGL ES drawn through Metal (ANGLE)
+I/lx: EGL: ANGLE 1.5 on Metal (1.5 (ANGLE 2.1.1 git hash: d39da9a2abc4))
+lx: faccessat flutter_engine: No such file or directory
+lx: faccessat 06a2e2a110089dff50fe635cffd2a61e1b24fbcd: No such file or directory
+lx: faccessat skia: No such file or directory
+lx: faccessat 8df24be66531469e576a806749a0202ae26b8d08: No such file or directory
+lx: faccessat sksl: No such file or directory
+I/lx-jni: native first called: nativeDispatchPlatformMessage(JLjava/lang/String;Ljava/nio/ByteBuffer;II)V
+I/lx-jni: native first called: nativeUpdateDisplayMetrics(J)V
+I/lx-jni: native first called: nativeRunBundleAndSnapshotFromLibrary(JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/content/res/AssetManager;Ljava/util/List;J)V
+I/lx-jni: native first called: Java_com_github_dart_1lang_jni_JniPlugin_setClassLoader
+2026-12-29 15:36:20.800 fKakuroPre[4044:18019] droid-missing: system service textservices
+2026-12-29 15:36:20.801 fKakuroPre[4044:18019] W/AccessibilityBridge: can't invoke AccessibilityNodeInfo#getSourceNodeId with reflection
+2026-12-29 15:36:20.801 fKakuroPre[4044:18019] W/AccessibilityBridge: can't invoke AccessibiiltyRecord#getSourceNodeId with reflection
+2026-12-29 15:36:20.801 fKakuroPre[4044:18019] W/AccessibilityBridge: can't access childNodeIdsField with reflection
+I/lx-jni: native first called: nativeSetSemanticsEnabled(JZ)V
+I/lx-jni: native first called: nativeSetAccessibilityFeatures(JI)V
+I/lx-jni: native first called: nativeGetIsSoftwareRenderingEnabled()Z
+2026-12-29 15:36:20.849 fKakuroPre[4044:18019] droid: resume com.sidhant.kakuro.MainActivity
+2026-12-29 15:36:20.851 fKakuroPre[4044:18019] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+2026-12-29 15:36:20.851 fKakuroPre[4044:18019] droid-missing: android.view.WindowInsets.getRoundedCorner()
+I/lx-jni: native first called: nativeSetViewportMetrics(JFIIIIIIIIIIIIIII[I[I[IIIIIIIII)V
+2026-12-29 15:36:20.852 fKakuroPre[4044:18019] droid: SurfaceView 1206x2334 attached, 1 callbacks: surface created
+2026-12-29 15:36:20.854 fKakuroPre[4044:18019] frames: display link silent, using timers at 60 Hz
+2026-12-29 15:36:20.886 fKakuroPre[4044:18474] perf: warmed the main font in 139 ms (background, from main())
+2026-12-29 15:36:20.891 fKakuroPre[4044:18019] perf: first frame 8547 ms after launch, 1204 ms after main()
+2026-12-29 15:36:20.891 fKakuroPre[4044:18019] perf: startup (ms after main): app delegate 52, didFinishLaunching 241, native libraries 277, droid start 542, Application made 543, providers 557, Application.onCreate 569, window 579, MainActivity resumed 1162, MainActivity.onCreate 1162, first frame 1204
+2026-12-29 15:36:20.891 fKakuroPre[4044:18019] perf: stall 334 ms = app code (taps, posts) 236 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 106 ms (1 views), other 0 ms
+2026-12-29 15:36:20.891 fKakuroPre[4044:18019] perf: flat views 1, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-29 15:36:21.009 fKakuroPre[4044:18019] perf: stall 117 ms = app code (taps, posts) 1 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 5 ms (6 views), other 110 ms
+I/lx-jni: native first called: nativeInvokePlatformMessageResponseCallback(JILjava/nio/ByteBuffer;I)V
+I/lx-jni: native first called: nativeCleanupMessageData(J)V
+I/lx-jni: native first called: nativeInvokePlatformMessageEmptyResponseCallback(JI)V
+2026-12-29 15:36:21.010 fKakuroPre[4044:18019] droid: window focus -> android.app.Activity$1
+2026-12-29 15:36:21.011 fKakuroPre[4044:18019] droid: SurfaceView 1206x2334 attached, 1 callbacks: surface created
+I/lx-jni: native first called: nativeSurfaceCreated(JLandroid/view/Surface;)V
+I/lx: ANativeWindow from a Surface: 1206x2334
+I/lx: EGL: window surface on Metal, 1206x2334
+I/lx-jni: native first called: nativeSurfaceChanged(JII)V
+2026-12-29 15:36:21.091 fKakuroPre[4044:18019] perf: stall 81 ms = app code (taps, posts) 79 ms (inflating 0 ms, 0 layouts), frame pass 79 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 0 ms
+lx: open d375662227890efe24a950713ee625f6461f59ff: No such file or directory
+2026-12-29 15:36:21.561 fKakuroPre[4044:18019] perf: 7 frames, main thread stalls 4 over 16.7 ms, 3 over 50 ms, longest 334.1 ms, runtime work 13220 us avg, 79196 us max | so far 1 s drawing, 4 stalls, 3 over 50 ms, longest 334.1 ms, work max 79196 us
+lx: faccessat d375662227890efe24a950713ee625f6461f59ff.temp: No such file or directory
+lx: open 18d4cdb52f7d0faf138c0c7c0eef925341947c0f: No such file or directory
+lx: faccessat 18d4cdb52f7d0faf138c0c7c0eef925341947c0f.temp: No such file or directory
+lx: open 13ca4315eac9ed8d2e6a7034c04336cc40f772d7: No such file or directory
+lx: faccessat 13ca4315eac9ed8d2e6a7034c04336cc40f772d7.temp: No such file or directory
+lx: open 4502cf6e22db4ac93f08571f6e7c3842696d3d9e: No such file or directory
+lx: faccessat 4502cf6e22db4ac93f08571f6e7c3842696d3d9e.temp: No such file or directory
+2026-12-29 15:36:24.918 fKakuroPre[4044:18474] perf: warmed fallback fonts in 1029 ms (background), each ms: 169 124 18 14 33 48 1 14 8 18 20 3 7 20 3 4 1 0
+lx: open a4f15e2fc42ae2ff458f956d8c86cd2141fec207: No such file or directory
+2026-12-29 15:36:25.385 fKakuroPre[4044:18019] perf: text input warmed in 105 ms
+2026-12-29 15:36:25.391 fKakuroPre[4044:18019] perf: stall 114 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 114 ms
+lx: faccessat a4f15e2fc42ae2ff458f956d8c86cd2141fec207.temp: No such file or directory
+lx: open 6deb034647b28cfff21a332064f3a503e1a76e04: No such file or directory
+2026-12-29 15:36:26.177 fKakuroPre[4044:19001] D/ProfileInstaller: Installing profile for com.sidhant.kakuro
+lx: faccessat 6deb034647b28cfff21a332064f3a503e1a76e04.temp: No such file or directory
+lx: open 01e1f231995db9e08184eed19d3c715ad09d2541: No such file or directory
+lx: faccessat 01e1f231995db9e08184eed19d3c715ad09d2541.temp: No such file or directory
+lx: open ecfac5cb2d17d0cc5ec45257bd29217adc75fc9a: No such file or directory
+lx: faccessat ecfac5cb2d17d0cc5ec45257bd29217adc75fc9a.temp: No such file or directory
+lx: open 7090b52b85aceb77eeb6eee90bf66f63ae1863f6: No such file or directory
+lx: faccessat 7090b52b85aceb77eeb6eee90bf66f63ae1863f6.temp: No such file or directory
+I/lx: EGL: frame 1 shown on Metal (1206x2334), middle pixel 18,18,18,255
+lx: a condition wait has lasted 10 s; thread 0x16ca97000 calls:
+lx:   at 0x104366898 (not translated code: lxs_pthread_cond_wait+0x1f4 in fKakuroPre)
+lx:   at libflutter.so+0x4f9c30
+lx:   stack libflutter.so+0x4f9c30
+lx:   stack libflutter.so+0x50adf8
+2026-12-29 15:36:34.695 fKakuroPre[4044:18019] perf: startup at 15 s (ms after main): app delegate 52, didFinishLaunching 241, native libraries 277, droid start 542, Application made 543, providers 557, Application.onCreate 569, window 579, MainActivity resumed 1162, MainActivity.onCreate 1162, text input warmed 5698
+2026-12-29 15:36:40.279 fKakuroPre[4044:18531] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java)
+2026-12-29 15:36:40.280 fKakuroPre[4044:18531] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:65763)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:381350704)
+    at java.lang.Thread.run(Thread.java:17)
+2026-12-29 15:36:40.281 fKakuroPre[4044:18531] droid-thread: Thread-13 RUNNABLE
+2026-12-29 15:36:40.281 fKakuroPre[4044:18531] droid-thread: flutter-worker-0 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:426)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:29532)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:5006)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:6452)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:4)
+    at java.lang.Thread.run(Thread.java:17)
+2026-12-29 15:36:40.282 fKakuroPre[4044:18531] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java:17)
+2026-12-29 15:36:40.282 fKakuroPre[4044:18531] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:37)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:17)
+2026-12-29 15:36:40.283 fKakuroPre[4044:18531] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:15240)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:94)
+    at java.lang.Thread.run(Thread.java:17)
+2026-12-29 15:36:40.283 fKakuroPre[4044:18531] droid-thread: flutter-worker-1 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:426)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:29532)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:5006)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:6452)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:4)
+    at java.lang.Thread.run(Thread.java:17)
+2026-12-29 15:36:40.284 fKakuroPre[4044:18531] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:165)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java:17)
+2026-12-29 15:36:50.279 fKakuroPre[4044:18019] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-29 15:37:10.439 fKakuroPre[4044:18531] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java)
+2026-12-29 15:37:10.441 fKakuroPre[4044:18531] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:65763)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:381350704)
+    at java.lang.Thread.run(Thread.java:17)
+2026-12-29 15:37:10.442 fKakuroPre[4044:18531] droid-thread: Thread-13 RUNNABLE
+2026-12-29 15:37:10.443 fKakuroPre[4044:18531] droid-thread: flutter-worker-0 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:426)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:29532)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:5006)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:6452)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:4)
+    at java.lang.Thread.run(Thread.java:17)
+2026-12-29 15:37:10.443 fKakuroPre[4044:18531] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java:17)
+2026-12-29 15:37:10.443 fKakuroPre[4044:18531] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:37)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:17)
+2026-12-29 15:37:10.444 fKakuroPre[4044:18531] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:15240)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:94)
+    at java.lang.Thread.run(Thread.java:17)
+2026-12-29 15:37:10.444 fKakuroPre[4044:18531] droid-thread: flutter-worker-1 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:426)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:29532)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:5006)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:6452)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:4)
+    at java.lang.Thread.run(Thread.java:17)
+2026-12-29 15:37:10.445 fKakuroPre[4044:18531] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:165)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java:17)
+2026-12-29 15:38:00.266 fKakuroPre[4044:18019] perf: stall 71 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 71 ms
+2026-12-29 15:38:01.222 fKakuroPre[4044:18019] perf: stall 122 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 122 ms
