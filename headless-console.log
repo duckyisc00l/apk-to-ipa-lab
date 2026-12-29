@@ -1,0 +1,1251 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 12 of the app's libraries in memory
+bench: 12 native libraries; 1131 native methods bound by name, 27 without a Java side here
+lx-jni: field mNativePath J: not found
+lx: JNI_OnLoad libandroidx.graphics.path.so -> 0xffffffff
+lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+Exception in thread "main" java.lang.NoSuchFieldError: android.graphics.Path.mNativePath J
+	at lab.natives.Lx.start0(Native Method)
+	at lab.natives.Lx.start(Lx.java:39)
+	at lab.droid.headless.NativeBench.start(NativeBench.java:61)
+	at lab.droid.headless.Main.main(Main.java:65)
+lx: libconscrypt_jni.so: JNI_OnLoad waits for the app's System.loadLibrary
+lx: JNI_OnLoad libringrtc_rffi.so -> 0x10006
+E/SQLiteLog: setEnvarToCacheDirectory unable to obtain cache directory from JNIEnv
+lx: JNI_OnLoad libsqlcipher.so -> 0x10004
+lx: 12 translated libraries started
+lx: libaesgcm.so code at 0xff55fbc00000, data at 0xff55fbc0f000
+lx: libandroidx.graphics.path.so code at 0xff55f8f70000, data at 0xff55f8f75000
+lx: libconscrypt_jni.so code at 0xff55c2130000, data at 0xff55c23d2000
+lx: libdatastore_shared_counter.so code at 0xff55f8f60000, data at 0xff55f8f65000
+lx: libimage_processing_util_jni.so code at 0xff55f8f50000, data at 0xff55f8f5b000
+lx: libmobilecoin.so code at 0xff55c2450000, data at 0xff55c2782000
+lx: libnative-utils.so code at 0xff55f8f40000, data at 0xff55f8f44000
+lx: libringrtc_rffi.so code at 0xff55c0900000, data at 0xff55c11d2000
+lx: libringrtc.so code at 0xff55c1b10000, data at 0xff55c1ddd000
+lx: libsignal_jni.so code at 0xff5596c40000, data at 0xff55975a7000
+lx: libsqlcipher.so code at 0xff55c1f10000, data at 0xff55c2115000
+lx: libsurface_util_jni.so code at 0xff55f8f30000, data at 0xff55f8f34000
+bench: 3 libraries had a JNI_OnLoad
+droid: start org.thoughtcrime.securesms density 3.0 screen 1170x2289
+I/FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+I/FirebaseInitProvider: FirebaseApp initialization successful
+W/Metadata: Failed to find package android.content.pm.PackageManager$NameNotFoundException: com.google.android.gms
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+I/lx-jni: native first called: nativeOpen(Ljava/lang/String;ILjava/lang/String;ZZ)J
+I/lx-jni: native first called: nativePrepareStatement(JLjava/lang/String;)J
+I/lx-jni: native first called: nativeGetParameterCount(JJ)I
+I/lx-jni: native first called: nativeIsReadOnly(JJ)Z
+I/lx-jni: native first called: nativeExecute(JJ)V
+I/lx-jni: native first called: nativeFinalizeStatement(JJ)V
+I/lx-jni: native first called: nativeKey(J[B)I
+I/lx-jni: native first called: nativeExecuteForLong(JJ)J
+I/lx-jni: native first called: nativeResetStatementAndClearBindings(JJ)V
+I/lx-jni: native first called: nativeHasCodec()Z
+I/lx-jni: native first called: nativeExecuteForString(JJ)Ljava/lang/String;
+I/lx-jni: native first called: nativeGetColumnCount(JJ)I
+I/lx-jni: native first called: nativeGetColumnName(JJI)Ljava/lang/String;
+I/lx-jni: native first called: nativeExecuteForChangedRowCount(JJ)I
+I/lx-jni: native first called: nativeCreate(Ljava/lang/String;I)J
+I/lx-jni: native first called: nativeExecuteForCursorWindow(JJJIIZ)J
+I/lx-jni: native first called: nativeGetNumRows(J)I
+I/lx-jni: native first called: nativeDispose(J)V
+I/lx-jni: native first called: nativeBindString(JJILjava/lang/String;)V
+I/lx-jni: native first called: nativeBindNull(JJI)V
+I/lx-jni: native first called: nativeBindLong(JJIJ)V
+I/lx-jni: native first called: nativeExecuteForLastInsertedRowId(JJ)J
+I/lx-jni: native first called: initializeLibrary()V
+I/lx-jni: native first called: Logger_Initialize(ILjava/lang/Class;)V
+V/NativeCrypto: Registering org/conscrypt/NativeCrypto's 337 native methods...
+lx: dlopen libandroidio.so: not a translated library
+lx: dlopen libjavacore.so: not a translated library
+lx: JNI_OnLoad libconscrypt_jni.so -> 0x10006
+I/lx-jni: native first called: get_cipher_names(Ljava/lang/String;)[Ljava/lang/String;
+I/lx-jni: native first called: EVP_has_aes_hardware()I
+droid: Conscrypt replaced by the platform TLS
+I/libsignal: rust/bridge/jni/impl/src/logging.rs:186: Initializing libsignal version:0.109.2
+I/ApplicationContext: onCreate()
+I/ApplicationContext: Installed AesGcmProvider: 1
+I/SQLiteConnection: Database keying operation returned:0
+I/ApplicationContext: Installed Conscrypt provider: 2
+I/LogDatabase: onCreate()
+I/ApplicationContext: Initializing AppDependencies.
+I/lx-jni: native first called: nativeGetType(JII)I
+I/lx-jni: native first called: nativeGetLong(JII)J
+D/LogDatabase: [trim] keepers-size: 2, binary-search: 5, delete: 0, total: 7
+V/SignalWebSocketHealthMo: [null] onStateChange(DISCONNECTED)
+V/SignalWebSocketHealthMo: [null] onStateChange(DISCONNECTED)
+W/RemoteConfig: Tried to read android.okhttpAutomaticRetry before initialization. Initializing now.
+I/RemoteConfig: No remote config stored. Skipping.
+I/RemoteConfig: No remote config stored. Skipping.
+I/RemoteConfig: init() {}
+I/ApplicationContext: First ever app launch!
+I/AppInitialization: onFirstEverAppLaunch()
+I/SQLiteConnection: Database keying operation returned:0
+I/lx-jni: native first called: nativeBindBlob(JJI[B)V
+I/MegaphoneDatabase: onCreate()
+I/MegaphoneDatabase: onOpen()
+I/lx-jni: native first called: nativeGetString(JII)Ljava/lang/String;
+D/JobManager: Starting initialization: Thread[signal-JobManager,5,main]
+I/SQLiteConnection: Database keying operation returned:0
+I/JobDatabase: onCreate()
+I/ApplicationContext: Setting first install version to 1797
+D/ApplicationMigrations: Not an update. Skipping.
+I/ApplicationContext: App is no longer visible.
+I/JobDatabase: onOpen()
+I/BatterySnapshotTracker: [background] Baseline established. battery=80% charging=false powerSave=false doze=false interactive=true bucket=Active
+D/FastJobStorage: [init] fetch-min-jobs: 14.63, sort-min-jobs: 0.02, fetch-full-jobs: 0.86, fetch-constraints: 2.06, fetch-dependencies: 0.14, total: 17.72
+D/DeadlockDetector: Ending deadlock monitoring.
+I/IncomingMessageObserver: Initializing! (2094729842)
+D/MemoryTracker: Ending memory monitoring.
+D/DynamicTheme: Setting to follow system expecting: 16
+W/NetworkDependencies: Not allowed to start auth websocket
+org.whispersystems.signalservice.api.websocket.WebSocketUnavailableException: WebSocket not currently available.
+	at org.whispersystems.signalservice.api.websocket.SignalWebSocket.getWebSocket(Unknown Source)
+	at org.whispersystems.signalservice.api.websocket.SignalWebSocket.connect(Unknown Source)
+	at org.thoughtcrime.securesms.dependencies.NetworkDependenciesModule.openConnections(Unknown Source)
+	at org.thoughtcrime.securesms.dependencies.AppDependencies.startNetwork(Unknown Source)
+	at org.thoughtcrime.securesms.ApplicationContext$$ExternalSyntheticLambda9.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+	at androidx.media3.decoder.SimpleDecoder$1.run(Unknown Source)
+
+D/CachedInflater: Clearing view cache.
+I/IncomingMessageObserver: Waiting for websocket state change....
+I/lx-jni: native first called: TokioAsyncContext_new()J
+D/IncomingMessageObserver: [Does Not Need Connection] Network: true, Foreground: false, Time Since Last Interaction: 9 ms (within limit), FCM: true, WS Open or Keep-alives: false, Registered: false, Unauthorized: false, Proxy: false, Stay connected: false, Clock skew: false (0s)
+lx: /proc/cpuinfo written for a 64-bit app
+D/IncomingMessageObserver: [Does Not Need Connection] Network: true, Foreground: false, Time Since Last Interaction: 1 ms (within limit), FCM: true, WS Open or Keep-alives: false, Registered: false, Unauthorized: false, Proxy: false, Stay connected: false, Clock skew: false (0s)
+I/RemoteConfig: init() {}
+D/CallManager: Loading ringrtc library
+D/DraftBlobs: No attachment drafts exist. Skipping.
+I/BlobProvider: Initialized.
+I/lx-jni: native first called: ringrtcGetBuildInfo()Lorg/signal/ringrtc/BuildInfo;
+I/lx-jni: native first called: BridgedStringMap_new(I)J
+D/JobManager: Initialized
+I/lx-jni: native first called: keepAlive(Ljava/lang/Object;)V
+D/IncomingMessageObserver: [Does Not Need Connection] Network: true, Foreground: false, Time Since Last Interaction: 7 ms (within limit), FCM: true, WS Open or Keep-alives: false, Registered: false, Unauthorized: false, Proxy: false, Stay connected: false, Clock skew: false (0s)
+I/lx-jni: native first called: ConnectionManager_new(ILjava/lang/String;JI)J
+I/CallManager: CallManager.initialize(): (release build, field trials = WebRTC-IncreaseIceCandidatePriorityHostSrflx/Enabled/WebRTC-Audio-NetEqSmartFlushing/enabled:false/WebRTC-Bwe-ProbingConfiguration/skip_if_est_larger_than_fraction_of_max:0.99,probe_max_allocation_without_alr:false/RingRTC-PruneTurnPorts/Enabled/)
+I/libsignal: rust/bridge/shared/types/src/net.rs:140: Initializing connection manager for Prod...
+I/libsignal: rust/bridge/shared/types/src/net.rs:74: Creating endpoint connections (fallbacks disabled) for grpc.chat.signal.org and others
+I/lx-jni: native first called: ConnectionManager_set_censorship_circumvention_enabled(JZ)V
+I/libsignal: rust/bridge/shared/types/src/net.rs:216: set_censorship_circumvention_enabled(false)
+I/LibSignalNetworkExtensions: No proxy configured.
+I/lx-jni: native first called: ConnectionManager_clear_proxy(J)V
+I/libsignal: rust/bridge/shared/types/src/net.rs:188: set_proxy_mode(DirectOnly)
+I/LibSignalChatConnection: [libsignal-unauth:327315098] Connecting...
+I/lx-jni: native first called: UnauthenticatedChatConnection_connect(JJ[Ljava/lang/Object;)Lorg/signal/libsignal/internal/CompletableFuture;
+I/libsignal: rust/bridge/shared/types/src/net/chat.rs:586: connecting unauthenticated chat
+I/libsignal: rust/net/src/connect_state.rs:582: [unauthenticated] starting connection attempt with 1 routes
+W/libsignal: rust/net/infra/src/dns.rs:353: Failed to resolve domain [grpc.chat.signal.org] after 620.621µs: DNS lookup failed
+I/libsignal: rust/net/infra/src/dns/custom_resolver.rs:152: Starting DNS lookup for grpc.chat.signal.org
+I/libsignal: rust/net/infra/src/tcp_ssl.rs:144: [dns 0 V6] TCP connection failed: kind=NetworkUnreachable, errno=Some(101)
+W/libsignal: rust/net/infra/src/dns/dns_transport_doh.rs:85: [dns 0 V6] Failed to create HTTP2 client for DNS lookup: Failed to establish TCP connection to any of the IPs
+Dec 29, 2026 9:27:23 AM org.webrtc.Logging log
+INFO: NativeLibrary: Loading native library: jingle_peerconnection_so
+I/lx-jni: native first called: MOJjxuWl()V
+I/lx-jni: native first called: MLSmrM23(Ljava/lang/Object;)V
+I/lx-jni: native first called: MxIz_mMv(Ljava/lang/Object;I)V
+I/lx-jni: native first called: ringrtcInitialize()V
+V/SignalWebSocket: [libsignal-unauth:327315098] Disconnect scheduled in 30s
+I/CallManager: CallManager.initialize() returned
+V/SignalWebSocketHealthMo: [libsignal-unauth:327315098] onStateChange(CONNECTING)
+I/RegistrationUtil: Registration is not yet complete.
+java.lang.Throwable
+	at org.thoughtcrime.securesms.registration.util.RegistrationUtil.maybeMarkRegistrationComplete(Unknown Source)
+	at org.thoughtcrime.securesms.ApplicationContext.lambda$onCreate$11(Unknown Source)
+	at org.thoughtcrime.securesms.ApplicationContext.$r8$lambda$NotKEchVhRzni6YVHt8jRyWWGgg(Unknown Source)
+	at org.thoughtcrime.securesms.ApplicationContext$$ExternalSyntheticLambda0.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+	at androidx.media3.decoder.SimpleDecoder$1.run(Unknown Source)
+
+D/AppStartup: [init] sqlcipher-init: 135, signal-store: 66, logging: 22, security-provider: 6, remote-config-dependencies: 6, app-dependencies: 277, anr-detector: 1, crash-handling: 0, rx-init: 2, scrubber: 0, first-launch: 80, app-migrations: 1, lifecycle-observer: 18, assistant-screen-security: 1, message-retriever: 0, dynamic-theme: 6, proxy-init: 0, blob-provider: 1, remote-config: 1, ring-rtc: 41, glide: 3, tracer: 0, schedule-non-blocking: 2, total: 671
+D/ApplicationContext: onCreate() took 674 ms
+I/SQLiteConnection: Database keying operation returned:0
+I/PreKeysSyncJob: Some signed/last-resort prekeys aren't registered yet. Enqueuing a job. ACI: false PNI: false
+D/ProcessExitReasonTracke: No new process exits.
+I/PersistentAlarmManagerL: [RotateSignedPreKeyListener] onReceive(signal.ACTION_SCHEDULE)
+I/PersistentAlarmManagerL: [RotateSignedPreKeyListener] onAlarm(): scheduled: 0 actual: 1798536443584
+I/PersistentAlarmManagerL: [RotateSignedPreKeyListener] scheduling alarm for: 1798709243584
+I/PersistentAlarmManagerL: [DirectoryRefreshListener] onReceive(signal.ACTION_SCHEDULE)
+I/PersistentAlarmManagerL: [DirectoryRefreshListener] onAlarm(): scheduled: 0 actual: 1798536443585
+I/PersistentAlarmManagerL: [DirectoryRefreshListener] scheduling alarm for: 1798709243585
+I/PersistentAlarmManagerL: [RotateSenderCertificateListener] onReceive(signal.ACTION_SCHEDULE)
+I/PersistentAlarmManagerL: [RotateSenderCertificateListener] onAlarm(): scheduled: 86399999 actual: 1798536443594
+D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+I/lx-jni: native first called: ServiceId_ServiceIdString([B)Ljava/lang/String;
+I/InternetConnectivityMon: Connectivity state changed: [none] -> ONLINE  [100=validated,default]
+I/lx-jni: native first called: ConnectionManager_on_network_change(J)V
+I/ApplicationContext: Deleted 0 abandoned attachments.
+I/libsignal: rust/bridge/shared/types/src/net.rs:315: ConnectionManager: on_network_change (debounced)
+D/IncomingMessageObserver: [Does Not Need Connection] Network: true, Foreground: false, Time Since Last Interaction: 132 ms (within limit), FCM: true, WS Open or Keep-alives: false, Registered: false, Unauthorized: false, Proxy: false, Stay connected: false, Clock skew: false (0s)
+D/PendingRetryReceiptMana: No pending receipts to schedule.
+D/StorageSyncHelper: No need for sync. Last sync was 1798536443653 ms ago.
+D/PendingRetryReceiptMana: No pending receipts to schedule.
+I/ViewOnceMessageManager: No messages to schedule.
+W/SealedSenderConstraint: A sealed sender certificate is missing, expired, or nearly expired. Enqueuing rotation.
+I/AppStartup: Received first critical render event.
+D/DynamicTheme: Previous night mode has changed previous: 0 now: 16
+D/CachedInflater: Clearing view cache.
+D/PassphraseRequiredActiv: routeApplicationState(), state: 1
+D/PassphraseRequiredActiv: routeApplicationState(), intent: ComponentInfo{org.thoughtcrime.securesms/org.thoughtcrime.securesms.PassphraseCreateActivity}
+D/BaseActivity: [MainActivity] onCreate()
+I/AppStartup: First render has finished. Cold Start: 811 ms, Render Time: 41 ms
+I/SQLiteConnection: Database keying operation returned:0
+I/LocalMetricsDatabase: onCreate()
+D/BaseActivity: [PassphraseCreateActivit] onCreate()
+D/LocalMetrics: [cold-start-other] total: 808 | application-create: 675, start-activity: 93, render: 41
+I/Job: [JOB::4538de32-b094-470f-8237-bfc0f54ce641][StickerPackDownloadJob] onSubmit() (Time Since Submission: 246 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_42fb75e1827c0c945cfb5ca0975db03c)
+I/Job: [JOB::35a8cfa1-61b4-4f11-8e70-b96324700129][StickerPackDownloadJob] onSubmit() (Time Since Submission: 246 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_ccc89a05dc077856b57351e90697976c)
+I/Job: [JOB::f6146326-fd5a-4a9d-9f0e-fcd067275572][StickerPackDownloadJob] onSubmit() (Time Since Submission: 246 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_fb535407d2f6497ec074df8b9c51dd1d)
+I/Job: [JOB::d536dbb9-6068-4492-bf5f-e5ae6ae148c6][StickerPackDownloadJob] onSubmit() (Time Since Submission: 246 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_3044281a51307306e5442f2e9070953a)
+I/Job: [JOB::91f00bb1-f5d3-42f0-9431-d5afca53597c][StickerPackDownloadJob] onSubmit() (Time Since Submission: 246 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_e61fa0867031597467ccc036cc65d403)
+I/Job: [JOB::bbc5ef65-f276-47ee-997b-19695b04b82a][StickerPackDownloadJob] onSubmit() (Time Since Submission: 246 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_cca32f5b905208b7d0f1e17f23fdc185)
+I/JobController: Starting JobRunners. (Reserved: 3, MinGeneral: 4, MaxGeneral: 16, GeneralIdleTimeout: 60000 ms)
+I/Job: [JOB::dad58183-eb3c-4539-b2e6-fcfb64943ed6][StickerPackDownloadJob] onSubmit() (Time Since Submission: 246 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_a2414255948558316f37c1d36c64cd28)
+I/Job: [JOB::f9a0d7ec-62ce-4487-aa08-1be8f0d6005b][StickerPackDownloadJob] onSubmit() (Time Since Submission: 248 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_9acc9e8aba563d26a4994e69263e3b25)
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+I/Job: [JOB::33260413-adfd-497c-8da3-8a4d4326cda7][StickerPackDownloadJob] onSubmit() (Time Since Submission: 248 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_cfc50156556893ef9838069d3890fe49)
+I/Job: [JOB::7032ee2f-a357-414e-a9bd-00af4b36aa6f][StickerPackDownloadJob] onSubmit() (Time Since Submission: 248 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_684d2b7bcfc2eec6f57f2e7be0078e0f)
+I/Job: [JOB::45727aff-5082-48f3-aff7-16f883d39a46][StickerPackDownloadJob] onSubmit() (Time Since Submission: 248 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_f19548e5afa38d1ce4f5c3191eba5e30)
+I/JobController: Spawned new runner JobRunner-Rsrv-1
+I/JobRunner: JobRunner-Rsrv-1 started with no idle timeout
+I/Job: [JOB::db11e3c9-365d-4f20-bbce-cee257ddc2b9][RotateCertificateJob] onSubmit() (Time Since Submission: 82 ms, Lifespan: 86400000 ms, Run Attempt: 1/Unlimited, Queue: __ROTATE_SENDER_CERTIFICATE__)
+I/JobController: Spawned new runner JobRunner-Rsrv-2
+I/JobRunner: JobRunner-Rsrv-2 started with no idle timeout
+I/JobController: Spawned new runner JobRunner-Rsrv-3
+I/JobRunner: JobRunner-Rsrv-3 started with no idle timeout
+D/JobController: Spawned new general runner JobRunner-Core-1 (CurrentActive: 1)
+I/JobRunner: JobRunner-Core-1 started with no idle timeout
+D/JobController: Spawned new general runner JobRunner-Core-2 (CurrentActive: 2)
+D/JobController: Spawned new general runner JobRunner-Core-3 (CurrentActive: 3)
+I/JobRunner: JobRunner-Core-3 started with no idle timeout
+D/BaseActivity: [PassphraseCreateActivit] onStart()
+D/JobController: Spawned new general runner JobRunner-Core-4 (CurrentActive: 4)
+I/JobRunner: JobRunner-Core-2 started with no idle timeout
+I/JobRunner: JobRunner-Core-4 started with no idle timeout
+droid-missing: android.app.Activity.registerScreenCaptureCallback()
+I/JobController: Spawning 8 new JobRunner(s) to meet demand. (CurrentActive: 4, EligibleJobs: 12, MaxAllowed: 16)
+I/ApplicationContext: App is now visible. Battery: 80% (charging: false)
+I/BatterySnapshotTracker: [foreground] Δ=0.0m | cpu=+254ms(100.0%) | wakelock=+0ms(0.0%) | net=unsupported | chargeΔ=unsupported | battery=80% charging=false powerSave=false doze=false interactive=true bucket=Active
+D/FrameRateTracker: Beginning frame rate tracking. Screen refresh rate: 60.00 hz, or 16.67 ms per frame.
+D/DeadlockDetector: Beginning deadlock monitoring.
+D/JobController: Spawned new general runner JobRunner-Temp-1 (CurrentActive: 5)
+I/JobRunner: JobRunner-Temp-1 started with idle timeout 60000ms
+D/JobController: Spawned new general runner JobRunner-Temp-2 (CurrentActive: 6)
+I/JobRunner: JobRunner-Temp-2 started with idle timeout 60000ms
+D/JobController: Spawned new general runner JobRunner-Temp-3 (CurrentActive: 7)
+I/JobRunner: JobRunner-Temp-3 started with idle timeout 60000ms
+D/JobController: Spawned new general runner JobRunner-Temp-4 (CurrentActive: 8)
+I/JobRunner: JobRunner-Temp-4 started with idle timeout 60000ms
+D/JobController: Spawned new general runner JobRunner-Temp-5 (CurrentActive: 9)
+I/JobRunner: JobRunner-Temp-5 started with idle timeout 60000ms
+D/JobController: Spawned new general runner JobRunner-Temp-6 (CurrentActive: 10)
+I/JobRunner: JobRunner-Temp-6 started with idle timeout 60000ms
+D/JobController: Spawned new general runner JobRunner-Temp-7 (CurrentActive: 11)
+I/JobRunner: JobRunner-Temp-7 started with idle timeout 60000ms
+I/FcmFetchForegroundServi: No service to stop
+D/JobController: Spawned new general runner JobRunner-Temp-8 (CurrentActive: 12)
+I/JobRunner: JobRunner-Temp-8 started with idle timeout 60000ms
+W/JobController: [JOB::ef48716f-474a-4841-92a0-d4bdde63bd13][RotateCertificateJob] Already at the max instance count. Factory limit: 1, Queue limit: -1. Skipping. (Time Since Submission: 158 ms, Lifespan: 86400000 ms, Run Attempt: 1/Unlimited, Queue: __ROTATE_SENDER_CERTIFICATE__)
+D/ApplicationContext: onStart() took 5 ms
+I/PersistentAlarmManagerL: [RotateSenderCertificateListener] scheduling alarm for: 1798622843753
+I/RoutineMessageFetchRece: Alarm scheduled to repeat at interval 21600000
+I/PersistentAlarmManagerL: [AnalyzeDatabaseAlarmListener] onReceive(signal.ACTION_SCHEDULE)
+I/PersistentAlarmManagerL: [AnalyzeDatabaseAlarmListener] scheduling exact alarm for: 1798597274000 hasManagerPermission: true
+I/PersistentAlarmManagerL: [ArchiveCredentialRefreshListener] onReceive(signal.ACTION_SCHEDULE)
+I/PersistentAlarmManagerL: [ArchiveCredentialRefreshListener] scheduling alarm for: 1798637547789
+I/PersistentAlarmManagerL: [ApkUpdateRefreshListener] onReceive(signal.ACTION_SCHEDULE)
+I/PersistentAlarmManagerL: [ApkUpdateRefreshListener] onAlarm(): scheduled: 0 actual: 1798536443758
+I/ApkUpdateRefreshListene: onAlarm...
+I/PersistentAlarmManagerL: [ApkUpdateRefreshListener] scheduling alarm for: 1798558043758
+I/Job: [JOB::6be63953-5625-4185-a2d4-06bca01b6086][PreKeysSyncJob] onSubmit() (Time Since Submission: 179 ms, Lifespan: 2592000000 ms, Run Attempt: 1/Unlimited, Queue: PreKeysSyncJob)
+I/JobController: Spawning 1 new JobRunner(s) to meet demand. (CurrentActive: 12, EligibleJobs: 13, MaxAllowed: 16)
+W/EmojiFiles: Could not read current emoji version from disk.
+java.io.FileNotFoundException: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/app_emoji/.version (No such file or directory)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:216)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:157)
+	at kotlin.text.StringsKt__IndentKt.createFor(Unknown Source)
+	at org.signal.emoji.EmojiFilesKt.getInputStream(Unknown Source)
+	at org.signal.emoji.EmojiFilesKt.access$getInputStream(Unknown Source)
+	at org.signal.emoji.EmojiFiles$Version$Companion.readVersion(Unknown Source)
+	at org.signal.emoji.EmojiFiles$Version$Companion.readVersion$default(Unknown Source)
+	at org.signal.emoji.EmojiSource$Companion.loadRemoteBasedEmojis(Unknown Source)
+	at org.signal.emoji.EmojiSource$Companion.getEmojiSource(Unknown Source)
+	at org.signal.emoji.EmojiSource$Companion.refresh(Unknown Source)
+	at org.signal.emoji.EmojiSource.refresh(Unknown Source)
+	at org.thoughtcrime.securesms.ApplicationContext$$ExternalSyntheticLambda0.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+	at androidx.media3.decoder.SimpleDecoder$1.run(Unknown Source)
+
+D/EmojiFiles: Version does not exist.
+D/JobController: Spawned new general runner JobRunner-Temp-9 (CurrentActive: 13)
+I/JobRunner: JobRunner-Temp-9 started with idle timeout 60000ms
+D/BaseActivity: [MainActivity] onDestroy()
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+I/DownloadLatestEmojiData: Scheduling DownloadLatestEmojiDataJob.
+I/lx-jni: native first called: ECPrivateKey_Generate()J
+I/lx-jni: native first called: ECPrivateKey_GetPublicKey(J)J
+I/lx-jni: native first called: ECPublicKey_Serialize(J)[B
+I/lx-jni: native first called: ECPrivateKey_Serialize(J)[B
+I/AccountValues: Generating a new ACI identity key pair.
+I/KeyCachingService: onCreate()
+I/JobRunner: [JOB::4538de32-b094-470f-8237-bfc0f54ce641][StickerPackDownloadJob][JobRunner-Temp-9] Running job. (Time Since Submission: 304 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_42fb75e1827c0c945cfb5ca0975db03c)
+I/JobRunner: [JOB::35a8cfa1-61b4-4f11-8e70-b96324700129][StickerPackDownloadJob][JobRunner-Temp-8] Running job. (Time Since Submission: 131 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_ccc89a05dc077856b57351e90697976c)
+I/JobRunner: [JOB::33260413-adfd-497c-8da3-8a4d4326cda7][StickerPackDownloadJob][JobRunner-Temp-7] Running job. (Time Since Submission: 131 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_cfc50156556893ef9838069d3890fe49)
+I/JobRunner: [JOB::bbc5ef65-f276-47ee-997b-19695b04b82a][StickerPackDownloadJob][JobRunner-Temp-5] Running job. (Time Since Submission: 132 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_cca32f5b905208b7d0f1e17f23fdc185)
+I/JobRunner: [JOB::91f00bb1-f5d3-42f0-9431-d5afca53597c][StickerPackDownloadJob][JobRunner-Temp-6] Running job. (Time Since Submission: 132 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_e61fa0867031597467ccc036cc65d403)
+I/JobRunner: [JOB::dad58183-eb3c-4539-b2e6-fcfb64943ed6][StickerPackDownloadJob][JobRunner-Temp-3] Running job. (Time Since Submission: 133 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_a2414255948558316f37c1d36c64cd28)
+I/JobRunner: [JOB::d536dbb9-6068-4492-bf5f-e5ae6ae148c6][StickerPackDownloadJob][JobRunner-Temp-4] Running job. (Time Since Submission: 133 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_3044281a51307306e5442f2e9070953a)
+I/JobRunner: [JOB::f6146326-fd5a-4a9d-9f0e-fcd067275572][StickerPackDownloadJob][JobRunner-Temp-2] Running job. (Time Since Submission: 133 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_fb535407d2f6497ec074df8b9c51dd1d)
+I/lx-jni: native first called: ServerPublicParams_Deserialize([B)J
+I/JobRunner: [JOB::f9a0d7ec-62ce-4487-aa08-1be8f0d6005b][StickerPackDownloadJob][JobRunner-Temp-1] Running job. (Time Since Submission: 135 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_9acc9e8aba563d26a4994e69263e3b25)
+I/EmojiSearchIndexDownloa: Need to check. It's been 1798536443862 ms since the last check.
+I/JobRunner: [JOB::45727aff-5082-48f3-aff7-16f883d39a46][StickerPackDownloadJob][JobRunner-Core-4] Running job. (Time Since Submission: 136 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_f19548e5afa38d1ce4f5c3191eba5e30)
+I/JobRunner: [JOB::7032ee2f-a357-414e-a9bd-00af4b36aa6f][StickerPackDownloadJob][JobRunner-Core-2] Running job. (Time Since Submission: 136 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_684d2b7bcfc2eec6f57f2e7be0078e0f)
+I/JobRunner: [JOB::db11e3c9-365d-4f20-bbce-cee257ddc2b9][RotateCertificateJob][JobRunner-Core-3] Running job. (Time Since Submission: 135 ms, Lifespan: 86400000 ms, Run Attempt: 1/Unlimited, Queue: __ROTATE_SENDER_CERTIFICATE__)
+W/RotateCertificateJob: Not yet registered. Ignoring.
+I/JobRunner: [JOB::6be63953-5625-4185-a2d4-06bca01b6086][PreKeysSyncJob][JobRunner-Core-1] Running job. (Time Since Submission: 113 ms, Lifespan: 2592000000 ms, Run Attempt: 1/Unlimited, Queue: PreKeysSyncJob)
+W/PreKeysSyncJob: Not yet registered
+I/JobRunner: [JOB::db11e3c9-365d-4f20-bbce-cee257ddc2b9][RotateCertificateJob][JobRunner-Core-3] Job finished with result SUCCESS in 6 ms. (Time Since Submission: 141 ms, Lifespan: 86400000 ms, Run Attempt: 1/Unlimited, Queue: __ROTATE_SENDER_CERTIFICATE__)
+I/JobRunner: [JOB::6be63953-5625-4185-a2d4-06bca01b6086][PreKeysSyncJob][JobRunner-Core-1] Job finished with result SUCCESS in 5 ms. (Time Since Submission: 118 ms, Lifespan: 2592000000 ms, Run Attempt: 1/Unlimited, Queue: PreKeysSyncJob)
+I/InAppScheduler: Scheduling a retry in 60000 ms.
+I/Job: [JOB::46c46498-b2f4-4c12-b189-085d62ccd9a2][MessageSendLogCleanupJob] onSubmit() (Time Since Submission: 1 ms, Lifespan: 3600000 ms, Run Attempt: 1/1, Queue: MessageSendLogCleanupJob)
+I/Job: [JOB::b9269469-ae9f-4746-b7d1-b271914328ef][InAppPaymentKeepAliveJob] onSubmit() (Time Since Submission: 127 ms, Lifespan: 259200 ms, Run Attempt: 1/Unlimited, Queue: recurring-donations)
+I/Job: [JOB::2eb91526-1e3a-4ab8-ab97-e7526a809bbf][InAppPaymentKeepAliveJob] onSubmit() (Time Since Submission: 127 ms, Lifespan: 259200 ms, Run Attempt: 1/Unlimited, Queue: recurring-backups)
+I/JobRunner: [JOB::b9269469-ae9f-4746-b7d1-b271914328ef][InAppPaymentKeepAliveJob][JobRunner-Core-3] Running job. (Time Since Submission: 2 ms, Lifespan: 259200 ms, Run Attempt: 1/Unlimited, Queue: recurring-donations)
+W/InAppPaymentKeepAliveJo: [DONATION] User is not registered. Skipping.
+I/JobRunner: [JOB::b9269469-ae9f-4746-b7d1-b271914328ef][InAppPaymentKeepAliveJob][JobRunner-Core-3] Job finished with result SUCCESS in 1 ms. (Time Since Submission: 3 ms, Lifespan: 259200 ms, Run Attempt: 1/Unlimited, Queue: recurring-donations)
+I/JobRunner: [JOB::2eb91526-1e3a-4ab8-ab97-e7526a809bbf][InAppPaymentKeepAliveJob][JobRunner-Core-3] Running job. (Time Since Submission: 3 ms, Lifespan: 259200 ms, Run Attempt: 1/Unlimited, Queue: recurring-backups)
+W/InAppPaymentKeepAliveJo: [BACKUP] User is not registered. Skipping.
+I/JobRunner: [JOB::2eb91526-1e3a-4ab8-ab97-e7526a809bbf][InAppPaymentKeepAliveJob][JobRunner-Core-3] Job finished with result SUCCESS in 0 ms. (Time Since Submission: 3 ms, Lifespan: 259200 ms, Run Attempt: 1/Unlimited, Queue: recurring-backups)
+I/RetrieveRemoteAnnouncem: Not registered, skipping.
+I/KeyCachingService: Broadcasting new secret...
+D/KeyCachingService: onStartCommand, null
+I/KeyCachingService: Broadcasting new secret...
+I/Job: [JOB::8306e8cb-9cea-4e0b-9e90-d696085fd8de][EmojiSearchIndexDownloadJob] onSubmit() (Time Since Submission: 29 ms, Lifespan: 86400000 ms, Run Attempt: 1/Unlimited, Queue: EmojiSearchIndexDownloadJob)
+I/Job: [JOB::47e7ebd6-7ac7-41dc-aa40-5956739db946][DownloadLatestEmojiDataJob] onSubmit() (Time Since Submission: 51 ms, Lifespan: 86400000 ms, Run Attempt: 1/5, Queue: EmojiDownloadJobs)
+W/EmojiFiles: Could not read current emoji version from disk.
+java.io.FileNotFoundException: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/app_emoji/.version (No such file or directory)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:216)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:157)
+	at kotlin.text.StringsKt__IndentKt.createFor(Unknown Source)
+	at org.signal.emoji.EmojiFilesKt.getInputStream(Unknown Source)
+	at org.signal.emoji.EmojiFilesKt.access$getInputStream(Unknown Source)
+	at org.signal.emoji.EmojiFiles$Version$Companion.readVersion(Unknown Source)
+	at org.signal.emoji.EmojiFiles$Version$Companion.readVersion$default(Unknown Source)
+	at org.signal.emoji.EmojiFiles$Version$Companion.readVersion(Unknown Source)
+	at org.signal.emoji.EmojiFiles$Version.readVersion(Unknown Source)
+	at org.thoughtcrime.securesms.jobs.DownloadLatestEmojiDataJob.scheduleIfNecessary(Unknown Source)
+	at org.thoughtcrime.securesms.ApplicationContext.lambda$onCreate$17(Unknown Source)
+	at org.thoughtcrime.securesms.ApplicationContext.$r8$lambda$4YMOa9ItQzDrhwP7k6YAIAYIPeA(Unknown Source)
+	at org.thoughtcrime.securesms.ApplicationContext$$ExternalSyntheticLambda1.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+	at androidx.media3.decoder.SimpleDecoder$1.run(Unknown Source)
+
+D/EmojiFiles: Version does not exist.
+D/EmojiFiles: Version does not exist.
+I/Job: [JOB::626e3c05-ac1d-4cf7-84ce-639527c2a2c8][CallingAssetsDownloadJob] onSubmit() (Time Since Submission: 0 ms, Lifespan: 259200000 ms, Run Attempt: 1/5, Queue: null)
+D/StoryOnboardingDownload: Attempting to enqueue StoryOnboardingDownloadJob...
+I/Job: [JOB::a23e744d-7e09-4e0e-997a-bcc751214ae0][FontDownloaderJob] onSubmit() (Time Since Submission: 0 ms, Lifespan: 2592000000 ms, Run Attempt: 1/Unlimited, Queue: null)
+I/lx-jni: native first called: BridgedStringMap_Destroy(J)V
+I/lx-jni: native first called: ServerPublicParams_Destroy(J)V
+D/PassphraseRequiredActiv: routeApplicationState(), state: 4
+I/Job: [JOB::af5d40ad-39fa-43a4-85d9-93f0850ac224][CreateReleaseChannelJob] onSubmit() (Time Since Submission: 33 ms, Lifespan: Immortal, Run Attempt: 1/3, Queue: CreateReleaseChannelJob)
+I/Job: [JOB::7eaf20cd-e07b-4bb6-be9c-a71d6e71800d][StoryOnboardingDownloadJob] onSubmit() (Time Since Submission: 33 ms, Lifespan: Immortal, Run Attempt: 1/3, Queue: StoryOnboardingDownloadJob)
+D/PassphraseRequiredActiv: routeApplicationState(), intent: ComponentInfo{org.thoughtcrime.securesms/org.signal.registration.RegistrationActivity}
+D/BaseActivity: [MainActivity] onCreate()
+I/Job: [JOB::2ee156bc-c75e-482b-ad3c-f6500a86cdc0][AccountConsistencyWorkerJob] onSubmit() (Time Since Submission: 1 ms, Lifespan: 2592000000 ms, Run Attempt: 1/Unlimited, Queue: null)
+W/GroupV2UpdateSelfProfil: Not yet registered!
+I/LinkedDeviceInactiveChe: Not registered, skipping enqueue.
+droid-missing: android.app.Activity.unregisterScreenCaptureCallback()
+I/JobRunner: [JOB::8306e8cb-9cea-4e0b-9e90-d696085fd8de][EmojiSearchIndexDownloadJob][JobRunner-Core-1] Running job. (Time Since Submission: 49 ms, Lifespan: 86400000 ms, Run Attempt: 1/Unlimited, Queue: EmojiSearchIndexDownloadJob)
+I/JobRunner: [JOB::47e7ebd6-7ac7-41dc-aa40-5956739db946][DownloadLatestEmojiDataJob][JobRunner-Core-3] Running job. (Time Since Submission: 42 ms, Lifespan: 86400000 ms, Run Attempt: 1/5, Queue: EmojiDownloadJobs)
+W/EmojiFiles: Could not read current emoji version from disk.
+java.io.FileNotFoundException: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/app_emoji/.version (No such file or directory)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:216)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:157)
+	at kotlin.text.StringsKt__IndentKt.createFor(Unknown Source)
+	at org.signal.emoji.EmojiFilesKt.getInputStream(Unknown Source)
+	at org.signal.emoji.EmojiFilesKt.access$getInputStream(Unknown Source)
+	at org.signal.emoji.EmojiFiles$Version$Companion.readVersion(Unknown Source)
+	at org.signal.emoji.EmojiFiles$Version$Companion.readVersion$default(Unknown Source)
+	at org.signal.emoji.EmojiFiles$Version$Companion.readVersion(Unknown Source)
+	at org.signal.emoji.EmojiFiles$Version.readVersion(Unknown Source)
+	at org.thoughtcrime.securesms.jobs.DownloadLatestEmojiDataJob.onRun(Unknown Source)
+	at org.thoughtcrime.securesms.jobs.BaseJob.run(Unknown Source)
+	at org.thoughtcrime.securesms.jobmanager.JobRunner.run(Unknown Source)
+	at org.thoughtcrime.securesms.jobmanager.JobRunner.run(Unknown Source)
+
+D/EmojiFiles: Version does not exist.
+I/Job: [JOB::4b67c98f-fe5e-4c1f-96b2-1702fc818756][GroupRingCleanupJob] onSubmit() (Time Since Submission: 4 ms, Lifespan: 3600000 ms, Run Attempt: 1/1, Queue: GroupRingCleanupJob)
+D/BaseActivity: [PassphraseCreateActivit] onStop()
+D/BaseActivity: [PassphraseCreateActivit] onDestroy()
+I/UnreadReminderManager: No existing unread message or calls from a qualifying thread.
+I/UnreadReminderManager: No existing unread message or calls from a qualifying thread.
+I/JobSchedulerScheduler: JobScheduler enqueue of NETWORK (-1733499378)
+I/JobSchedulerScheduler: JobScheduler enqueue of NETWORK (-1733499378)
+W/SealedSenderConstraint: A sealed sender certificate is missing, expired, or nearly expired. Enqueuing rotation.
+I/Job: [JOB::f4685e4e-9e59-4a75-b29a-a0fe07fb09e1][RotateCertificateJob] onSubmit() (Time Since Submission: 0 ms, Lifespan: 86400000 ms, Run Attempt: 1/Unlimited, Queue: __ROTATE_SENDER_CERTIFICATE__)
+lx-jni: Java exception seen by native code: java.lang.RuntimeException: Unexpected error: java.security.InvalidAlgorithmParameterException: the trustAnchors parameter must be non-empty
+Exception in thread "Thread-15" java.lang.RuntimeException: Unexpected error: java.security.InvalidAlgorithmParameterException: the trustAnchors parameter must be non-empty
+	at java.base/sun.security.validator.PKIXValidator.<init>(PKIXValidator.java:101)
+	at java.base/sun.security.validator.Validator.getInstance(Validator.java:181)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.getValidator(X509TrustManagerImpl.java:309)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkTrustedInit(X509TrustManagerImpl.java:183)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkTrusted(X509TrustManagerImpl.java:198)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkServerTrusted(X509TrustManagerImpl.java:113)
+	at android.net.http.X509TrustManagerExtensions.checkServerTrusted(X509TrustManagerExtensions.java:14)
+	at org.rustls.platformverifier.CertificateVerifier.verifyCertificateChain(Unknown Source)
+Caused by: java.security.InvalidAlgorithmParameterException: the trustAnchors parameter must be non-empty
+	at java.base/java.security.cert.PKIXParameters.setTrustAnchors(PKIXParameters.java:200)
+	at java.base/java.security.cert.PKIXParameters.<init>(PKIXParameters.java:120)
+	at java.base/java.security.cert.PKIXBuilderParameters.<init>(PKIXBuilderParameters.java:104)
+	at java.base/sun.security.validator.PKIXValidator.<init>(PKIXValidator.java:98)
+	... 7 more
+I/BackupRefreshJob: Account not registered. Exiting.
+I/JobSchedulerScheduler: JobScheduler enqueue of  (0)
+W/EmojiFiles: Could not read current emoji version from disk.
+java.io.FileNotFoundException: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/app_emoji/.version (No such file or directory)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:216)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:157)
+	at kotlin.text.StringsKt__IndentKt.createFor(Unknown Source)
+	at org.signal.emoji.EmojiFilesKt.getInputStream(Unknown Source)
+	at org.signal.emoji.EmojiFilesKt.access$getInputStream(Unknown Source)
+	at org.signal.emoji.EmojiFiles$Version$Companion.readVersion(Unknown Source)
+	at org.signal.emoji.JumboEmoji.updateCurrentVersion$lambda$0(Unknown Source)
+	at org.signal.emoji.JumboEmoji.$r8$lambda$pV1s0WIr4GzXmDoP0SLMQ9gWVfA(Unknown Source)
+	at org.signal.emoji.JumboEmoji$$ExternalSyntheticLambda3.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+	at androidx.media3.decoder.SimpleDecoder$1.run(Unknown Source)
+
+I/libsignal: rust/net/infra/src/certs.rs:343: TLS certificate for REDACTED failed verification: general error
+W/libsignal: rust/net/infra/src/dns/dns_transport_doh.rs:85: [dns 1 V4] Failed to create HTTP2 client for DNS lookup: Failed to establish SSL connection: boring X509 error code: 50 application verification failure, cert_chain: ["sNPAHRvlwz7RLK2Wpsw4MBbtLfE6JSyXFw0Wg8B9r00=", "fz7mNmI27ebB98IcRDxkTTIVPtqpNXw6bah5zfKmsLY=", "RppWJMvxJcKbHHOqTQXUsr9PhAC11WnppMpVSrTE+vU="]
+W/libsignal: rust/net/infra/src/dns.rs:353: Failed to resolve domain [grpc.chat.signal.org] after 422.955ms: Failed to connect over the specific transport
+D/IncomingMessageObserver: [Does Not Need Connection] Network: true, Foreground: true, Time Since Last Interaction: N/A, FCM: true, WS Open or Keep-alives: false, Registered: false, Unauthorized: false, Proxy: false, Stay connected: false, Clock skew: false (0s)
+I/libsignal: rust/net/infra/src/route/connect/logging.rs:65: [unauthenticated 0 V6] TCP connection attempt started
+I/libsignal: rust/net/infra/src/tcp_ssl.rs:144: [unauthenticated 0 V6] TCP connection failed: kind=NetworkUnreachable, errno=Some(101)
+I/libsignal: rust/net/infra/src/route/connect/logging.rs:96: [unauthenticated 0 V6] TCP failed after 379.379µs: Failed to establish TCP connection to any of the IPs
+I/RemoteConfig: Scheduling remote config refresh.
+I/Job: [JOB::ee449099-5a22-4c36-a6fa-0ad3428146cb][RemoteConfigRefreshJob] onSubmit() (Time Since Submission: 1 ms, Lifespan: 86400000 ms, Run Attempt: 1/Unlimited, Queue: RemoteConfigRefreshJob)
+I/RetrieveProfileJob: Registration not complete. Skipping.
+I/NotificationChannels: Upgrading channels from 1 to 5
+I/NotificationChannels: Migrating message channel from version 1 to 2
+D/MemoryTracker: Beginning memory monitoring.
+D/LiveRecipientCache: Warming up 0 thread recipients.
+D/LiveRecipientCache: [recipient-warm-up] thread: 24, total: 24
+I/Job: [JOB::1be1ed49-8e52-4134-b707-5e20eb976cbc][BackupSubscriptionCheckJob] onSubmit() (Time Since Submission: 0 ms, Lifespan: Immortal, Run Attempt: 1/Unlimited, Queue: InAppPayments__3)
+I/CheckKeyTransparencyJob: Account not registered. Exiting.
+V/SignalWebSocket: [null] Adding keepAliveToken: Foregrounded, current: [Foregrounded]
+W/SignalWebSocket: [null] Keep alive requested, but connection not available
+V/SignalWebSocket: [libsignal-unauth:327315098] Adding keepAliveToken: Foregrounded, current: [Foregrounded]
+D/IncomingMessageObserver: [Does Not Need Connection] Network: true, Foreground: true, Time Since Last Interaction: N/A, FCM: true, WS Open or Keep-alives: false, Registered: false, Unauthorized: false, Proxy: false, Stay connected: false, Clock skew: false (0s)
+headless: GL context ES 2
+D/NotificationChannels: ensureCustomChannelConsistency()
+W/DefaultMessageNotifier: Attempting to update notifications without local self, aborting
+D/NotificationChannels: ensureCustomChannelConsistency()
+I/AnrDetector: Thread shutting down during intervals.
+I/libsignal: rust/net/infra/src/route/connect/logging.rs:65: [unauthenticated 1 V4] TCP connection attempt started
+I/libsignal: rust/net/infra/src/route/connect/logging.rs:65: [unauthenticated 2 V6] TCP connection attempt started
+I/libsignal: rust/net/infra/src/tcp_ssl.rs:144: [unauthenticated 2 V6] TCP connection failed: kind=NetworkUnreachable, errno=Some(101)
+I/libsignal: rust/net/infra/src/route/connect/logging.rs:96: [unauthenticated 2 V6] TCP failed after 5.456ms: Failed to establish TCP connection to any of the IPs
+I/libsignal: rust/net/infra/src/route.rs:542: [unauthenticated] 1 connection(s) in progress after 3.00s, 1 route(s) delayed for another 0.00ns
+I/libsignal: rust/net/infra/src/route/connect/logging.rs:65: [unauthenticated 1 V4] TLS connection attempt started
+I/libsignal: rust/net/infra/src/route/connect/logging.rs:65: [unauthenticated 1 V4] ws connection attempt started
+I/libsignal: rust/net/src/connect_state.rs:625: [unauthenticated] connection through grpc.chat.signal.org:443 (direct) succeeded after 3.024s
+I/libsignal: rust/bridge/shared/types/src/net/chat.rs:630: successfully connected unauthenticated chat
+I/lx-jni: native first called: UnauthenticatedChatConnection_init_listener(JLorg/signal/libsignal/net/internal/BridgeChatListener;)V
+I/lx-jni: native first called: UnauthenticatedChatConnection_info(J)J
+I/lx-jni: native first called: ChatConnectionInfo_is_direct(J)Z
+I/LibSignalChatConnection: [libsignal-unauth:327315098] Connected (direct: true)
+V/SignalWebSocketHealthMo: [libsignal-unauth:327315098] onStateChange(CONNECTED)
+W/FrameRateTracker: Bad frame! Took 2736 ms (164 dropped frames, or 0.37 FPS)
+D/BaseActivity: [MainActivity] onDestroy()
+I/JobSchedulerScheduler: Waking due to job: -1733499378
+D/IncomingMessageObserver: Background service started.
+D/WelcomeScreenViewModel: [State] WelcomeScreenState(isLinkAndSyncAvailable=true, showRestoreOrTransfer=false)
+D/WelcomeScreenViewModel: [State] WelcomeScreenState(isLinkAndSyncAvailable=true, showRestoreOrTransfer=true)
+W/FrameRateTracker: Bad frame! Took 287 ms (17 dropped frames, or 3.48 FPS)
+I/lx-jni: native first called: ChatConnectionInfo_Destroy(J)V
+I/lx-jni: native first called: HKDF_DeriveSecrets(I[B[B[B)[B
+D/DownloadLatestEmojiData: LocalVersion: 0, ServerVersion: 13, Bucket: xxhdpi
+D/DownloadLatestEmojiData: New server data detected. Starting download...
+I/Job: [JOB::9d4a5dcb-07ad-4c2e-a0be-1a28ff208dfd][StickerDownloadJob] onSubmit() (Time Since Submission: 1 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobSchedulerScheduler: JobScheduler enqueue of NETWORK (-1733499378)
+I/SQLiteConnection: Database keying operation returned:0
+I/JobRunner: [JOB::dad58183-eb3c-4539-b2e6-fcfb64943ed6][StickerPackDownloadJob][JobRunner-Temp-3] Job finished with result SUCCESS in 3393 ms. (Time Since Submission: 3526 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_a2414255948558316f37c1d36c64cd28)
+I/JobSchedulerScheduler: Waking due to job: -1733499378
+I/SQLiteConnection: Database keying operation returned:0
+I/SQLiteConnection: Database keying operation returned:0
+I/JobRunner: [JOB::626e3c05-ac1d-4cf7-84ce-639527c2a2c8][CallingAssetsDownloadJob][JobRunner-Temp-3] Running job. (Time Since Submission: 3365 ms, Lifespan: 259200000 ms, Run Attempt: 1/5, Queue: null)
+D/EmojiSearchIndexDownloa: Found an exact match: en
+I/Job: [JOB::4363e849-05d0-4c3f-b8ff-b0ab578540d8][StickerDownloadJob] onSubmit() (Time Since Submission: 10 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobSchedulerScheduler: JobScheduler enqueue of NETWORK (-1733499378)
+I/JobRunner: [JOB::bbc5ef65-f276-47ee-997b-19695b04b82a][StickerPackDownloadJob][JobRunner-Temp-5] Job finished with result SUCCESS in 3402 ms. (Time Since Submission: 3534 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_cca32f5b905208b7d0f1e17f23fdc185)
+I/EmojiSearchIndexDownloa: Need to get a new search index. Downloading version: 18, language: en
+D/DownloadLatestEmojiData: Downloading JSON from Remote
+I/JobRunner: [JOB::a23e744d-7e09-4e0e-997a-bcc751214ae0][FontDownloaderJob][JobRunner-Temp-5] Running job. (Time Since Submission: 3368 ms, Lifespan: 2592000000 ms, Run Attempt: 1/Unlimited, Queue: null)
+I/Job: [JOB::b0352088-425a-4229-9d62-55fe186ab437][StickerDownloadJob] onSubmit() (Time Since Submission: 14 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::91f00bb1-f5d3-42f0-9431-d5afca53597c][StickerPackDownloadJob][JobRunner-Temp-6] Job finished with result SUCCESS in 3406 ms. (Time Since Submission: 3538 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_e61fa0867031597467ccc036cc65d403)
+I/JobSchedulerScheduler: Waking due to job: -1733499378
+I/JobRunner: [JOB::af5d40ad-39fa-43a4-85d9-93f0850ac224][CreateReleaseChannelJob][JobRunner-Temp-6] Running job. (Time Since Submission: 3370 ms, Lifespan: Immortal, Run Attempt: 1/3, Queue: CreateReleaseChannelJob)
+I/JobSchedulerScheduler: JobScheduler enqueue of NETWORK (-1733499378)
+D/Fonts: Getting Script for Latn
+I/Job: [JOB::2169e186-b616-43f1-ae1c-fb5cc87d1da7][StickerDownloadJob] onSubmit() (Time Since Submission: 17 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobSchedulerScheduler: Waking due to job: -1733499378
+I/CreateReleaseChannelJob: Not registered, skipping.
+I/JobRunner: [JOB::af5d40ad-39fa-43a4-85d9-93f0850ac224][CreateReleaseChannelJob][JobRunner-Temp-6] Job finished with result SUCCESS in 3 ms. (Time Since Submission: 3373 ms, Lifespan: Immortal, Run Attempt: 1/3, Queue: CreateReleaseChannelJob)
+W/FontVersion: Could not read font version from disk.
+I/FontVersion: Timeout interval exceeded, checking network for new font version.
+I/Job: [JOB::abc43d0d-3fc2-49dc-abd0-e66878633e11][StickerDownloadJob] onSubmit() (Time Since Submission: 14 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobSchedulerScheduler: JobScheduler enqueue of NETWORK (-1733499378)
+I/Job: [JOB::926f18d4-5f8c-45e1-97b6-6a8310a994f1][StickerDownloadJob] onSubmit() (Time Since Submission: 14 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::6865077e-4f87-4917-9639-627cdbe5a9c1][StickerDownloadJob] onSubmit() (Time Since Submission: 14 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::81f275fa-0ab4-4ac1-bf60-8aba15c03ac9][StickerDownloadJob] onSubmit() (Time Since Submission: 15 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::fdcf8c36-9c5d-4319-a955-f6140132966a][StickerDownloadJob] onSubmit() (Time Since Submission: 15 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::c0fc4faa-1a89-47fa-b130-212e390ed661][StickerDownloadJob] onSubmit() (Time Since Submission: 15 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::53cd3f12-39b6-43d1-abf3-dc25c35897ab][StickerDownloadJob] onSubmit() (Time Since Submission: 15 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::89416444-129b-4a20-bcdb-a6309d096b6f][StickerDownloadJob] onSubmit() (Time Since Submission: 15 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::1f291cba-45df-4efb-8cf6-16722ad51988][StickerDownloadJob] onSubmit() (Time Since Submission: 15 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::2cec8b8c-b0ee-43c4-9120-aeffd410a1be][StickerDownloadJob] onSubmit() (Time Since Submission: 15 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::7c2393c4-6366-4032-bf3f-e10d21c1967a][StickerDownloadJob] onSubmit() (Time Since Submission: 15 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::3caba563-ed42-4622-874a-1c96fc8819c3][StickerDownloadJob] onSubmit() (Time Since Submission: 15 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::89d7e6b4-c377-40db-b0f2-04ca338a6b34][StickerDownloadJob] onSubmit() (Time Since Submission: 15 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::4adc1d68-3397-4ffc-bf80-defcbd3ad941][StickerDownloadJob] onSubmit() (Time Since Submission: 15 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::41929535-ec24-43f7-b6ae-329efa74ef83][StickerDownloadJob] onSubmit() (Time Since Submission: 15 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::461988f5-508b-4351-a5e4-41e91a5e9bf4][StickerDownloadJob] onSubmit() (Time Since Submission: 15 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::54210d83-e05d-408d-9ccc-d0aef5314f53][StickerDownloadJob] onSubmit() (Time Since Submission: 15 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::be2831d0-e0a1-4b68-9949-aa46dc13d1a7][StickerDownloadJob] onSubmit() (Time Since Submission: 15 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::44662df9-fef7-4cc5-86a7-599a4f3e5203][StickerDownloadJob] onSubmit() (Time Since Submission: 15 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::c514864b-a33a-47ba-bb21-3dd91caca39a][StickerDownloadJob] onSubmit() (Time Since Submission: 15 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::60a37495-b882-471d-baf4-01269087894d][StickerDownloadJob] onSubmit() (Time Since Submission: 15 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::cb4e5436-181b-479b-95cb-737fd545dd03][StickerDownloadJob] onSubmit() (Time Since Submission: 15 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::15657da1-67e9-4fc8-b196-aa3e9bd4281d][StickerDownloadJob] onSubmit() (Time Since Submission: 15 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::8a5334fa-dbc0-4f9b-85f1-5c299f380af5][StickerDownloadJob] onSubmit() (Time Since Submission: 15 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::ca9a45ed-1a7a-4713-b657-fbe9e3168c4c][StickerDownloadJob] onSubmit() (Time Since Submission: 15 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::3562f1f5-cf4b-483c-b1d5-30b04dabd569][StickerDownloadJob] onSubmit() (Time Since Submission: 15 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobSchedulerScheduler: Waking due to job: -1733499378
+I/JobSchedulerScheduler: JobScheduler enqueue of NETWORK (-1733499378)
+I/Job: [JOB::8a99aad2-8438-4bb9-a32c-3e85c0ec3910][StickerDownloadJob] onSubmit() (Time Since Submission: 27 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobSchedulerScheduler: Waking due to job: -1733499378
+I/Job: [JOB::5d105964-2223-4110-a4cb-0fe9b26a8796][StickerDownloadJob] onSubmit() (Time Since Submission: 24 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::f5cc130c-55b6-412e-b938-af0861502fd3][StickerDownloadJob] onSubmit() (Time Since Submission: 24 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::50379de0-41d0-4341-be32-36ea3939636a][StickerDownloadJob] onSubmit() (Time Since Submission: 24 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::c0eeca72-af77-4b0c-aff7-2c78a286a9ff][StickerDownloadJob] onSubmit() (Time Since Submission: 24 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::639cb2ad-c545-4d76-8685-7562748fcb94][StickerDownloadJob] onSubmit() (Time Since Submission: 24 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::d513babe-04d7-41f9-96a5-322d45fa2e37][StickerDownloadJob] onSubmit() (Time Since Submission: 24 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::ac62e83b-32aa-48f2-8862-ccfbdd24baaa][StickerDownloadJob] onSubmit() (Time Since Submission: 24 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::9dbb083c-b8b5-44cb-8013-25844075fb57][StickerDownloadJob] onSubmit() (Time Since Submission: 24 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::c2531563-9435-4299-a3f2-11f5fa8cc3a9][StickerDownloadJob] onSubmit() (Time Since Submission: 24 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::b80ba9a1-8819-4b71-81a7-5e57f4cd7605][StickerDownloadJob] onSubmit() (Time Since Submission: 24 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::86188d6e-6a6f-4239-88f8-d17b02f2cbed][StickerDownloadJob] onSubmit() (Time Since Submission: 24 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::590f51fa-b9dc-45e1-927d-b2e016a76e8e][StickerDownloadJob] onSubmit() (Time Since Submission: 24 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::6cd79854-b9a8-48a7-83c6-2a5d53387b09][StickerDownloadJob] onSubmit() (Time Since Submission: 23 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::850aa6aa-1a58-4390-b5b1-53d89878ab34][StickerDownloadJob] onSubmit() (Time Since Submission: 23 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::8c05c700-4ffe-47c9-bcee-8efa933e7229][StickerDownloadJob] onSubmit() (Time Since Submission: 23 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::a4695e57-eb53-4b72-98ee-94382af642fe][StickerDownloadJob] onSubmit() (Time Since Submission: 23 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::b17d52c7-94f6-4665-af52-577c4eef6db2][StickerDownloadJob] onSubmit() (Time Since Submission: 23 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::53912688-547b-43df-aa89-db9a95f31687][StickerDownloadJob] onSubmit() (Time Since Submission: 23 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::c3b0a5a4-35ce-4486-8be2-2ecb33688961][StickerDownloadJob] onSubmit() (Time Since Submission: 23 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::1e0eef41-33f4-42d9-873d-5fc4d9795054][StickerDownloadJob] onSubmit() (Time Since Submission: 23 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::60d0a144-79ab-4ea9-8e8a-6894ad4d06fe][StickerDownloadJob] onSubmit() (Time Since Submission: 23 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::bad1b684-bc25-4c4b-885b-801c2c795cf4][StickerDownloadJob] onSubmit() (Time Since Submission: 27 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::ae00d240-6e4a-45b1-80a8-8af30a73db7c][StickerDownloadJob] onSubmit() (Time Since Submission: 27 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::4fc5595f-017b-49c9-9752-b81e7bc8eec8][StickerDownloadJob] onSubmit() (Time Since Submission: 27 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::5649f972-e29a-435a-8f8a-6a90dfe9a317][StickerDownloadJob] onSubmit() (Time Since Submission: 27 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobSchedulerScheduler: JobScheduler enqueue of NETWORK (-1733499378)
+I/Job: [JOB::8e5d819d-cc6a-46dd-963d-dc7d8e9b6a3a][StickerDownloadJob] onSubmit() (Time Since Submission: 34 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::5f895124-a265-4e2a-b00d-d735a02d3fbc][StickerDownloadJob] onSubmit() (Time Since Submission: 34 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::af129f21-b8b5-4d1b-a21e-ae8fb7440617][StickerDownloadJob] onSubmit() (Time Since Submission: 34 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::76d00d16-700d-4f41-a60c-0b5642070d9d][StickerDownloadJob] onSubmit() (Time Since Submission: 34 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::d120fb58-2b9f-48b4-965d-feff16e39392][StickerDownloadJob] onSubmit() (Time Since Submission: 34 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::10ea56d1-3fac-419f-b44c-454217bd0f3e][StickerDownloadJob] onSubmit() (Time Since Submission: 34 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::e784fa95-618e-4589-92c6-109d53b798cc][StickerDownloadJob] onSubmit() (Time Since Submission: 34 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::f4b4aa90-36e5-462a-95fd-4d09e46b7d92][StickerDownloadJob] onSubmit() (Time Since Submission: 34 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::c40d1696-4b78-447d-987a-a86f9a5dd64b][StickerDownloadJob] onSubmit() (Time Since Submission: 34 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::ca54a734-2745-49f5-b4f8-b998e8daf13d][StickerDownloadJob] onSubmit() (Time Since Submission: 34 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::b74e7c41-3203-43ea-86e3-a8392df8aef9][StickerDownloadJob] onSubmit() (Time Since Submission: 34 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::14305c3c-0577-4adb-8a59-009a8109abcf][StickerDownloadJob] onSubmit() (Time Since Submission: 34 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::a4592230-9e27-485b-b95b-9e731cd1cfcf][StickerDownloadJob] onSubmit() (Time Since Submission: 34 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::58b12450-ed23-4190-a170-a16056f11120][StickerDownloadJob] onSubmit() (Time Since Submission: 34 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::320d41a9-7c22-46ae-99f0-0ad5285b7c54][StickerDownloadJob] onSubmit() (Time Since Submission: 34 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::65f897d7-2bdf-4424-bbfe-8c3316fccd7d][StickerDownloadJob] onSubmit() (Time Since Submission: 34 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::29813790-9354-4c47-b74e-3e1770d843f0][StickerDownloadJob] onSubmit() (Time Since Submission: 34 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::a81f7f99-78ac-4cea-baf8-05a2ba3c790a][StickerDownloadJob] onSubmit() (Time Since Submission: 34 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::0d8c1406-5e17-448e-8126-7c06f566bc13][StickerDownloadJob] onSubmit() (Time Since Submission: 34 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::982f4f3b-b5fd-46aa-8d07-c8bbe4d48169][StickerDownloadJob] onSubmit() (Time Since Submission: 34 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::4bfa84df-cc72-41d6-935f-dc90a73aa039][StickerDownloadJob] onSubmit() (Time Since Submission: 34 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::2ec53ade-8072-4911-a8cf-29aa0f353a91][StickerDownloadJob] onSubmit() (Time Since Submission: 34 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::860afbbc-e2fa-4e25-a155-8b5957c0053f][StickerDownloadJob] onSubmit() (Time Since Submission: 34 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::b9a629cb-3109-4bad-adbf-2687b174cccb][StickerDownloadJob] onSubmit() (Time Since Submission: 34 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::024c2e7a-86d6-4679-9d3f-25d8702b9618][StickerDownloadJob] onSubmit() (Time Since Submission: 34 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::4538de32-b094-470f-8237-bfc0f54ce641][StickerPackDownloadJob][JobRunner-Temp-9] Job finished with result SUCCESS in 3439 ms. (Time Since Submission: 3743 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_42fb75e1827c0c945cfb5ca0975db03c)
+I/JobSchedulerScheduler: Waking due to job: -1733499378
+I/JobRunner: [JOB::2ee156bc-c75e-482b-ad3c-f6500a86cdc0][AccountConsistencyWorkerJob][JobRunner-Temp-9] Running job. (Time Since Submission: 3369 ms, Lifespan: 2592000000 ms, Run Attempt: 1/Unlimited, Queue: null)
+I/AccountConsistencyWorke: Not yet registered, skipping.
+I/JobRunner: [JOB::2ee156bc-c75e-482b-ad3c-f6500a86cdc0][AccountConsistencyWorkerJob][JobRunner-Temp-9] Job finished with result SUCCESS in 0 ms. (Time Since Submission: 3369 ms, Lifespan: 2592000000 ms, Run Attempt: 1/Unlimited, Queue: null)
+I/JobRunner: [JOB::4b67c98f-fe5e-4c1f-96b2-1702fc818756][GroupRingCleanupJob][JobRunner-Temp-9] Running job. (Time Since Submission: 3368 ms, Lifespan: 3600000 ms, Run Attempt: 1/1, Queue: GroupRingCleanupJob)
+I/Job: [JOB::cf7e91d4-ced0-4c2d-8a98-243bfbad7ef5][StickerDownloadJob] onSubmit() (Time Since Submission: 48 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::33260413-adfd-497c-8da3-8a4d4326cda7][StickerPackDownloadJob][JobRunner-Temp-7] Job finished with result SUCCESS in 3443 ms. (Time Since Submission: 3574 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_cfc50156556893ef9838069d3890fe49)
+I/JobRunner: [JOB::f4685e4e-9e59-4a75-b29a-a0fe07fb09e1][RotateCertificateJob][JobRunner-Temp-7] Running job. (Time Since Submission: 3336 ms, Lifespan: 86400000 ms, Run Attempt: 1/Unlimited, Queue: __ROTATE_SENDER_CERTIFICATE__)
+W/RotateCertificateJob: Not yet registered. Ignoring.
+I/JobRunner: [JOB::f4685e4e-9e59-4a75-b29a-a0fe07fb09e1][RotateCertificateJob][JobRunner-Temp-7] Job finished with result SUCCESS in 0 ms. (Time Since Submission: 3336 ms, Lifespan: 86400000 ms, Run Attempt: 1/Unlimited, Queue: __ROTATE_SENDER_CERTIFICATE__)
+I/JobSchedulerScheduler: JobScheduler enqueue of NETWORK (-1733499378)
+I/Job: [JOB::dfb36ff0-86c7-4192-9f39-c8fc8e3b5189][StickerDownloadJob] onSubmit() (Time Since Submission: 53 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::45727aff-5082-48f3-aff7-16f883d39a46][StickerPackDownloadJob][JobRunner-Core-4] Job finished with result SUCCESS in 3442 ms. (Time Since Submission: 3578 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_f19548e5afa38d1ce4f5c3191eba5e30)
+I/JobRunner: [JOB::4b67c98f-fe5e-4c1f-96b2-1702fc818756][GroupRingCleanupJob][JobRunner-Temp-9] Job finished with result SUCCESS in 10 ms. (Time Since Submission: 3378 ms, Lifespan: 3600000 ms, Run Attempt: 1/1, Queue: GroupRingCleanupJob)
+I/JobRunner: [JOB::ee449099-5a22-4c36-a6fa-0ad3428146cb][RemoteConfigRefreshJob][JobRunner-Core-4] Running job. (Time Since Submission: 3326 ms, Lifespan: 86400000 ms, Run Attempt: 1/Unlimited, Queue: RemoteConfigRefreshJob)
+W/RemoteConfigRefreshJob: Not registered. Skipping.
+I/JobRunner: [JOB::ee449099-5a22-4c36-a6fa-0ad3428146cb][RemoteConfigRefreshJob][JobRunner-Core-4] Job finished with result SUCCESS in 0 ms. (Time Since Submission: 3326 ms, Lifespan: 86400000 ms, Run Attempt: 1/Unlimited, Queue: RemoteConfigRefreshJob)
+I/JobSchedulerScheduler: Waking due to job: -1733499378
+I/JobRunner: [JOB::1be1ed49-8e52-4134-b707-5e20eb976cbc][BackupSubscriptionCheckJob][JobRunner-Core-4] Running job. (Time Since Submission: 3310 ms, Lifespan: Immortal, Run Attempt: 1/Unlimited, Queue: InAppPayments__3)
+I/BackupSubscriptionCheck: User is not registered. Clearing mismatch value and exiting.
+I/JobRunner: [JOB::1be1ed49-8e52-4134-b707-5e20eb976cbc][BackupSubscriptionCheckJob][JobRunner-Core-4] Job finished with result SUCCESS in 3 ms. (Time Since Submission: 3313 ms, Lifespan: Immortal, Run Attempt: 1/Unlimited, Queue: InAppPayments__3)
+I/Job: [JOB::6bcabdde-1e1e-4ac3-bedd-57d3b4a6ca75][StickerDownloadJob] onSubmit() (Time Since Submission: 64 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::8bcde78f-b278-456f-bbe3-febb15a77a3e][StickerDownloadJob] onSubmit() (Time Since Submission: 64 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::c3ba7366-f05b-49d7-9ec6-18c1e3af3a05][StickerDownloadJob] onSubmit() (Time Since Submission: 64 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::ff824076-2478-4101-9671-a99810685d24][StickerDownloadJob] onSubmit() (Time Since Submission: 64 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::60772f4b-66d4-4040-a788-bfe8219d72ef][StickerDownloadJob] onSubmit() (Time Since Submission: 64 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::b054c36e-117e-4062-97a2-01d0bb598a32][StickerDownloadJob] onSubmit() (Time Since Submission: 64 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::f405c134-53c9-4962-951b-7c782574fd2b][StickerDownloadJob] onSubmit() (Time Since Submission: 64 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::89259375-e6f7-45c8-a4e6-488cddb33ce8][StickerDownloadJob] onSubmit() (Time Since Submission: 64 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::8855128e-3c1e-4ede-97e1-ffe4fc572628][StickerDownloadJob] onSubmit() (Time Since Submission: 64 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::8139b9fb-334e-4734-90a3-0e84dc649fb1][StickerDownloadJob] onSubmit() (Time Since Submission: 64 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::37aca0b1-4d0c-4b82-8a46-d257fccb2760][StickerDownloadJob] onSubmit() (Time Since Submission: 64 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::2b2cbe91-6d3f-4928-95e8-5e225752a3cd][StickerDownloadJob] onSubmit() (Time Since Submission: 64 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::cd2ab750-dc9d-4886-ae9a-ed6803bf7aa8][StickerDownloadJob] onSubmit() (Time Since Submission: 64 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::a03fefe6-f5cb-4fdb-a847-1fd4750b5591][StickerDownloadJob] onSubmit() (Time Since Submission: 64 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::fbab41d3-9761-40a9-9119-7d40a3becc23][StickerDownloadJob] onSubmit() (Time Since Submission: 64 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::851570de-c264-44d2-a43b-c72481a7e328][StickerDownloadJob] onSubmit() (Time Since Submission: 64 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::83324408-b35b-42b4-8d6f-a7f1106b8a80][StickerDownloadJob] onSubmit() (Time Since Submission: 64 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::107eb882-1c37-4046-8686-22fd7a29deda][StickerDownloadJob] onSubmit() (Time Since Submission: 64 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::1a80a3ab-beae-4234-897f-e81f7833afaf][StickerDownloadJob] onSubmit() (Time Since Submission: 64 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::9477f08e-b591-4934-a7cd-978f67fdd206][StickerDownloadJob] onSubmit() (Time Since Submission: 64 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::16f24668-b8e5-423c-982f-6e22d8be964e][StickerDownloadJob] onSubmit() (Time Since Submission: 64 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::40d17d01-ae3b-4222-ab6d-de8c3fd58f85][StickerDownloadJob] onSubmit() (Time Since Submission: 64 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::18ac2c76-42b8-428d-abf6-390c26414af0][StickerDownloadJob] onSubmit() (Time Since Submission: 64 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::88fb79cb-5a7f-4d5f-8c9d-1e589cc6c0e6][StickerDownloadJob] onSubmit() (Time Since Submission: 64 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::4963f252-34b3-4e6c-99d6-756ab7ad8d3a][StickerDownloadJob] onSubmit() (Time Since Submission: 64 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/Job: [JOB::0ece439f-1ad3-4f30-8331-dd231b512bc2][StickerDownloadJob] onSubmit() (Time Since Submission: 66 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::7032ee2f-a357-414e-a9bd-00af4b36aa6f][StickerPackDownloadJob][JobRunner-Core-2] Job finished with result SUCCESS in 3453 ms. (Time Since Submission: 3589 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_684d2b7bcfc2eec6f57f2e7be0078e0f)
+I/JobRunner: [JOB::9d4a5dcb-07ad-4c2e-a0be-1a28ff208dfd][StickerDownloadJob][JobRunner-Core-2] Running job. (Time Since Submission: 68 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::4363e849-05d0-4c3f-b8ff-b0ab578540d8][StickerDownloadJob][JobRunner-Temp-7] Running job. (Time Since Submission: 61 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobSchedulerScheduler: JobScheduler enqueue of NETWORK (-1733499378)
+I/JobRunner: [JOB::f6146326-fd5a-4a9d-9f0e-fcd067275572][StickerPackDownloadJob][JobRunner-Temp-2] Job finished with result SUCCESS in 3463 ms. (Time Since Submission: 3596 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_fb535407d2f6497ec074df8b9c51dd1d)
+I/JobSchedulerScheduler: Waking due to job: -1733499378
+I/JobRunner: [JOB::2169e186-b616-43f1-ae1c-fb5cc87d1da7][StickerDownloadJob][JobRunner-Temp-9] Running job. (Time Since Submission: 61 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::d536dbb9-6068-4492-bf5f-e5ae6ae148c6][StickerPackDownloadJob][JobRunner-Temp-4] Job finished with result SUCCESS in 3466 ms. (Time Since Submission: 3599 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_3044281a51307306e5442f2e9070953a)
+I/JobRunner: [JOB::b0352088-425a-4229-9d62-55fe186ab437][StickerDownloadJob][JobRunner-Temp-2] Running job. (Time Since Submission: 61 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::7eaf20cd-e07b-4bb6-be9c-a71d6e71800d][StoryOnboardingDownloadJob][JobRunner-Temp-6] Running job. (Time Since Submission: 3430 ms, Lifespan: Immortal, Run Attempt: 1/3, Queue: StoryOnboardingDownloadJob)
+I/JobRunner: [JOB::f9a0d7ec-62ce-4487-aa08-1be8f0d6005b][StickerPackDownloadJob][JobRunner-Temp-1] Job finished with result SUCCESS in 3465 ms. (Time Since Submission: 3600 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_9acc9e8aba563d26a4994e69263e3b25)
+I/JobRunner: [JOB::abc43d0d-3fc2-49dc-abd0-e66878633e11][StickerDownloadJob][JobRunner-Temp-1] Running job. (Time Since Submission: 62 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+W/StoryOnboardingDownload: Cannot create story onboarding without release channel recipient.
+W/BaseJob: [JOB::7eaf20cd-e07b-4bb6-be9c-a71d6e71800d][StoryOnboardingDownloadJob] Encountered a failing exception. (Time Since Submission: 3433 ms, Lifespan: Immortal, Run Attempt: 1/3, Queue: StoryOnboardingDownloadJob)
+java.lang.Exception: No release channel recipient.
+	at org.thoughtcrime.securesms.jobs.StoryOnboardingDownloadJob.onRun(Unknown Source)
+	at org.thoughtcrime.securesms.jobs.BaseJob.run(Unknown Source)
+	at org.thoughtcrime.securesms.jobmanager.JobRunner.run(Unknown Source)
+	at org.thoughtcrime.securesms.jobmanager.JobRunner.run(Unknown Source)
+
+W/JobRunner: [JOB::7eaf20cd-e07b-4bb6-be9c-a71d6e71800d][StoryOnboardingDownloadJob][JobRunner-Temp-6] Job failed. (Time Since Submission: 3433 ms, Lifespan: Immortal, Run Attempt: 1/3, Queue: StoryOnboardingDownloadJob)
+I/JobRunner: [JOB::8a99aad2-8438-4bb9-a32c-3e85c0ec3910][StickerDownloadJob][JobRunner-Temp-4] Running job. (Time Since Submission: 56 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::35a8cfa1-61b4-4f11-8e70-b96324700129][StickerPackDownloadJob][JobRunner-Temp-8] Job finished with result SUCCESS in 3475 ms. (Time Since Submission: 3606 ms, Lifespan: 2592000000 ms, Run Attempt: 1/10, Queue: StickerPackDownloadJob_ccc89a05dc077856b57351e90697976c)
+I/JobRunner: [JOB::8e5d819d-cc6a-46dd-963d-dc7d8e9b6a3a][StickerDownloadJob][JobRunner-Temp-8] Running job. (Time Since Submission: 49 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::cf7e91d4-ced0-4c2d-8a98-243bfbad7ef5][StickerDownloadJob][JobRunner-Core-4] Running job. (Time Since Submission: 35 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::dfb36ff0-86c7-4192-9f39-c8fc8e3b5189][StickerDownloadJob][JobRunner-Temp-6] Running job. (Time Since Submission: 34 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/FontVersion: Downloaded version 2
+I/FontVersion: Found initial font version.
+D/StorageSyncHelper: Registration still ongoing. Ignore sync request.
+I/JobRunner: [JOB::abc43d0d-3fc2-49dc-abd0-e66878633e11][StickerDownloadJob][JobRunner-Temp-1] Job finished with result SUCCESS in 51 ms. (Time Since Submission: 113 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::b0352088-425a-4229-9d62-55fe186ab437][StickerDownloadJob][JobRunner-Temp-2] Job finished with result SUCCESS in 53 ms. (Time Since Submission: 114 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::4363e849-05d0-4c3f-b8ff-b0ab578540d8][StickerDownloadJob][JobRunner-Temp-7] Job finished with result SUCCESS in 61 ms. (Time Since Submission: 122 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::dfb36ff0-86c7-4192-9f39-c8fc8e3b5189][StickerDownloadJob][JobRunner-Temp-6] Job finished with result SUCCESS in 43 ms. (Time Since Submission: 77 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::cf7e91d4-ced0-4c2d-8a98-243bfbad7ef5][StickerDownloadJob][JobRunner-Core-4] Job finished with result SUCCESS in 48 ms. (Time Since Submission: 83 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::2169e186-b616-43f1-ae1c-fb5cc87d1da7][StickerDownloadJob][JobRunner-Temp-9] Job finished with result SUCCESS in 59 ms. (Time Since Submission: 120 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::926f18d4-5f8c-45e1-97b6-6a8310a994f1][StickerDownloadJob][JobRunner-Temp-7] Running job. (Time Since Submission: 117 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::1f291cba-45df-4efb-8cf6-16722ad51988][StickerDownloadJob][JobRunner-Temp-2] Running job. (Time Since Submission: 117 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+D/StorageSyncHelper: Registration still ongoing. Ignore sync request.
+I/JobRunner: [JOB::8a99aad2-8438-4bb9-a32c-3e85c0ec3910][StickerDownloadJob][JobRunner-Temp-4] Job finished with result SUCCESS in 55 ms. (Time Since Submission: 111 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::2cec8b8c-b0ee-43c4-9120-aeffd410a1be][StickerDownloadJob][JobRunner-Temp-9] Running job. (Time Since Submission: 120 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::53cd3f12-39b6-43d1-abf3-dc25c35897ab][StickerDownloadJob][JobRunner-Core-4] Running job. (Time Since Submission: 121 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::6865077e-4f87-4917-9639-627cdbe5a9c1][StickerDownloadJob][JobRunner-Temp-6] Running job. (Time Since Submission: 123 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::7c2393c4-6366-4032-bf3f-e10d21c1967a][StickerDownloadJob][JobRunner-Temp-1] Running job. (Time Since Submission: 123 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+D/StorageSyncHelper: Registration still ongoing. Ignore sync request.
+I/JobRunner: [JOB::8e5d819d-cc6a-46dd-963d-dc7d8e9b6a3a][StickerDownloadJob][JobRunner-Temp-8] Job finished with result SUCCESS in 57 ms. (Time Since Submission: 106 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::81f275fa-0ab4-4ac1-bf60-8aba15c03ac9][StickerDownloadJob][JobRunner-Temp-8] Running job. (Time Since Submission: 124 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::9d4a5dcb-07ad-4c2e-a0be-1a28ff208dfd][StickerDownloadJob][JobRunner-Core-2] Job finished with result SUCCESS in 74 ms. (Time Since Submission: 142 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::89416444-129b-4a20-bcdb-a6309d096b6f][StickerDownloadJob][JobRunner-Core-2] Running job. (Time Since Submission: 131 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::c0fc4faa-1a89-47fa-b130-212e390ed661][StickerDownloadJob][JobRunner-Temp-4] Running job. (Time Since Submission: 139 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::6865077e-4f87-4917-9639-627cdbe5a9c1][StickerDownloadJob][JobRunner-Temp-6] Job finished with result SUCCESS in 29 ms. (Time Since Submission: 152 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::fdcf8c36-9c5d-4319-a955-f6140132966a][StickerDownloadJob][JobRunner-Temp-6] Running job. (Time Since Submission: 155 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::2cec8b8c-b0ee-43c4-9120-aeffd410a1be][StickerDownloadJob][JobRunner-Temp-9] Job finished with result SUCCESS in 37 ms. (Time Since Submission: 157 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::3caba563-ed42-4622-874a-1c96fc8819c3][StickerDownloadJob][JobRunner-Temp-9] Running job. (Time Since Submission: 157 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::926f18d4-5f8c-45e1-97b6-6a8310a994f1][StickerDownloadJob][JobRunner-Temp-7] Job finished with result SUCCESS in 45 ms. (Time Since Submission: 162 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::53cd3f12-39b6-43d1-abf3-dc25c35897ab][StickerDownloadJob][JobRunner-Core-4] Job finished with result SUCCESS in 41 ms. (Time Since Submission: 162 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::81f275fa-0ab4-4ac1-bf60-8aba15c03ac9][StickerDownloadJob][JobRunner-Temp-8] Job finished with result SUCCESS in 38 ms. (Time Since Submission: 162 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::89416444-129b-4a20-bcdb-a6309d096b6f][StickerDownloadJob][JobRunner-Core-2] Job finished with result SUCCESS in 32 ms. (Time Since Submission: 163 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::4adc1d68-3397-4ffc-bf80-defcbd3ad941][StickerDownloadJob][JobRunner-Temp-7] Running job. (Time Since Submission: 163 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::c0fc4faa-1a89-47fa-b130-212e390ed661][StickerDownloadJob][JobRunner-Temp-4] Job finished with result SUCCESS in 28 ms. (Time Since Submission: 167 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::89d7e6b4-c377-40db-b0f2-04ca338a6b34][StickerDownloadJob][JobRunner-Core-2] Running job. (Time Since Submission: 167 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::41929535-ec24-43f7-b6ae-329efa74ef83][StickerDownloadJob][JobRunner-Temp-8] Running job. (Time Since Submission: 168 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::7c2393c4-6366-4032-bf3f-e10d21c1967a][StickerDownloadJob][JobRunner-Temp-1] Job finished with result SUCCESS in 52 ms. (Time Since Submission: 175 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::15657da1-67e9-4fc8-b196-aa3e9bd4281d][StickerDownloadJob][JobRunner-Core-4] Running job. (Time Since Submission: 171 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::3caba563-ed42-4622-874a-1c96fc8819c3][StickerDownloadJob][JobRunner-Temp-9] Job finished with result SUCCESS in 19 ms. (Time Since Submission: 176 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::44662df9-fef7-4cc5-86a7-599a4f3e5203][StickerDownloadJob][JobRunner-Temp-1] Running job. (Time Since Submission: 176 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::1f291cba-45df-4efb-8cf6-16722ad51988][StickerDownloadJob][JobRunner-Temp-2] Job finished with result SUCCESS in 64 ms. (Time Since Submission: 181 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::4adc1d68-3397-4ffc-bf80-defcbd3ad941][StickerDownloadJob][JobRunner-Temp-7] Job finished with result SUCCESS in 18 ms. (Time Since Submission: 181 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::461988f5-508b-4351-a5e4-41e91a5e9bf4][StickerDownloadJob][JobRunner-Temp-4] Running job. (Time Since Submission: 178 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::41929535-ec24-43f7-b6ae-329efa74ef83][StickerDownloadJob][JobRunner-Temp-8] Job finished with result SUCCESS in 13 ms. (Time Since Submission: 181 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::54210d83-e05d-408d-9ccc-d0aef5314f53][StickerDownloadJob][JobRunner-Temp-2] Running job. (Time Since Submission: 180 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::be2831d0-e0a1-4b68-9949-aa46dc13d1a7][StickerDownloadJob][JobRunner-Temp-7] Running job. (Time Since Submission: 183 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::60a37495-b882-471d-baf4-01269087894d][StickerDownloadJob][JobRunner-Temp-9] Running job. (Time Since Submission: 184 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::fdcf8c36-9c5d-4319-a955-f6140132966a][StickerDownloadJob][JobRunner-Temp-6] Job finished with result SUCCESS in 33 ms. (Time Since Submission: 188 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::c514864b-a33a-47ba-bb21-3dd91caca39a][StickerDownloadJob][JobRunner-Temp-6] Running job. (Time Since Submission: 185 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::cb4e5436-181b-479b-95cb-737fd545dd03][StickerDownloadJob][JobRunner-Temp-8] Running job. (Time Since Submission: 188 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::89d7e6b4-c377-40db-b0f2-04ca338a6b34][StickerDownloadJob][JobRunner-Core-2] Job finished with result SUCCESS in 24 ms. (Time Since Submission: 191 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::15657da1-67e9-4fc8-b196-aa3e9bd4281d][StickerDownloadJob][JobRunner-Core-4] Job finished with result SUCCESS in 20 ms. (Time Since Submission: 191 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::3562f1f5-cf4b-483c-b1d5-30b04dabd569][StickerDownloadJob][JobRunner-Core-2] Running job. (Time Since Submission: 191 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::8a5334fa-dbc0-4f9b-85f1-5c299f380af5][StickerDownloadJob][JobRunner-Core-4] Running job. (Time Since Submission: 196 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/CallingAssets: Calling asset successfully downloaded: calling-dred_weights-1_6_1-f4aed08a.bin
+I/EmojiSearchIndexDownloa: Success! Now at version: 18, language: en
+I/JobRunner: [JOB::8306e8cb-9cea-4e0b-9e90-d696085fd8de][EmojiSearchIndexDownloadJob][JobRunner-Core-1] Job finished with result SUCCESS in 3712 ms. (Time Since Submission: 3761 ms, Lifespan: 86400000 ms, Run Attempt: 1/Unlimited, Queue: EmojiSearchIndexDownloadJob)
+I/JobRunner: [JOB::44662df9-fef7-4cc5-86a7-599a4f3e5203][StickerDownloadJob][JobRunner-Temp-1] Job finished with result SUCCESS in 201 ms. (Time Since Submission: 377 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::ca9a45ed-1a7a-4713-b657-fbe9e3168c4c][StickerDownloadJob][JobRunner-Temp-1] Running job. (Time Since Submission: 378 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::5d105964-2223-4110-a4cb-0fe9b26a8796][StickerDownloadJob][JobRunner-Core-1] Running job. (Time Since Submission: 374 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::60a37495-b882-471d-baf4-01269087894d][StickerDownloadJob][JobRunner-Temp-9] Job finished with result SUCCESS in 197 ms. (Time Since Submission: 381 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::f5cc130c-55b6-412e-b938-af0861502fd3][StickerDownloadJob][JobRunner-Temp-9] Running job. (Time Since Submission: 378 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::be2831d0-e0a1-4b68-9949-aa46dc13d1a7][StickerDownloadJob][JobRunner-Temp-7] Job finished with result SUCCESS in 201 ms. (Time Since Submission: 384 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::461988f5-508b-4351-a5e4-41e91a5e9bf4][StickerDownloadJob][JobRunner-Temp-4] Job finished with result SUCCESS in 207 ms. (Time Since Submission: 385 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::c514864b-a33a-47ba-bb21-3dd91caca39a][StickerDownloadJob][JobRunner-Temp-6] Job finished with result SUCCESS in 202 ms. (Time Since Submission: 387 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::3562f1f5-cf4b-483c-b1d5-30b04dabd569][StickerDownloadJob][JobRunner-Core-2] Job finished with result SUCCESS in 197 ms. (Time Since Submission: 388 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::54210d83-e05d-408d-9ccc-d0aef5314f53][StickerDownloadJob][JobRunner-Temp-2] Job finished with result SUCCESS in 210 ms. (Time Since Submission: 390 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::50379de0-41d0-4341-be32-36ea3939636a][StickerDownloadJob][JobRunner-Temp-6] Running job. (Time Since Submission: 384 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::8a5334fa-dbc0-4f9b-85f1-5c299f380af5][StickerDownloadJob][JobRunner-Core-4] Job finished with result SUCCESS in 194 ms. (Time Since Submission: 390 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::cb4e5436-181b-479b-95cb-737fd545dd03][StickerDownloadJob][JobRunner-Temp-8] Job finished with result SUCCESS in 204 ms. (Time Since Submission: 392 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::639cb2ad-c545-4d76-8685-7562748fcb94][StickerDownloadJob][JobRunner-Core-4] Running job. (Time Since Submission: 387 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::ca9a45ed-1a7a-4713-b657-fbe9e3168c4c][StickerDownloadJob][JobRunner-Temp-1] Job finished with result SUCCESS in 17 ms. (Time Since Submission: 395 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::9dbb083c-b8b5-44cb-8013-25844075fb57][StickerDownloadJob][JobRunner-Temp-1] Running job. (Time Since Submission: 390 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::ac62e83b-32aa-48f2-8862-ccfbdd24baaa][StickerDownloadJob][JobRunner-Temp-2] Running job. (Time Since Submission: 391 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::5d105964-2223-4110-a4cb-0fe9b26a8796][StickerDownloadJob][JobRunner-Core-1] Job finished with result SUCCESS in 20 ms. (Time Since Submission: 394 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::b80ba9a1-8819-4b71-81a7-5e57f4cd7605][StickerDownloadJob][JobRunner-Core-1] Running job. (Time Since Submission: 392 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::c0eeca72-af77-4b0c-aff7-2c78a286a9ff][StickerDownloadJob][JobRunner-Core-2] Running job. (Time Since Submission: 394 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::c2531563-9435-4299-a3f2-11f5fa8cc3a9][StickerDownloadJob][JobRunner-Temp-4] Running job. (Time Since Submission: 395 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::d513babe-04d7-41f9-96a5-322d45fa2e37][StickerDownloadJob][JobRunner-Temp-7] Running job. (Time Since Submission: 395 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::f5cc130c-55b6-412e-b938-af0861502fd3][StickerDownloadJob][JobRunner-Temp-9] Job finished with result SUCCESS in 19 ms. (Time Since Submission: 397 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::53912688-547b-43df-aa89-db9a95f31687][StickerDownloadJob][JobRunner-Temp-9] Running job. (Time Since Submission: 397 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::50379de0-41d0-4341-be32-36ea3939636a][StickerDownloadJob][JobRunner-Temp-6] Job finished with result SUCCESS in 15 ms. (Time Since Submission: 399 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::590f51fa-b9dc-45e1-927d-b2e016a76e8e][StickerDownloadJob][JobRunner-Temp-8] Running job. (Time Since Submission: 399 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::6cd79854-b9a8-48a7-83c6-2a5d53387b09][StickerDownloadJob][JobRunner-Temp-6] Running job. (Time Since Submission: 405 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::c0eeca72-af77-4b0c-aff7-2c78a286a9ff][StickerDownloadJob][JobRunner-Core-2] Job finished with result SUCCESS in 13 ms. (Time Since Submission: 407 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::850aa6aa-1a58-4390-b5b1-53d89878ab34][StickerDownloadJob][JobRunner-Core-2] Running job. (Time Since Submission: 409 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::639cb2ad-c545-4d76-8685-7562748fcb94][StickerDownloadJob][JobRunner-Core-4] Job finished with result SUCCESS in 24 ms. (Time Since Submission: 411 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::86188d6e-6a6f-4239-88f8-d17b02f2cbed][StickerDownloadJob][JobRunner-Core-4] Running job. (Time Since Submission: 411 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::9dbb083c-b8b5-44cb-8013-25844075fb57][StickerDownloadJob][JobRunner-Temp-1] Job finished with result SUCCESS in 24 ms. (Time Since Submission: 414 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::8c05c700-4ffe-47c9-bcee-8efa933e7229][StickerDownloadJob][JobRunner-Temp-1] Running job. (Time Since Submission: 413 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::53912688-547b-43df-aa89-db9a95f31687][StickerDownloadJob][JobRunner-Temp-9] Job finished with result SUCCESS in 16 ms. (Time Since Submission: 413 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::c2531563-9435-4299-a3f2-11f5fa8cc3a9][StickerDownloadJob][JobRunner-Temp-4] Job finished with result SUCCESS in 24 ms. (Time Since Submission: 419 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::590f51fa-b9dc-45e1-927d-b2e016a76e8e][StickerDownloadJob][JobRunner-Temp-8] Job finished with result SUCCESS in 19 ms. (Time Since Submission: 418 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::d513babe-04d7-41f9-96a5-322d45fa2e37][StickerDownloadJob][JobRunner-Temp-7] Job finished with result SUCCESS in 26 ms. (Time Since Submission: 421 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::a4695e57-eb53-4b72-98ee-94382af642fe][StickerDownloadJob][JobRunner-Temp-8] Running job. (Time Since Submission: 421 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::b17d52c7-94f6-4665-af52-577c4eef6db2][StickerDownloadJob][JobRunner-Temp-9] Running job. (Time Since Submission: 424 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::c3b0a5a4-35ce-4486-8be2-2ecb33688961][StickerDownloadJob][JobRunner-Temp-7] Running job. (Time Since Submission: 425 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::86188d6e-6a6f-4239-88f8-d17b02f2cbed][StickerDownloadJob][JobRunner-Core-4] Job finished with result SUCCESS in 15 ms. (Time Since Submission: 426 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::1e0eef41-33f4-42d9-873d-5fc4d9795054][StickerDownloadJob][JobRunner-Temp-4] Running job. (Time Since Submission: 427 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::850aa6aa-1a58-4390-b5b1-53d89878ab34][StickerDownloadJob][JobRunner-Core-2] Job finished with result SUCCESS in 20 ms. (Time Since Submission: 429 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::6cd79854-b9a8-48a7-83c6-2a5d53387b09][StickerDownloadJob][JobRunner-Temp-6] Job finished with result SUCCESS in 25 ms. (Time Since Submission: 430 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::4fc5595f-017b-49c9-9752-b81e7bc8eec8][StickerDownloadJob][JobRunner-Temp-6] Running job. (Time Since Submission: 430 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::60d0a144-79ab-4ea9-8e8a-6894ad4d06fe][StickerDownloadJob][JobRunner-Core-4] Running job. (Time Since Submission: 431 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::8c05c700-4ffe-47c9-bcee-8efa933e7229][StickerDownloadJob][JobRunner-Temp-1] Job finished with result SUCCESS in 19 ms. (Time Since Submission: 432 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::5649f972-e29a-435a-8f8a-6a90dfe9a317][StickerDownloadJob][JobRunner-Temp-1] Running job. (Time Since Submission: 432 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::ae00d240-6e4a-45b1-80a8-8af30a73db7c][StickerDownloadJob][JobRunner-Core-2] Running job. (Time Since Submission: 434 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::a4695e57-eb53-4b72-98ee-94382af642fe][StickerDownloadJob][JobRunner-Temp-8] Job finished with result SUCCESS in 27 ms. (Time Since Submission: 448 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::c3b0a5a4-35ce-4486-8be2-2ecb33688961][StickerDownloadJob][JobRunner-Temp-7] Job finished with result SUCCESS in 27 ms. (Time Since Submission: 452 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::bad1b684-bc25-4c4b-885b-801c2c795cf4][StickerDownloadJob][JobRunner-Temp-8] Running job. (Time Since Submission: 452 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::b80ba9a1-8819-4b71-81a7-5e57f4cd7605][StickerDownloadJob][JobRunner-Core-1] Job finished with result SUCCESS in 65 ms. (Time Since Submission: 457 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::5f895124-a265-4e2a-b00d-d735a02d3fbc][StickerDownloadJob][JobRunner-Temp-7] Running job. (Time Since Submission: 452 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::5649f972-e29a-435a-8f8a-6a90dfe9a317][StickerDownloadJob][JobRunner-Temp-1] Job finished with result SUCCESS in 24 ms. (Time Since Submission: 456 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::af129f21-b8b5-4d1b-a21e-ae8fb7440617][StickerDownloadJob][JobRunner-Core-1] Running job. (Time Since Submission: 454 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::1e0eef41-33f4-42d9-873d-5fc4d9795054][StickerDownloadJob][JobRunner-Temp-4] Job finished with result SUCCESS in 31 ms. (Time Since Submission: 458 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::76d00d16-700d-4f41-a60c-0b5642070d9d][StickerDownloadJob][JobRunner-Temp-1] Running job. (Time Since Submission: 454 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::10ea56d1-3fac-419f-b44c-454217bd0f3e][StickerDownloadJob][JobRunner-Temp-4] Running job. (Time Since Submission: 451 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::ac62e83b-32aa-48f2-8862-ccfbdd24baaa][StickerDownloadJob][JobRunner-Temp-2] Job finished with result SUCCESS in 73 ms. (Time Since Submission: 464 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/FontVersion: Wrote version 2 to disk.
+W/FontManifest: Failed to load manifest from disk
+java.io.FileNotFoundException: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/app_story-fonts/9f24f196-4b14-4159-a111-4fcf6fab7442/.manifest (No such file or directory)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:216)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:157)
+	at kotlin.text.StringsKt__IndentKt.createFor(Unknown Source)
+	at org.thoughtcrime.securesms.util.EncryptedStreamUtils.getInputStream(Unknown Source)
+	at org.thoughtcrime.securesms.fonts.FontManifest$Companion.fromDisk(Unknown Source)
+	at org.thoughtcrime.securesms.fonts.FontManifest$Companion.get(Unknown Source)
+	at org.thoughtcrime.securesms.fonts.Fonts.resolveFont(Unknown Source)
+	at org.thoughtcrime.securesms.jobs.FontDownloaderJob.onRun(Unknown Source)
+	at org.thoughtcrime.securesms.jobs.BaseJob.run(Unknown Source)
+	at org.thoughtcrime.securesms.jobmanager.JobRunner.run(Unknown Source)
+	at org.thoughtcrime.securesms.jobmanager.JobRunner.run(Unknown Source)
+
+I/JobRunner: [JOB::b17d52c7-94f6-4665-af52-577c4eef6db2][StickerDownloadJob][JobRunner-Temp-9] Job finished with result SUCCESS in 44 ms. (Time Since Submission: 468 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::14305c3c-0577-4adb-8a59-009a8109abcf][StickerDownloadJob][JobRunner-Temp-2] Running job. (Time Since Submission: 457 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::ae00d240-6e4a-45b1-80a8-8af30a73db7c][StickerDownloadJob][JobRunner-Core-2] Job finished with result SUCCESS in 33 ms. (Time Since Submission: 467 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::29813790-9354-4c47-b74e-3e1770d843f0][StickerDownloadJob][JobRunner-Temp-9] Running job. (Time Since Submission: 461 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::60d0a144-79ab-4ea9-8e8a-6894ad4d06fe][StickerDownloadJob][JobRunner-Core-4] Job finished with result SUCCESS in 40 ms. (Time Since Submission: 471 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::320d41a9-7c22-46ae-99f0-0ad5285b7c54][StickerDownloadJob][JobRunner-Core-4] Running job. (Time Since Submission: 462 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::58b12450-ed23-4190-a170-a16056f11120][StickerDownloadJob][JobRunner-Core-2] Running job. (Time Since Submission: 465 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::bad1b684-bc25-4c4b-885b-801c2c795cf4][StickerDownloadJob][JobRunner-Temp-8] Job finished with result SUCCESS in 24 ms. (Time Since Submission: 476 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::65f897d7-2bdf-4424-bbfe-8c3316fccd7d][StickerDownloadJob][JobRunner-Temp-8] Running job. (Time Since Submission: 468 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::5f895124-a265-4e2a-b00d-d735a02d3fbc][StickerDownloadJob][JobRunner-Temp-7] Job finished with result SUCCESS in 24 ms. (Time Since Submission: 476 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::4fc5595f-017b-49c9-9752-b81e7bc8eec8][StickerDownloadJob][JobRunner-Temp-6] Job finished with result SUCCESS in 50 ms. (Time Since Submission: 480 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::af129f21-b8b5-4d1b-a21e-ae8fb7440617][StickerDownloadJob][JobRunner-Core-1] Job finished with result SUCCESS in 24 ms. (Time Since Submission: 478 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::a4592230-9e27-485b-b95b-9e731cd1cfcf][StickerDownloadJob][JobRunner-Temp-7] Running job. (Time Since Submission: 473 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::b74e7c41-3203-43ea-86e3-a8392df8aef9][StickerDownloadJob][JobRunner-Temp-6] Running job. (Time Since Submission: 476 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::c40d1696-4b78-447d-987a-a86f9a5dd64b][StickerDownloadJob][JobRunner-Core-1] Running job. (Time Since Submission: 479 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::10ea56d1-3fac-419f-b44c-454217bd0f3e][StickerDownloadJob][JobRunner-Temp-4] Job finished with result SUCCESS in 47 ms. (Time Since Submission: 498 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::ca54a734-2745-49f5-b4f8-b998e8daf13d][StickerDownloadJob][JobRunner-Temp-4] Running job. (Time Since Submission: 499 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::14305c3c-0577-4adb-8a59-009a8109abcf][StickerDownloadJob][JobRunner-Temp-2] Job finished with result SUCCESS in 45 ms. (Time Since Submission: 502 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::d120fb58-2b9f-48b4-965d-feff16e39392][StickerDownloadJob][JobRunner-Temp-2] Running job. (Time Since Submission: 504 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::76d00d16-700d-4f41-a60c-0b5642070d9d][StickerDownloadJob][JobRunner-Temp-1] Job finished with result SUCCESS in 56 ms. (Time Since Submission: 510 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::320d41a9-7c22-46ae-99f0-0ad5285b7c54][StickerDownloadJob][JobRunner-Core-4] Job finished with result SUCCESS in 44 ms. (Time Since Submission: 506 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::58b12450-ed23-4190-a170-a16056f11120][StickerDownloadJob][JobRunner-Core-2] Job finished with result SUCCESS in 43 ms. (Time Since Submission: 508 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::e784fa95-618e-4589-92c6-109d53b798cc][StickerDownloadJob][JobRunner-Temp-1] Running job. (Time Since Submission: 509 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::f4b4aa90-36e5-462a-95fd-4d09e46b7d92][StickerDownloadJob][JobRunner-Core-2] Running job. (Time Since Submission: 510 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::c40d1696-4b78-447d-987a-a86f9a5dd64b][StickerDownloadJob][JobRunner-Core-1] Job finished with result SUCCESS in 33 ms. (Time Since Submission: 512 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::024c2e7a-86d6-4679-9d3f-25d8702b9618][StickerDownloadJob][JobRunner-Core-4] Running job. (Time Since Submission: 511 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::29813790-9354-4c47-b74e-3e1770d843f0][StickerDownloadJob][JobRunner-Temp-9] Job finished with result SUCCESS in 51 ms. (Time Since Submission: 512 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::0d8c1406-5e17-448e-8126-7c06f566bc13][StickerDownloadJob][JobRunner-Temp-9] Running job. (Time Since Submission: 512 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::a4592230-9e27-485b-b95b-9e731cd1cfcf][StickerDownloadJob][JobRunner-Temp-7] Job finished with result SUCCESS in 42 ms. (Time Since Submission: 515 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::2ec53ade-8072-4911-a8cf-29aa0f353a91][StickerDownloadJob][JobRunner-Core-1] Running job. (Time Since Submission: 515 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::b74e7c41-3203-43ea-86e3-a8392df8aef9][StickerDownloadJob][JobRunner-Temp-6] Job finished with result SUCCESS in 41 ms. (Time Since Submission: 517 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::4bfa84df-cc72-41d6-935f-dc90a73aa039][StickerDownloadJob][JobRunner-Temp-6] Running job. (Time Since Submission: 517 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::860afbbc-e2fa-4e25-a155-8b5957c0053f][StickerDownloadJob][JobRunner-Temp-7] Running job. (Time Since Submission: 519 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::65f897d7-2bdf-4424-bbfe-8c3316fccd7d][StickerDownloadJob][JobRunner-Temp-8] Job finished with result SUCCESS in 57 ms. (Time Since Submission: 525 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+D/DownloadLatestEmojiData: Version does not support our density.
+I/JobRunner: [JOB::982f4f3b-b5fd-46aa-8d07-c8bbe4d48169][StickerDownloadJob][JobRunner-Temp-8] Running job. (Time Since Submission: 532 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::ca54a734-2745-49f5-b4f8-b998e8daf13d][StickerDownloadJob][JobRunner-Temp-4] Job finished with result SUCCESS in 42 ms. (Time Since Submission: 541 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::e784fa95-618e-4589-92c6-109d53b798cc][StickerDownloadJob][JobRunner-Temp-1] Job finished with result SUCCESS in 37 ms. (Time Since Submission: 546 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::a81f7f99-78ac-4cea-baf8-05a2ba3c790a][StickerDownloadJob][JobRunner-Temp-4] Running job. (Time Since Submission: 547 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::f4b4aa90-36e5-462a-95fd-4d09e46b7d92][StickerDownloadJob][JobRunner-Core-2] Job finished with result SUCCESS in 38 ms. (Time Since Submission: 548 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::b9a629cb-3109-4bad-adbf-2687b174cccb][StickerDownloadJob][JobRunner-Temp-1] Running job. (Time Since Submission: 548 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::2ec53ade-8072-4911-a8cf-29aa0f353a91][StickerDownloadJob][JobRunner-Core-1] Job finished with result SUCCESS in 34 ms. (Time Since Submission: 549 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::6bcabdde-1e1e-4ac3-bedd-57d3b4a6ca75][StickerDownloadJob][JobRunner-Core-1] Running job. (Time Since Submission: 533 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+D/EglBaseWrapper: Pinned root EGL org.thoughtcrime.securesms.components.webrtc.EglBaseWrapper@22390ac0
+W/AudioDeviceConfig: No RemoteConfig.callingAudioDeviceConfig found! Using default.
+droid-missing: android.media.audiofx.AcousticEchoCanceler.isAvailable()
+W/AudioDeviceConfig: Device does not implement AcousticEchoCanceler, overriding config!
+droid-missing: android.media.audiofx.NoiseSuppressor.isAvailable()
+I/JobRunner: [JOB::0d8c1406-5e17-448e-8126-7c06f566bc13][StickerDownloadJob][JobRunner-Temp-9] Job finished with result SUCCESS in 42 ms. (Time Since Submission: 554 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+W/AudioDeviceConfig: Device does not implement NoiseSuppressor, overriding config!
+W/AudioDeviceConfig: Device does not implement FEATURE_AUDIO_LOW_LATENCY, overriding config!
+I/CallManager: createCallManager():
+I/JobRunner: [JOB::0ece439f-1ad3-4f30-8331-dd231b512bc2][StickerDownloadJob][JobRunner-Temp-9] Running job. (Time Since Submission: 530 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::024c2e7a-86d6-4679-9d3f-25d8702b9618][StickerDownloadJob][JobRunner-Core-4] Job finished with result SUCCESS in 46 ms. (Time Since Submission: 557 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+D/Fonts: Loaded manifest.
+D/Fonts: Getting Script for LATIN
+D/Fonts: Loaded script for locale.
+W/FontFileMap: Couldn't read names file.
+W/RingRtcUtil: No supported video/x-vnd.on2.vp9 hardware encoder found
+D/Fonts: Could not find a task in progress. Returning new async.
+I/JobRunner: [JOB::860afbbc-e2fa-4e25-a155-8b5957c0053f][StickerDownloadJob][JobRunner-Temp-7] Job finished with result SUCCESS in 42 ms. (Time Since Submission: 561 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+D/Fonts: Getting Script for LATIN
+I/JobRunner: [JOB::d120fb58-2b9f-48b4-965d-feff16e39392][StickerDownloadJob][JobRunner-Temp-2] Job finished with result SUCCESS in 60 ms. (Time Since Submission: 564 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::0ece439f-1ad3-4f30-8331-dd231b512bc2][StickerDownloadJob][JobRunner-Temp-9] Job finished with result SUCCESS in 10 ms. (Time Since Submission: 540 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/FontVersion: Timeout interval not exceeded, using what we have.
+I/FontVersion: Deleting 0 files
+D/Fonts: Loaded manifest.
+W/RingRtcUtil: No supported video/x-vnd.on2.vp9 hardware decoder found
+D/Fonts: Getting Script for LATIN
+D/Fonts: Loaded script for locale.
+W/RingRtcUtil: No supported video/hevc hardware encoder found
+I/JobRunner: [JOB::982f4f3b-b5fd-46aa-8d07-c8bbe4d48169][StickerDownloadJob][JobRunner-Temp-8] Job finished with result SUCCESS in 36 ms. (Time Since Submission: 568 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+W/FontFileMap: Couldn't read names file.
+D/Fonts: Could not find a task in progress. Returning new async.
+D/Fonts: Getting Script for LATIN
+I/CallManager: createCallManager(): deviceVideoConfig: VideoConfig{enableHardwareVp9Encode=false, enableHardwareVp9Decode=false, enableSoftwareVp9Encode=true, enableSoftwareVp9Decode=true, enableHardwareH265Encode=false, enableHardwareH265Decode=true}
+I/FontVersion: Timeout interval not exceeded, using what we have.
+I/FontVersion: Deleting 0 files
+D/Fonts: Loaded manifest.
+D/Fonts: Getting Script for LATIN
+D/Fonts: Loaded script for locale.
+W/FontFileMap: Couldn't read names file.
+D/Fonts: Could not find a task in progress. Returning new async.
+I/FontVersion: Timeout interval not exceeded, using what we have.
+I/FontVersion: Deleting 0 files
+D/Fonts: Loaded manifest.
+D/Fonts: Getting Script for LATIN
+D/Fonts: Loaded script for locale.
+W/FontFileMap: Couldn't read names file.
+D/Fonts: Could not find a task in progress. Returning new async.
+I/JobRunner: [JOB::4bfa84df-cc72-41d6-935f-dc90a73aa039][StickerDownloadJob][JobRunner-Temp-6] Job finished with result SUCCESS in 56 ms. (Time Since Submission: 573 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/lx-jni: native first called: MM6G5xGU()J
+I/FontVersion: Timeout interval not exceeded, using what we have.
+I/FontVersion: Deleting 0 files
+D/Fonts: Getting Script for LATIN
+D/StorageSyncHelper: Registration still ongoing. Ignore sync request.
+I/JobRunner: [JOB::6bcabdde-1e1e-4ac3-bedd-57d3b4a6ca75][StickerDownloadJob][JobRunner-Core-1] Job finished with result SUCCESS in 22 ms. (Time Since Submission: 555 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+D/Fonts: Loaded manifest.
+D/Fonts: Getting Script for LATIN
+D/Fonts: Loaded script for locale.
+I/JobRunner: [JOB::a81f7f99-78ac-4cea-baf8-05a2ba3c790a][StickerDownloadJob][JobRunner-Temp-4] Job finished with result SUCCESS in 28 ms. (Time Since Submission: 575 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::60772f4b-66d4-4040-a788-bfe8219d72ef][StickerDownloadJob][JobRunner-Core-1] Running job. (Time Since Submission: 556 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/lx-jni: native first called: Mm6UFSY1()J
+I/CallManager: createPeerConnectionFactory(): audioConfig: AudioConfig{useOboe=false, useSoftwareAec=true, useSoftwareNs=true, useInputLowLatency=false, useInputVoiceComm=true}
+I/JobRunner: [JOB::89259375-e6f7-45c8-a4e6-488cddb33ce8][StickerDownloadJob][JobRunner-Temp-9] Running job. (Time Since Submission: 557 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::8bcde78f-b278-456f-bbe3-febb15a77a3e][StickerDownloadJob][JobRunner-Temp-4] Running job. (Time Since Submission: 558 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::b054c36e-117e-4062-97a2-01d0bb598a32][StickerDownloadJob][JobRunner-Temp-6] Running job. (Time Since Submission: 559 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::c3ba7366-f05b-49d7-9ec6-18c1e3af3a05][StickerDownloadJob][JobRunner-Temp-8] Running job. (Time Since Submission: 560 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+W/FontFileMap: Couldn't read names file.
+D/Fonts: Could not find a task in progress. Returning new async.
+I/JobRunner: [JOB::f405c134-53c9-4962-951b-7c782574fd2b][StickerDownloadJob][JobRunner-Temp-2] Running job. (Time Since Submission: 561 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::ff824076-2478-4101-9671-a99810685d24][StickerDownloadJob][JobRunner-Temp-7] Running job. (Time Since Submission: 562 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::107eb882-1c37-4046-8686-22fd7a29deda][StickerDownloadJob][JobRunner-Core-2] Running job. (Time Since Submission: 562 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::2b2cbe91-6d3f-4928-95e8-5e225752a3cd][StickerDownloadJob][JobRunner-Core-4] Running job. (Time Since Submission: 563 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/lx-jni: native first called: M4R0A5nM(Ljava/lang/Object;)J
+I/JobRunner: [JOB::b9a629cb-3109-4bad-adbf-2687b174cccb][StickerDownloadJob][JobRunner-Temp-1] Job finished with result SUCCESS in 43 ms. (Time Since Submission: 591 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/lx-jni: native first called: M3mJB0tB(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;JIIZZ)J
+I/JobRunner: [JOB::37aca0b1-4d0c-4b82-8a46-d257fccb2760][StickerDownloadJob][JobRunner-Temp-1] Running job. (Time Since Submission: 572 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/lx-jni: native first called: MfEhaSV_()J
+I/lx-jni: native first called: MqPFZLwc()J
+I/lx-jni: native first called: MYxXRfyc(Ljava/lang/Object;Ljava/lang/Object;JJJJLjava/lang/Object;Ljava/lang/Object;JJJJJJ)Ljava/lang/Object;
+I/lx-jni: native first called: M2dEpLUH(J)Ljava/lang/Object;
+I/lx-jni: native first called: M3nNk6Te(J)Ljava/lang/Object;
+W/warn_current_thread_is_deadlocked.cc: (line 19): Probable deadlock:
+
+W/warn_current_thread_is_deadlocked.cc: (line 20): #00 pc 00264382 /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bb/droid/libringrtc_rffi.so Java_J_N_MDTAP0Nk
+#01 pc 00263e3a /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bb/droid/libringrtc_rffi.so Java_J_N_MDTAP0Nk
+#02 pc 00263ca2 /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bb/droid/libringrtc_rffi.so Java_J_N_MDTAP0Nk
+#03 pc 00608bbe /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bb/droid/libringrtc_rffi.so Java_J_N_MmrhYXo_00024
+#04 pc 006082e6 /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bb/droid/libringrtc_rffi.so Java_J_N_MmrhYXo_00024
+#05 pc 0059fae6 /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bb/droid/libringrtc_rffi.so Java_J_N_MPIcGg4d
+#06 pc 005a0316 /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bb/droid/libringrtc_rffi.so Java_J_N_MYxXRfyc
+
+
+I/lx-jni: native first called: MlqxOSjz(J)V
+I/lx-jni: native first called: M0ETufK1(J)V
+I/JobRunner: [JOB::60772f4b-66d4-4040-a788-bfe8219d72ef][StickerDownloadJob][JobRunner-Core-1] Job finished with result SUCCESS in 36 ms. (Time Since Submission: 592 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/CallManager: createPeerConnectionFactory(): audioConfig: AudioConfig{useOboe=false, useSoftwareAec=true, useSoftwareNs=true, useInputLowLatency=false, useInputVoiceComm=true}
+I/JobRunner: [JOB::89259375-e6f7-45c8-a4e6-488cddb33ce8][StickerDownloadJob][JobRunner-Temp-9] Job finished with result SUCCESS in 36 ms. (Time Since Submission: 593 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/lx-jni: native first called: MhSJXkua(J)J
+I/lx-jni: native first called: ringrtcCreateCallManager(Lorg/signal/ringrtc/CallManager;JJ)J
+I/CallManager: CallManager():
+I/ringrtc: call_manager.rs:656: RingRTC v2.77.0
+I/ringrtc: call_manager.rs:661: WebRTC v8037h
+W/FontFileMap: Couldn't read names file.
+D/FontFileMap: Creating a new font file map.
+I/JobRunner: [JOB::8139b9fb-334e-4734-90a3-0e84dc649fb1][StickerDownloadJob][JobRunner-Core-1] Running job. (Time Since Submission: 602 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::b054c36e-117e-4062-97a2-01d0bb598a32][StickerDownloadJob][JobRunner-Temp-6] Job finished with result SUCCESS in 45 ms. (Time Since Submission: 604 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::83324408-b35b-42b4-8d6f-a7f1106b8a80][StickerDownloadJob][JobRunner-Temp-9] Running job. (Time Since Submission: 603 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::851570de-c264-44d2-a43b-c72481a7e328][StickerDownloadJob][JobRunner-Temp-6] Running job. (Time Since Submission: 605 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::c3ba7366-f05b-49d7-9ec6-18c1e3af3a05][StickerDownloadJob][JobRunner-Temp-8] Job finished with result SUCCESS in 54 ms. (Time Since Submission: 614 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/SignalCallManager: [call-manager-init] egl: 3866, call-manager: 68, total: 3964 on signal-bounded-1
+I/lx-jni: native first called: ringrtcAddAsset(JLjava/lang/String;Ljava/lang/String;[B)V
+I/CallManager: addAsset(): by content
+I/ringrtc: call_manager.rs:714: Adding asset for asset group opus-dred
+I/CallingAssets: Registered calling asset: calling-dred_weights-1_6_1-f4aed08a.bin
+I/JobRunner: [JOB::626e3c05-ac1d-4cf7-84ce-639527c2a2c8][CallingAssetsDownloadJob][JobRunner-Temp-3] Job finished with result SUCCESS in 687 ms. (Time Since Submission: 4052 ms, Lifespan: 259200000 ms, Run Attempt: 1/5, Queue: null)
+D/Fonts: Getting Script for LATIN
+I/JobRunner: [JOB::f405c134-53c9-4962-951b-7c782574fd2b][StickerDownloadJob][JobRunner-Temp-2] Job finished with result SUCCESS in 83 ms. (Time Since Submission: 644 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+W/FontFileMap: Couldn't read names file.
+D/FontFileMap: Creating a new font file map.
+I/JobRunner: [JOB::8855128e-3c1e-4ede-97e1-ffe4fc572628][StickerDownloadJob][JobRunner-Temp-8] Running job. (Time Since Submission: 646 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::851570de-c264-44d2-a43b-c72481a7e328][StickerDownloadJob][JobRunner-Temp-6] Job finished with result SUCCESS in 43 ms. (Time Since Submission: 648 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::a03fefe6-f5cb-4fdb-a847-1fd4750b5591][StickerDownloadJob][JobRunner-Temp-2] Running job. (Time Since Submission: 648 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::cd2ab750-dc9d-4886-ae9a-ed6803bf7aa8][StickerDownloadJob][JobRunner-Temp-6] Running job. (Time Since Submission: 650 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::fbab41d3-9761-40a9-9119-7d40a3becc23][StickerDownloadJob][JobRunner-Temp-3] Running job. (Time Since Submission: 651 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::8139b9fb-334e-4734-90a3-0e84dc649fb1][StickerDownloadJob][JobRunner-Core-1] Job finished with result SUCCESS in 56 ms. (Time Since Submission: 658 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::16f24668-b8e5-423c-982f-6e22d8be964e][StickerDownloadJob][JobRunner-Core-1] Running job. (Time Since Submission: 659 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::ff824076-2478-4101-9671-a99810685d24][StickerDownloadJob][JobRunner-Temp-7] Job finished with result SUCCESS in 104 ms. (Time Since Submission: 666 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::18ac2c76-42b8-428d-abf6-390c26414af0][StickerDownloadJob][JobRunner-Temp-7] Running job. (Time Since Submission: 665 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::83324408-b35b-42b4-8d6f-a7f1106b8a80][StickerDownloadJob][JobRunner-Temp-9] Job finished with result SUCCESS in 67 ms. (Time Since Submission: 670 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+W/FontFileMap: Couldn't read names file.
+D/FontFileMap: Creating a new font file map.
+I/JobRunner: [JOB::1a80a3ab-beae-4234-897f-e81f7833afaf][StickerDownloadJob][JobRunner-Temp-9] Running job. (Time Since Submission: 671 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+D/Fonts: Finished download, ********-****-****-****-*********3b6
+D/Fonts: Getting Script for LATIN
+I/JobRunner: [JOB::37aca0b1-4d0c-4b82-8a46-d257fccb2760][StickerDownloadJob][JobRunner-Temp-1] Job finished with result SUCCESS in 103 ms. (Time Since Submission: 675 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+D/Fonts: Finished download, ********-****-****-****-*********e52
+I/JobRunner: [JOB::40d17d01-ae3b-4222-ab6d-de8c3fd58f85][StickerDownloadJob][JobRunner-Temp-1] Running job. (Time Since Submission: 676 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::8bcde78f-b278-456f-bbe3-febb15a77a3e][StickerDownloadJob][JobRunner-Temp-4] Job finished with result SUCCESS in 120 ms. (Time Since Submission: 678 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+D/Fonts: Finished download, ********-****-****-****-*********db0
+I/JobRunner: [JOB::107eb882-1c37-4046-8686-22fd7a29deda][StickerDownloadJob][JobRunner-Core-2] Job finished with result SUCCESS in 119 ms. (Time Since Submission: 681 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::4963f252-34b3-4e6c-99d6-756ab7ad8d3a][StickerDownloadJob][JobRunner-Temp-4] Running job. (Time Since Submission: 682 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::2b2cbe91-6d3f-4928-95e8-5e225752a3cd][StickerDownloadJob][JobRunner-Core-4] Job finished with result SUCCESS in 136 ms. (Time Since Submission: 699 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::a03fefe6-f5cb-4fdb-a847-1fd4750b5591][StickerDownloadJob][JobRunner-Temp-2] Job finished with result SUCCESS in 51 ms. (Time Since Submission: 699 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::fbab41d3-9761-40a9-9119-7d40a3becc23][StickerDownloadJob][JobRunner-Temp-3] Job finished with result SUCCESS in 49 ms. (Time Since Submission: 700 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+D/FontFileMap: Modifying existing font file map.
+D/Fonts: Finished download, ********-****-****-****-*********4ab
+I/JobRunner: [JOB::16f24668-b8e5-423c-982f-6e22d8be964e][StickerDownloadJob][JobRunner-Core-1] Job finished with result SUCCESS in 50 ms. (Time Since Submission: 709 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+D/FontFileMap: Modifying existing font file map.
+I/JobRunner: [JOB::8855128e-3c1e-4ede-97e1-ffe4fc572628][StickerDownloadJob][JobRunner-Temp-8] Job finished with result SUCCESS in 70 ms. (Time Since Submission: 716 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::cd2ab750-dc9d-4886-ae9a-ed6803bf7aa8][StickerDownloadJob][JobRunner-Temp-6] Job finished with result SUCCESS in 67 ms. (Time Since Submission: 717 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::88fb79cb-5a7f-4d5f-8c9d-1e589cc6c0e6][StickerDownloadJob][JobRunner-Core-2] Running job. (Time Since Submission: 717 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::9477f08e-b591-4934-a7cd-978f67fdd206][StickerDownloadJob][JobRunner-Temp-6] Running job. (Time Since Submission: 720 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::4963f252-34b3-4e6c-99d6-756ab7ad8d3a][StickerDownloadJob][JobRunner-Temp-4] Job finished with result SUCCESS in 41 ms. (Time Since Submission: 723 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+D/Fonts: Finished download, ********-****-****-****-*********02f
+I/JobRunner: [JOB::a23e744d-7e09-4e0e-997a-bcc751214ae0][FontDownloaderJob][JobRunner-Temp-5] Job finished with result SUCCESS in 774 ms. (Time Since Submission: 4142 ms, Lifespan: 2592000000 ms, Run Attempt: 1/Unlimited, Queue: null)
+I/JobRunner: [JOB::1a80a3ab-beae-4234-897f-e81f7833afaf][StickerDownloadJob][JobRunner-Temp-9] Job finished with result SUCCESS in 64 ms. (Time Since Submission: 735 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::88fb79cb-5a7f-4d5f-8c9d-1e589cc6c0e6][StickerDownloadJob][JobRunner-Core-2] Job finished with result SUCCESS in 23 ms. (Time Since Submission: 740 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::40d17d01-ae3b-4222-ab6d-de8c3fd58f85][StickerDownloadJob][JobRunner-Temp-1] Job finished with result SUCCESS in 66 ms. (Time Since Submission: 742 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::18ac2c76-42b8-428d-abf6-390c26414af0][StickerDownloadJob][JobRunner-Temp-7] Job finished with result SUCCESS in 77 ms. (Time Since Submission: 742 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::9477f08e-b591-4934-a7cd-978f67fdd206][StickerDownloadJob][JobRunner-Temp-6] Job finished with result SUCCESS in 32 ms. (Time Since Submission: 752 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobManager: onConstraintMet(StickersNotDownloadingConstraint)
+W/EmojiFiles: Could not read current emoji version from disk.
+java.io.FileNotFoundException: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/app_emoji/.version (No such file or directory)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:216)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:157)
+	at kotlin.text.StringsKt__IndentKt.createFor(Unknown Source)
+	at org.signal.emoji.EmojiFilesKt.getInputStream(Unknown Source)
+	at org.signal.emoji.EmojiFilesKt.access$getInputStream(Unknown Source)
+	at org.signal.emoji.EmojiFiles$Version$Companion.readVersion(Unknown Source)
+	at org.signal.emoji.EmojiFiles$Version$Companion.readVersion$default(Unknown Source)
+	at org.signal.emoji.EmojiFiles$Version$Companion.readVersion(Unknown Source)
+	at org.signal.emoji.EmojiFiles$Version.readVersion(Unknown Source)
+	at org.thoughtcrime.securesms.jobs.DownloadLatestEmojiDataJob.clearOldEmojiData(Unknown Source)
+	at org.thoughtcrime.securesms.jobs.DownloadLatestEmojiDataJob.onRun(Unknown Source)
+	at org.thoughtcrime.securesms.jobs.BaseJob.run(Unknown Source)
+	at org.thoughtcrime.securesms.jobmanager.JobRunner.run(Unknown Source)
+	at org.thoughtcrime.securesms.jobmanager.JobRunner.run(Unknown Source)
+
+D/EmojiFiles: Version does not exist.
+D/DownloadLatestEmojiData: Deleting old folders of emoji data
+D/EmojiFiles: Verifying all name files exist.
+D/EmojiFiles: All names exist? true
+I/JobRunner: [JOB::47e7ebd6-7ac7-41dc-aa40-5956739db946][DownloadLatestEmojiDataJob][JobRunner-Core-3] Job finished with result SUCCESS in 4731 ms. (Time Since Submission: 4773 ms, Lifespan: 86400000 ms, Run Attempt: 1/5, Queue: EmojiDownloadJobs)
+D/ProfileInstaller: Installing profile for org.thoughtcrime.securesms
+D/MemoryTracker: The system increased our app JVM heap from 164626432 (157.00 MiB) to 231735296 (221.00 MiB)
+W/FrameRateTracker: Bad frame! Took 252 ms (15 dropped frames, or 3.95 FPS)
+lx: no new frame since the last screenshot (0 so far); the threads inside the app's libraries:
+lx: thread 4716 "DefaultDispatch" is at ? in libc.so.6
+lx:   from libsignal_jni.so+0x3bfffc
+lx: thread 4717 "signal-KeyValue" is at ? in libc.so.6
+lx:   from libsqlcipher.so+0x70e14 (sqlite3_finalize+0xac)
+lx:   from libsignal_jni.so+0x3bfffc
+lx: thread 4718 "signal-logger" is at ? in libc.so.6
+lx:   from libsignal_jni.so+0x3bfffc
+lx: thread 4719 "signal-logcat" is at ? in libc.so.6
+lx:   from libsignal_jni.so+0x3bfffc
+lx: thread 4720 "signal-unbounde" is at ? in libc.so.6
+lx:   from libsignal_jni.so+0x3bfffc
+lx: thread 4738 "libsignal-tokio" is at epoll_pwait in libc.so.6
+lx:   from libsignal_jni.so+0x862fa4
+lx:   from libsignal_jni.so+0x8627f4
+lx:   from libsignal_jni.so+0x8627d4
+lx:   from libsignal_jni.so+0x862c08
+lx:   from libsignal_jni.so+0x862934
+lx:   from libsignal_jni.so+0x852db8
+lx:   from libsignal_jni.so+0x85f960
+lx:   from libsignal_jni.so+0x852f24
+lx:   from libsignal_jni.so+0x852f04
+lx:   from libsignal_jni.so+0x85f09c
+lx:   from libsignal_jni.so+0x864534
+lx:   from libsignal_jni.so+0x85ccec
+lx:   from libsignal_jni.so+0x85cda0
+lx:   from libsignal_jni.so+0x85c2c0
+lx:   from libsignal_jni.so+0x85bb4c
+lx:   from libsignal_jni.so+0x8549c4
+lx:   from libsignal_jni.so+0x854854
+lx:   from libsignal_jni.so+0x85b7fc
+lx:   from libsignal_jni.so+0x853fb0
+lx:   from libsignal_jni.so+0x853e98
+lx: thread 4739 "libsignal-tokio" is at syscall in libc.so.6
+lx:   from libsignal_jni.so+0x85f9f8
+lx:   from libsignal_jni.so+0x852f04
+lx:   from libsignal_jni.so+0x852db8
+lx:   from libsignal_jni.so+0x85f104
+lx:   from libsignal_jni.so+0x85f14c
+lx:   from libsignal_jni.so+0x864534
+lx:   from libsignal_jni.so+0x85ccec
+lx:   from libsignal_jni.so+0x85cda0
+lx:   from libsignal_jni.so+0x85c2c0
+lx:   from libsignal_jni.so+0x85bb4c
+lx:   from libsignal_jni.so+0x8549c4
+lx:   from libsignal_jni.so+0x854854
+lx:   from libsignal_jni.so+0x85b7fc
+lx:   from libsignal_jni.so+0x853fb0
+lx:   from libsignal_jni.so+0x853e98
+lx: thread 4740 "libsignal-tokio" is at syscall in libc.so.6
+lx:   from libsignal_jni.so+0x85f9f8
+lx:   from libsignal_jni.so+0x852f04
+lx:   from libsignal_jni.so+0x85f09c
+lx:   from libsignal_jni.so+0x864534
+lx:   from libsignal_jni.so+0x85ccec
+lx:   from libsignal_jni.so+0x85cda0
+lx:   from libsignal_jni.so+0x85c2c0
+lx:   from libsignal_jni.so+0x85bb4c
+lx:   from libsignal_jni.so+0x8549c4
+lx:   from libsignal_jni.so+0x854854
+lx:   from libsignal_jni.so+0x85b7fc
+lx:   from libsignal_jni.so+0x853fb0
+lx:   from libsignal_jni.so+0x853e98
+lx: thread 4741 "libsignal-tokio" is at syscall in libc.so.6
+lx:   from libsignal_jni.so+0x85f9f8
+lx:   from libsignal_jni.so+0x852f04
+lx:   from libsignal_jni.so+0x85f09c
+lx:   from libsignal_jni.so+0x864534
+lx:   from libsignal_jni.so+0x85ccec
+lx:   from libsignal_jni.so+0x85cda0
+lx:   from libsignal_jni.so+0x85c2c0
+lx:   from libsignal_jni.so+0x85bb4c
+lx:   from libsignal_jni.so+0x8549c4
+lx:   from libsignal_jni.so+0x854854
+lx:   from libsignal_jni.so+0x85b7fc
+lx:   from libsignal_jni.so+0x853fb0
+lx:   from libsignal_jni.so+0x853e98
+lx: thread 4749 "libsignal-tokio" is at syscall in libc.so.6
+lx:   from libsignal_jni.so+0x85bae0
+lx:   from libsignal_jni.so+0x8549c4
+lx:   from libsignal_jni.so+0x854854
+lx:   from libsignal_jni.so+0x85b7fc
+lx:   from libsignal_jni.so+0x853fb0
+lx:   from libsignal_jni.so+0x853e98
+lx: thread 4801 "libsignal-tokio" is at syscall in libc.so.6
+lx:   from libsignal_jni.so+0x85bae0
+lx:   from libsignal_jni.so+0x8549c4
+lx:   from libsignal_jni.so+0x854854
+lx:   from libsignal_jni.so+0x85b7fc
+lx:   from libsignal_jni.so+0x853fb0
+lx:   from libsignal_jni.so+0x853e98
+lx: thread 4813 "network_thread" is at epoll_pwait in libc.so.6
+lx:   from libringrtc_rffi.so+0x25b6b0
+lx:   from libringrtc_rffi.so+0x25dd38
+lx: thread 4814 "worker_thread" is at ? in libc.so.6
+lx:   from libringrtc_rffi.so+0x263d58
+lx:   from libringrtc_rffi.so+0x263c24
+lx: thread 4815 "signaling_threa" is at ? in libc.so.6
+lx:   from libringrtc_rffi.so+0x263d58
+lx:   from libringrtc_rffi.so+0x263c24
+lx: thread 4816 "network_thread" is at epoll_pwait in libc.so.6
+lx:   from libringrtc_rffi.so+0x25b6b0
+lx:   from libringrtc_rffi.so+0x25dd38
+lx: thread 4817 "worker_thread" is at ? in libc.so.6
+lx:   from libringrtc_rffi.so+0x263d58
+lx:   from libringrtc_rffi.so+0x263c24
+lx: thread 4818 "signaling_threa" is at ? in libc.so.6
+lx:   from libringrtc_rffi.so+0x263d58
+lx:   from libringrtc_rffi.so+0x263c24
+lx: thread 4819 "call-manager-wo" is at syscall in libc.so.6
+lx:   from libringrtc.so+0x18aea0
+lx:   from libringrtc.so+0x196758
+lx:   from libringrtc.so+0x18eacc
+lx:   from libringrtc.so+0x14b6c8
+lx:   from libringrtc.so+0x2ac944
+lx:   from libringrtc.so+0x14b9bc
+lx:   from libringrtc.so+0x215a3c
+lx:   from libringrtc.so+0x2a7928
+lx:   from libringrtc.so+0x2a791c
+lx:   from libringrtc.so+0x2a77c8
+W/FrameRateTracker: Bad frame! Took 2147 ms (128 dropped frames, or 0.47 FPS)
+== bench: exploring past the first screen ==
+lx: a condition wait has lasted 10 s (thread 4814 "worker_thread")
+lx:   from libringrtc_rffi.so+0x263d58
+lx:   from libringrtc_rffi.so+0x263c24
+D/MemoryTracker: Used memory has decreased from 156359568 (149.12 MiB) to 112766728 (107.54 MiB)
+D/RegistrationRepository: [saveFlowState] Saving flow state: RegistrationFlowState(backStack=Welcome, Permissions(nextRoute=PhoneNumberEntry), sessionMetadata=null, sessionE164=null, submittedVerificationCode=null, accountEntropyPool=null, aci=null, storageCapable=false, isPhoneNumberlessAccount=false, temporaryMasterKey=null, preExistingRegistrationData=null, doNotAttemptRecoveryPassword=false, pendingRestoreOption=null, unverifiedRestoredAep=null, restoreMethodToken=null, lastSmsVerificationCodeRequest=null, lastCallVerificationCodeRequest=null, isRestoringNavigation=false)
+W/RegistrationRepository: [saveFlowState] Failed to save flow state.
+java.lang.NullPointerException: Cannot invoke "String.startsWith(String)" because "<parameter1>" is null
+	at android.net.Uri$Builder.appendEncodedPath(Uri.java:104)
+	at android.net.Uri$Builder.appendPath(Uri.java:103)
+	at org.signal.core.util.contentproviders.BlobProvider.buildUri(Unknown Source)
+	at org.signal.core.util.contentproviders.BlobProvider.writeBlobSpecToDiskAsync(Unknown Source)
+	at org.signal.core.util.contentproviders.BlobProvider.writeBlobSpecToDisk(Unknown Source)
+	at org.thoughtcrime.securesms.registration.v2.AppRegistrationStorageController$writeRegistrationData$2.invokeSuspend(Unknown Source)
+	at org.thoughtcrime.securesms.registration.v2.AppRegistrationStorageController$writeRegistrationData$2.invoke(Unknown Source)
+	at org.thoughtcrime.securesms.registration.v2.AppRegistrationStorageController$writeRegistrationData$2.invoke(Unknown Source)
+	at okio.Okio__JvmOkioKt.startUndspatched(Unknown Source)
+	at kotlinx.coroutines.AwaitKt.withContext(Unknown Source)
+	at org.thoughtcrime.securesms.registration.v2.AppRegistrationStorageController.writeRegistrationData(Unknown Source)
+	at org.thoughtcrime.securesms.registration.v2.AppRegistrationStorageController.access$writeRegistrationData(Unknown Source)
+	at org.thoughtcrime.securesms.registration.v2.AppRegistrationStorageController$updateInProgressRegistrationData$2.invokeSuspend(Unknown Source)
+	at org.thoughtcrime.securesms.registration.v2.AppRegistrationStorageController$updateInProgressRegistrationData$2.invoke(Unknown Source)
+	at org.thoughtcrime.securesms.registration.v2.AppRegistrationStorageController$updateInProgressRegistrationData$2.invoke(Unknown Source)
+	at okio.Okio__JvmOkioKt.startUndspatched(Unknown Source)
+	at kotlinx.coroutines.AwaitKt.withContext(Unknown Source)
+	at org.thoughtcrime.securesms.registration.v2.AppRegistrationStorageController.updateInProgressRegistrationData(Unknown Source)
+	at org.signal.core.ui.compose.Tooltips$Popup$4$1.invokeSuspend(Unknown Source)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(Unknown Source)
+	at kotlinx.coroutines.DispatchedTask.run(Unknown Source)
+	at kotlinx.coroutines.ResumeUndispatchedRunnable.run(Unknown Source)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Unknown Source)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(Unknown Source)
+
+native frames: none (no window was asked for)
+SUMMARY: PASS
+
+## Steps
+- `wait 3000` -> ok
+- `shot 01-launch` -> saved 01-launch.png
+- `dump 01-launch` -> saved 01-launch.tree.txt
+- `wait 3000` -> ok
+- `shot 02-later` -> saved 02-later.png
+- `explore 8` -> 3 taps, 0 opened a screen, dialog or menu, 0 with an error
+
+## The app's native code
+native frames: none (no window was asked for)
+
+## Missing Android features hit
+- android.app.Activity.registerScreenCaptureCallback()
+- android.app.Activity.unregisterScreenCaptureCallback()
+- android.media.audiofx.AcousticEchoCanceler.isAvailable()
+- android.media.audiofx.NoiseSuppressor.isAvailable()
+
+## Exploring (taps on the app's screens)
+- tap 'Be yourself in every' -> nothing changed
+- tap 'message.' -> nothing changed
+- tap 'Continue' -> the screen changed
+- errors after taps: 0
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.1 ms, 6 views measured
+- one-view relayout: 0.06 ms, 6 views measured
+
+## Speed on the bench (taps)
+- tap response: median 7.5 ms, worst 13.6 ms over 3 taps
+- frame rate after taps: 59.6 fps (2 of 270 frames dropped)
+
+## Notes (system actions)
+- GL context ES 2
+
+## Log (last 200 lines)
+```
+I/JobRunner: [JOB::af129f21-b8b5-4d1b-a21e-ae8fb7440617][StickerDownloadJob][JobRunner-Core-1] Running job. (Time Since Submission: 454 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::1e0eef41-33f4-42d9-873d-5fc4d9795054][StickerDownloadJob][JobRunner-Temp-4] Job finished with result SUCCESS in 31 ms. (Time Since Submission: 458 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::76d00d16-700d-4f41-a60c-0b5642070d9d][StickerDownloadJob][JobRunner-Temp-1] Running job. (Time Since Submission: 454 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::10ea56d1-3fac-419f-b44c-454217bd0f3e][StickerDownloadJob][JobRunner-Temp-4] Running job. (Time Since Submission: 451 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::ac62e83b-32aa-48f2-8862-ccfbdd24baaa][StickerDownloadJob][JobRunner-Temp-2] Job finished with result SUCCESS in 73 ms. (Time Since Submission: 464 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/FontVersion: Wrote version 2 to disk.
+W/FontManifest: Failed to load manifest from disk
+java.io.FileNotFoundException: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/app_story-fonts/9f24f196-4b14-4159-a111-4fcf6fab7442/.manifest (No such file or directory)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:216)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:157)
+	at kotlin.text.StringsKt__IndentKt.createFor(Unknown Source)
+	at org.thoughtcrime.securesms.util.EncryptedStreamUtils.getInputStream(Unknown Source)
+	at org.thoughtcrime.securesms.fonts.FontManifest$Companion.fromDisk(Unknown Source)
+	at org.thoughtcrime.securesms.fonts.FontManifest$Companion.get(Unknown Source)
+	at org.thoughtcrime.securesms.fonts.Fonts.resolveFont(Unknown Source)
+	at org.thoughtcrime.securesms.jobs.FontDownloaderJob.onRun(Unknown Source)
+	at org.thoughtcrime.securesms.jobs.BaseJob.run(Unknown Source)
+	at org.thoughtcrime.securesms.jobmanager.JobRunner.run(Unknown Source)
+	at org.thoughtcrime.securesms.jobmanager.JobRunner.run(Unknown Source)
+
+I/JobRunner: [JOB::b17d52c7-94f6-4665-af52-577c4eef6db2][StickerDownloadJob][JobRunner-Temp-9] Job finished with result SUCCESS in 44 ms. (Time Since Submission: 468 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::14305c3c-0577-4adb-8a59-009a8109abcf][StickerDownloadJob][JobRunner-Temp-2] Running job. (Time Since Submission: 457 ms, Lifespan: 2592000000 ms, Run Attempt: 1/1, Queue: null)
+I/JobRunner: [JOB::ae00d240-6e4a-45b1-80a8-8af30a73db7c][StickerDownloadJob][JobRunner-Core-2] Job finished with result SUCCESS in 33 ms. (Time Since Submission: 467 ms, Lifespan: 25
