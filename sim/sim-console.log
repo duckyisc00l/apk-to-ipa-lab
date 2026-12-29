@@ -1,0 +1,304 @@
+2026-12-29 09:51:26.199 HexagonShooter[6306:24040] perf: probe on
+2026-12-29 09:51:26.315 HexagonShooter[6306:24040] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+lx: 2 translated libraries started
+lx: libc++_shared.so code at 0x104820000, data at 0x107dd4000
+lx: libgodot_android.so code at 0x104968000, data at 0x107dec000
+2026-12-29 09:51:26.440 HexagonShooter[6306:24081] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-29 09:51:26.440 HexagonShooter[6306:24081] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-29 09:51:26.448 HexagonShooter[6306:24081] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@f92c810)
+2026-12-29 09:51:26.449 HexagonShooter[6306:24081] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@f92c3f0)
+2026-12-29 09:51:26.496 HexagonShooter[6306:24081] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-29 09:51:26.497 HexagonShooter[6306:24081] netcheck: KeyStore BKS ok (0 entries)
+2026-12-29 09:51:26.503 HexagonShooter[6306:24040] droid: data in this app's own folder
+2026-12-29 09:51:26.541 HexagonShooter[6306:24040] droid: start eu.nekrodomos.hexagonshooter density 3.0 screen 1206x2334
+2026-12-29 09:51:26.556 HexagonShooter[6306:24040] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-29 09:51:26.562 HexagonShooter[6306:24040] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-29 09:51:26.564 HexagonShooter[6306:24040] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-29 09:51:26.664 HexagonShooter[6306:24040] health: phone check on (take a screenshot to see the report)
+2026-12-29 09:51:26.680 HexagonShooter[6306:24040] droid: Godot in the Simulator: started on its Compatibility renderer (the Simulator's Metal can't run Godot's Vulkan renderers)
+2026-12-29 09:51:26.681 HexagonShooter[6306:24040] D/GodotActivity: Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000, --rendering-method, gl_compatibility, --rendering-driver, opengl3]
+2026-12-29 09:51:26.681 HexagonShooter[6306:24040] D/GodotActivity: Launch intent Intent { act=android.intent.action.MAIN cmp=eu.nekrodomos.hexagonshooter/com.godot.game.GodotApp } with parameters []
+2026-12-29 09:51:26.690 HexagonShooter[6306:24040] V/GodotActivity: Creating new Godot fragment instance.
+2026-12-29 09:51:26.700 HexagonShooter[6306:24040] V/Godot: Initializing Godot plugin registry
+2026-12-29 09:51:26.701 HexagonShooter[6306:24040] I/GodotPluginRegistry: Registering runtime plugin AndroidRuntime
+2026-12-29 09:51:26.702 HexagonShooter[6306:24040] V/Godot: InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000, --rendering-method, gl_compatibility, --rendering-driver, opengl3]
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_initialize
+lx: dlsym libiconv_open: not found
+lx: dlsym libiconv: not found
+lx: dlsym libiconv_close: not found
+lx: dlsym iconv_open: not found
+lx: dlsym iconv: not found
+lx: dlsym iconv_close: not found
+lx: dlsym bsd_iconv_open: not found
+lx: dlsym bsd_iconv: not found
+lx: dlsym bsd_iconv_close: not found
+lx: dlsym rpl_iconv_open: not found
+lx: dlsym rpl_iconv: not found
+lx: dlsym rpl_iconv_close: not found
+lx: dlopen libiconv.2.so: not a translated library
+lx: dlopen libiconv.so: not a translated library
+lx: dlsym locale_charset: not found
+lx: dlopen libcharset.1.so: not a translated library
+lx: dlopen libcharset.so: not a translated library
+2026-12-29 09:51:26.707 HexagonShooter[6306:24040] V/Godot: Godot native layer initialization completed: true
+2026-12-29 09:51:26.707 HexagonShooter[6306:24040] V/Godot: Setting up native layer with params: [--xr-mode, off, --fullscreen, --rendering-method, gl_compatibility, --rendering-driver, opengl3]
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_setup
+2026-12-29 09:51:26.745 HexagonShooter[6306:24081] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-29 09:51:26.783 HexagonShooter[6306:24040] V/Godot: Godot native layer setup completed
+2026-12-29 09:51:26.783 HexagonShooter[6306:24040] V/Godot: OnInitRenderView: GodotFragment{f2347e0} (d5765932-d4b3-4eb5-93f3-436a436cf7d9 id=0x7f07002c)
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_getGlobal
+2026-12-29 09:51:26.784 HexagonShooter[6306:24040] D/Godot: Render view should be transparent: false
+2026-12-29 09:51:26.784 HexagonShooter[6306:24040] W/Godot: The vulkan hardware level does not meet the minimum requirement: 1
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_getRendererInfo
+2026-12-29 09:51:26.784 HexagonShooter[6306:24040] D/Godot: renderingDevice: opengl3 (Commandline)
+			renderer: gl_compatibility (Default)
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_createAccessKitAdapter
+I/lx-jni: native first called: Java_org_godotengine_godot_plugin_GodotPlugin_nativeRegisterSingleton
+2026-12-29 09:51:26.806 HexagonShooter[6306:24040] V/Godot: OnStart: GodotFragment{f2347e0} (d5765932-d4b3-4eb5-93f3-436a436cf7d9 id=0x7f07002c)
+2026-12-29 09:51:26.807 HexagonShooter[6306:24040] droid: resume com.godot.game.GodotApp
+2026-12-29 09:51:26.807 HexagonShooter[6306:24040] V/Godot: OnResume: GodotFragment{f2347e0} (d5765932-d4b3-4eb5-93f3-436a436cf7d9 id=0x7f07002c)
+I/lx-jni: native first called: Java_org_godotengine_godot_plugin_GodotPlugin_nativeRegisterMethod
+2026-12-29 09:51:26.808 HexagonShooter[6306:24040] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_focusin
+2026-12-29 09:51:26.809 HexagonShooter[6306:24040] droid: SurfaceView 1206x2334 attached, 1 callbacks: surface created
+2026-12-29 09:51:26.809 HexagonShooter[6306:24040] perf: flat views 7, turned real: children 2, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-29 09:51:26.835 HexagonShooter[6306:24040] perf: first frame 5882 ms after launch, 637 ms after main()
+2026-12-29 09:51:26.835 HexagonShooter[6306:24040] perf: startup (ms after main): app delegate 85, didFinishLaunching 119, native libraries 146, droid start 343, Application made 344, providers 356, Application.onCreate 364, window 384, GodotApp resumed 609, GodotApp.onCreate 609, first frame 637
+2026-12-29 09:51:26.836 HexagonShooter[6306:24040] perf: stall 183 ms = app code (taps, posts) 145 ms (inflating 1 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 46 ms (13 views), other 0 ms
+2026-12-29 09:51:26.840 HexagonShooter[6306:24090] perf: warmed the main font in 89 ms (background, from main())
+2026-12-29 09:51:26.872 HexagonShooter[6306:24040] frames: display link silent, using timers at 60 Hz
+2026-12-29 09:51:27.522 HexagonShooter[6306:24040] droid: window focus -> android.app.Activity$1 (held 714 ms for its threads)
+2026-12-29 09:51:27.522 HexagonShooter[6306:24040] droid: SurfaceView surface held 713 ms for the app's threads
+2026-12-29 09:51:27.522 HexagonShooter[6306:24040] droid: SurfaceView 1206x2334 attached, 1 callbacks: surface created
+2026-12-29 09:51:27.535 HexagonShooter[6306:24106] W/RegularContextFactory: creating OpenGL ES 3.0 context :
+2026-12-29 09:51:27.654 HexagonShooter[6306:24040] perf: 48 frames, main thread stalls 2 over 16.7 ms, 1 over 50 ms, longest 183.7 ms, runtime work 81 us avg, 1107 us max | so far 1 s drawing, 2 stalls, 1 over 50 ms, longest 183.7 ms, work max 1107 us
+2026-12-29 09:51:28.657 HexagonShooter[6306:24040] perf: 2 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 24 us avg, 39 us max | so far 2 s drawing, 2 stalls, 1 over 50 ms, longest 183.7 ms, work max 1107 us
+2026-12-29 09:51:31.611 HexagonShooter[6306:24040] perf: text input warmed in 23 ms
+2026-12-29 09:51:31.804 HexagonShooter[6306:24090] perf: warmed fallback fonts in 1945 ms (background), each ms: 235 264 15 145 547 197 0 8 28 13 12 3 5 31 1 0 1 0
+2026-12-29 09:51:32.132 HexagonShooter[6306:24444] D/ProfileInstaller: Installing profile for eu.nekrodomos.hexagonshooter
+2026-12-29 09:51:35.852 HexagonShooter[6306:24106] droid-gl: OpenGL ES 1.5 drawn through Metal (ANGLE)
+2026-12-29 09:51:35.885 HexagonShooter[6306:24106] droid-gl: window surface on Metal, 1206x2334
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_newcontext
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_resize
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_onRendererResumed
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_step
+I/godot: Godot Engine v4.8.stable.custom_build.6b1d9928d (2026-12-10 10:22:37 UTC) - https://godotengine.org
+
+I/lx: EGL: OpenGL ES drawn through Metal (ANGLE)
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/CopyShaderGLES3/e3aa959e737eb063d02a6ea80c1cc20b3324ac9e29301b61a537d1461f4ef345/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/CopyShaderGLES3/e3aa959e737eb063d02a6ea80c1cc20b3324ac9e29301b61a537d1461f4ef345/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: a condition wait has lasted 10 s; thread 0x16d947000 calls:
+lx:   at 0x102a9ae10 (not translated code: lxs_pthread_cond_wait+0x1f4 in HexagonShooter)
+lx:   at libc++_shared.so+0xe95ac
+lx:   at libgodot_android.so+0x18d5c64
+lx:   at libgodot_android.so+0x17bdc94
+lx:   at libgodot_android.so+0x17be2d4
+lx:   at 0x10d8be63c (not translated code: _pthread_start+0x68 in libsystem_pthread.dylib)
+lx:   at 0x10d8b9a34 (not translated code: thread_start+0x8 in libsystem_pthread.dylib)
+lx:   stack libc++_shared.so+0xe95ac
+lx:   stack libgodot_android.so+0x18d5c64
+lx:   stack libgodot_android.so+0x17bdc94
+lx:   stack libgodot_android.so+0x18d5bf8
+lx:   stack libgodot_android.so+0x17be2d4
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/CopyShaderGLES3/e3aa959e737eb063d02a6ea80c1cc20b3324ac9e29301b61a537d1461f4ef345/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/PostShaderGLES3/862d312814b642797f2f3000ba2b05bd3b0ee022ddee48e367661e193c5f9187/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/PostShaderGLES3/862d312814b642797f2f3000ba2b05bd3b0ee022ddee48e367661e193c5f9187/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/PostShaderGLES3/862d312814b642797f2f3000ba2b05bd3b0ee022ddee48e367661e193c5f9187/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/FeedShaderGLES3/e3181e18ddde90c9f5d3a0b8145abd9a02a73ec65c30a69f3d9ef55479d35d8d/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/FeedShaderGLES3/e3181e18ddde90c9f5d3a0b8145abd9a02a73ec65c30a69f3d9ef55479d35d8d/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/FeedShaderGLES3/e3181e18ddde90c9f5d3a0b8145abd9a02a73ec65c30a69f3d9ef55479d35d8d/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/SceneShaderGLES3/c11d2b9d60203c41a992613c0bde312a1de10074c428e9b9d10db4aa81c3e072/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/SceneShaderGLES3/c11d2b9d60203c41a992613c0bde312a1de10074c428e9b9d10db4aa81c3e072/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/SceneShaderGLES3/c11d2b9d60203c41a992613c0bde312a1de10074c428e9b9d10db4aa81c3e072/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+I/godot: OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: d39da9a2abc4) - Compatibility - Using Device: Google Inc. (Apple) - ANGLE (Apple, ANGLE Metal Renderer: Apple iOS simulator GPU, Version 26.5 (Build 23F77))
+
+2026-12-29 09:51:41.200 HexagonShooter[6306:24040] perf: startup at 15 s (ms after main): app delegate 85, didFinishLaunching 119, native libraries 146, droid start 343, Application made 344, providers 356, Application.onCreate 364, window 384, GodotApp resumed 609, GodotApp.onCreate 609, text input warmed 5413
+I/godot: 
+
+2026-12-29 09:51:41.726 HexagonShooter[6306:24106] perf: GL frames shown 1, first one (1206x2334, Metal)
+2026-12-29 09:51:42.289 HexagonShooter[6306:24106] V/Godot: OnGodotSetupCompleted
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/account.cfg: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/account.cfg: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/highscore.cfg: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/highscore.cfg: No such file or directory
+2026-12-29 09:51:42.387 HexagonShooter[6306:24106] V/Godot: OnGodotMainLoopStarted
+E/godot: WARNING: Image format RGBAFloat not supported by hardware, converting to RGBAHalf.
+
+E/godot:    at: _get_gl_image_and_format (drivers/gles3/storage/texture_storage.cpp:746)
+
+E/godot: WARNING: Image format RGBAFloat not supported by hardware, converting to RGBAHalf.
+
+E/godot:    at: _get_gl_image_and_format (drivers/gles3/storage/texture_storage.cpp:746)
+
+E/godot: WARNING: Image format RGBAFloat not supported by hardware, converting to RGBAHalf.
+
+E/godot:    at: _get_gl_image_and_format (drivers/gles3/storage/texture_storage.cpp:746)
+
+E/godot: WARNING: Image format RGBAFloat not supported by hardware, converting to RGBAHalf.
+
+E/godot:    at: _get_gl_image_and_format (drivers/gles3/storage/texture_storage.cpp:746)
+
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/SceneShaderGLES3/c11d2b9d60203c41a992613c0bde312a1de10074c428e9b9d10db4aa81c3e072/c9896bece58ff5f6a12e9882a6068abe0aae4636.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/SceneShaderGLES3/c11d2b9d60203c41a992613c0bde312a1de10074c428e9b9d10db4aa81c3e072/c9896bece58ff5f6a12e9882a6068abe0aae4636.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/SceneShaderGLES3/c11d2b9d60203c41a992613c0bde312a1de10074c428e9b9d10db4aa81c3e072/c9896bece58ff5f6a12e9882a6068abe0aae4636.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/SceneShaderGLES3/c11d2b9d60203c41a992613c0bde312a1de10074c428e9b9d10db4aa81c3e072/f3e93225b3f927d992a264f1de7681a779dff199.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/SceneShaderGLES3/c11d2b9d60203c41a992613c0bde312a1de10074c428e9b9d10db4aa81c3e072/f3e93225b3f927d992a264f1de7681a779dff199.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/SceneShaderGLES3/c11d2b9d60203c41a992613c0bde312a1de10074c428e9b9d10db4aa81c3e072/f3e93225b3f927d992a264f1de7681a779dff199.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/SceneShaderGLES3/c11d2b9d60203c41a992613c0bde312a1de10074c428e9b9d10db4aa81c3e072/3e8905634500437dcdacb07c6985fea25f1fb7d1.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/SceneShaderGLES3/c11d2b9d60203c41a992613c0bde312a1de10074c428e9b9d10db4aa81c3e072/3e8905634500437dcdacb07c6985fea25f1fb7d1.cache: No such file or directory
+2026-12-29 09:51:47.219 HexagonShooter[6306:24099] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:197)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 09:51:47.220 HexagonShooter[6306:24099] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:1123200248)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 09:51:47.222 HexagonShooter[6306:24099] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:1492)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 09:51:47.223 HexagonShooter[6306:24099] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:6)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:85)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 09:51:47.226 HexagonShooter[6306:24099] droid-thread: lab-view-warm RUNNABLE
+    at java.lang.VMClassLoader.findLoadedClass(Native Method)
+    at java.lang.ClassLoader.findLoadedClass(ClassLoader.java)
+    at java.lang.ClassLoader.loadClass(ClassLoader.java:505)
+    at java.lang.ClassLoader.loadClass(ClassLoader.java:475)
+    at java.lang.Class.classForName(Native Method)
+    at java.lang.Class.forName(Class.java:208)
+    at android.view.LayoutInflater.lab$warmClass(LayoutInflater.java:215)
+    at android.view.LayoutInflater.access$100(LayoutInflater.java:25228)
+    at android.view.LayoutInflater$2.run(LayoutInflater.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 09:51:47.229 HexagonShooter[6306:24099] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:197)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:881)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 09:51:47.230 HexagonShooter[6306:24099] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:14440)
+2026-12-29 09:51:47.232 HexagonShooter[6306:24099] droid-thread: GLThread 12 RUNNABLE
+    at org.godotengine.godot.GodotLib.step(Native Method)
+    at org.godotengine.godot.gl.GodotRenderer.onDrawFrame(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.guardedRun(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.run(Unknown Source)
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/SceneShaderGLES3/c11d2b9d60203c41a992613c0bde312a1de10074c428e9b9d10db4aa81c3e072/3e8905634500437dcdacb07c6985fea25f1fb7d1.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/SceneShaderGLES3/c11d2b9d60203c41a992613c0bde312a1de10074c428e9b9d10db4aa81c3e072/dd8a1afab7c77f8e5c78847a28220c2281348a30.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/SceneShaderGLES3/c11d2b9d60203c41a992613c0bde312a1de10074c428e9b9d10db4aa81c3e072/dd8a1afab7c77f8e5c78847a28220c2281348a30.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/SceneShaderGLES3/c11d2b9d60203c41a992613c0bde312a1de10074c428e9b9d10db4aa81c3e072/dd8a1afab7c77f8e5c78847a28220c2281348a30.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/SceneShaderGLES3/c11d2b9d60203c41a992613c0bde312a1de10074c428e9b9d10db4aa81c3e072/970159b186f51b39bd8a4e55bb8ffa951f3aff52.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/SceneShaderGLES3/c11d2b9d60203c41a992613c0bde312a1de10074c428e9b9d10db4aa81c3e072/970159b186f51b39bd8a4e55bb8ffa951f3aff52.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/SceneShaderGLES3/c11d2b9d60203c41a992613c0bde312a1de10074c428e9b9d10db4aa81c3e072/970159b186f51b39bd8a4e55bb8ffa951f3aff52.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/SceneShaderGLES3/c11d2b9d60203c41a992613c0bde312a1de10074c428e9b9d10db4aa81c3e072/a39b923a4ac780e41ae81b96b40f69354e9e1084.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/SceneShaderGLES3/c11d2b9d60203c41a992613c0bde312a1de10074c428e9b9d10db4aa81c3e072/a39b923a4ac780e41ae81b96b40f69354e9e1084.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/SceneShaderGLES3/c11d2b9d60203c41a992613c0bde312a1de10074c428e9b9d10db4aa81c3e072/a39b923a4ac780e41ae81b96b40f69354e9e1084.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/d8feb72523750ca669bbdda01f449da01ecc44a168b80b262933100c8e3adc44/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/d8feb72523750ca669bbdda01f449da01ecc44a168b80b262933100c8e3adc44/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/d8feb72523750ca669bbdda01f449da01ecc44a168b80b262933100c8e3adc44/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+2026-12-29 09:51:47.607 HexagonShooter[6306:24101] perf: warmed 9 view classes in 17668 ms (background)
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/d8feb72523750ca669bbdda01f449da01ecc44a168b80b262933100c8e3adc44/02c35d2d9effeeb784846071e9de0e25d0e8a6e8.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/d8feb72523750ca669bbdda01f449da01ecc44a168b80b262933100c8e3adc44/02c35d2d9effeeb784846071e9de0e25d0e8a6e8.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/d8feb72523750ca669bbdda01f449da01ecc44a168b80b262933100c8e3adc44/02c35d2d9effeeb784846071e9de0e25d0e8a6e8.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/GlowShaderGLES3/324252c8cbf6e94d6791d2544ff58c73b2424f3425efea78260fd2b83a1b48ee/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/GlowShaderGLES3/324252c8cbf6e94d6791d2544ff58c73b2424f3425efea78260fd2b83a1b48ee/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/GlowShaderGLES3/324252c8cbf6e94d6791d2544ff58c73b2424f3425efea78260fd2b83a1b48ee/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_onNightModeChanged
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_onOrientationChange
+2026-12-29 09:51:54.619 HexagonShooter[6306:24106] perf: GL frames shown 10, 0.7 fps since the first (1206x2334, Metal)
+2026-12-29 09:51:56.005 HexagonShooter[6306:24106] perf: GL frames shown 100, 6.9 fps since the first (1206x2334, Metal)
+2026-12-29 09:51:56.590 HexagonShooter[6306:24040] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-29 09:52:09.775 HexagonShooter[6306:24106] perf: GL frames shown 1000, 35.6 fps since the first (1206x2334, Metal)
+2026-12-29 09:52:17.965 HexagonShooter[6306:24099] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:197)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 09:52:18.324 HexagonShooter[6306:24099] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:1123200248)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 09:52:18.411 HexagonShooter[6306:24099] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:197)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:881)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 09:52:18.642 HexagonShooter[6306:24099] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:14440)
+2026-12-29 09:52:18.690 HexagonShooter[6306:24099] droid-thread: GLThread 12 RUNNABLE
+    at org.godotengine.godot.GodotLib.step(Native Method)
+    at org.godotengine.godot.gl.GodotRenderer.onDrawFrame(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.guardedRun(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.run(Unknown Source)
+2026-12-29 09:52:18.691 HexagonShooter[6306:24099] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:1492)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 09:52:18.693 HexagonShooter[6306:24099] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:6)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:85)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 09:53:01.513 HexagonShooter[6306:24106] perf: GL frames shown 2000, 25.1 fps since the first (1206x2334, Metal)
+2026-12-29 09:53:19.249 HexagonShooter[6306:24106] perf: GL frames shown 3000, 30.8 fps since the first (1206x2334, Metal)
+2026-12-29 09:53:43.588 HexagonShooter[6306:24106] perf: GL frames shown 4000, 32.8 fps since the first (1206x2334, Metal)
+2026-12-29 09:54:01.908 HexagonShooter[6306:24106] perf: GL frames shown 5000, 35.7 fps since the first (1206x2334, Metal)
+2026-12-29 09:54:06.735 HexagonShooter[6306:24040] perf: stall 257 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 257 ms
+2026-12-29 09:54:06.897 HexagonShooter[6306:24040] perf: stall 163 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 163 ms
+objc[6306]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x12e494310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x12e360398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-29 09:54:08.598 HexagonShooter[6306:24040] perf: stall 119 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 119 ms
+2026-12-29 09:54:15.823 HexagonShooter[6306:24040] perf: stall 60 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 60 ms
+2026-12-29 09:54:21.549 HexagonShooter[6306:24106] perf: GL frames shown 6000, 37.5 fps since the first (1206x2334, Metal)
+2026-12-29 09:54:42.229 HexagonShooter[6306:24106] perf: GL frames shown 7000, 38.8 fps since the first (1206x2334, Metal)
+2026-12-29 09:55:03.169 HexagonShooter[6306:24106] perf: GL frames shown 8000, 39.7 fps since the first (1206x2334, Metal)
+2026-12-29 09:55:21.298 HexagonShooter[6306:24106] perf: GL frames shown 9000, 41.0 fps since the first (1206x2334, Metal)
+2026-12-29 09:55:34.315 HexagonShooter[6306:24040] perf: stall 52 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 52 ms
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_shouldDispatchInputToRenderThread
+2026-12-29 09:55:41.464 HexagonShooter[6306:24040] perf: touch on org.godotengine.godot.GodotGLRenderView, which took it
+2026-12-29 09:55:41.470 HexagonShooter[6306:24040] perf: stall 108 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 5 ms (1 views), other 103 ms
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_dispatchTouchEvent
+2026-12-29 09:55:41.775 HexagonShooter[6306:24040] perf: tap redrew nothing in the runtime within 300 ms (‹: a native control, or nothing to change)
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/d8feb72523750ca669bbdda01f449da01ecc44a168b80b262933100c8e3adc44/0dbbed6d938e24245d20bf391773fdfdd02016ed.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/d8feb72523750ca669bbdda01f449da01ecc44a168b80b262933100c8e3adc44/0dbbed6d938e24245d20bf391773fdfdd02016ed.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/d8feb72523750ca669bbdda01f449da01ecc44a168b80b262933100c8e3adc44/0dbbed6d938e24245d20bf391773fdfdd02016ed.cache: No such file or directory
+2026-12-29 09:55:43.835 HexagonShooter[6306:24106] perf: GL frames shown 10000, 41.3 fps since the first (1206x2334, Metal)
+2026-12-29 09:56:05.774 HexagonShooter[6306:24106] perf: GL frames shown 11000, 41.7 fps since the first (1206x2334, Metal)
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/60BB4D2A-D937-4E8C-A925-9A6581B81C08/Documents/droid-data/files/highscore.cfg: No such file or directory
+2026-12-29 09:56:07.485 HexagonShooter[6306:24040] perf: touch on org.godotengine.godot.GodotGLRenderView, which took it
+2026-12-29 09:56:07.845 HexagonShooter[6306:24040] perf: tap redrew nothing in the runtime within 300 ms (‹: a native control, or nothing to change)
+2026-12-29 09:56:25.148 HexagonShooter[6306:24106] perf: GL frames shown 12000, 42.3 fps since the first (1206x2334, Metal)
+2026-12-29 09:56:26.019 HexagonShooter[6306:24040] perf: touch on org.godotengine.godot.GodotGLRenderView, which took it
+2026-12-29 09:56:26.374 HexagonShooter[6306:24040] perf: tap redrew nothing in the runtime within 300 ms (‹: a native control, or nothing to change)
+2026-12-29 09:56:35.164 HexagonShooter[6306:24040] perf: touch on org.godotengine.godot.GodotGLRenderView, which took it
+2026-12-29 09:56:35.633 HexagonShooter[6306:24040] perf: tap redrew nothing in the runtime within 300 ms (‹: a native control, or nothing to change)
+2026-12-29 09:56:43.007 HexagonShooter[6306:24106] perf: GL frames shown 13000, 43.1 fps since the first (1206x2334, Metal)
+2026-12-29 09:57:03.052 HexagonShooter[6306:24106] perf: GL frames shown 14000, 43.6 fps since the first (1206x2334, Metal)
+2026-12-29 09:57:24.751 HexagonShooter[6306:24106] perf: GL frames shown 15000, 43.7 fps since the first (1206x2334, Metal)
+2026-12-29 09:57:47.485 HexagonShooter[6306:24106] perf: GL frames shown 16000, 43.7 fps since the first (1206x2334, Metal)
+2026-12-29 09:58:09.391 HexagonShooter[6306:24106] perf: GL frames shown 17000, 43.8 fps since the first (1206x2334, Metal)
