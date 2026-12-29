@@ -1,0 +1,88 @@
+APK2IPA missing-parts feedback v1
+app: Pixel Wheels | package com.agateau.tinywheels.android | version 1.0.1 | sdk 19-35
+converter: 65847d33fe | 2026-12-29 20:04 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52602590498
+summary: 0 Android parts called but not translated; 3 native libraries; 97.5% of Android uses covered
+verdict: Stopped by: nothing; it ran with no errors and no missing parts on the test run.
+reached-not-called:
+  android.service.wallpaper.WallpaperService$Engine.getSurfaceHolder()
+  android.content.ClipData.newIntent()
+  android.location.GpsStatus.getSatellites()
+  android.service.dreams.DreamService.getWindow()
+  android.content.ClipData$Item.getHtmlText()
+  android.location.GpsSatellite.getPrn()
+  android.os.ParcelFileDescriptor.fromDatagramSocket()
+  android.service.wallpaper.WallpaperService$Engine.isPreview()
+  android.view.Window.removeOnFrameMetricsAvailableListener()
+  android.accessibilityservice.AccessibilityServiceInfo.getCapabilities()
+  android.accessibilityservice.AccessibilityServiceInfo.loadDescription()
+  android.app.Activity.isLaunchedFromBubble()
+  android.app.Activity.requestDragAndDropPermissions()
+  android.app.Activity.setEnterSharedElementCallback()
+  android.app.Activity.setExitSharedElementCallback()
+  android.app.Activity.setLocusContext()
+  android.app.ActivityManager.getLauncherLargeIconSize()
+  android.app.AppComponentFactory.instantiateActivity()
+  android.app.AppComponentFactory.instantiateApplication()
+  android.app.AppComponentFactory.instantiateProvider()
+  android.app.AppComponentFactory.instantiateReceiver()
+  android.app.AppComponentFactory.instantiateService()
+  android.app.AppOpsManager.noteProxyOp()
+  android.app.GrammaticalInflectionManager.getApplicationGrammaticalGender()
+  android.app.GrammaticalInflectionManager.setRequestedApplicationGrammaticalGender()
+  android.app.Notification.getLocusId()
+  android.app.Notification$Builder.setLocusId()
+  android.app.SharedElementCallback$OnSharedElementsReadyListener.onSharedElementsReady()
+  android.content.ClipData$Item.<init>
+  android.content.ClipData$Item.getTextLinks()
+  android.content.ClipDescription.<init>
+  android.content.Intent.getIdentifier()
+  android.content.Intent.getParcelableArrayExtra()
+  android.content.Intent.getSourceBounds()
+  android.content.Intent.makeMainSelectorActivity()
+  android.content.Intent$ShortcutIconResource.fromContext()
+  android.content.pm.PackageManager.hasSigningCertificate()
+  android.graphics.Bitmap.getHardwareBuffer()
+  android.graphics.Color.convert()
+  android.graphics.Color.getModel()
+  ... and 135 more
+missing-classes:
+  android.service.wallpaper.WallpaperService$Engine (22)
+  android.location.GnssStatus (15)
+  android.service.dreams.DreamService (15)
+  android.view.WindowInsetsAnimationController (10)
+  android.location.GpsSatellite (9)
+  android.view.FrameMetrics (9)
+  android.service.wallpaper.WallpaperService (8)
+  android.app.AppComponentFactory (7)
+  android.icu.text.DateFormat$HourCycle (7)
+  android.location.GpsStatus (4)
+  android.location.GnssMeasurementsEvent$Callback (3)
+  android.telephony.mbms.ServiceInfo (3)
+  android.accessibilityservice.AccessibilityServiceInfo (2)
+  android.app.GrammaticalInflectionManager (2)
+  android.graphics.drawable.DrawableContainer$DrawableContainerState (2)
+  android.icu.text.DateTimePatternGenerator (2)
+  android.location.GnssStatus$Callback (2)
+  android.app.SharedElementCallback (1)
+  android.app.SharedElementCallback$OnSharedElementsReadyListener (1)
+  android.content.Intent$ShortcutIconResource (1)
+  android.hardware.HardwareBuffer (1)
+  android.os.NetworkOnMainThreadException (1)
+  android.telephony.SubscriptionManager (1)
+  android.text.method.Touch (1)
+  android.view.DragAndDropPermissions (1)
+java:
+  backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+  class not in rt  java/lang/instrument/Instrumentation  x1
+  class not in rt  javax/microedition/khronos/egl/EGL10  x20
+  class not in rt  javax/microedition/khronos/egl/EGLContext  x3
+  class not in rt  javax/microedition/khronos/opengles/GL10  x9
+  javax.microedition.khronos.egl.EGL10	4 app classes, e.g. com.badlogic.gdx.backends.android.AndroidGraphics, com.badlogic.gdx.backends.android.surfaceview.GdxEglConfigChooser, com.badlogic.gdx.backends.android.surfaceview.GLSurfaceView20
+  javax.microedition.khronos.egl.EGLConfig	2 app classes, e.g. com.badlogic.gdx.backends.android.AndroidGraphics, com.badlogic.gdx.backends.android.surfaceview.GdxEglConfigChooser
+  javax.microedition.khronos.egl.EGLContext	1 app classes, e.g. com.badlogic.gdx.backends.android.AndroidGraphics
+  javax.microedition.khronos.opengles.GL10	1 app classes, e.g. com.badlogic.gdx.backends.android.AndroidGraphics
+native:
+  libgdx-box2d.so
+  libgdx-freetype.so
+  libgdx.so
+end
