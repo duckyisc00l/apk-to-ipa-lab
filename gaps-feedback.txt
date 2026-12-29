@@ -1,0 +1,90 @@
+APK2IPA missing-parts feedback v1
+app: Clock | package org.fossify.clock | version 1.6.0 | sdk 26-36
+converter: ea1452c1e1 | 2026-12-29 20:25 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52606171224
+summary: 0 Android parts called but not translated; 1 native libraries; 99.6% of Android uses covered
+verdict: Stopped by: nothing; it ran with no errors and no missing parts on the test run.
+reached-not-called:
+  android.media.MediaDrm.release()
+  android.view.View.getClipToOutline()
+  android.view.View.getNextFocusForwardId()
+  android.app.Activity.requestDragAndDropPermissions()
+  android.graphics.Paint.getTextRunCursor()
+  android.graphics.Paint.isElegantTextHeight()
+  android.telephony.PhoneNumberUtils.normalizeNumber()
+  android.telephony.PhoneNumberUtils.stripSeparators()
+  android.text.Annotation.<init>
+  android.view.KeyEvent.getKeyData()
+  android.view.ViewParent.onDescendantInvalidated()
+  android.view.ViewParent.requestSendAccessibilityEvent()
+  android.view.ViewStructure.setAutofillId()
+  android.view.WindowInsets.getRoundedCorner()
+  android.widget.Magnifier.show()
+  android.widget.TextView.getTextClassifier()
+  android.widget.TextView.setImeHintLocales()
+  android.widget.TextView.setTextClassifier()
+  android.accessibilityservice.AccessibilityServiceInfo.getSettingsActivityName()
+  android.app.Activity.onMultiWindowModeChanged()
+  android.app.Notification$Builder.setShortCriticalText()
+  android.graphics.Bitmap.createBitmap()
+  android.graphics.Bitmap.getGainmap()
+  android.graphics.Bitmap.setGainmap()
+  android.graphics.Canvas.drawBitmap()
+  android.graphics.Canvas.drawColor()
+  android.graphics.Canvas.drawDoubleRoundRect()
+  android.graphics.Canvas.drawGlyphs()
+  android.graphics.Canvas.drawPatch()
+  android.graphics.Canvas.drawPatch()
+  android.graphics.Canvas.drawPosText()
+  android.graphics.Canvas.drawTextOnPath()
+  android.graphics.Canvas.drawTextRun()
+  android.graphics.Canvas.getDrawFilter()
+  android.graphics.Canvas.quickReject()
+  android.graphics.Gainmap.<init>
+  android.graphics.Gainmap.getDisplayRatioForFullHdr()
+  android.graphics.Gainmap.getEpsilonHdr()
+  android.graphics.Gainmap.getEpsilonSdr()
+  android.graphics.Gainmap.getGainmapContents()
+  ... and 104 more
+missing-classes:
+  android.graphics.Gainmap (16)
+  android.widget.Magnifier (10)
+  android.media.MediaDrm (5)
+  android.graphics.drawable.AnimatedImageDrawable (4)
+  android.provider.BlockedNumberContract$BlockedNumbers (4)
+  android.telephony.PhoneNumberUtils (4)
+  android.text.Annotation (4)
+  android.view.ScrollFeedbackProvider (3)
+  android.view.inputmethod.DeleteRangeGesture (3)
+  android.view.inputmethod.SelectRangeGesture (3)
+  android.view.translation.ViewTranslationRequest$Builder (3)
+  android.accessibilityservice.AccessibilityServiceInfo (2)
+  android.graphics.drawable.AnimatedStateListDrawable (2)
+  android.graphics.text.PositionedGlyphs (2)
+  android.view.ScrollCaptureTarget (2)
+  android.view.inputmethod.DeleteGesture (2)
+  android.view.inputmethod.InsertGesture (2)
+  android.view.inputmethod.RemoveSpaceGesture (2)
+  android.view.inputmethod.SelectGesture (2)
+  android.graphics.drawable.ColorStateListDrawable (1)
+  android.graphics.text.TextRunShaper (1)
+  android.text.GraphemeClusterSegmentFinder (1)
+  android.text.style.TtsSpan$Builder (1)
+  android.text.style.TtsSpan$VerbatimBuilder (1)
+  android.view.ActionMode$Callback2 (1)
+  android.view.RoundedCorner (1)
+  android.view.ScrollCaptureSession (1)
+  android.view.SoundEffectConstants (1)
+  android.view.inputmethod.HandwritingGesture (1)
+  android.view.inputmethod.JoinOrSplitGesture (1)
+  ... and 5 more
+java:
+  backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+  java.lang.reflect.RecordComponent	1 app classes, e.g. X3.b
+  reflection java.lang.Module	1 app classes, e.g. X3.b
+  reflection java.util.Optional	1 app classes, e.g. X3.b
+  reflection java.lang.reflect.AnnotatedType	1 app classes, e.g. X3.b
+native:
+  libandroidx.graphics.path.so
+iphone-parts:
+  Home screen widgets
+end
