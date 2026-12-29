@@ -1,0 +1,418 @@
+2026-12-29 08:14:04.979 TrailSenseL[24941:70841] perf: probe on
+Loading class 'java.util.logging.ConsoleHandler' failed
+java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-29 08:14:05.049 TrailSenseL[24941:71052] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@e058900)
+2026-12-29 08:14:05.051 TrailSenseL[24941:71052] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@e0584e0)
+2026-12-29 08:14:05.117 TrailSenseL[24941:71052] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-29 08:14:05.119 TrailSenseL[24941:71052] netcheck: KeyStore BKS ok (0 entries)
+2026-12-29 08:14:05.182 TrailSenseL[24941:71052] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-29 08:14:05.811 TrailSenseL[24941:70841] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+lx: 4 translated libraries started
+lx: libdatastore_shared_counter.so code at 0x104f8c000, data at 0x1065b0000
+lx: libimage_processing_util_jni.so code at 0x104f94000, data at 0x1065b8000
+lx: librenderscript-toolkit.so code at 0x104f9c000, data at 0x1065c0000
+lx: libsurface_util_jni.so code at 0x105020000, data at 0x1065cc000
+2026-12-29 08:14:05.963 TrailSenseL[24941:70841] droid: data in the app group group.com.duckyisc00l.trailsensel
+2026-12-29 08:14:06.041 TrailSenseL[24941:70841] droid: start com.kylecorry.trail_sense density 3.0 screen 1206x2334
+2026-12-29 08:14:06.063 TrailSenseL[24941:70841] D/WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+2026-12-29 08:14:06.101 TrailSenseL[24941:70841] D/WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+2026-12-29 08:14:06.105 TrailSenseL[24941:71088] D/WM-ForceStopRunnable: The default process name was not specified.
+2026-12-29 08:14:06.106 TrailSenseL[24941:71088] D/WM-ForceStopRunnable: Performing cleanup operations.
+2026-12-29 08:14:06.119 TrailSenseL[24941:70841] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-29 08:14:06.305 TrailSenseL[24941:70841] I/TrailSenseApplication: App started
+2026-12-29 08:14:06.309 TrailSenseL[24941:70841] I/PreferenceMigrator: Migrating preferences from version 0 to 40
+2026-12-29 08:14:06.387 TrailSenseL[24941:71089] D/WM-SystemJobScheduler: Scheduling work ID fa769d13-a75a-4806-8f67-f2872bc7b747 (com.kylecorry.trail_sense.settings.migrations.PedometerPreferenceMigrationWorker), Job ID 0
+2026-12-29 08:14:06.387 TrailSenseL[24941:71089] D/WM-GreedyScheduler: Starting work for fa769d13-a75a-4806-8f67-f2872bc7b747
+2026-12-29 08:14:06.388 TrailSenseL[24941:71089] D/WM-Processor: yq3: processing WorkGenerationalId(workSpecId=fa769d13-a75a-4806-8f67-f2872bc7b747, generation=0)
+2026-12-29 08:14:06.390 TrailSenseL[24941:71089] E/WM-WorkerFactory: Could not instantiate com.kylecorry.trail_sense.settings.migrations.PedometerPreferenceMigrationWorker
+java.lang.reflect.InvocationTargetException
+	at java.lang.reflect.Constructor.internalNewInstance(Native Method)
+	at java.lang.reflect.Constructor.newInstance(Constructor.java:481)
+	at gj4.i(Unknown Source)
+	at ph5.e(Unknown Source)
+	at nh5.s(Unknown Source)
+	at nh5.e(Unknown Source)
+	at ga0.c0(Unknown Source)
+	at tk2.c0(Unknown Source)
+	at nh5.s(Unknown Source)
+	at nh5.e(Unknown Source)
+	at ri.s(Unknown Source)
+	at so.j(Unknown Source)
+	at t01.run(Unknown Source)
+	at uq1.a(Unknown Source)
+	at uq1.run(Unknown Source)
+	at cp4.run(Unknown Source)
+	at jp0.run(Unknown Source)
+Caused by: java.lang.IllegalStateException: No service registered for ci4
+	at b21.i(Unknown Source)
+	at qy0.b(Unknown Source)
+	at com.kylecorry.trail_sense.settings.migrations.PedometerPreferenceMigrationWorker.<init>(Unknown Source)
+	... 17 more
+2026-12-29 08:14:06.390 TrailSenseL[24941:71089] E/WM-WorkerWrapper: Could not create Worker com.kylecorry.trail_sense.settings.migrations.PedometerPreferenceMigrationWorker
+2026-12-29 08:14:06.390 TrailSenseL[24941:71089] I/WM-WorkerWrapper: Worker result FAILURE for Work [ id=fa769d13-a75a-4806-8f67-f2872bc7b747, class=com.kylecorry.trail_sense.settings.migrations.PedometerPreferenceMigrationWorker, tags={ com.kylecorry.trail_sense.settings.migrations.PedometerPreferenceMigrationWorker,com.kylecorry.trail_sense.68103245 } ]
+2026-12-29 08:14:06.400 TrailSenseL[24941:70841] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-29 08:14:06.401 TrailSenseL[24941:70841] droid-check: reflection stack arguments ok
+2026-12-29 08:14:06.406 TrailSenseL[24941:70841] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-29 08:14:06.407 TrailSenseL[24941:71088] D/WM-SystemJobScheduler: Scheduling work ID 62b394e2-5960-43e9-88b2-feb90b500297 (com.kylecorry.trail_sense.main.persistence.RepoCleanupWorker), Job ID 1
+2026-12-29 08:14:06.407 TrailSenseL[24941:71088] D/WM-GreedyScheduler: Starting work for 62b394e2-5960-43e9-88b2-feb90b500297
+2026-12-29 08:14:06.408 TrailSenseL[24941:71088] D/WM-Processor: yq3: processing WorkGenerationalId(workSpecId=62b394e2-5960-43e9-88b2-feb90b500297, generation=0)
+2026-12-29 08:14:06.410 TrailSenseL[24941:71088] D/WM-PackageManagerHelper: androidx.work.impl.background.systemalarm.RescheduleReceiver enabled
+2026-12-29 08:14:06.442 TrailSenseL[24941:71101] droid: widgets: WidgetKit can't be told to reload (java.lang.UnsatisfiedLinkError: Library 'LabWidgets' not found); iPhone widgets refresh every 15 minutes
+2026-12-29 08:14:06.550 TrailSenseL[24941:70841] health: phone check on (take a screenshot to see the report)
+2026-12-29 08:14:06.550 TrailSenseL[24941:70841] frames: display link silent, using timers at 60 Hz
+2026-12-29 08:14:06.561 TrailSenseL[24941:70841] D/WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=fa769d13-a75a-4806-8f67-f2872bc7b747, generation=0)
+2026-12-29 08:14:06.561 TrailSenseL[24941:70841] D/WM-Processor: yq3 fa769d13-a75a-4806-8f67-f2872bc7b747 executed; reschedule = false
+2026-12-29 08:14:06.561 TrailSenseL[24941:70841] D/WM-SystemJobService: fa769d13-a75a-4806-8f67-f2872bc7b747 executed on JobScheduler
+2026-12-29 08:14:06.563 TrailSenseL[24941:70841] D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+2026-12-29 08:14:06.567 TrailSenseL[24941:71089] D/WM-Processor: yq3: processing WorkGenerationalId(workSpecId=fa769d13-a75a-4806-8f67-f2872bc7b747, generation=0)
+2026-12-29 08:14:06.567 TrailSenseL[24941:71089] D/WM-GreedyScheduler: Cancelling work ID fa769d13-a75a-4806-8f67-f2872bc7b747
+2026-12-29 08:14:06.572 TrailSenseL[24941:71089] D/WM-WorkerWrapper: com.kylecorry.trail_sense.settings.migrations.PedometerPreferenceMigrationWorker is not in ENQUEUED state. Nothing more to do
+2026-12-29 08:14:06.573 TrailSenseL[24941:71089] D/WM-WorkerWrapper: Status for fa769d13-a75a-4806-8f67-f2872bc7b747 is FAILED ; not doing any work
+2026-12-29 08:14:06.578 TrailSenseL[24941:70841] D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+2026-12-29 08:14:06.579 TrailSenseL[24941:70841] D/WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=62b394e2-5960-43e9-88b2-feb90b500297, generation=0)
+2026-12-29 08:14:06.579 TrailSenseL[24941:70841] D/WM-WorkerWrapper: Starting work for com.kylecorry.trail_sense.main.persistence.RepoCleanupWorker
+2026-12-29 08:14:06.580 TrailSenseL[24941:71089] D/WM-Processor: Work WorkGenerationalId(workSpecId=62b394e2-5960-43e9-88b2-feb90b500297, generation=0) is already enqueued for processing
+2026-12-29 08:14:06.586 TrailSenseL[24941:70841] perf: flat views 3, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-29 08:14:06.635 TrailSenseL[24941:71090] I/RepoCleanupWorker: Cleaned up repositories in 56ms with 0 failures
+2026-12-29 08:14:06.711 TrailSenseL[24941:70841] D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+2026-12-29 08:14:06.712 TrailSenseL[24941:70841] W/MarkwonImagesPlugin: `pl.droidsonroids.gif:android-gif-drawable:*` dependency is missing, please add to your project explicitly if you wish to use GIF media-decoder
+2026-12-29 08:14:06.718 TrailSenseL[24941:70841] perf: image mc#7f090374 -> steps.png
+2026-12-29 08:14:06.720 TrailSenseL[24941:70841] droid: resume com.kylecorry.trail_sense.onboarding.OnboardingActivity
+2026-12-29 08:14:06.728 TrailSenseL[24941:70841] perf: first text measure on the main thread 0 ms
+2026-12-29 08:14:06.729 TrailSenseL[24941:70841] D/WM-Processor: yq3 fa769d13-a75a-4806-8f67-f2872bc7b747 executed; reschedule = false
+2026-12-29 08:14:06.730 TrailSenseL[24941:71106] D/WM-GreedyScheduler: Cancelling work ID fa769d13-a75a-4806-8f67-f2872bc7b747
+2026-12-29 08:14:06.761 TrailSenseL[24941:71085] perf: warmed the main font in 108 ms (background, from main())
+2026-12-29 08:14:06.835 TrailSenseL[24941:70841] perf: first frame 6468 ms after launch, 1857 ms after main()
+2026-12-29 08:14:06.835 TrailSenseL[24941:70841] perf: startup (ms after main): app delegate 800, didFinishLaunching 835, native libraries 844, droid start 1063, Application made 1064, providers 1136, Application.onCreate 1421, window 1457, MainActivity.onCreate 1601, OnboardingActivity resumed 1742, OnboardingActivity.onCreate 1742, first frame 1857
+2026-12-29 08:14:06.836 TrailSenseL[24941:70841] perf: stall 248 ms = app code (taps, posts) 143 ms (inflating 122 ms, 2 layouts), frame pass 0 ms (measure+layout 1 ms), drawing 68 ms (14 views), other 37 ms
+2026-12-29 08:14:06.836 TrailSenseL[24941:70841] perf:   by view class (own ms x calls): MaterialButton 31 ms (measure 0.4 x2, layout 0.0 x1, create 29.9 x3, attach 1.0 x3); LinearLayout 28 ms (measure 0.0 x8, layout 0.0 x4, create 0.1 x3, attach 28.7 x3); vr2 15 ms (measure 0.7 x4, layout 0.0 x2, create 13.9 x3, attach 0.3 x3); ScrollView 8 ms (measure 0.0 x2, layout 0.0 x1, create 0.2 x1, attach 8.5 x1); Toolbar 3 ms (measure 0.0 x2, layout 0.0 x1, create 3.1 x1, attach 0.1 x1)
+2026-12-29 08:14:06.844 TrailSenseL[24941:71106] I/WM-WorkerWrapper: Worker result SUCCESS for Work [ id=62b394e2-5960-43e9-88b2-feb90b500297, class=com.kylecorry.trail_sense.main.persistence.RepoCleanupWorker, tags={ com.kylecorry.trail_sense.main.persistence.RepoCleanupWorker,com.kylecorry.trail_sense.2739523 } ]
+2026-12-29 08:14:06.858 TrailSenseL[24941:70841] D/WM-Processor: yq3 62b394e2-5960-43e9-88b2-feb90b500297 executed; reschedule = false
+2026-12-29 08:14:06.858 TrailSenseL[24941:70841] D/WM-SystemJobService: 62b394e2-5960-43e9-88b2-feb90b500297 executed on JobScheduler
+2026-12-29 08:14:06.859 TrailSenseL[24941:71089] D/WM-GreedyScheduler: Cancelling work ID 62b394e2-5960-43e9-88b2-feb90b500297
+2026-12-29 08:14:06.863 TrailSenseL[24941:71089] D/WM-SystemJobScheduler: Scheduling work ID 62b394e2-5960-43e9-88b2-feb90b500297 (com.kylecorry.trail_sense.main.persistence.RepoCleanupWorker), Job ID 1
+2026-12-29 08:14:06.876 TrailSenseL[24941:70841] droid: window focus -> android.app.Activity$1
+2026-12-29 08:14:07.549 TrailSenseL[24941:70841] perf: 5 frames, main thread stalls 3 over 16.7 ms, 1 over 50 ms, longest 248.9 ms, runtime work 246 us avg, 558 us max | so far 1 s drawing, 3 stalls, 1 over 50 ms, longest 248.9 ms, work max 558 us
+2026-12-29 08:14:07.901 TrailSenseL[24941:70841] droid: 15 widget provider(s) drawing their iPhone widgets
+2026-12-29 08:14:08.091 TrailSenseL[24941:71089] droid-crash: uncaught on DefaultDispatcher-worker-2: java.lang.NullPointerException
+	at m9.s(Unknown Source)
+	at so.j(Unknown Source)
+	at t01.run(Unknown Source)
+	at jp0.run(Unknown Source)
+	Suppressed: lz0: [eg4{Cancelling}@13ae1450, Dispatchers.Default]
+2026-12-29 08:14:08.124 TrailSenseL[24941:70841] perf: flat views 11, turned real: children 3, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-29 08:14:08.170 TrailSenseL[24941:71106] droid-crash: uncaught on DefaultDispatcher-worker-5: java.lang.NullPointerException
+	at m9.s(Unknown Source)
+	at so.j(Unknown Source)
+	at t01.run(Unknown Source)
+	at jp0.run(Unknown Source)
+	Suppressed: lz0: [eg4{Cancelling}@13ae1150, Dispatchers.Default]
+2026-12-29 08:14:08.173 TrailSenseL[24941:71089] droid-crash: uncaught on DefaultDispatcher-worker-2 (again, x2): java.lang.NullPointerException
+2026-12-29 08:14:08.218 TrailSenseL[24941:71089] droid-crash: uncaught on DefaultDispatcher-worker-2 (again, x3): java.lang.NullPointerException
+2026-12-29 08:14:08.228 TrailSenseL[24941:71104] perf: warmed 143 view classes in 149 ms (background)
+2026-12-29 08:14:08.306 TrailSenseL[24941:70841] perf: stall 75 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 75 ms
+2026-12-29 08:14:08.421 TrailSenseL[24941:71090] droid-crash: uncaught on DefaultDispatcher-worker-3: java.lang.NoSuchMethodError: java.util.PriorityQueue.<init>(Ljava/util/Comparator;)V
+	at nu4.<init>(Unknown Source)
+	at lu4.<init>(Unknown Source)
+	at s40.f(Unknown Source)
+	at x94.j0(Unknown Source)
+	at x94.k0(Unknown Source)
+	at oo2.s(Unknown Source)
+	at so.j(Unknown Source)
+	at t01.run(Unknown Source)
+	at android.os.Handler$Task.run(Handler.java)
+	at lab.droid.ios.IosBackend.guard(IosBackend.java:139)
+	at lab.droid.ios.IosBackend$3.run(IosBackend.java:85)
+	at org.robovm.objc.RunnableAsObjCBlockMarshaler.invoked(RunnableAsObjCBlockMarshaler.java:3)
+	at org.robovm.apple.uikit.UIApplication.main(Native Method)
+	at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+	at lab.droid.ios.Main.main(Main.java:117)
+	Suppressed: lz0: [eg4{Cancelling}@13ae6b40, Dispatchers.Default]
+2026-12-29 08:14:08.427 TrailSenseL[24941:70841] droid-missing: ImageView.setImageIcon
+2026-12-29 08:14:08.510 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_astronomy_widgets_AppWidgetSun-small drawn 510x510 px, 1 place(s) to tap, in 83 ms
+2026-12-29 08:14:08.510 TrailSenseL[24941:70841] perf: stall 89 ms = app code (taps, posts) 84 ms (inflating 0 ms, 2 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (3 views), other 4 ms
+2026-12-29 08:14:08.569 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_astronomy_widgets_AppWidgetMoon-small drawn 510x510 px, 1 place(s) to tap, in 41 ms
+2026-12-29 08:14:08.572 TrailSenseL[24941:70841] perf: 2 frames, main thread stalls 6 over 16.7 ms, 2 over 50 ms, longest 89.2 ms, runtime work 2032 us avg, 3523 us max | so far 2 s drawing, 9 stalls, 3 over 50 ms, longest 248.9 ms, work max 3523 us
+2026-12-29 08:14:08.698 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_astronomy_widgets_AppWidgetMoon-medium drawn 1092x510 px, 1 place(s) to tap, in 110 ms
+2026-12-29 08:14:08.698 TrailSenseL[24941:70841] perf: stall 115 ms = app code (taps, posts) 111 ms (inflating 1 ms, 2 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 29 ms (3 views), other 0 ms
+2026-12-29 08:14:08.706 TrailSenseL[24941:70841] ax: check ok, 2 views hold painted text, 3 elements
+2026-12-29 08:14:08.746 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_flashlight_widgets_AppWidgetFlashlight-small drawn 510x510 px, 1 place(s) to tap, in 30 ms
+2026-12-29 08:14:08.805 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_sensors_widgets_AppWidgetElevation-small drawn 510x510 px, 1 place(s) to tap, in 41 ms
+2026-12-29 08:14:08.856 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_sensors_widgets_AppWidgetLocation-small drawn 510x510 px, 1 place(s) to tap, in 34 ms
+2026-12-29 08:14:08.945 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_sensors_widgets_AppWidgetLocation-medium drawn 1092x510 px, 1 place(s) to tap, in 71 ms
+2026-12-29 08:14:08.945 TrailSenseL[24941:70841] perf: stall 76 ms = app code (taps, posts) 71 ms (inflating 0 ms, 2 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (2 views), other 4 ms
+2026-12-29 08:14:08.964 TrailSenseL[24941:70841] perf: image ImageView#7f090557 -> ic_tool_backtrack.png
+2026-12-29 08:14:08.999 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_paths_widgets_AppWidgetBacktrack-small drawn 510x510 px, 1 place(s) to tap, in 34 ms
+2026-12-29 08:14:09.078 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_flashlight_widgets_AppWidgetFlashlight-medium drawn 1092x510 px, 1 place(s) to tap, in 62 ms
+2026-12-29 08:14:09.080 TrailSenseL[24941:70841] perf: stall 68 ms = app code (taps, posts) 62 ms (inflating 0 ms, 2 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (3 views), other 5 ms
+2026-12-29 08:14:09.160 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_sensors_widgets_AppWidgetElevation-medium drawn 1092x510 px, 1 place(s) to tap, in 63 ms
+2026-12-29 08:14:09.161 TrailSenseL[24941:70841] perf: stall 69 ms = app code (taps, posts) 64 ms (inflating 0 ms, 2 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (3 views), other 4 ms
+2026-12-29 08:14:09.281 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_astronomy_widgets_AppWidgetMoon-large drawn 1092x1146 px, 1 place(s) to tap, in 103 ms
+2026-12-29 08:14:09.283 TrailSenseL[24941:70841] perf: stall 107 ms = app code (taps, posts) 103 ms (inflating 0 ms, 2 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (3 views), other 3 ms
+2026-12-29 08:14:09.376 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_astronomy_widgets_AppWidgetSun-medium drawn 1092x510 px, 1 place(s) to tap, in 77 ms
+2026-12-29 08:14:09.378 TrailSenseL[24941:70841] perf: stall 80 ms = app code (taps, posts) 77 ms (inflating 0 ms, 2 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (3 views), other 2 ms
+2026-12-29 08:14:09.511 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_astronomy_widgets_AppWidgetSun-large drawn 1092x1146 px, 1 place(s) to tap, in 117 ms
+2026-12-29 08:14:09.513 TrailSenseL[24941:70841] perf: stall 123 ms = app code (taps, posts) 118 ms (inflating 0 ms, 2 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (3 views), other 5 ms
+2026-12-29 08:14:09.643 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_sensors_widgets_AppWidgetLocation-large drawn 1092x1146 px, 1 place(s) to tap, in 113 ms
+2026-12-29 08:14:09.643 TrailSenseL[24941:70841] perf: stall 118 ms = app code (taps, posts) 113 ms (inflating 0 ms, 2 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (2 views), other 3 ms
+2026-12-29 08:14:09.695 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_beacons_widgets_AppWidgetNearbyBeacons-small drawn 510x510 px, 1 place(s) to tap, in 34 ms
+2026-12-29 08:14:09.756 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_astronomy_widgets_AppWidgetSunAndMoonChart-small drawn 510x510 px, 1 place(s) to tap, in 44 ms
+2026-12-29 08:14:09.773 TrailSenseL[24941:70841] perf: image ImageView#7f090557 -> ic_tool_backtrack.png
+2026-12-29 08:14:09.823 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_paths_widgets_AppWidgetBacktrack-medium drawn 1092x510 px, 1 place(s) to tap, in 50 ms
+2026-12-29 08:14:09.826 TrailSenseL[24941:70841] perf: stall 56 ms = app code (taps, posts) 50 ms (inflating 0 ms, 2 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (3 views), other 5 ms
+2026-12-29 08:14:09.928 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_flashlight_widgets_AppWidgetFlashlight-large drawn 1092x1146 px, 1 place(s) to tap, in 87 ms
+2026-12-29 08:14:09.929 TrailSenseL[24941:70841] perf: stall 92 ms = app code (taps, posts) 88 ms (inflating 0 ms, 2 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (3 views), other 3 ms
+2026-12-29 08:14:10.039 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_sensors_widgets_AppWidgetElevation-large drawn 1092x1146 px, 1 place(s) to tap, in 91 ms
+2026-12-29 08:14:10.041 TrailSenseL[24941:70841] perf: stall 94 ms = app code (taps, posts) 92 ms (inflating 0 ms, 2 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (3 views), other 2 ms
+2026-12-29 08:14:10.111 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_beacons_widgets_AppWidgetNearbyBeacons-medium drawn 1092x510 px, 1 place(s) to tap, in 54 ms
+2026-12-29 08:14:10.112 TrailSenseL[24941:70841] perf: stall 58 ms = app code (taps, posts) 54 ms (inflating 0 ms, 2 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (3 views), other 3 ms
+2026-12-29 08:14:10.128 TrailSenseL[24941:70841] perf: image ImageView#7f090557 -> ic_tool_backtrack.png
+2026-12-29 08:14:10.276 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_paths_widgets_AppWidgetBacktrack-large drawn 1092x1146 px, 1 place(s) to tap, in 149 ms
+2026-12-29 08:14:10.278 TrailSenseL[24941:70841] perf: stall 151 ms = app code (taps, posts) 149 ms (inflating 0 ms, 2 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (3 views), other 1 ms
+2026-12-29 08:14:10.362 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_astronomy_widgets_AppWidgetSunAndMoonChart-medium drawn 1092x510 px, 1 place(s) to tap, in 67 ms
+2026-12-29 08:14:10.362 TrailSenseL[24941:70841] perf: stall 73 ms = app code (taps, posts) 67 ms (inflating 0 ms, 2 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (3 views), other 4 ms
+2026-12-29 08:14:10.380 TrailSenseL[24941:70841] perf: image image -> ic_arrow_down_widget.png
+2026-12-29 08:14:10.381 TrailSenseL[24941:70841] perf: flat views 90, turned real: children 4, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-29 08:14:10.411 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_tides_widgets_AppWidgetTides-small drawn 510x510 px, 1 place(s) to tap, in 31 ms
+2026-12-29 08:14:10.513 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_beacons_widgets_AppWidgetNearbyBeacons-large drawn 1092x1146 px, 1 place(s) to tap, in 85 ms
+2026-12-29 08:14:10.516 TrailSenseL[24941:70841] perf: stall 88 ms = app code (taps, posts) 85 ms (inflating 0 ms, 2 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (3 views), other 2 ms
+2026-12-29 08:14:10.562 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_tides_widgets_AppWidgetTideChart-small drawn 510x510 px, 1 place(s) to tap, in 29 ms
+2026-12-29 08:14:10.580 TrailSenseL[24941:70841] perf: image image -> ic_arrow_down_widget.png
+2026-12-29 08:14:10.631 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_tides_widgets_AppWidgetTides-medium drawn 1092x510 px, 1 place(s) to tap, in 51 ms
+2026-12-29 08:14:10.632 TrailSenseL[24941:70841] perf: stall 55 ms = app code (taps, posts) 51 ms (inflating 0 ms, 2 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (4 views), other 3 ms
+2026-12-29 08:14:10.696 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_tides_widgets_AppWidgetTideChart-medium drawn 1092x510 px, 1 place(s) to tap, in 48 ms
+2026-12-29 08:14:10.696 TrailSenseL[24941:70841] perf: stall 53 ms = app code (taps, posts) 48 ms (inflating 0 ms, 2 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (3 views), other 4 ms
+2026-12-29 08:14:10.830 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_astronomy_widgets_AppWidgetSunAndMoonChart-large drawn 1092x1146 px, 1 place(s) to tap, in 116 ms
+2026-12-29 08:14:10.834 TrailSenseL[24941:70841] perf: stall 122 ms = app code (taps, posts) 117 ms (inflating 0 ms, 2 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (3 views), other 4 ms
+2026-12-29 08:14:10.849 TrailSenseL[24941:70841] perf: image image -> ic_arrow_down_widget.png
+2026-12-29 08:14:10.944 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_tides_widgets_AppWidgetTides-large drawn 1092x1146 px, 1 place(s) to tap, in 96 ms
+2026-12-29 08:14:10.947 TrailSenseL[24941:70841] perf: stall 102 ms = app code (taps, posts) 96 ms (inflating 0 ms, 2 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 1 ms (4 views), other 4 ms
+2026-12-29 08:14:11.056 TrailSenseL[24941:70841] droid: widget com_kylecorry_trail_sense_tools_tides_widgets_AppWidgetTideChart-large drawn 1092x1146 px, 1 place(s) to tap, in 94 ms
+2026-12-29 08:14:11.058 TrailSenseL[24941:70841] perf: stall 99 ms = app code (taps, posts) 94 ms (inflating 0 ms, 2 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (3 views), other 4 ms
+2026-12-29 08:14:12.670 TrailSenseL[24941:71087] perf: main thread busy 747 ms, at: UIControl.$m$initWithFrame$ < UIControl.init < UIControl.<init>:165 < UITextField.<init>:133 < INode$4.run < RunnableAsObjCBlockMarshaler.invoked:3 < UIApplication.main < UIApplication.main:437 < Main.main:117
+2026-12-29 08:14:13.043 TrailSenseL[24941:71087] perf: main thread busy 1462 ms, at: UIControl.$m$initWithFrame$ < UIControl.init < UIControl.<init>:165 < UITextField.<init>:133 < INode$4.run < RunnableAsObjCBlockMarshaler.invoked:3 < UIApplication.main < UIApplication.main:437 < Main.main:117
+2026-12-29 08:14:13.069 TrailSenseL[24941:70841] perf: text input warmed in 1549 ms
+2026-12-29 08:14:13.069 TrailSenseL[24941:70841] perf: stall 1554 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 1554 ms
+2026-12-29 08:14:13.073 TrailSenseL[24941:71284] D/ProfileInstaller: Installing profile for com.kylecorry.trail_sense
+2026-12-29 08:14:14.100 TrailSenseL[24941:71085] perf: warmed fallback fonts in 4335 ms (background), each ms: 3743 96 16 14 3 9 0 11 7 8 2 0 3 2 0 4 0 0
+2026-12-29 08:14:19.982 TrailSenseL[24941:70841] perf: startup at 15 s (ms after main): app delegate 800, didFinishLaunching 835, native libraries 844, droid start 1063, Application made 1064, providers 1136, Application.onCreate 1421, window 1457, MainActivity.onCreate 1601, OnboardingActivity resumed 1742, OnboardingActivity.onCreate 1742, text input warmed 8091
+2026-12-29 08:14:26.406 TrailSenseL[24941:71100] droid-thread: arch_disk_io_3 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:66661)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:1)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 08:14:26.406 TrailSenseL[24941:71100] droid-thread: DefaultDispatcher-worker-1 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:319)
+    at jp0.run(Unknown Source)
+2026-12-29 08:14:26.407 TrailSenseL[24941:71100] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 08:14:26.407 TrailSenseL[24941:71100] droid-thread: DefaultDispatcher-worker-4 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:319)
+    at jp0.run(Unknown Source)
+2026-12-29 08:14:26.407 TrailSenseL[24941:71100] droid-thread: arch_disk_io_2 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:66661)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:1)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 08:14:26.408 TrailSenseL[24941:71100] droid-thread: DefaultDispatcher-worker-5 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:319)
+    at jp0.run(Unknown Source)
+2026-12-29 08:14:26.408 TrailSenseL[24941:71100] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:117)
+2026-12-29 08:14:26.409 TrailSenseL[24941:71100] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:925047880)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:94)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 08:14:26.409 TrailSenseL[24941:71100] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:207)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 08:14:26.410 TrailSenseL[24941:71100] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:0)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:85)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 08:14:26.410 TrailSenseL[24941:71100] droid-thread: DefaultDispatcher-worker-2 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:319)
+    at jp0.run(Unknown Source)
+2026-12-29 08:14:26.410 TrailSenseL[24941:71100] droid-thread: DefaultDispatcher-worker-3 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:319)
+    at jp0.run(Unknown Source)
+2026-12-29 08:14:26.410 TrailSenseL[24941:71100] droid-thread: arch_disk_io_0 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:66661)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:1)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 08:14:26.411 TrailSenseL[24941:71100] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 08:14:26.411 TrailSenseL[24941:71100] droid-thread: arch_disk_io_1 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:66661)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:1)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 08:14:56.418 TrailSenseL[24941:71100] droid-thread: arch_disk_io_3 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:66661)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:1)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 08:14:56.427 TrailSenseL[24941:71100] droid-thread: DefaultDispatcher-worker-1 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:319)
+    at jp0.run(Unknown Source)
+2026-12-29 08:14:56.427 TrailSenseL[24941:71100] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 08:14:56.427 TrailSenseL[24941:71100] droid-thread: DefaultDispatcher-worker-4 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:319)
+    at jp0.run(Unknown Source)
+2026-12-29 08:14:56.427 TrailSenseL[24941:71100] droid-thread: arch_disk_io_2 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:66661)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:1)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 08:14:56.428 TrailSenseL[24941:71100] droid-thread: DefaultDispatcher-worker-5 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:319)
+    at jp0.run(Unknown Source)
+2026-12-29 08:14:56.428 TrailSenseL[24941:71100] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:117)
+2026-12-29 08:14:56.428 TrailSenseL[24941:71100] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:925047880)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:94)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 08:14:56.428 TrailSenseL[24941:71100] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:207)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 08:14:56.429 TrailSenseL[24941:71100] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:0)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:85)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 08:14:56.429 TrailSenseL[24941:71100] droid-thread: DefaultDispatcher-worker-2 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:319)
+    at jp0.run(Unknown Source)
+2026-12-29 08:14:56.429 TrailSenseL[24941:71100] droid-thread: DefaultDispatcher-worker-3 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:319)
+    at jp0.run(Unknown Source)
+2026-12-29 08:14:56.429 TrailSenseL[24941:71100] droid-thread: arch_disk_io_0 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:66661)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:1)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 08:14:56.429 TrailSenseL[24941:71100] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 08:14:56.430 TrailSenseL[24941:71100] droid-thread: arch_disk_io_1 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:66661)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:1)
+    at java.lang.Thread.run(Thread.java)
