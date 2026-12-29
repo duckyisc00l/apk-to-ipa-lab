@@ -1,0 +1,543 @@
+2026-12-29 13:19:28.568 TurboRace[22645:67469] perf: probe on
+2026-12-29 13:19:28.915 TurboRace[22645:67555] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-29 13:19:28.915 TurboRace[22645:67555] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-29 13:19:28.958 TurboRace[22645:67469] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-29 13:19:28.978 TurboRace[22645:67555] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@14458450)
+2026-12-29 13:19:28.979 TurboRace[22645:67555] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@14458030)
+2026-12-29 13:19:29.111 TurboRace[22645:67555] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-29 13:19:29.113 TurboRace[22645:67555] netcheck: KeyStore BKS ok (0 entries)
+I/IL2CPP: JNI_OnLoad
+lx: JNI_OnLoad libil2cpp.so -> 0x10006
+lx: JNI_OnLoad libmain.so -> 0x10006
+I/lx: ALooper: main thread loop runs on the iOS main queue
+lx: JNI_OnLoad libunity.so -> 0x10006
+lx: 4 translated libraries started
+lx: lib_burst_generated.so code at 0x105be0000, data at 0x10ce58000
+lx: libil2cpp.so code at 0x105c3c000, data at 0x10ce64000
+lx: libmain.so code at 0x10a3a4000, data at 0x10d63c000
+lx: libunity.so code at 0x10a3a8000, data at 0x10d640000
+2026-12-29 13:19:29.352 TurboRace[22645:67469] droid: data in this app's own folder
+2026-12-29 13:19:29.387 TurboRace[22645:67469] droid: start com.turborace.game density 2.0 screen 1334x750
+2026-12-29 13:19:29.398 TurboRace[22645:67469] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-29 13:19:29.412 TurboRace[22645:67469] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-29 13:19:29.414 TurboRace[22645:67469] droid: content frame 0,0 667x375 of 667x375 points
+2026-12-29 13:19:29.689 TurboRace[22645:67469] health: phone check on (take a screenshot to see the report)
+I/lx-jni: native first called: load(Ljava/lang/String;)Z
+I/IL2CPP: JNI_OnLoad
+I/lx-jni: native first called: initJni(Landroid/content/Context;I)V
+V/Unity: Context Type: ActivityOrService
+I/lx-jni: native first called: initCamera2Jni()V
+I/lx-jni: native first called: initHFPStatusJni()V
+2026-12-29 13:19:29.716 TurboRace[22645:67469] droid: resume com.unity3d.player.UnityPlayerActivity
+I/lx-jni: native first called: nativeRestartActivityIndicator()V
+I/lx-jni: native first called: nativeUpdateOrientationLockState(I)V
+2026-12-29 13:19:29.718 TurboRace[22645:67469] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+2026-12-29 13:19:29.720 TurboRace[22645:67469] droid: SurfaceView 1334x750 attached, 1 callbacks: surface created
+2026-12-29 13:19:29.737 TurboRace[22645:67469] perf: first frame 6689 ms after launch, 1170 ms after main()
+2026-12-29 13:19:29.737 TurboRace[22645:67469] perf: startup (ms after main): app delegate 187, didFinishLaunching 393, native libraries 566, window 721, droid start 820, Application made 822, providers 822, Application.onCreate 843, UnityPlayerActivity resumed 1150, UnityPlayerActivity.onCreate 1150, first frame 1170
+2026-12-29 13:19:29.737 TurboRace[22645:67469] perf: stall 55 ms = app code (taps, posts) 30 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 1 ms), drawing 53 ms (1 views), other 0 ms
+2026-12-29 13:19:29.737 TurboRace[22645:67469] perf: flat views 3, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-29 13:19:29.776 TurboRace[22645:67576] perf: warmed the main font in 202 ms (background, from main())
+2026-12-29 13:19:29.885 TurboRace[22645:67469] droid: window focus -> android.app.Activity$1
+2026-12-29 13:19:29.885 TurboRace[22645:67469] droid: SurfaceView 1334x750 attached, 1 callbacks: surface created
+I/lx-jni: native first called: nativeGetNoWindowMode()Z
+I/lx-jni: native first called: nativeRecreateGfxState(ILandroid/view/Surface;)V
+I/lx: ANativeWindow from a Surface: 1334x750
+I/lx-jni: native first called: nativeFocusChanged(Z)V
+I/lx-jni: native first called: nativeSendSurfaceChangedEvent()V
+I/lx-jni: native first called: nativeOnApplyWindowInsets(Landroid/view/WindowInsets;)V
+I/lx-jni: native first called: nativeResume()V
+I/lx-jni: native first called: nativeRender()Z
+lx: /proc/cpuinfo written for a 64-bit app
+I/Unity: MemoryManager: Using 'Dynamic Heap' Allocator.
+2026-12-29 13:19:30.025 TurboRace[22645:67469] frames: display link silent, using timers at 60 Hz
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/884218e82140284d4ad2a0a8a121f8a5: No such file or directory
+2026-12-29 13:19:30.047 TurboRace[22645:67555] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+I/lx-jni: native first called: invoke(JLjava/lang/Class;Ljava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;
+I/Unity: SystemInfo CPU = ARM64, Cores = 3, Memory = 7168mb
+
+I/Unity: SystemInfo ARM big.LITTLE configuration: 3 big (mask: 0x7), 0 little (mask: 0x0)
+
+I/Unity: ApplicationInfo 'com.turborace.game', Version '1.0.4', Min API Level '24', Target API Level '34'
+
+I/Unity: Built from '6000.0/staging' branch, Version '6000.0.36f1 (9fe3b5f71dbb)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Disabled'
+
+I/Unity: Device Model 'Apple iPhone', OS 'Android OS 14 (API 34)'
+
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/unity.ver: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/Resources: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/Resources/Newtonsoft.Json.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/Resources/System.Drawing.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/Resources/System.Drawing.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/Resources/System.Drawing.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/Resources/Newtonsoft.Json.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/Resources/Newtonsoft.Json.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/Metadata: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/Resources/System.Drawing.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/Resources/System.Drawing.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/Resources/Newtonsoft.Json.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/Resources/Newtonsoft.Json.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/il2cpp.usym: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/il2cpp.usym: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/74293788-92C4-4E18-A9C9-CFE8AD43D098/TurboRace.app/droid/libil2cpp.usym.so: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/74293788-92C4-4E18-A9C9-CFE8AD43D098/TurboRace.app/droid/libil2cpp.usym.so: No such file or directory
+2026-12-29 13:19:30.685 TurboRace[22645:67469] perf: 10 frames, main thread stalls 5 over 16.7 ms, 1 over 50 ms, longest 55.9 ms, runtime work 208 us avg, 1719 us max | so far 1 s drawing, 5 stalls, 1 over 50 ms, longest 55.9 ms, work max 1719 us
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/arm64/il2cpp.usym: No such file or directory
+lx: access /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/arm64: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/files/il2cpp/il2cpp.usym: No such file or directory
+lx: stat assets/bin/Data/data.unity3d: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/74293788-92C4-4E18-A9C9-CFE8AD43D098/TurboRace.app/droid/base.apk/assets/bin/Data/globalgamemanagers.resG: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/74293788-92C4-4E18-A9C9-CFE8AD43D098/TurboRace.app/droid/base.apk/assets/bin/Data/globalgamemanagers.resG: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/74293788-92C4-4E18-A9C9-CFE8AD43D098/TurboRace.app/droid/base.apk/assets/bin/Data/globalgamemanagers.res: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/74293788-92C4-4E18-A9C9-CFE8AD43D098/TurboRace.app/droid/base.apk/assets/bin/Data/globalgamemanagers.res: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/74293788-92C4-4E18-A9C9-CFE8AD43D098/TurboRace.app/droid/base.apk/assets/bin/Data/globalgamemanagers.resS: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/74293788-92C4-4E18-A9C9-CFE8AD43D098/TurboRace.app/droid/base.apk/assets/bin/Data/globalgamemanagers.resS: Not a directory
+I/Unity: Company Name: TurboRace
+I/Unity: Product Name: TurboRace
+I/lx: EGL: OpenGL ES drawn through Metal (ANGLE)
+2026-12-29 13:19:33.902 TurboRace[22645:67576] perf: warmed fallback fonts in 1114 ms (background), each ms: 251 179 34 12 4 38 0 19 21 17 10 2 2 0 0 0 46 0
+2026-12-29 13:19:34.359 TurboRace[22645:67469] perf: text input warmed in 52 ms
+2026-12-29 13:19:34.363 TurboRace[22645:67469] perf: stall 59 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 59 ms
+I/lx: EGL: ANGLE 1.5 on Metal (1.5 (ANGLE 2.1.1 git hash: d39da9a2abc4))
+I/lx: EGL: ANGLE gave an OpenGL ES 3.0 context
+I/lx: EGL: window surface on Metal, 1334x750
+lx: dlsym glFramebufferTexture3D: not found
+lx: dlsym glGetTexLevelParameterfv: not found
+lx: dlsym glGetTexLevelParameteriv: not found
+lx: dlsym glTexImage2DMultisample: not found
+lx: dlsym glFramebufferTexture: not found
+lx: dlsym glProgramUniform1fv: not found
+lx: dlsym glProgramUniform1iv: not found
+lx: dlsym glProgramUniform2fv: not found
+lx: dlsym glProgramUniform2iv: not found
+lx: dlsym glProgramUniform3fv: not found
+lx: dlsym glProgramUniform3iv: not found
+lx: dlsym glProgramUniform4fv: not found
+lx: dlsym glProgramUniform4iv: not found
+lx: dlsym glProgramUniformMatrix2fv: not found
+lx: dlsym glProgramUniformMatrix3fv: not found
+lx: dlsym glProgramUniformMatrix4fv: not found
+lx: dlsym glProgramUniformMatrix2x3fv: not found
+lx: dlsym glProgramUniformMatrix3x2fv: not found
+lx: dlsym glProgramUniformMatrix2x4fv: not found
+lx: dlsym glProgramUniformMatrix4x2fv: not found
+lx: dlsym glProgramUniformMatrix3x4fv: not found
+lx: dlsym glProgramUniformMatrix4x3fv: not found
+lx: dlsym glProgramUniform1uiv: not found
+lx: dlsym glProgramUniform2uiv: not found
+W/lx: GL function glTexImage2DMultisample isn't in ANGLE
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/7a8ddadd495fbc9148e9572c2db5840e: No such file or directory
+I/IL2CPP: Locale en-US
+I/lx-jni: native first called: sendClosedCaptioningChangedNotification(Z)V
+2026-12-29 13:19:43.568 TurboRace[22645:67469] perf: startup at 15 s (ms after main): app delegate 187, didFinishLaunching 393, native libraries 566, window 721, droid start 820, Application made 822, providers 822, Application.onCreate 843, UnityPlayerActivity resumed 1150, UnityPlayerActivity.onCreate 1150, text input warmed 5792
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/cache/UnityShaderCache/0862e282835d5492a6bc9105625856db: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/cache/UnityShaderCache/3d2872f694bf6049b8779d9c323bfa25: No such file or directory
+I/lx: EGL: frame 1 shown on Metal (1334x750), middle pixel 35,31,32,255
+lx: open /system/app/Superuser.apk: No such file or directory
+2026-12-29 13:19:46.132 TurboRace[22645:67469] perf: flat views 3, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 1, used directly 0
+I/Unity: RenderGraph is now enabled.
+
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/cache/UnityShaderCache/ff875c6c22b010b53e2e83e0ce208295: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/cache/UnityShaderCache/f5dcc6e76d584b6926fe8f9e4a221174: No such file or directory
+2026-12-29 13:19:46.723 TurboRace[22645:67469] perf: 35 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 85 us avg, 613 us max | so far 2 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/cache/UnityShaderCache/f222c6cd8a00e660921a7e04058537a3: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/cache/UnityShaderCache/eb1eeb6673429689fda15690edd8fe8c: No such file or directory
+2026-12-29 13:19:47.723 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 88 us avg, 531 us max | so far 3 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/cache/UnityShaderCache/27e3b945dd116f68bdfbe7d4951fe652: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/cache/UnityShaderCache/f452d1e43bd115310a34926ac9502a5d: No such file or directory
+2026-12-29 13:19:48.725 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 77 us avg, 226 us max | so far 4 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/cache/UnityShaderCache/047912c2a063e298e7bb9de4f02e38cd: No such file or directory
+2026-12-29 13:19:49.417 TurboRace[22645:67601] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:574)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 13:19:49.417 TurboRace[22645:67601] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:661)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 13:19:49.418 TurboRace[22645:67601] droid-thread: UnityMain RUNNABLE
+    at com.unity3d.player.UnityPlayerForActivityOrService.nativeRender(Native Method)
+    at com.unity3d.player.z0.handleMessage(Unknown Source)
+    at android.os.Handler.dispatchMessage(Handler.java:12288)
+    at android.os.Handler$Task.run(Handler.java)
+    at android.os.Looper.loop(Looper.java:43)
+    at com.unity3d.player.B0_.run(Unknown Source)
+2026-12-29 13:19:49.418 TurboRace[22645:67601] droid-thread: UnityChoreographer WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:257)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:45300)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java)
+    at android.os.Looper.loop(Looper.java:43)
+    at android.os.HandlerThread.run(HandlerThread.java:12)
+2026-12-29 13:19:49.419 TurboRace[22645:67601] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:213)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 13:19:49.419 TurboRace[22645:67601] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:37)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 13:19:49.419 TurboRace[22645:67601] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:117)
+2026-12-29 13:19:49.420 TurboRace[22645:67601] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:213)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java)
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/cache/UnityShaderCache/e1cdfda68371ad56be09cfc5f3a968a6: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/cache/UnityShaderCache/fdf0d5e600fa86994b6f3add6d4decc5: No such file or directory
+2026-12-29 13:19:49.726 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 82 us avg, 193 us max | so far 5 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/cache/UnityShaderCache/c8a8330fc07d674bd96f38c000a261d5: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/cache/UnityShaderCache/d20c0472dade641a652955d5c05affbd: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/cache/UnityShaderCache/5377f05a04c87467e0ef3ccb7b80d471: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/cache/UnityShaderCache/30c43a94b16087085b9a6333c187849f: No such file or directory
+2026-12-29 13:19:50.731 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 94 us avg, 708 us max | so far 6 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/cache/UnityShaderCache/06f2ba9de853213afe79f5ecffa52a0a: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/cache/UnityShaderCache/c8c0a00a29deeadb87fbc71eec0818e1: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/cache/UnityShaderCache/b7ea0f8c0d771f8992ffc89c24457b92: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/cache/UnityShaderCache/4533405e2c68786c40965adb3f076eaf: No such file or directory
+W/Unity: [Authentication]: Network error detected, retrying...
+
+I/lx: EGL: 4 frames in 6.0 s (0.7 fps) through Metal, longest gap 5556 ms
+W/Unity: [Authentication]: Network error detected, retrying...
+
+I/Unity: [Authentication]: Request failed: 0, Cannot resolve destination host
+
+W/Unity: Anonymous sign-in failed: Network Error: Cannot resolve destination host
+
+W/Unity: [Authentication]: Request completed with error: Cannot resolve destination host
+
+2026-12-29 13:19:51.731 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 72 us avg, 191 us max | so far 7 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+I/lx: EGL: frame 30 shown on Metal (1334x750), middle pixel 40,52,73,255
+2026-12-29 13:19:52.733 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 85 us avg, 268 us max | so far 8 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:19:53.735 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 79 us avg, 203 us max | so far 9 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:19:54.738 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 74 us avg, 159 us max | so far 10 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:19:55.741 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 91 us avg, 264 us max | so far 11 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+I/lx: EGL: 243 frames in 5.0 s (48.6 fps) through Metal, longest gap 264 ms
+2026-12-29 13:19:56.742 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 81 us avg, 249 us max | so far 12 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/cache/UnityShaderCache/ef09cac87adcf85cf98aacaf9f6b66e5: No such file or directory
+2026-12-29 13:19:57.745 TurboRace[22645:67469] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 92 us avg, 426 us max | so far 13 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+I/lx: EGL: frame 300 shown on Metal (1334x750), middle pixel 21,24,35,255
+2026-12-29 13:19:58.749 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 106 us avg, 279 us max | so far 14 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:19:59.427 TurboRace[22645:67469] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-29 13:19:59.749 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 111 us avg, 773 us max | so far 15 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:00.752 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 105 us avg, 312 us max | so far 16 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/FE17A786-C0D1-4201-B1B5-BC31EF308045/Documents/droid-data/external/cache/UnityShaderCache/5ff573d8ef17386b3ffef7af78367332: No such file or directory
+2026-12-29 13:20:01.754 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 90 us avg, 285 us max | so far 17 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+I/lx: EGL: 228 frames in 5.2 s (43.7 fps) through Metal, longest gap 723 ms
+2026-12-29 13:20:02.758 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.0 ms, runtime work 132 us avg, 579 us max | so far 18 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:03.760 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.9 ms, runtime work 97 us avg, 586 us max | so far 19 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:04.764 TurboRace[22645:67469] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 92 us avg, 473 us max | so far 20 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:05.766 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 90 us avg, 207 us max | so far 21 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:06.768 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 108 us avg, 289 us max | so far 22 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+I/lx: EGL: 260 frames in 5.0 s (52.0 fps) through Metal, longest gap 316 ms
+2026-12-29 13:20:07.772 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 129 us avg, 755 us max | so far 23 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:08.774 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.6 ms, runtime work 99 us avg, 235 us max | so far 24 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:09.778 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 118 us avg, 686 us max | so far 25 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:10.780 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 119 us avg, 389 us max | so far 26 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:11.783 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.4 ms, runtime work 102 us avg, 230 us max | so far 27 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+I/lx: EGL: 274 frames in 5.0 s (54.7 fps) through Metal, longest gap 140 ms
+2026-12-29 13:20:12.785 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 16.1 ms, runtime work 115 us avg, 251 us max | so far 28 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:13.788 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 127 us avg, 766 us max | so far 29 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:14.789 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 118 us avg, 771 us max | so far 30 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:15.794 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 120 us avg, 901 us max | so far 31 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:16.798 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 109 us avg, 331 us max | so far 32 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+I/lx: EGL: 257 frames in 5.0 s (51.1 fps) through Metal, longest gap 188 ms
+2026-12-29 13:20:17.800 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 138 us avg, 552 us max | so far 33 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:18.801 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 111 us avg, 355 us max | so far 34 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:19.428 TurboRace[22645:67601] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:574)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 13:20:19.430 TurboRace[22645:67601] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:661)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 13:20:19.432 TurboRace[22645:67601] droid-thread: UnityMain RUNNABLE
+    at com.unity3d.player.UnityPlayerForActivityOrService.nativeRender(Native Method)
+    at com.unity3d.player.z0.handleMessage(Unknown Source)
+    at android.os.Handler.dispatchMessage(Handler.java:12288)
+    at android.os.Handler$Task.run(Handler.java)
+    at android.os.Looper.loop(Looper.java:43)
+    at com.unity3d.player.B0_.run(Unknown Source)
+2026-12-29 13:20:19.433 TurboRace[22645:67601] droid-thread: UnityChoreographer WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:257)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:45300)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java)
+    at android.os.Looper.loop(Looper.java:43)
+    at android.os.HandlerThread.run(HandlerThread.java:12)
+2026-12-29 13:20:19.434 TurboRace[22645:67601] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:213)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 13:20:19.434 TurboRace[22645:67601] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:37)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 13:20:19.434 TurboRace[22645:67601] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:117)
+2026-12-29 13:20:19.434 TurboRace[22645:67601] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:213)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 13:20:19.802 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 120 us avg, 632 us max | so far 35 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:20.803 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 95 us avg, 335 us max | so far 36 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:21.806 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 109 us avg, 340 us max | so far 37 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+I/lx: EGL: 284 frames in 5.0 s (56.7 fps) through Metal, longest gap 148 ms
+2026-12-29 13:20:22.810 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 94 us avg, 283 us max | so far 38 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:23.814 TurboRace[22645:67469] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 101 us avg, 257 us max | so far 39 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:24.819 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 104 us avg, 381 us max | so far 40 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:25.823 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 87 us avg, 205 us max | so far 41 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:26.825 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 78 us avg, 253 us max | so far 42 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+I/lx: EGL: 279 frames in 5.0 s (55.8 fps) through Metal, longest gap 261 ms
+2026-12-29 13:20:27.826 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 71 us avg, 174 us max | so far 43 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:28.829 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 74 us avg, 227 us max | so far 44 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:29.833 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.0 ms, runtime work 77 us avg, 168 us max | so far 45 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:30.833 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 97 us avg, 245 us max | so far 46 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:31.836 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 134 us avg, 1371 us max | so far 47 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+I/lx: EGL: 258 frames in 5.0 s (51.5 fps) through Metal, longest gap 238 ms
+2026-12-29 13:20:32.837 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 85 us avg, 231 us max | so far 48 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:33.843 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.2 ms, runtime work 117 us avg, 359 us max | so far 49 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:34.843 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 107 us avg, 406 us max | so far 50 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:35.847 TurboRace[22645:67469] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 19.6 ms, runtime work 118 us avg, 730 us max | so far 51 s drawing, 9 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:36.848 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 98 us avg, 404 us max | so far 52 s drawing, 9 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+I/lx: EGL: 233 frames in 5.0 s (46.5 fps) through Metal, longest gap 260 ms
+2026-12-29 13:20:37.851 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 88 us avg, 214 us max | so far 53 s drawing, 9 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:38.852 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.9 ms, runtime work 125 us avg, 1228 us max | so far 54 s drawing, 9 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:39.854 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 113 us avg, 617 us max | so far 55 s drawing, 9 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:40.858 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 104 us avg, 462 us max | so far 56 s drawing, 9 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:41.861 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.0 ms, runtime work 110 us avg, 387 us max | so far 57 s drawing, 9 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+I/lx: EGL: 249 frames in 5.0 s (49.7 fps) through Metal, longest gap 109 ms
+2026-12-29 13:20:42.862 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 109 us avg, 458 us max | so far 58 s drawing, 9 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:43.862 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.2 ms, runtime work 81 us avg, 215 us max | so far 59 s drawing, 9 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:44.865 TurboRace[22645:67469] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 17.0 ms, runtime work 113 us avg, 869 us max | so far 60 s drawing, 10 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:45.869 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 93 us avg, 467 us max | so far 61 s drawing, 10 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:46.870 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 88 us avg, 365 us max | so far 62 s drawing, 10 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+I/lx: EGL: 218 frames in 5.0 s (43.6 fps) through Metal, longest gap 276 ms
+2026-12-29 13:20:47.870 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.2 ms, runtime work 90 us avg, 406 us max | so far 63 s drawing, 10 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:48.874 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.6 ms, runtime work 99 us avg, 437 us max | so far 64 s drawing, 10 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:49.878 TurboRace[22645:67469] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 87 us avg, 184 us max | so far 65 s drawing, 10 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:50.878 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 78 us avg, 262 us max | so far 66 s drawing, 10 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+I/lx: EGL: frame 3000 shown on Metal (1334x750), middle pixel 6,6,13,255
+2026-12-29 13:20:51.883 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 94 us avg, 251 us max | so far 67 s drawing, 10 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+I/lx: EGL: 244 frames in 5.0 s (48.7 fps) through Metal, longest gap 195 ms
+2026-12-29 13:20:52.887 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 107 us avg, 711 us max | so far 68 s drawing, 10 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:53.889 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 84 us avg, 285 us max | so far 69 s drawing, 10 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:54.891 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.7 ms, runtime work 128 us avg, 1398 us max | so far 70 s drawing, 10 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:55.893 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 88 us avg, 299 us max | so far 71 s drawing, 10 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:56.506 TurboRace[22645:67469] perf: stall 612 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 612 ms
+2026-12-29 13:20:56.898 TurboRace[22645:67469] perf: 24 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 612.7 ms, runtime work 78 us avg, 187 us max | so far 72 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+I/lx: EGL: 257 frames in 5.0 s (51.3 fps) through Metal, longest gap 631 ms
+2026-12-29 13:20:57.899 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 71 us avg, 187 us max | so far 73 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:20:58.901 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 70 us avg, 144 us max | so far 74 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:20:59.903 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 82 us avg, 194 us max | so far 75 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:00.906 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 78 us avg, 211 us max | so far 76 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:01.906 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 85 us avg, 414 us max | so far 77 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+I/lx: EGL: 286 frames in 5.2 s (55.2 fps) through Metal, longest gap 194 ms
+2026-12-29 13:21:02.906 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.0 ms, runtime work 70 us avg, 248 us max | so far 78 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:03.909 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 69 us avg, 165 us max | so far 79 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:04.910 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 83 us avg, 305 us max | so far 80 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:05.914 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 92 us avg, 348 us max | so far 81 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:06.919 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 81 us avg, 199 us max | so far 82 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+I/lx: EGL: 260 frames in 5.0 s (51.7 fps) through Metal, longest gap 156 ms
+2026-12-29 13:21:07.920 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 90 us avg, 350 us max | so far 83 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:08.923 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 88 us avg, 472 us max | so far 84 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:09.927 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 101 us avg, 427 us max | so far 85 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:10.930 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 83 us avg, 217 us max | so far 86 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:11.932 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 80 us avg, 333 us max | so far 87 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+I/lx: EGL: 268 frames in 5.0 s (53.5 fps) through Metal, longest gap 120 ms
+2026-12-29 13:21:12.934 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 95 us avg, 390 us max | so far 88 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:13.938 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 91 us avg, 289 us max | so far 89 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:14.943 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 105 us avg, 243 us max | so far 90 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:15.945 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 97 us avg, 258 us max | so far 91 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:16.949 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 92 us avg, 347 us max | so far 92 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+I/lx: EGL: 267 frames in 5.0 s (53.2 fps) through Metal, longest gap 77 ms
+2026-12-29 13:21:17.953 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 88 us avg, 286 us max | so far 93 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:18.954 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 81 us avg, 217 us max | so far 94 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:19.958 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 93 us avg, 354 us max | so far 95 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:20.963 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 77 us avg, 184 us max | so far 96 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:21.963 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 70 us avg, 178 us max | so far 97 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+I/lx: EGL: 82 frames in 5.1 s (15.9 fps) through Metal, longest gap 427 ms
+2026-12-29 13:21:22.964 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 86 us avg, 372 us max | so far 98 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:23.966 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.1 ms, runtime work 83 us avg, 204 us max | so far 99 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:24.968 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 90 us avg, 349 us max | so far 100 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:25.968 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.4 ms, runtime work 114 us avg, 793 us max | so far 101 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:26.970 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 87 us avg, 252 us max | so far 102 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+I/lx: EGL: 196 frames in 5.0 s (38.9 fps) through Metal, longest gap 222 ms
+2026-12-29 13:21:27.972 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.0 ms, runtime work 109 us avg, 526 us max | so far 103 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:28.978 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.7 ms, runtime work 86 us avg, 244 us max | so far 104 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:29.979 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.4 ms, runtime work 94 us avg, 363 us max | so far 105 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:30.986 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 129 us avg, 984 us max | so far 106 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:31.989 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.3 ms, runtime work 111 us avg, 675 us max | so far 107 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+I/lx: EGL: 218 frames in 5.0 s (43.5 fps) through Metal, longest gap 240 ms
+2026-12-29 13:21:32.994 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 91 us avg, 387 us max | so far 108 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:33.996 TurboRace[22645:67469] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 30.1 ms, runtime work 97 us avg, 392 us max | so far 109 s drawing, 12 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:34.998 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.6 ms, runtime work 99 us avg, 378 us max | so far 110 s drawing, 12 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:35.998 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.3 ms, runtime work 94 us avg, 377 us max | so far 111 s drawing, 12 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:36.998 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.8 ms, runtime work 77 us avg, 305 us max | so far 112 s drawing, 12 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+I/lx: EGL: 165 frames in 5.1 s (32.1 fps) through Metal, longest gap 928 ms
+2026-12-29 13:21:38.002 TurboRace[22645:67469] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 21.7 ms, runtime work 104 us avg, 1266 us max | so far 113 s drawing, 13 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:39.003 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.7 ms, runtime work 119 us avg, 708 us max | so far 114 s drawing, 13 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:40.006 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 90 us avg, 301 us max | so far 115 s drawing, 13 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:41.007 TurboRace[22645:67469] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 21.1 ms, runtime work 81 us avg, 253 us max | so far 116 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:42.012 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 124 us avg, 1013 us max | so far 117 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+I/lx: EGL: 225 frames in 5.0 s (44.9 fps) through Metal, longest gap 225 ms
+2026-12-29 13:21:43.015 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 115 us avg, 415 us max | so far 118 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:44.019 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 107 us avg, 307 us max | so far 119 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:45.021 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 109 us avg, 966 us max | so far 120 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:46.026 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 103 us avg, 301 us max | so far 121 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:47.030 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 121 us avg, 1705 us max | so far 122 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+I/lx: EGL: 279 frames in 5.0 s (55.7 fps) through Metal, longest gap 141 ms
+2026-12-29 13:21:48.032 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.2 ms, runtime work 113 us avg, 739 us max | so far 123 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:49.034 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.7 ms, runtime work 106 us avg, 339 us max | so far 124 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:50.038 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 99 us avg, 241 us max | so far 125 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:51.038 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 103 us avg, 317 us max | so far 126 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:52.040 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 126 us avg, 1236 us max | so far 127 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+I/lx: EGL: 285 frames in 5.0 s (56.9 fps) through Metal, longest gap 66 ms
+2026-12-29 13:21:53.041 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.6 ms, runtime work 97 us avg, 202 us max | so far 128 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:54.043 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 113 us avg, 547 us max | so far 129 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:55.047 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.7 ms, runtime work 105 us avg, 480 us max | so far 130 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+I/lx: EGL: frame 6000 shown on Metal (1334x750), middle pixel 24,30,44,255
+2026-12-29 13:21:56.048 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 75 us avg, 134 us max | so far 131 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:57.051 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 97 us avg, 264 us max | so far 132 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+I/lx: EGL: 287 frames in 5.0 s (57.3 fps) through Metal, longest gap 80 ms
+2026-12-29 13:21:58.053 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 92 us avg, 240 us max | so far 133 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:59.054 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.4 ms, runtime work 81 us avg, 235 us max | so far 134 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:00.058 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 100 us avg, 505 us max | so far 135 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:01.061 TurboRace[22645:67469] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 84 us avg, 244 us max | so far 136 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:02.063 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 119 us avg, 522 us max | so far 137 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+I/lx: EGL: 279 frames in 5.0 s (55.6 fps) through Metal, longest gap 120 ms
+2026-12-29 13:22:03.065 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 85 us avg, 175 us max | so far 138 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:04.066 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 82 us avg, 214 us max | so far 139 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:05.068 TurboRace[22645:67469] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 88 us avg, 522 us max | so far 140 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:06.073 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 129 us avg, 1693 us max | so far 141 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:07.076 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.7 ms, runtime work 88 us avg, 388 us max | so far 142 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+I/lx: EGL: 288 frames in 5.0 s (57.6 fps) through Metal, longest gap 148 ms
+2026-12-29 13:22:08.079 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 86 us avg, 234 us max | so far 143 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:09.082 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 112 us avg, 510 us max | so far 144 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:10.086 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 96 us avg, 348 us max | so far 145 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:11.088 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 97 us avg, 453 us max | so far 146 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:12.092 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.8 ms, runtime work 100 us avg, 353 us max | so far 147 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+I/lx: EGL: 254 frames in 5.0 s (50.6 fps) through Metal, longest gap 225 ms
+2026-12-29 13:22:12.792 TurboRace[22645:67469] perf: touch on com.unity3d.player.c, which turned it down
+I/lx-jni: native first called: nativeInjectEvent(Landroid/view/InputEvent;)Z
+2026-12-29 13:22:12.793 TurboRace[22645:67469] perf: touch on com.unity3d.player.w, which took it
+2026-12-29 13:22:12.794 TurboRace[22645:67469] perf: stall 52 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (1 views), other 52 ms
+2026-12-29 13:22:12.815 TurboRace[22645:67469] perf: tap to frame 19.0 ms (#ffffffff)
+2026-12-29 13:22:13.093 TurboRace[22645:67469] perf: 57 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 52.9 ms, runtime work 107 us avg, 339 us max | so far 148 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:14.094 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 103 us avg, 487 us max | so far 149 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:15.098 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 89 us avg, 235 us max | so far 150 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:16.102 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.3 ms, runtime work 83 us avg, 235 us max | so far 151 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:17.103 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 85 us avg, 257 us max | so far 152 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+I/lx: EGL: 272 frames in 5.0 s (54.3 fps) through Metal, longest gap 111 ms
+2026-12-29 13:22:18.106 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 76 us avg, 261 us max | so far 153 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:19.106 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 76 us avg, 208 us max | so far 154 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:20.106 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 79 us avg, 251 us max | so far 155 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:21.110 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 79 us avg, 223 us max | so far 156 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:22.113 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 88 us avg, 273 us max | so far 157 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+I/lx: EGL: 275 frames in 5.0 s (55.0 fps) through Metal, longest gap 76 ms
+2026-12-29 13:22:23.118 TurboRace[22645:67469] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 88 us avg, 226 us max | so far 158 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:24.118 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 92 us avg, 237 us max | so far 159 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:25.121 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 95 us avg, 319 us max | so far 160 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:26.121 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 89 us avg, 275 us max | so far 161 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:27.123 TurboRace[22645:67469] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 15.7 ms, runtime work 91 us avg, 239 us max | so far 162 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+I/lx: EGL: 295 frames in 5.0 s (58.9 fps) through Metal, longest gap 54 ms
+2026-12-29 13:22:28.125 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.8 ms, runtime work 168 us avg, 4413 us max | so far 163 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:29.126 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 99 us avg, 348 us max | so far 164 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:29.620 TurboRace[22645:67469] perf: touch on com.unity3d.player.c, which turned it down
+2026-12-29 13:22:29.623 TurboRace[22645:67469] perf: touch on com.unity3d.player.w, which took it
+2026-12-29 13:22:29.693 TurboRace[22645:67469] perf: tap to frame 7.1 ms (#ffffffff)
+2026-12-29 13:22:30.128 TurboRace[22645:67469] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 27.8 ms, runtime work 103 us avg, 571 us max | so far 165 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:31.129 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 93 us avg, 236 us max | so far 166 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:32.132 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.1 ms, runtime work 121 us avg, 1067 us max | so far 167 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+I/lx: EGL: 271 frames in 5.1 s (53.4 fps) through Metal, longest gap 214 ms
+2026-12-29 13:22:33.135 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 75 us avg, 258 us max | so far 168 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:34.136 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 131 us avg, 655 us max | so far 169 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:35.140 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 93 us avg, 353 us max | so far 170 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:36.142 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 135 us avg, 1311 us max | so far 171 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:37.143 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 123 us avg, 663 us max | so far 172 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+I/lx: EGL: 264 frames in 5.0 s (52.8 fps) through Metal, longest gap 201 ms
+2026-12-29 13:22:38.146 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.8 ms, runtime work 137 us avg, 588 us max | so far 173 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:39.099 TurboRace[22645:67469] perf: touch on com.unity3d.player.c, which turned it down
+2026-12-29 13:22:39.100 TurboRace[22645:67469] perf: touch on com.unity3d.player.w, which took it
+2026-12-29 13:22:39.148 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 15.0 ms, runtime work 115 us avg, 521 us max | so far 174 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:39.228 TurboRace[22645:67469] perf: tap to frame 5.7 ms (#ffffffff)
+2026-12-29 13:22:40.150 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.9 ms, runtime work 104 us avg, 477 us max | so far 175 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:41.151 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.0 ms, runtime work 139 us avg, 743 us max | so far 176 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:42.153 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 115 us avg, 813 us max | so far 177 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+I/lx: EGL: 284 frames in 5.0 s (56.6 fps) through Metal, longest gap 147 ms
+2026-12-29 13:22:43.157 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.1 ms, runtime work 104 us avg, 651 us max | so far 178 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:44.162 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.5 ms, runtime work 112 us avg, 458 us max | so far 179 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:45.164 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.0 ms, runtime work 113 us avg, 828 us max | so far 180 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:46.177 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 119 us avg, 503 us max | so far 181 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:47.171 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.0 ms, runtime work 117 us avg, 541 us max | so far 182 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+I/lx: EGL: 289 frames in 5.0 s (57.5 fps) through Metal, longest gap 44 ms
+2026-12-29 13:22:48.172 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 120 us avg, 338 us max | so far 183 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:49.175 TurboRace[22645:67469] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 16.8 ms, runtime work 97 us avg, 326 us max | so far 184 s drawing, 17 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+I/lx: EGL: frame 9000 shown on Metal (1334x750), middle pixel 41,53,74,255
+2026-12-29 13:22:50.175 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 114 us avg, 580 us max | so far 185 s drawing, 17 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:51.176 TurboRace[22645:67469] perf: 57 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 24.8 ms, runtime work 120 us avg, 602 us max | so far 186 s drawing, 18 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:52.181 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.5 ms, runtime work 111 us avg, 1318 us max | so far 187 s drawing, 18 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+I/lx: EGL: 261 frames in 5.0 s (52.1 fps) through Metal, longest gap 169 ms
+2026-12-29 13:22:53.185 TurboRace[22645:67469] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.5 ms, runtime work 91 us avg, 266 us max | so far 188 s drawing, 18 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:54.187 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 97 us avg, 285 us max | so far 189 s drawing, 18 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:55.189 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 94 us avg, 251 us max | so far 190 s drawing, 18 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:56.192 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 84 us avg, 222 us max | so far 191 s drawing, 18 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:57.196 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 95 us avg, 242 us max | so far 192 s drawing, 18 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+I/lx: EGL: 275 frames in 5.0 s (54.8 fps) through Metal, longest gap 137 ms
+2026-12-29 13:22:58.197 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 107 us avg, 1285 us max | so far 193 s drawing, 18 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:59.200 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.1 ms, runtime work 116 us avg, 759 us max | so far 194 s drawing, 18 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:23:00.203 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 125 us avg, 699 us max | so far 195 s drawing, 18 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:23:01.208 TurboRace[22645:67469] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 82 us avg, 236 us max | so far 196 s drawing, 18 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:23:02.211 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 92 us avg, 343 us max | so far 197 s drawing, 18 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+I/lx: EGL: 291 frames in 5.0 s (58.1 fps) through Metal, longest gap 87 ms
+2026-12-29 13:23:03.214 TurboRace[22645:67469] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 95 us avg, 318 us max | so far 198 s drawing, 18 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us

@@ -1,0 +1,799 @@
+2026-12-29 13:19:28.004 Df TurboRace[22645:1078d] [com.apple.xpc:connection] [0x1122051b0] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2026-12-29 13:19:28.198 Df TurboRace[22645:1078d] perf: probe on
+2026-12-29 13:19:28.270 A  TurboRace[22645:107e8] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-29 13:19:28.273 Df TurboRace[22645:107e9] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2026-12-29 13:19:28.274 Df TurboRace[22645:107e9] [com.apple.xpc:connection] [0x112205940] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-29 13:19:28.275 Df TurboRace[22645:1078d] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-29 13:19:28.298 Df TurboRace[22645:1078d] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
+2026-12-29 13:19:28.299 Df TurboRace[22645:1078d] [com.apple.runningboard:connection] Initializing connection
+2026-12-29 13:19:28.299 Df TurboRace[22645:1078d] [com.apple.runningboard:process] Removing all cached process handles
+2026-12-29 13:19:28.299 Df TurboRace[22645:1078d] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.open
+2026-12-29 13:19:28.299 Df TurboRace[22645:107e9] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-12-29 13:19:28.299 Df TurboRace[22645:107e9] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-12-29 13:19:28.299 Df TurboRace[22645:107e9] [com.apple.xpc:connection] [0x1121076f0] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-29 13:19:28.300 Df TurboRace[22645:1078d] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service
+2026-12-29 13:19:28.301 Df TurboRace[22645:1078d] [com.apple.FrontBoard:Common] FBSWorkspace registering source: com.apple.frontboard.systemappservices
+2026-12-29 13:19:28.302 A  TurboRace[22645:107e8] (RunningBoardServices) didChangeInheritances
+2026-12-29 13:19:28.304 Df TurboRace[22645:107c9] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2026-12-29 13:19:28.304 Df TurboRace[22645:107c9] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2026-12-29 13:19:28.305 Df TurboRace[22645:107c9] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x60000210a8a0>
+2026-12-29 13:19:28.305 Df TurboRace[22645:1078d] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x60000020d380; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.workspace-service>
+2026-12-29 13:19:28.306 Df TurboRace[22645:107e9] [com.apple.runningboard:connection] Handshake succeeded
+2026-12-29 13:19:28.306 Df TurboRace[22645:1078d] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x6000030046c0 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
+2026-12-29 13:19:28.306 Df TurboRace[22645:107e9] [com.apple.runningboard:connection] Identity resolved as app<com.duckyisc00l.turborace((null))>
+2026-12-29 13:19:28.306 Df TurboRace[22645:1078d] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x6000030046c0 com.apple.frontboard.systemappservices> sent handshake
+2026-12-29 13:19:28.309 Df TurboRace[22645:1078d] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x60000020e7a0>
+2026-12-29 13:19:28.309 Df TurboRace[22645:107c9] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x60000210a8a0>
+2026-12-29 13:19:28.309 Df TurboRace[22645:107c9] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x60000170c000>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1079 (elapsed = 0).
+2026-12-29 13:19:28.309 Df TurboRace[22645:107c9] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UIApplicationSceneKeyboardSettings on FBSSceneSettings
+2026-12-29 13:19:28.315 Df TurboRace[22645:107c9] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneOcclusionSettings> on FBSSceneSettings
+2026-12-29 13:19:28.317 Df TurboRace[22645:1078d] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x112109df0> for initial
+2026-12-29 13:19:28.317 Df TurboRace[22645:107c9] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneInterfaceProtectionSettings> on FBSSceneSettings
+2026-12-29 13:19:28.318 Df TurboRace[22645:1078d] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x112109df0> for CADisplay KVO
+2026-12-29 13:19:28.321 Df TurboRace[22645:107c9] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferencesHostSettingsExtension on FBSSceneSettings
+2026-12-29 13:19:28.321 Df TurboRace[22645:1078d] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2026-12-29 13:19:28.321 Df TurboRace[22645:107c9] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneSafeAreaSettingsExtension on FBSSceneSettings
+2026-12-29 13:19:28.321 Df TurboRace[22645:1078d] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
+2026-12-29 13:19:28.333 Df TurboRace[22645:107c9] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferenceClientSettingsExtension on FBSSceneClientSettings
+2026-12-29 13:19:28.339 Df TurboRace[22645:107c9] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIHomeAffordanceHostSceneSettings> on FBSSceneSettings
+2026-12-29 13:19:28.342 Df TurboRace[22645:107c9] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISystemShellSceneHostingEnvironmentSettings on FBSSceneSettings
+2026-12-29 13:19:28.342 Df TurboRace[22645:107c9] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneRenderingEnvironmentSettings on FBSSceneSettings
+2026-12-29 13:19:28.344 Df TurboRace[22645:107c9] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneRenderingEnvironmentClientSettings> on FBSSceneClientSettings
+2026-12-29 13:19:28.345 Df TurboRace[22645:107c9] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneTransitioningHostSettings> on FBSSceneSettings
+2026-12-29 13:19:28.346 Df TurboRace[22645:107c9] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneFocusSystemSettings> on FBSSceneSettings
+2026-12-29 13:19:28.347 Df TurboRace[22645:107c9] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationSettingsExtension on FBSSceneSettings
+2026-12-29 13:19:28.347 Df TurboRace[22645:107c9] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationClientSettingsExtension on FBSSceneClientSettings
+2026-12-29 13:19:28.348 Df TurboRace[22645:107c9] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneWindowingControlClientSettings on FBSSceneClientSettings
+2026-12-29 13:19:28.349 Df TurboRace[22645:107c9] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingContentSizePreferenceClientSettings> on FBSSceneClientSettings
+2026-12-29 13:19:28.350 Df TurboRace[22645:107c9] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneHostingTraitCollectionPropagationSettings on FBSSceneSettings
+2026-12-29 13:19:28.354 Df TurboRace[22645:107c9] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationSettings> on FBSSceneSettings
+2026-12-29 13:19:28.355 Df TurboRace[22645:107c9] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationClientSettings> on FBSSceneClientSettings
+2026-12-29 13:19:28.356 Df TurboRace[22645:107c9] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingEventDeferringSettings> on FBSSceneSettings
+2026-12-29 13:19:28.358 Df TurboRace[22645:107c9] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneSettings
+2026-12-29 13:19:28.359 Df TurboRace[22645:107c9] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneClientSettings
+2026-12-29 13:19:28.359 Df TurboRace[22645:107c9] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingViewControllerPreferencePropagationClientSettings> on FBSSceneClientSettings
+2026-12-29 13:19:28.363 Df TurboRace[22645:107c9] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneZoomTransitionSettings> on FBSSceneSettings
+2026-12-29 13:19:28.413 Df TurboRace[22645:107e8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
+2026-12-29 13:19:28.418 Df TurboRace[22645:107e8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
+2026-12-29 13:19:28.438 Df TurboRace[22645:107e8] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneSettings setting counterpart class: UIApplicationSceneSettings
+2026-12-29 13:19:28.439 Df TurboRace[22645:107e8] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneClientSettings setting counterpart class: UIApplicationSceneClientSettings
+2026-12-29 13:19:28.440 Df TurboRace[22645:107e8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
+2026-12-29 13:19:28.452 A  TurboRace[22645:107ec] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-29 13:19:28.474 Df TurboRace[22645:1078d] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2026-12-29 13:19:28.475 Df TurboRace[22645:1078d] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-29 13:19:28.475 Df TurboRace[22645:1078d] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-29 13:19:28.475 Df TurboRace[22645:1078d] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-29 13:19:28.476 Df TurboRace[22645:1078d] [com.apple.UIKit:UpdateScheduler] Selected display: name=LCD (PurpleMain), id=1
+2026-12-29 13:19:28.485 Df TurboRace[22645:1078d] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: Persistent SceneSession Map Update, expirationHandler: <__NSGlobalBlock__: 0x1e61729e0>
+2026-12-29 13:19:28.485 Df TurboRace[22645:1078d] [com.apple.UIKit:BackgroundTask] Reusing background assertion <BKSProcessAssertion: 0x60000210a8a0>
+2026-12-29 13:19:28.485 Df TurboRace[22645:1078d] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x60000210a8a0>
+2026-12-29 13:19:28.485 Df TurboRace[22645:1078d] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x600001724380>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 1080 (elapsed = 0).
+2026-12-29 13:19:28.486 Df TurboRace[22645:1078d] [com.apple.UIKit:Application] Deactivation reason added: 5; deactivation reasons: 1024 -> 1056; animating application lifecycle event: 1
+2026-12-29 13:19:28.489 Df TurboRace[22645:1078d] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x112216370> (1F79AD24-DE3A-4A44-B107-61FAD81141F4)
+2026-12-29 13:19:28.489 Df TurboRace[22645:1078d] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x112216370> (1F79AD24-DE3A-4A44-B107-61FAD81141F4)
+2026-12-29 13:19:28.545 Df TurboRace[22645:107e3] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-29 13:19:28.545 Df TurboRace[22645:107e3] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-29 13:19:28.566 Df TurboRace[22645:1078d] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x112216370> (1F79AD24-DE3A-4A44-B107-61FAD81141F4)
+2026-12-29 13:19:28.566 Df TurboRace[22645:1078d] [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifier: 0x600002901110>; with scene: <UIWindowScene: 0x112216370>
+2026-12-29 13:19:28.566 Df TurboRace[22645:1078d] [com.apple.BacklightServices:scenes] 0x600000c34450 setDelegate:<0x600000c34570 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:com.duckyisc00l.turborace-default
+2026-12-29 13:19:28.566 Df TurboRace[22645:1078d] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x112216370> (1F79AD24-DE3A-4A44-B107-61FAD81141F4)
+2026-12-29 13:19:28.567 Df TurboRace[22645:1078d] [com.apple.UIKit:EventDeferring] [0x600002901490] Initialized with scene: <UIWindowScene: 0x112216370>; behavior: <_UIEventDeferringBehavior_iOS: 0x600000217580>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2026-12-29 13:19:28.567 Df TurboRace[22645:1078d] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2026-12-29 13:19:28.567 Df TurboRace[22645:1078d] [com.apple.xpc:connection] [0x1122175e0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-29 13:19:28.569 Df TurboRace[22645:1078d] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002602520; process scope; status: target> was:none
+2026-12-29 13:19:28.569 Df TurboRace[22645:1078d] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2026-12-29 13:19:28.569 Df TurboRace[22645:1078d] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x112216370; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.turborace-default
+2026-12-29 13:19:28.569 Df TurboRace[22645:1078d] [com.apple.UIKit:EventDeferring] [0x600002901490] Scene target of event deferring environments did update: scene: 0x112216370; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-29 13:19:28.569 Df TurboRace[22645:1078d] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x112216370; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.turborace-default
+2026-12-29 13:19:28.569 Df TurboRace[22645:1078d] [com.apple.UIKit:KeyWindow] Stack[KeyWindow] 0x600000c21a70: Taking no further action for migration from LastOneWins -> SystemShellManaged as there are no scenes
+2026-12-29 13:19:28.569 Df TurboRace[22645:1078d] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2026-12-29 13:19:28.569 Df TurboRace[22645:1078d] [com.apple.UIKit:KeyWindow] Key window needs update: 0; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x112216370; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x0; reason: UIWindowScene: 0x112216370: Window scene became target of keyboard environment
+2026-12-29 13:19:28.570 Df TurboRace[22645:1078d] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x112216370> (1F79AD24-DE3A-4A44-B107-61FAD81141F4)
+2026-12-29 13:19:28.570 Df TurboRace[22645:1078d] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x112216370> (1F79AD24-DE3A-4A44-B107-61FAD81141F4)
+2026-12-29 13:19:28.572 Df TurboRace[22645:1078d] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x112216370> (1F79AD24-DE3A-4A44-B107-61FAD81141F4)
+2026-12-29 13:19:28.572 F  TurboRace[22645:1078d] [com.apple.runtime-issues:UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-29 13:19:28.572 A  TurboRace[22645:1078d] (libsystem_trace.dylib) Activity for state dumps
+2026-12-29 13:19:28.574 Df TurboRace[22645:1078d] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x112216370> (1F79AD24-DE3A-4A44-B107-61FAD81141F4)
+2026-12-29 13:19:28.575 Df TurboRace[22645:107ef] [com.apple.BackBoard:EventDelivery] BKSHIDEventObserver - connection activation
+2026-12-29 13:19:28.584 Df TurboRace[22645:1078d] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.turborace-default  persistentID: 1F79AD24-DE3A-4A44-B107-61FAD81141F4
+2026-12-29 13:19:28.584 Df TurboRace[22645:1078d] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 1056
+2026-12-29 13:19:28.585 Df TurboRace[22645:1078d] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1056 -> 3104; animating application lifecycle event: 1
+2026-12-29 13:19:28.585 Df TurboRace[22645:1078d] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-29 13:19:28.586 Df TurboRace[22645:1078d] [com.apple.xpc:connection] [0x111f09c90] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2026-12-29 13:19:28.588 Df TurboRace[22645:1078d] (UIKitCore) You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-29 13:19:28.607 Df TurboRace[22645:107e3] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@14458450)
+2026-12-29 13:19:28.608 Df TurboRace[22645:107e3] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@14458030)
+2026-12-29 13:19:28.685 Df TurboRace[22645:107f1] [com.apple.xpc:connection] [0x112115960] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2026-12-29 13:19:28.741 Df TurboRace[22645:107e3] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-29 13:19:28.743 Df TurboRace[22645:107e3] netcheck: KeyStore BKS ok (0 entries)
+2026-12-29 13:19:28.913 Df TurboRace[22645:1078d] [com.apple.UIKit:Orientation] <UIWindowScene: 0x112216370> (1F79AD24-DE3A-4A44-B107-61FAD81141F4) Scene updated orientation preferences: none -> ( Ll Lr )
+2026-12-29 13:19:28.916 Df TurboRace[22645:1078d] [com.apple.UIKit:KeyWindow] Key window API is scene-level: YES
+2026-12-29 13:19:28.916 Df TurboRace[22645:1078d] [com.apple.UIKit:KeyWindow] UIWindowScene: 0x112216370: Window became key in scene: UIWindow: 0x111f2d000; contextId: 0xAE5816AF: reason: UIWindowScene: 0x112216370: Window requested to become key in scene: 0x111f2d000
+2026-12-29 13:19:28.917 Df TurboRace[22645:1078d] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x112216370; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x111f2d000; reason: UIWindowScene: 0x112216370: Window requested to become key in scene: 0x111f2d000
+2026-12-29 13:19:28.917 Df TurboRace[22645:1078d] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x111f2d000; contextId: 0xAE5816AF; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.turborace-default
+2026-12-29 13:19:28.917 Df TurboRace[22645:1078d] [com.apple.UIKit:EventDeferring] [0x600002901490] Begin local event deferring requested for token: 0x600002604ea0; environments: 1; reason: UIWindowScene: 0x112216370: Begin event deferring in keyboardFocus for window: 0x111f2d000
+2026-12-29 13:19:28.918 Df TurboRace[22645:107e8] [com.apple.BackBoard:EventDelivery] BKSHIDEventDeliveryManager - connection activation
+2026-12-29 13:19:28.922 Df TurboRace[22645:107e8] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002602520; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.turborace-default; status: ancestor> was:target
+2026-12-29 13:19:28.924 Df TurboRace[22645:1078d] [com.apple.UserNotifications:Connections] [com.duckyisc00l.turborace] Creating a user notification center
+2026-12-29 13:19:28.936 Df TurboRace[22645:1078d] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3104 -> 2080; animating application lifecycle event: 1
+2026-12-29 13:19:28.938 Df TurboRace[22645:1078d] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2026-12-29 13:19:28.938 Df TurboRace[22645:1078d] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2026-12-29 13:19:28.938 Df TurboRace[22645:1078d] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2026-12-29 13:19:28.949 Df TurboRace[22645:107ec] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-29 13:19:28.950 Df TurboRace[22645:1078d] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x112216370> (1F79AD24-DE3A-4A44-B107-61FAD81141F4)
+2026-12-29 13:19:28.950 Df TurboRace[22645:107ec] [com.apple.xpc:session] [0x600002110e10] Session created.
+2026-12-29 13:19:28.950 Df TurboRace[22645:107ec] [com.apple.xpc:session] [0x600002110e10] Session created from connection [0x112174620]
+2026-12-29 13:19:28.950 Df TurboRace[22645:107ec] [com.apple.xpc:connection] [0x112174620] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-29 13:19:28.950 Df TurboRace[22645:107ec] [com.apple.xpc:session] [0x600002110e10] Session activated
+2026-12-29 13:19:28.982 Df TurboRace[22645:1078d] droid: data in this app's own folder
+2026-12-29 13:19:29.006 Df TurboRace[22645:107e8] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 2
+2026-12-29 13:19:29.006 Df TurboRace[22645:107e8] [com.apple.UIKit:BackgroundTask] Ending task with identifier 2 and description: <_UIBackgroundTaskInfo: 0x600001724380>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 1080 (elapsed = 0), _expireHandler: <__NSGlobalBlock__: 0x1e61729e0>
+2026-12-29 13:19:29.006 Df TurboRace[22645:107e8] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x60000210a8a0> (used by background task with identifier 2: <_UIBackgroundTaskInfo: 0x600001724380>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 1080 (elapsed = 0))
+2026-12-29 13:19:29.017 Df TurboRace[22645:1078d] droid: start com.turborace.game density 2.0 screen 1334x750
+2026-12-29 13:19:29.028 Df TurboRace[22645:1078d] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-29 13:19:29.042 Df TurboRace[22645:1078d] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-29 13:19:29.044 Df TurboRace[22645:1078d] droid: content frame 0,0 667x375 of 667x375 points
+2026-12-29 13:19:29.101 Df TurboRace[22645:1078d] [com.apple.xpc:connection] [0x111f2a560] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2026-12-29 13:19:29.104 A  TurboRace[22645:107f1] (RunningBoardServices) didChangeInheritances
+2026-12-29 13:19:29.111 A  TurboRace[22645:107ec] (RunningBoardServices) didChangeInheritances
+2026-12-29 13:19:29.139 Df TurboRace[22645:1078d] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [7D7AE1EC-B90E-4803-82D0-608152EC3521] (reporting strategy default)>
+2026-12-29 13:19:29.139 Df TurboRace[22645:107f1] [com.apple.CoreAnalytics:client] No XPC connection in Simulator
+2026-12-29 13:19:29.140 E  TurboRace[22645:107f1] [com.apple.app_launch_measurement:General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-29 13:19:29.140 Df TurboRace[22645:1078d] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [1E57F1E3-E1A1-4297-BF20-1F3B8E73C29D] (reporting strategy default)>
+2026-12-29 13:19:29.140 Df TurboRace[22645:1078d] [com.apple.network:activity] Set activity <nw_activity 50:1 [7D7AE1EC-B90E-4803-82D0-608152EC3521] (reporting strategy default)> as the global parent
+2026-12-29 13:19:29.140 Df TurboRace[22645:1078d] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2026-12-29 13:19:29.140 Df TurboRace[22645:1078d] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x60000170c000>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1079 (elapsed = 1), _expireHandler: (null)
+2026-12-29 13:19:29.140 Df TurboRace[22645:1078d] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x60000210a8a0> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x60000170c000>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1079 (elapsed = 1))
+2026-12-29 13:19:29.140 Df TurboRace[22645:1078d] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x60000210a8a0> for task identifier: 1
+2026-12-29 13:19:29.143 Df TurboRace[22645:1078d] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2026-12-29 13:19:29.143 Df TurboRace[22645:1078d] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2026-12-29 13:19:29.143 Df TurboRace[22645:1078d] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-12-29 13:19:29.144 Df TurboRace[22645:1078d] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.turborace-default  persistentID: 1F79AD24-DE3A-4A44-B107-61FAD81141F4
+2026-12-29 13:19:29.145 Df TurboRace[22645:1078d] [com.apple.UIKit:InterfaceStyle] Should not send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x112216370> (1F79AD24-DE3A-4A44-B107-61FAD81141F4)
+2026-12-29 13:19:29.230 A  TurboRace[22645:107e8] (RunningBoardServices) didChangeInheritances
+2026-12-29 13:19:29.310 Sd TurboRace[22645:0] (79E72B83-2384-3A91-8EE7-4315E85E9A91) IOHIDManager State
+{
+    DispatchQueue = 0;
+    RunLoop = 1;
+    createOptions = 0;
+    isOpen = 0;
+    openOptions = 0;
+}
+2026-12-29 13:19:29.310 Df TurboRace[22645:1078d] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2026-12-29 13:19:29.310 Df TurboRace[22645:1078d] [com.apple.UIKit:EventDeferring] [0x600002901490] Scene target of event deferring environments did update: scene: 0x112216370; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-29 13:19:29.310 Df TurboRace[22645:1078d] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x112216370; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.turborace-default
+2026-12-29 13:19:29.319 Df TurboRace[22645:1078d] health: phone check on (take a screenshot to see the report)
+2026-12-29 13:19:29.346 Df TurboRace[22645:1078d] droid: resume com.unity3d.player.UnityPlayerActivity
+2026-12-29 13:19:29.348 Df TurboRace[22645:1078d] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+2026-12-29 13:19:29.350 Df TurboRace[22645:1078d] droid: SurfaceView 1334x750 attached, 1 callbacks: surface created
+2026-12-29 13:19:29.351 Df TurboRace[22645:1078d] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.turborace-default  persistentID: 1F79AD24-DE3A-4A44-B107-61FAD81141F4
+2026-12-29 13:19:29.357 Df TurboRace[22645:1078d] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x112216370> (1F79AD24-DE3A-4A44-B107-61FAD81141F4)
+2026-12-29 13:19:29.358 Df TurboRace[22645:1078d] [com.apple.FrontBoard:SceneExtension] Realizing settings extension SBUISecureRenderingSettingsExtension on FBSSceneSettings
+2026-12-29 13:19:29.363 Df TurboRace[22645:1078d] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x112216370> (1F79AD24-DE3A-4A44-B107-61FAD81141F4)
+2026-12-29 13:19:29.364 Df TurboRace[22645:1078d] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x112216370> (1F79AD24-DE3A-4A44-B107-61FAD81141F4)
+2026-12-29 13:19:29.364 Df TurboRace[22645:1078d] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.turborace-default  persistentID: 1F79AD24-DE3A-4A44-B107-61FAD81141F4
+2026-12-29 13:19:29.364 Df TurboRace[22645:1078d] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2026-12-29 13:19:29.365 Df TurboRace[22645:1078d] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-12-29 13:19:29.365 Df TurboRace[22645:1078d] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2026-12-29 13:19:29.367 Df TurboRace[22645:1078d] perf: first frame 6689 ms after launch, 1170 ms after main()
+2026-12-29 13:19:29.367 Df TurboRace[22645:1078d] perf: startup (ms after main): app delegate 187, didFinishLaunching 393, native libraries 566, window 721, droid start 820, Application made 822, providers 822, Application.onCreate 843, UnityPlayerActivity resumed 1150, UnityPlayerActivity.onCreate 1150, first frame 1170
+2026-12-29 13:19:29.367 Df TurboRace[22645:1078d] perf: stall 55 ms = app code (taps, posts) 30 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 1 ms), drawing 53 ms (1 views), other 0 ms
+2026-12-29 13:19:29.367 Df TurboRace[22645:1078d] perf: flat views 3, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-29 13:19:29.392 Df TurboRace[22645:1078d] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-29 13:19:29.406 Df TurboRace[22645:107f8] perf: warmed the main font in 202 ms (background, from main())
+2026-12-29 13:19:29.413 Df TurboRace[22645:1078d] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-12-29 13:19:29.417 Df TurboRace[22645:1078d] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2026-12-29 13:19:29.457 Df TurboRace[22645:1078d] [com.apple.network:activity] <nw_activity 50:1 [7D7AE1EC-B90E-4803-82D0-608152EC3521] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 3069ms
+2026-12-29 13:19:29.459 Df TurboRace[22645:1078d] [com.apple.network:activity] <nw_activity 50:2 [1E57F1E3-E1A1-4297-BF20-1F3B8E73C29D] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 3070ms
+2026-12-29 13:19:29.459 Df TurboRace[22645:1078d] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [7D7AE1EC-B90E-4803-82D0-608152EC3521] (global parent) (reporting strategy default) complete (reason success)>
+2026-12-29 13:19:29.459 Df TurboRace[22645:1078d] [com.apple.network:activity] Unset the global parent activity
+2026-12-29 13:19:29.459 E  TurboRace[22645:107e9] [com.apple.app_launch_measurement:General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+2026-12-29 13:19:29.463 A  TurboRace[22645:107e9] (RunningBoardServices) didChangeInheritances
+2026-12-29 13:19:29.514 Df TurboRace[22645:1078d] droid: window focus -> android.app.Activity$1
+2026-12-29 13:19:29.515 Df TurboRace[22645:1078d] droid: SurfaceView 1334x750 attached, 1 callbacks: surface created
+2026-12-29 13:19:29.654 Df TurboRace[22645:1078d] frames: display link silent, using timers at 60 Hz
+2026-12-29 13:19:29.677 Df TurboRace[22645:107e3] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-29 13:19:30.315 Df TurboRace[22645:1078d] perf: 10 frames, main thread stalls 5 over 16.7 ms, 1 over 50 ms, longest 55.9 ms, runtime work 208 us avg, 1719 us max | so far 1 s drawing, 5 stalls, 1 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:19:30.573 Df TurboRace[22645:1078d] [com.apple.BackBoard:Display] [FBSDisplaySource 1-1] silently connecting raw configuration: <FBSDisplayConfiguration: 0x600003d30000; Main; mode: "375x667@2x 60Hz p3 SDR">
+2026-12-29 13:19:30.846 Df TurboRace[22645:10820] [com.apple.xpc:connection] [0x11ca961d0] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-29 13:19:30.847 Df TurboRace[22645:10820] [com.apple.xpc:connection] [0x11cac3630] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-29 13:19:30.847 Df TurboRace[22645:10820] [com.apple.xpc:connection] [0x11cc86e90] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-29 13:19:30.859 E  TurboRace[22645:10820] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-29 13:19:30.859 E  TurboRace[22645:10820] (libCoreFSCache.dylib) Errors found! Invalidating cache...
+2026-12-29 13:19:30.864 Df TurboRace[22645:10820] [com.apple.xpc:connection] [0x11ca77cc0] activating connection: mach=false listener=false peer=false name=com.apple.MTLCompilerService
+2026-12-29 13:19:31.106 Df TurboRace[22645:10820] [com.apple.xpc:connection] [0x111fe84f0] activating connection: mach=false listener=false peer=false name=com.apple.MTLCompilerService
+2026-12-29 13:19:31.107 A  TurboRace[22645:107e8] (Metal) Metal Compiling Shader
+2026-12-29 13:19:33.525 Df TurboRace[22645:107f8] perf: warmed fallback fonts in 1114 ms (background), each ms: 251 179 34 12 4 38 0 19 21 17 10 2 2 0 0 0 46 0
+2026-12-29 13:19:33.988 Df TurboRace[22645:1078d] perf: text input warmed in 52 ms
+2026-12-29 13:19:33.992 Df TurboRace[22645:1078d] perf: stall 59 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 59 ms
+2026-12-29 13:19:40.779 E  TurboRace[22645:10820] [com.apple.UIKit:Assert] Unsupported layout off the main thread for <j_lab_droid_ios_IosExtras$GlView: 0x112225330> with nearest ancestor view controller <j_lab_droid_ios_Controller: 0x11221ab40>
+2026-12-29 13:19:40.875 Df TurboRace[22645:107ee] [com.apple.audio.caulk:alloc] Registered notify signal com.apple.caulk.alloc.rtdump (0)
+2026-12-29 13:19:40.878 Df TurboRace[22645:10820] [com.apple.coreaudio:AudioConverter]        ACv2Workarounds.mm:51    com.duckyisc00l.turborace: fix84702776_86723525_86479548_89800354_SinglePacketDesc: false
+2026-12-29 13:19:40.891 Df TurboRace[22645:10820] [com.apple.audio.caulk:alloc] Registered notify signal com.apple.caulk.alloc.audiodump (0)
+2026-12-29 13:19:40.893 Df TurboRace[22645:10820] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1067  Created a new in process converter -> 0x600000cc60d0, from  2 ch,  24000 Hz, Float32, interleaved to  2 ch,  24000 Hz, Float32, deinterleaved
+2026-12-29 13:19:40.894 Df TurboRace[22645:10820] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:487   AudioQueueObject: aq@0x114909800: New output; format  2 ch,  24000 Hz, Float32, interleaved (passthrough? no)
+2026-12-29 13:19:41.019 Df TurboRace[22645:107ee] (CoreAudio)   HALPlugInManagement.cpp:443    HALPlugInManagement::RegisterPlugIns: loading in-process plug-ins
+2026-12-29 13:19:41.020 E  TurboRace[22645:107ee] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x600000320a20> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-29 13:19:41.126 Df TurboRace[22645:107ee] [com.apple.coreaudio:ddagg]        AggregateDevice.mm:887   Creating DefaultDeviceAggregate
+2026-12-29 13:19:41.163 Df TurboRace[22645:107ee] [com.apple.coreaudio:ddagg]        AggregateDevice.mm:688   Built valid aggregate 109
+2026-12-29 13:19:41.183 Df TurboRace[22645:107ee] [com.apple.coreaudio:aqme]           AQMixEngine.cpp:733   AQMEDevice (0x11cdaa9b8) has neither a defaultOutStreamClient nor a defaultInStreamClient
+2026-12-29 13:19:41.274 Df TurboRace[22645:107ee] [com.apple.extensionkit:NSExtension] Class EXGetExtensionClass(void) returning EXConcreteExtension
+2026-12-29 13:19:41.274 Df TurboRace[22645:107ee] [com.apple.xpc:connection] [0x11ccecb50] activating connection: mach=true listener=false peer=false name=com.apple.pluginkit.pkd
+2026-12-29 13:19:41.275 A  TurboRace[22645:107ee] (PlugInKit) continuous-discovery
+2026-12-29 13:19:41.275 Df TurboRace[22645:107ee] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x60000261f9c0> created discovery driver
+2026-12-29 13:19:41.275 Df TurboRace[22645:107ee] [com.apple.PlugInKit:discovery] [d 73EA51EC-0231-4B01-BF83-FFE82C718A17] <PKHost:0x60000182f040> Beginning discovery for flags: 0, point: com.apple.AudioUnit
+2026-12-29 13:19:41.278 Df TurboRace[22645:107e8] [com.apple.PlugInKit:discovery] [d 73EA51EC-0231-4B01-BF83-FFE82C718A17] <PKHost:0x60000182f040> Completed discovery. Final # of matches: 0
+2026-12-29 13:19:41.278 Df TurboRace[22645:107e8] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x60000261f9c0> delivering update to host (0 plugins)
+2026-12-29 13:19:41.278 A  TurboRace[22645:107e8] (ExtensionFoundation) discovering extensions
+2026-12-29 13:19:41.278 Df TurboRace[22645:107e8] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit";
+}, extensionSet {(
+)}
+2026-12-29 13:19:41.278 Df TurboRace[22645:107e8] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x60000261f9c0> installing watchers for continuous discovery
+2026-12-29 13:19:41.278 A  TurboRace[22645:107ee] (PlugInKit) continuous-discovery
+2026-12-29 13:19:41.278 Df TurboRace[22645:107ee] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x60000261ed60> created discovery driver
+2026-12-29 13:19:41.278 Df TurboRace[22645:107ee] [com.apple.PlugInKit:discovery] [d 98B9468E-3957-4519-BF76-5A2C5BE4A243] <PKHost:0x60000182f040> Beginning discovery for flags: 0, point: com.apple.AudioUnit-UI
+2026-12-29 13:19:41.278 Df TurboRace[22645:107e8] [com.apple.launchservices:appinstallation] registering for distributed notification com.apple.LaunchServices.pluginsregistered in this process
+2026-12-29 13:19:41.278 Df TurboRace[22645:107e8] [com.apple.xpc:connection] [0x1122a02a0] activating connection: mach=true listener=false peer=false name=com.apple.distributed_notifications@1v3
+2026-12-29 13:19:41.278 Df TurboRace[22645:107e8] [com.apple.launchservices:appinstallation] registering for distributed notification com.apple.LaunchServices.pluginsunregistered in this process
+2026-12-29 13:19:41.280 Df TurboRace[22645:107e8] [com.apple.launchservices:progress] Establishing xpc connection to lsd
+2026-12-29 13:19:41.280 Df TurboRace[22645:107e8] [com.apple.xpc:connection] [0x1122e9960] activating connection: mach=true listener=false peer=false name=com.apple.lsd.xpc
+2026-12-29 13:19:41.280 Df TurboRace[22645:107e8] [com.apple.PlugInKit:discovery] [d 98B9468E-3957-4519-BF76-5A2C5BE4A243] <PKHost:0x60000182f040> Completed discovery. Final # of matches: 0
+2026-12-29 13:19:41.281 Df TurboRace[22645:107e8] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x60000261ed60> delivering update to host (0 plugins)
+2026-12-29 13:19:41.281 A  TurboRace[22645:107e8] (ExtensionFoundation) discovering extensions
+2026-12-29 13:19:41.281 Df TurboRace[22645:107e8] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit-UI";
+}, extensionSet {(
+)}
+2026-12-29 13:19:41.281 Df TurboRace[22645:107e8] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x60000261ed60> installing watchers for continuous discovery
+2026-12-29 13:19:41.283 A  TurboRace[22645:107ee] (PlugInKit) continuous-discovery
+2026-12-29 13:19:41.284 Df TurboRace[22645:107ee] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x60000262d020> created discovery driver
+2026-12-29 13:19:41.284 Df TurboRace[22645:10d2a] [com.apple.launchservices:progress] Received LSWorkspaceObserverPing, xpc connection established
+2026-12-29 13:19:41.284 Df TurboRace[22645:107ee] [com.apple.PlugInKit:discovery] [d 594FF7A5-39F5-4B98-A10F-8BF32F316009] <PKHost:0x60000182f040> Beginning discovery for flags: 0, point: com.apple.AudioUnit-Speech
+2026-12-29 13:19:41.289 Df TurboRace[22645:10d2a] [com.apple.PlugInKit:discovery] [d 594FF7A5-39F5-4B98-A10F-8BF32F316009] <PKHost:0x60000182f040> Completed discovery. Final # of matches: 4
+2026-12-29 13:19:41.289 Df TurboRace[22645:10d2a] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x60000262d020> delivering update to host (4 plugins)
+2026-12-29 13:19:41.289 A  TurboRace[22645:10d2a] (ExtensionFoundation) discovering extensions
+2026-12-29 13:19:41.292 Df TurboRace[22645:10d2a] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit-Speech";
+}, extensionSet {(
+    <EXConcreteExtension: 0x6000039b67d0> {id = com.apple.ax.KonaTTSSupport.KonaSynthesizer},
+    <EXConcreteExtension: 0x6000039b6970> {id = com.apple.speech.MacinTalkFramework.MacinTalkAUSP},
+    <EXConcreteExtension: 0x6000039b63c0> {id = com.apple.texttospeech.SiriAUSP},
+    <EXConcreteExtension: 0x6000039cc410> {id = com.apple.ax.MauiTTSSupport.MauiAUSP}
+)}
+2026-12-29 13:19:41.292 Df TurboRace[22645:10d2a] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x60000262d020> installing watchers for continuous discovery
+2026-12-29 13:19:41.300 Df TurboRace[22645:107ee] [com.apple.coreaudio:EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:226   EnhanceDialogueProcessor() - Product does not support Enhance Dialogue
+2026-12-29 13:19:41.300 Df TurboRace[22645:107ee] [com.apple.coreaudio:EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:226   EnhanceDialogueProcessor() - Product does not support Enhance Dialogue
+2026-12-29 13:19:41.300 Df TurboRace[22645:107ee] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1067  Created a new in process converter -> 0x600000ccc3f0, from  2 ch,  48000 Hz, Float32, deinterleaved to  2 ch,  48000 Hz, Float32, interleaved
+2026-12-29 13:19:41.305 Df TurboRace[22645:107e8] [com.apple.coreaudio:SpatialMgr] SpatializationManager.cpp:1459  Could not load preset file, invalid model/product name!
+2026-12-29 13:19:41.305 Df TurboRace[22645:107e8] [com.apple.coreaudio:aqme]        MEMixerChannel.cpp:3254  2-channel audiovisual content is NOT eligible for spatialization
+2026-12-29 13:19:41.305 Df TurboRace[22645:107e8] [com.apple.coreaudio:aqme]  MEDeviceStreamClient.cpp:245   AQME Default-InputOutput: client starting: <CA_UISoundClientBase@0x11cceed80>; running count now 1
+2026-12-29 13:19:41.305 Df TurboRace[22645:107e8] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2849  FetchAndLogFrameSize starting IO deviceID=109, frame size is 512
+2026-12-29 13:19:41.324 Df TurboRace[22645:107e8] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2818  aqmeio@0x11292e418, device 109 (iOSSimulatorAudioDevice-22645-0), AudioDeviceStart (err 0)
+2026-12-29 13:19:41.347 Df TurboRace[22645:10820] [com.apple.coreaudio:aqme]              AQIONode.cpp:693   client <AudioQueueObject@0x114909800; ; [22645]; play> is NOT Now Playing eligible
+2026-12-29 13:19:41.347 Df TurboRace[22645:10820] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:3236  CheckSpatialization: aq@0x114909800 automatic spatialization check: spatialize=0
+2026-12-29 13:19:41.347 Df TurboRace[22645:10820] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:3249  CheckSpatialization: aq@0x114909800 CheckSpatialization mAutomaticSpatialization=1, mSpatializationEnabled=0 mContentRequiresAUSpatialMixer=0 mHasMetadata=0 mIsOffline=0 STSLabel valid:0 is stereo: 1
+2026-12-29 13:19:41.347 Df TurboRace[22645:10820] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10012 SetLoudnessFromLM: -> aq@0x114909800:
+2026-12-29 13:19:41.348 Df TurboRace[22645:10820] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10122 SetLoudnessFromLM: is CoreAudioServices/LoudnessManager enabled? yes
+2026-12-29 13:19:41.348 Df TurboRace[22645:10820] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10125 SetLoudnessFromLM: is CoreAudioServices/LoudnessManagerV2 enabled? yes
+2026-12-29 13:19:41.348 Df TurboRace[22645:10820] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10128 SetLoudnessFromLM: is CoreAudioServices/lm-disable-hardware-check on? no
+2026-12-29 13:19:41.349 E  TurboRace[22645:10820] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1755  ReadPListFile: unable to open stream for LoudnessManager plist
+2026-12-29 13:19:41.350 E  TurboRace[22645:10820] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1261  GetHardwarePlatformKey: cannot get acoustic ID
+2026-12-29 13:19:41.350 Df TurboRace[22645:10820] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1387  GetHardwarePlatformKey: GetHardwarePlatformKey(): hardware platform key is iPhone
+2026-12-29 13:19:41.350 E  TurboRace[22645:10820] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-29 13:19:41.350 Df TurboRace[22645:10820] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10131 SetLoudnessFromLM: is hardware supported? no
+2026-12-29 13:19:41.350 E  TurboRace[22645:10820] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-29 13:19:41.350 Df TurboRace[22645:10820] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10141 SetLoudnessFromLM: hardware not supported, Loudness Manager disabled
+2026-12-29 13:19:41.352 Df TurboRace[22645:10820] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1067  Created a new in process converter -> 0x600000cd20d0, from  2 ch,  24000 Hz, Float32, interleaved to  2 ch,  24000 Hz, Float32, deinterleaved
+2026-12-29 13:19:41.360 Df TurboRace[22645:10820] [com.apple.coreaudio:aqme]              AQIONode.cpp:693   client <AudioQueueObject@0x114909800; ; [22645]; play> is NOT Now Playing eligible
+2026-12-29 13:19:41.362 Df TurboRace[22645:10820] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:5762  ApplyParameters: aq@0x114909800 volume 1.000 1.000 1.000 1.000 1.000 1.000, 1.000
+2026-12-29 13:19:41.362 Df TurboRace[22645:10820] [com.apple.coreaudio:aqme]  MEDeviceStreamClient.cpp:245   AQME Default-InputOutput: client starting: <AudioQueueObject@0x114909800; ; [22645]; play>; running count now 2
+2026-12-29 13:19:41.377 Df TurboRace[22645:10d06] [com.apple.coreaudio:default] AQSTL aq(0x114909800) start time resolved to: 3276 ioTS st: 3276 ht: 1092.924559
+2026-12-29 13:19:41.759 E  TurboRace[22645:10cfd] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-29 13:19:41.760 E  TurboRace[22645:10cfd] (libCoreFSCache.dylib) Errors found! Invalidating cache...
+2026-12-29 13:19:41.761 A  TurboRace[22645:10d2a] (Metal) Metal Compiling Shader
+2026-12-29 13:19:42.286 F  TurboRace[22645:10d5f] [com.apple.locationd.Legacy:Generic_deprecated] could not read user kCFPreferencesCurrentUser uid/gid
+2026-12-29 13:19:42.286 A  TurboRace[22645:10d5f] (libsystem_trace.dylib) Activity for state dumps
+2026-12-29 13:19:42.286 Sd TurboRace[22645:0] (79E72B83-2384-3A91-8EE7-4315E85E9A91) IOHIDManager State
+{
+    DispatchQueue = 0;
+    RunLoop = 1;
+    createOptions = 0;
+    isOpen = 0;
+    openOptions = 0;
+}
+2026-12-29 13:19:42.306 E  TurboRace[22645:10d5f] [com.apple.locationd.Core:Core] {"msg":"file does not exist... clearing", "file":/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, "error":Error Domain=NSCocoaErrorDomain Code=260 "The file “com.apple.CoreMotion.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSURL=file:///Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS%2026.2.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed%20Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSUnderlyingError=0x600000cd1f50 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}}
+2026-12-29 13:19:42.307 A  TurboRace[22645:10d5f] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-29 13:19:43.198 Df TurboRace[22645:1078d] perf: startup at 15 s (ms after main): app delegate 187, didFinishLaunching 393, native libraries 566, window 721, droid start 820, Application made 822, providers 822, Application.onCreate 843, UnityPlayerActivity resumed 1150, UnityPlayerActivity.onCreate 1150, text input warmed 5792
+2026-12-29 13:19:43.664 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:43.666 A  TurboRace[22645:10d2a] (Metal) Metal Compiling Shader
+2026-12-29 13:19:44.706 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:44.712 A  TurboRace[22645:10d2a] (Metal) Metal Compiling Shader
+2026-12-29 13:19:44.718 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:44.724 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:44.802 A  TurboRace[22645:10d2a] (Metal) Metal Compiling Shader
+2026-12-29 13:19:44.802 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:45.013 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:45.018 A  TurboRace[22645:107e8] (Metal) Metal Compiling Shader
+2026-12-29 13:19:45.021 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:45.023 A  TurboRace[22645:107e8] (Metal) Metal Compiling Shader
+2026-12-29 13:19:45.032 Df TurboRace[22645:10cfd] [com.apple.xpc:connection] [0x11c891c50] activating connection: mach=true listener=false peer=false name=com.apple.IOSurface.Remote
+2026-12-29 13:19:45.043 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:45.043 A  TurboRace[22645:107e8] (Metal) Metal Compiling Shader
+2026-12-29 13:19:45.244 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:19:45.247 A  TurboRace[22645:107e8] (Metal) Metal Compiling Shader
+2026-12-29 13:19:45.252 A  TurboRace[22645:107e8] (Metal) Metal Compiling Shader
+2026-12-29 13:19:45.256 A  TurboRace[22645:107e8] (Metal) Metal Compiling Shader
+2026-12-29 13:19:45.755 Df TurboRace[22645:10e1d] [com.apple.network:] networkd_settings_read_from_file initialized networkd settings by reading plist directly
+2026-12-29 13:19:45.756 Df TurboRace[22645:10e1d] [com.apple.network:] networkd_settings_read_from_file initialized networkd settings by reading plist directly
+2026-12-29 13:19:45.762 Df TurboRace[22645:1078d] perf: flat views 3, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 1, used directly 0
+2026-12-29 13:19:45.763 Df TurboRace[22645:10e1d] [com.apple.network:path] nw_path_libinfo_path_check [B808FFFB-6C09-4343-8362-03D03CFE9778 Hostname#95c95a2b:443 tcp, legacy-socket, attribution: developer]
+	libinfo check path: satisfied (Path is satisfied), interface: en0
+2026-12-29 13:19:46.166 A  TurboRace[22645:10d2a] (Metal) Metal Compiling Shader
+2026-12-29 13:19:46.166 A  TurboRace[22645:107e8] (Metal) Metal Compiling Shader
+2026-12-29 13:19:46.200 A  TurboRace[22645:10d2a] (Metal) Metal Compiling Shader
+2026-12-29 13:19:46.200 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:19:46.352 Df TurboRace[22645:1078d] perf: 35 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 85 us avg, 613 us max | so far 2 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:19:46.528 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:19:46.534 A  TurboRace[22645:107e8] (Metal) Metal Compiling Shader
+2026-12-29 13:19:46.536 A  TurboRace[22645:107e8] (Metal) Metal Compiling Shader
+2026-12-29 13:19:46.538 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:19:46.577 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:19:46.577 A  TurboRace[22645:107e8] (Metal) Metal Compiling Shader
+2026-12-29 13:19:46.800 A  TurboRace[22645:10d2a] (Metal) Metal Compiling Shader
+2026-12-29 13:19:46.805 A  TurboRace[22645:107e8] (Metal) Metal Compiling Shader
+2026-12-29 13:19:46.826 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:19:46.834 A  TurboRace[22645:107e8] (Metal) Metal Compiling Shader
+2026-12-29 13:19:46.875 A  TurboRace[22645:107e8] (Metal) Metal Compiling Shader
+2026-12-29 13:19:46.875 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:47.353 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 88 us avg, 531 us max | so far 3 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:19:47.363 E  TurboRace[22645:10d8c] [com.apple.Metal:Metal Compiler Warning] Warning: Compilation succeeded with: 
+
+program_source:73:19: warning: unused variable 'p' [-Wunused-variable]
+    volatile bool p = true;
+                  ^
+2026-12-29 13:19:47.368 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:47.374 A  TurboRace[22645:10d2a] (Metal) Metal Compiling Shader
+2026-12-29 13:19:47.431 A  TurboRace[22645:10d2a] (Metal) Metal Compiling Shader
+2026-12-29 13:19:47.454 A  TurboRace[22645:10d2a] (Metal) Metal Compiling Shader
+2026-12-29 13:19:47.512 A  TurboRace[22645:10d2a] (Metal) Metal Compiling Shader
+2026-12-29 13:19:47.512 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:47.929 E  TurboRace[22645:10d8c] [com.apple.Metal:Metal Compiler Warning] Warning: Compilation succeeded with: 
+
+program_source:73:19: warning: unused variable 'p' [-Wunused-variable]
+    volatile bool p = true;
+                  ^
+2026-12-29 13:19:47.935 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:19:47.944 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:47.985 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:19:47.996 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:19:48.042 A  TurboRace[22645:107e8] (Metal) Metal Compiling Shader
+2026-12-29 13:19:48.042 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:19:48.355 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 77 us avg, 226 us max | so far 4 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:19:48.499 E  TurboRace[22645:10d8d] [com.apple.Metal:Metal Compiler Warning] Warning: Compilation succeeded with: 
+
+program_source:73:19: warning: unused variable 'p' [-Wunused-variable]
+    volatile bool p = true;
+                  ^
+2026-12-29 13:19:48.501 A  TurboRace[22645:10d2a] (Metal) Metal Compiling Shader
+2026-12-29 13:19:48.510 A  TurboRace[22645:10d2a] (Metal) Metal Compiling Shader
+2026-12-29 13:19:48.554 A  TurboRace[22645:10d2a] (Metal) Metal Compiling Shader
+2026-12-29 13:19:48.571 A  TurboRace[22645:10d2a] (Metal) Metal Compiling Shader
+2026-12-29 13:19:48.609 A  TurboRace[22645:10d2a] (Metal) Metal Compiling Shader
+2026-12-29 13:19:48.609 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:49.046 Df TurboRace[22645:10811] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:574)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 13:19:49.047 Df TurboRace[22645:10811] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:661)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 13:19:49.048 Df TurboRace[22645:10811] droid-thread: UnityMain RUNNABLE
+    at com.unity3d.player.UnityPlayerForActivityOrService.nativeRender(Native Method)
+    at com.unity3d.player.z0.handleMessage(Unknown Source)
+    at android.os.Handler.dispatchMessage(Handler.java:12288)
+    at android.os.Handler$Task.run(Handler.java)
+    at android.os.Looper.loop(Looper.java:43)
+    at com.unity3d.player.B0_.run(Unknown Source)
+2026-12-29 13:19:49.048 Df TurboRace[22645:10811] droid-thread: UnityChoreographer WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:257)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:45300)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java)
+    at android.os.Looper.loop(Looper.java:43)
+    at android.os.HandlerThread.run(HandlerThread.java:12)
+2026-12-29 13:19:49.049 Df TurboRace[22645:10811] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:213)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 13:19:49.049 Df TurboRace[22645:10811] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:37)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 13:19:49.049 Df TurboRace[22645:10811] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:117)
+2026-12-29 13:19:49.049 Df TurboRace[22645:10811] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:213)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 13:19:49.069 E  TurboRace[22645:10d8e] [com.apple.Metal:Metal Compiler Warning] Warning: Compilation succeeded with: 
+
+program_source:73:19: warning: unused variable 'p' [-Wunused-variable]
+    volatile bool p = true;
+                  ^
+2026-12-29 13:19:49.072 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:19:49.079 A  TurboRace[22645:107e8] (Metal) Metal Compiling Shader
+2026-12-29 13:19:49.122 A  TurboRace[22645:107e8] (Metal) Metal Compiling Shader
+2026-12-29 13:19:49.136 A  TurboRace[22645:107e8] (Metal) Metal Compiling Shader
+2026-12-29 13:19:49.185 A  TurboRace[22645:107e8] (Metal) Metal Compiling Shader
+2026-12-29 13:19:49.185 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:19:49.240 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:49.252 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:49.259 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:49.267 A  TurboRace[22645:10d2a] (Metal) Metal Compiling Shader
+2026-12-29 13:19:49.286 A  TurboRace[22645:10d2a] (Metal) Metal Compiling Shader
+2026-12-29 13:19:49.286 A  TurboRace[22645:107e8] (Metal) Metal Compiling Shader
+2026-12-29 13:19:49.356 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 82 us avg, 193 us max | so far 5 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:19:49.464 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:19:49.464 A  TurboRace[22645:107e8] (Metal) Metal Compiling Shader
+2026-12-29 13:19:49.655 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:49.660 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:19:49.664 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:49.668 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:19:49.704 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:19:49.924 A  TurboRace[22645:10d2a] (Metal) Metal Compiling Shader
+2026-12-29 13:19:49.927 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:19:49.937 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:19:50.172 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:50.178 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:50.185 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:19:50.361 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 94 us avg, 708 us max | so far 6 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:19:50.375 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:50.389 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:19:50.405 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:19:50.548 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:50.555 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:19:50.589 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:19:50.905 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:50.922 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:50.938 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:50.940 A  TurboRace[22645:10d2a] (Metal) Metal Compiling Shader
+2026-12-29 13:19:50.943 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:50.954 A  TurboRace[22645:10d2a] (Metal) Metal Compiling Shader
+2026-12-29 13:19:50.954 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:51.118 A  TurboRace[22645:107e8] (Metal) Metal Compiling Shader
+2026-12-29 13:19:51.123 A  TurboRace[22645:10d2a] (Metal) Metal Compiling Shader
+2026-12-29 13:19:51.127 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:19:51.131 A  TurboRace[22645:10d2a] (Metal) Metal Compiling Shader
+2026-12-29 13:19:51.151 A  TurboRace[22645:10d2a] (Metal) Metal Compiling Shader
+2026-12-29 13:19:51.151 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:19:51.283 A  TurboRace[22645:10d2a] (Metal) Metal Compiling Shader
+2026-12-29 13:19:51.293 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:19:51.296 A  TurboRace[22645:10d2a] (Metal) Metal Compiling Shader
+2026-12-29 13:19:51.299 A  TurboRace[22645:10d2a] (Metal) Metal Compiling Shader
+2026-12-29 13:19:51.304 Df TurboRace[22645:10ff9] [com.apple.network:path] nw_path_libinfo_path_check [4FB57439-C428-467E-9646-88694D81A689 Hostname#95c95a2b:443 tcp, legacy-socket, attribution: developer]
+	libinfo check path: satisfied (Path is satisfied), interface: en0
+2026-12-29 13:19:51.319 Df TurboRace[22645:10ffb] [com.apple.network:path] nw_path_libinfo_path_check [3B6AC58F-DBA1-453D-A8A7-6CCC2E8C6895 Hostname#95c95a2b:443 tcp, legacy-socket, attribution: developer]
+	libinfo check path: satisfied (Path is satisfied), interface: en0
+2026-12-29 13:19:51.361 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 72 us avg, 191 us max | so far 7 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:19:52.363 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 85 us avg, 268 us max | so far 8 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:19:53.365 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 79 us avg, 203 us max | so far 9 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:19:54.368 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 74 us avg, 159 us max | so far 10 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:19:55.370 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 91 us avg, 264 us max | so far 11 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:19:56.372 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 81 us avg, 249 us max | so far 12 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:19:56.648 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:19:56.648 A  TurboRace[22645:107e8] (Metal) Metal Compiling Shader
+2026-12-29 13:19:57.088 E  TurboRace[22645:10d8e] [com.apple.Metal:Metal Compiler Warning] Warning: Compilation succeeded with: 
+
+program_source:73:19: warning: unused variable 'p' [-Wunused-variable]
+    volatile bool p = true;
+                  ^
+2026-12-29 13:19:57.090 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:57.100 A  TurboRace[22645:10d2a] (Metal) Metal Compiling Shader
+2026-12-29 13:19:57.140 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:57.153 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:19:57.374 Df TurboRace[22645:1078d] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 92 us avg, 426 us max | so far 13 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:19:58.379 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 106 us avg, 279 us max | so far 14 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:19:59.057 Df TurboRace[22645:1078d] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-29 13:19:59.379 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 111 us avg, 773 us max | so far 15 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:00.381 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 105 us avg, 312 us max | so far 16 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:00.845 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:20:00.846 A  TurboRace[22645:107e8] (Metal) Metal Compiling Shader
+2026-12-29 13:20:01.384 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 90 us avg, 285 us max | so far 17 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:01.409 E  TurboRace[22645:10d8d] [com.apple.Metal:Metal Compiler Warning] Warning: Compilation succeeded with: 
+
+program_source:86:19: warning: unused variable 'p' [-Wunused-variable]
+    volatile bool p = true;
+                  ^
+2026-12-29 13:20:01.412 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:20:01.419 A  TurboRace[22645:107ea] (Metal) Metal Compiling Shader
+2026-12-29 13:20:01.460 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:20:01.482 A  TurboRace[22645:107ee] (Metal) Metal Compiling Shader
+2026-12-29 13:20:02.388 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.0 ms, runtime work 132 us avg, 579 us max | so far 18 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:03.389 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.9 ms, runtime work 97 us avg, 586 us max | so far 19 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:04.393 Df TurboRace[22645:1078d] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 92 us avg, 473 us max | so far 20 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:05.396 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 90 us avg, 207 us max | so far 21 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:06.397 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 108 us avg, 289 us max | so far 22 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:07.401 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 129 us avg, 755 us max | so far 23 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:08.404 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.6 ms, runtime work 99 us avg, 235 us max | so far 24 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:09.408 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 118 us avg, 686 us max | so far 25 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:10.409 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 119 us avg, 389 us max | so far 26 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:11.412 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.4 ms, runtime work 102 us avg, 230 us max | so far 27 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:12.415 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 16.1 ms, runtime work 115 us avg, 251 us max | so far 28 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:12.498 Df TurboRace[22645:107e9] (libAudioDSP.dylib) cannot migrate AudioUnit assets for current process
+2026-12-29 13:20:13.417 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 127 us avg, 766 us max | so far 29 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:14.419 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.6 ms, runtime work 118 us avg, 771 us max | so far 30 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:15.423 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 120 us avg, 901 us max | so far 31 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:16.427 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 109 us avg, 331 us max | so far 32 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:17.429 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 138 us avg, 552 us max | so far 33 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:18.431 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 111 us avg, 355 us max | so far 34 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:19.058 Df TurboRace[22645:10811] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:574)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 13:20:19.060 Df TurboRace[22645:10811] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:661)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 13:20:19.062 Df TurboRace[22645:10811] droid-thread: UnityMain RUNNABLE
+    at com.unity3d.player.UnityPlayerForActivityOrService.nativeRender(Native Method)
+    at com.unity3d.player.z0.handleMessage(Unknown Source)
+    at android.os.Handler.dispatchMessage(Handler.java:12288)
+    at android.os.Handler$Task.run(Handler.java)
+    at android.os.Looper.loop(Looper.java:43)
+    at com.unity3d.player.B0_.run(Unknown Source)
+2026-12-29 13:20:19.063 Df TurboRace[22645:10811] droid-thread: UnityChoreographer WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:257)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:45300)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java)
+    at android.os.Looper.loop(Looper.java:43)
+    at android.os.HandlerThread.run(HandlerThread.java:12)
+2026-12-29 13:20:19.063 Df TurboRace[22645:10811] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:213)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 13:20:19.064 Df TurboRace[22645:10811] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:37)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 13:20:19.064 Df TurboRace[22645:10811] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:117)
+2026-12-29 13:20:19.064 Df TurboRace[22645:10811] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:213)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 13:20:19.431 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 120 us avg, 632 us max | so far 35 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:20.433 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 95 us avg, 335 us max | so far 36 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:21.436 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 109 us avg, 340 us max | so far 37 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:22.440 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 94 us avg, 283 us max | so far 38 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:23.444 Df TurboRace[22645:1078d] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 101 us avg, 257 us max | so far 39 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:24.449 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 104 us avg, 381 us max | so far 40 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:25.453 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 87 us avg, 205 us max | so far 41 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:26.455 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 78 us avg, 253 us max | so far 42 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:27.456 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 71 us avg, 174 us max | so far 43 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:28.459 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 74 us avg, 227 us max | so far 44 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:29.463 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.0 ms, runtime work 77 us avg, 168 us max | so far 45 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:30.463 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 97 us avg, 245 us max | so far 46 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:31.466 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 134 us avg, 1371 us max | so far 47 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:32.467 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 85 us avg, 231 us max | so far 48 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:33.472 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.2 ms, runtime work 117 us avg, 359 us max | so far 49 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:34.473 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 107 us avg, 406 us max | so far 50 s drawing, 8 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:35.477 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 19.6 ms, runtime work 118 us avg, 730 us max | so far 51 s drawing, 9 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:36.478 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 98 us avg, 404 us max | so far 52 s drawing, 9 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:37.481 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 88 us avg, 214 us max | so far 53 s drawing, 9 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:38.481 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.9 ms, runtime work 125 us avg, 1228 us max | so far 54 s drawing, 9 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:39.484 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 113 us avg, 617 us max | so far 55 s drawing, 9 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:40.487 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 104 us avg, 462 us max | so far 56 s drawing, 9 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:41.491 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.0 ms, runtime work 110 us avg, 387 us max | so far 57 s drawing, 9 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:42.491 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 109 us avg, 458 us max | so far 58 s drawing, 9 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:43.491 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.2 ms, runtime work 81 us avg, 215 us max | so far 59 s drawing, 9 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:44.495 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 17.0 ms, runtime work 113 us avg, 869 us max | so far 60 s drawing, 10 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:45.498 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 93 us avg, 467 us max | so far 61 s drawing, 10 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:46.500 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 88 us avg, 365 us max | so far 62 s drawing, 10 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:47.500 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.2 ms, runtime work 90 us avg, 406 us max | so far 63 s drawing, 10 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:48.504 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.6 ms, runtime work 99 us avg, 437 us max | so far 64 s drawing, 10 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:49.508 Df TurboRace[22645:1078d] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 87 us avg, 184 us max | so far 65 s drawing, 10 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:50.508 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 78 us avg, 262 us max | so far 66 s drawing, 10 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:51.512 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 94 us avg, 251 us max | so far 67 s drawing, 10 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:52.517 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 107 us avg, 711 us max | so far 68 s drawing, 10 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:53.519 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 84 us avg, 285 us max | so far 69 s drawing, 10 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:54.521 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.7 ms, runtime work 128 us avg, 1398 us max | so far 70 s drawing, 10 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:55.523 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 88 us avg, 299 us max | so far 71 s drawing, 10 stalls, 2 over 50 ms, longest 55.9 ms, work max 1719 us
+2026-12-29 13:20:56.136 Df TurboRace[22645:1078d] perf: stall 612 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 612 ms
+2026-12-29 13:20:56.528 Df TurboRace[22645:1078d] perf: 24 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 612.7 ms, runtime work 78 us avg, 187 us max | so far 72 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:20:57.529 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 71 us avg, 187 us max | so far 73 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:20:58.531 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 70 us avg, 144 us max | so far 74 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:20:59.533 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 82 us avg, 194 us max | so far 75 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:00.536 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 78 us avg, 211 us max | so far 76 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:01.536 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 85 us avg, 414 us max | so far 77 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:02.536 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.0 ms, runtime work 70 us avg, 248 us max | so far 78 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:03.539 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 69 us avg, 165 us max | so far 79 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:04.540 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 83 us avg, 305 us max | so far 80 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:05.544 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 92 us avg, 348 us max | so far 81 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:06.549 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 81 us avg, 199 us max | so far 82 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:07.550 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 90 us avg, 350 us max | so far 83 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:08.552 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 88 us avg, 472 us max | so far 84 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:09.556 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 101 us avg, 427 us max | so far 85 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:10.560 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 83 us avg, 217 us max | so far 86 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:11.562 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 80 us avg, 333 us max | so far 87 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:12.564 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 95 us avg, 390 us max | so far 88 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:13.567 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 91 us avg, 289 us max | so far 89 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:14.573 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 105 us avg, 243 us max | so far 90 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:15.575 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 97 us avg, 258 us max | so far 91 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:16.579 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 92 us avg, 347 us max | so far 92 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:17.583 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 88 us avg, 286 us max | so far 93 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:18.584 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 81 us avg, 217 us max | so far 94 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:19.588 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 93 us avg, 354 us max | so far 95 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:20.592 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 77 us avg, 184 us max | so far 96 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:21.592 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 70 us avg, 178 us max | so far 97 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:22.594 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 86 us avg, 372 us max | so far 98 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:23.595 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.1 ms, runtime work 83 us avg, 204 us max | so far 99 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:24.598 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 90 us avg, 349 us max | so far 100 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:25.598 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.4 ms, runtime work 114 us avg, 793 us max | so far 101 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:26.599 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 87 us avg, 252 us max | so far 102 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:27.602 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.0 ms, runtime work 109 us avg, 526 us max | so far 103 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:28.608 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.7 ms, runtime work 86 us avg, 244 us max | so far 104 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:29.609 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.4 ms, runtime work 94 us avg, 363 us max | so far 105 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:30.615 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 129 us avg, 984 us max | so far 106 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:31.619 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.3 ms, runtime work 111 us avg, 675 us max | so far 107 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:32.624 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 91 us avg, 387 us max | so far 108 s drawing, 11 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:33.626 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 30.1 ms, runtime work 97 us avg, 392 us max | so far 109 s drawing, 12 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:34.627 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.6 ms, runtime work 99 us avg, 378 us max | so far 110 s drawing, 12 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:35.628 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.3 ms, runtime work 94 us avg, 377 us max | so far 111 s drawing, 12 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:36.628 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.8 ms, runtime work 77 us avg, 305 us max | so far 112 s drawing, 12 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:37.632 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 21.7 ms, runtime work 104 us avg, 1266 us max | so far 113 s drawing, 13 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:38.633 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.7 ms, runtime work 119 us avg, 708 us max | so far 114 s drawing, 13 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:39.636 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 90 us avg, 301 us max | so far 115 s drawing, 13 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:39.784 E  TurboRace[22645:10d07] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-29 13:21:40.636 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 21.1 ms, runtime work 81 us avg, 253 us max | so far 116 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:41.641 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.5 ms, runtime work 124 us avg, 1013 us max | so far 117 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:42.645 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 115 us avg, 415 us max | so far 118 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:43.649 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 107 us avg, 307 us max | so far 119 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:44.651 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 109 us avg, 966 us max | so far 120 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:45.655 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 103 us avg, 301 us max | so far 121 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:46.659 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 121 us avg, 1705 us max | so far 122 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:47.662 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.2 ms, runtime work 113 us avg, 739 us max | so far 123 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:48.663 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.7 ms, runtime work 106 us avg, 339 us max | so far 124 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:49.668 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 99 us avg, 241 us max | so far 125 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:50.668 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 103 us avg, 317 us max | so far 126 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:51.669 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 126 us avg, 1236 us max | so far 127 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:52.671 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.6 ms, runtime work 97 us avg, 202 us max | so far 128 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:53.673 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 113 us avg, 547 us max | so far 129 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:54.677 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.7 ms, runtime work 105 us avg, 480 us max | so far 130 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:55.678 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 75 us avg, 134 us max | so far 131 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:56.681 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.7 ms, runtime work 97 us avg, 264 us max | so far 132 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:57.683 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 92 us avg, 240 us max | so far 133 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:58.684 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.4 ms, runtime work 81 us avg, 235 us max | so far 134 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:21:59.688 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 100 us avg, 505 us max | so far 135 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:00.691 Df TurboRace[22645:1078d] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 84 us avg, 244 us max | so far 136 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:01.692 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 119 us avg, 522 us max | so far 137 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:02.695 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.4 ms, runtime work 85 us avg, 175 us max | so far 138 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:03.695 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 82 us avg, 214 us max | so far 139 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:04.698 Df TurboRace[22645:1078d] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 88 us avg, 522 us max | so far 140 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:05.702 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 129 us avg, 1693 us max | so far 141 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:06.705 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.7 ms, runtime work 88 us avg, 388 us max | so far 142 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:07.708 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 86 us avg, 234 us max | so far 143 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:08.711 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.1 ms, runtime work 112 us avg, 510 us max | so far 144 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:09.715 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 96 us avg, 348 us max | so far 145 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:10.718 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 97 us avg, 453 us max | so far 146 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:11.722 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.8 ms, runtime work 100 us avg, 353 us max | so far 147 s drawing, 14 stalls, 3 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:12.396 Df TurboRace[22645:1078d] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.duckyisc00l.turborace-default
+2026-12-29 13:22:12.397 Df TurboRace[22645:1078d] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d1a0d0; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-29 13:22:12.397 Df TurboRace[22645:1078d] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-29 13:22:12.397 Df TurboRace[22645:1078d] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x111f2d000>; contextId: 0xAE5816AF
+2026-12-29 13:22:12.422 Df TurboRace[22645:1078d] perf: touch on com.unity3d.player.c, which turned it down
+2026-12-29 13:22:12.423 Df TurboRace[22645:1078d] perf: touch on com.unity3d.player.w, which took it
+2026-12-29 13:22:12.424 Df TurboRace[22645:1078d] perf: stall 52 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (1 views), other 52 ms
+2026-12-29 13:22:12.425 Df TurboRace[22645:1078d] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d1a0d0; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-29 13:22:12.425 Df TurboRace[22645:1078d] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-29 13:22:12.425 Df TurboRace[22645:1078d] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x111f2d000>; contextId: 0xAE5816AF
+2026-12-29 13:22:12.427 Df TurboRace[22645:1078d] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d1a0d0; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-29 13:22:12.444 Df TurboRace[22645:1078d] perf: tap to frame 19.0 ms (#ffffffff)
+2026-12-29 13:22:12.723 Df TurboRace[22645:1078d] perf: 57 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 52.9 ms, runtime work 107 us avg, 339 us max | so far 148 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:13.723 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 103 us avg, 487 us max | so far 149 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:14.728 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 89 us avg, 235 us max | so far 150 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:15.732 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.3 ms, runtime work 83 us avg, 235 us max | so far 151 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:16.732 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 85 us avg, 257 us max | so far 152 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:17.736 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 76 us avg, 261 us max | so far 153 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:18.736 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 76 us avg, 208 us max | so far 154 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:19.736 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 79 us avg, 251 us max | so far 155 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:20.739 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 79 us avg, 223 us max | so far 156 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:21.743 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 88 us avg, 273 us max | so far 157 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:22.748 Df TurboRace[22645:1078d] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.3 ms, runtime work 88 us avg, 226 us max | so far 158 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:23.748 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.4 ms, runtime work 92 us avg, 237 us max | so far 159 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:24.751 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 95 us avg, 319 us max | so far 160 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:25.751 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 89 us avg, 275 us max | so far 161 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:26.753 Df TurboRace[22645:1078d] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 15.7 ms, runtime work 91 us avg, 239 us max | so far 162 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 1719 us
+2026-12-29 13:22:27.755 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.8 ms, runtime work 168 us avg, 4413 us max | so far 163 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:28.755 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 99 us avg, 348 us max | so far 164 s drawing, 15 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:29.239 Df TurboRace[22645:1078d] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.duckyisc00l.turborace-default
+2026-12-29 13:22:29.242 Df TurboRace[22645:1078d] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d1a0d0; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-29 13:22:29.242 Df TurboRace[22645:1078d] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-29 13:22:29.242 Df TurboRace[22645:1078d] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x111f2d000>; contextId: 0xAE5816AF
+2026-12-29 13:22:29.250 Df TurboRace[22645:1078d] perf: touch on com.unity3d.player.c, which turned it down
+2026-12-29 13:22:29.252 Df TurboRace[22645:1078d] perf: touch on com.unity3d.player.w, which took it
+2026-12-29 13:22:29.315 Df TurboRace[22645:1078d] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d1a0d0; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-29 13:22:29.315 Df TurboRace[22645:1078d] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-29 13:22:29.315 Df TurboRace[22645:1078d] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x111f2d000>; contextId: 0xAE5816AF
+2026-12-29 13:22:29.318 Df TurboRace[22645:1078d] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d1a0d0; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-29 13:22:29.323 Df TurboRace[22645:1078d] perf: tap to frame 7.1 ms (#ffffffff)
+2026-12-29 13:22:29.758 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 27.8 ms, runtime work 103 us avg, 571 us max | so far 165 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:30.759 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 93 us avg, 236 us max | so far 166 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:31.761 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.1 ms, runtime work 121 us avg, 1067 us max | so far 167 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:32.764 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 75 us avg, 258 us max | so far 168 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:33.766 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 131 us avg, 655 us max | so far 169 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:34.770 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 93 us avg, 353 us max | so far 170 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:35.772 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 135 us avg, 1311 us max | so far 171 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:36.773 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.6 ms, runtime work 123 us avg, 663 us max | so far 172 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:37.776 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.8 ms, runtime work 137 us avg, 588 us max | so far 173 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:38.725 Df TurboRace[22645:1078d] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.duckyisc00l.turborace-default
+2026-12-29 13:22:38.726 Df TurboRace[22645:1078d] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d1a0d0; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-29 13:22:38.726 Df TurboRace[22645:1078d] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-29 13:22:38.726 Df TurboRace[22645:1078d] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x111f2d000>; contextId: 0xAE5816AF
+2026-12-29 13:22:38.728 Df TurboRace[22645:1078d] perf: touch on com.unity3d.player.c, which turned it down
+2026-12-29 13:22:38.730 Df TurboRace[22645:1078d] perf: touch on com.unity3d.player.w, which took it
+2026-12-29 13:22:38.778 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 15.0 ms, runtime work 115 us avg, 521 us max | so far 174 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:38.852 Df TurboRace[22645:1078d] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d1a0d0; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-29 13:22:38.852 Df TurboRace[22645:1078d] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-29 13:22:38.852 Df TurboRace[22645:1078d] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x111f2d000>; contextId: 0xAE5816AF
+2026-12-29 13:22:38.853 Df TurboRace[22645:1078d] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d1a0d0; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-29 13:22:38.858 Df TurboRace[22645:1078d] perf: tap to frame 5.7 ms (#ffffffff)
+2026-12-29 13:22:39.780 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.9 ms, runtime work 104 us avg, 477 us max | so far 175 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:40.780 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.0 ms, runtime work 139 us avg, 743 us max | so far 176 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:41.783 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 115 us avg, 813 us max | so far 177 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:42.787 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.1 ms, runtime work 104 us avg, 651 us max | so far 178 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:43.792 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.5 ms, runtime work 112 us avg, 458 us max | so far 179 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:44.794 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.0 ms, runtime work 113 us avg, 828 us max | so far 180 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:45.807 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 119 us avg, 503 us max | so far 181 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:46.801 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.0 ms, runtime work 117 us avg, 541 us max | so far 182 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:47.802 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 120 us avg, 338 us max | so far 183 s drawing, 16 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:48.804 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 16.8 ms, runtime work 97 us avg, 326 us max | so far 184 s drawing, 17 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:49.804 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 114 us avg, 580 us max | so far 185 s drawing, 17 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:50.806 Df TurboRace[22645:1078d] perf: 57 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 24.8 ms, runtime work 120 us avg, 602 us max | so far 186 s drawing, 18 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:50.908 E  TurboRace[22645:10d07] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-29 13:22:51.810 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.5 ms, runtime work 111 us avg, 1318 us max | so far 187 s drawing, 18 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:52.815 Df TurboRace[22645:1078d] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.5 ms, runtime work 91 us avg, 266 us max | so far 188 s drawing, 18 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:53.817 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 97 us avg, 285 us max | so far 189 s drawing, 18 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:54.819 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.7 ms, runtime work 94 us avg, 251 us max | so far 190 s drawing, 18 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:55.822 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 84 us avg, 222 us max | so far 191 s drawing, 18 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:56.826 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 95 us avg, 242 us max | so far 192 s drawing, 18 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:57.827 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 107 us avg, 1285 us max | so far 193 s drawing, 18 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:58.830 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.1 ms, runtime work 116 us avg, 759 us max | so far 194 s drawing, 18 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:22:59.833 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.2 ms, runtime work 125 us avg, 699 us max | so far 195 s drawing, 18 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:23:00.837 Df TurboRace[22645:1078d] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 82 us avg, 236 us max | so far 196 s drawing, 18 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:23:01.841 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 92 us avg, 343 us max | so far 197 s drawing, 18 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
+2026-12-29 13:23:02.844 Df TurboRace[22645:1078d] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.5 ms, runtime work 95 us avg, 318 us max | so far 198 s drawing, 18 stalls, 4 over 50 ms, longest 612.7 ms, work max 4413 us
