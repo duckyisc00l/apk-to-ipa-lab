@@ -29,7 +29,9 @@ struct SignInView: View {
     @State private var showRepo = false
     @State private var repoText = ""
 
-    private let tokenPage = URL(string: "https://github.com/settings/tokens/new?scopes=repo,workflow&description=APK%20Lab%20on%20iPhone")!
+    // a fine-grained token with Actions and Contents (read and write) filled in; GitHub can't pre-pick the repository
+    private let tokenPage = URL(string: "https://github.com/settings/personal-access-tokens/new?name=APK%20Lab%20on%20iPhone&description=Converts%20apps%20in%20your%20own%20apk-to-ipa-lab&expires_in=90&actions=write&contents=write")!
+    private let forkPage = URL(string: "https://github.com/\(Lab.defaultRepo)/fork")!
 
     var body: some View {
         ScrollView {
@@ -44,14 +46,22 @@ struct SignInView: View {
                     Label("Sign in to GitHub once", systemImage: "key.fill").font(.headline)
                     Text("The converting happens on GitHub's Macs, so the app needs a GitHub token to start runs for you. It stays in this iPhone's Keychain.")
                         .font(.subheadline).foregroundStyle(.secondary)
+                    Text("**1.** Make your own copy of the lab, if you haven't yet: tap **Create fork** on the page that opens.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                    Button {
+                        openURL(forkPage)
+                    } label: {
+                        Label("Make my copy on GitHub", systemImage: "square.on.square")
+                    }
+                    .buttonStyle(PillButtonStyle(colors: Look.grey, small: true))
+                    Text("**2.** Make a token that can only reach that copy. Under **Repository access**, pick **Only select repositories** and choose your **apk-to-ipa-lab**. Actions and Contents are already set to Read and write. Tap Generate, then copy the token and paste it here.")
+                        .font(.footnote).foregroundStyle(.secondary)
                     Button {
                         openURL(tokenPage)
                     } label: {
                         Label("Make a token on GitHub", systemImage: "safari")
                     }
                     .buttonStyle(PillButtonStyle(colors: Look.grey, small: true))
-                    Text("Tick **repo** and **workflow**, tap Generate, then copy the token and paste it here.")
-                        .font(.footnote).foregroundStyle(.secondary)
                     HStack {
                         SecureField("Paste your token", text: $token)
                             .textContentType(.password)
@@ -1038,26 +1048,40 @@ struct OwnLabCard: View {
             case .problem(let why):
                 Label("Your copy isn't ready", systemImage: "exclamationmark.triangle.fill").font(.headline).foregroundStyle(.orange)
                 Text(why).font(.subheadline).foregroundStyle(.secondary)
+                forkButton
                 Button {
                     Task { await lab.makeOwnCopy() }
                 } label: { Text("Try again").bold().frame(maxWidth: .infinity) }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.bordered)
             default:
                 Label("Make your own lab", systemImage: "square.on.square.dashed").font(.headline)
                 Text("\(lab.login ?? "Your account") doesn't have a copy of the converter yet. Your copy runs on your own GitHub, with your own free Actions minutes and your own AI key.")
                     .font(.subheadline).foregroundStyle(.secondary)
+                forkButton
+                Text("Tap **Create fork** on GitHub. A token that only reaches one repository can't see a copy made after it, so then make a new token for your copy, sign out (Settings) and sign in with it.")
+                    .font(.caption).foregroundStyle(.secondary)
                 Button {
                     Task { await lab.makeOwnCopy() }
                 } label: {
-                    Label("Make my own copy", systemImage: "plus.square.on.square").bold()
-                        .frame(maxWidth: .infinity).padding(.vertical, 4)
+                    Label("Make it for me (older classic tokens only)", systemImage: "plus.square.on.square")
+                        .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent)
-                Text("This makes \(lab.login ?? "you")/apk-to-ipa-lab on GitHub, a public copy of \(Lab.defaultRepo).")
+                .buttonStyle(.bordered)
+                Text("Either way this makes \(lab.login ?? "you")/apk-to-ipa-lab on GitHub, a public copy of \(Lab.defaultRepo).")
                     .font(.caption).foregroundStyle(.secondary)
             }
         }
         .padding(.vertical, 6)
+    }
+
+    private var forkButton: some View {
+        Button {
+            if let u = URL(string: "https://github.com/\(Lab.defaultRepo)/fork") { openURL(u) }
+        } label: {
+            Label("Make my copy on GitHub", systemImage: "safari").bold()
+                .frame(maxWidth: .infinity).padding(.vertical, 4)
+        }
+        .buttonStyle(.borderedProminent)
     }
 }
 

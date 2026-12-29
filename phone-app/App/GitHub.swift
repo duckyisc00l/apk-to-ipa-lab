@@ -48,8 +48,12 @@ final class GitHub {
             case 401: throw GitHubError(message: "GitHub didn't accept the token. Sign in again with a fresh one.")
             case 403 where msg.lowercased().contains("rate limit"):
                 throw GitHubError(message: "GitHub's rate limit is up for now. Try again in a few minutes.")
+            case let c where (c == 403 || c == 404) && (what.contains("AI key") || what.contains("secrets")):
+                throw GitHubError(message: "GitHub said no to \(what) (\(http.statusCode)). Keeping the AI key in your lab needs one more permission on your token: Secrets, Read and write.")
+            case 403 where what.contains("making your copy"):
+                throw GitHubError(message: "Your token can't make copies: a fine-grained token only reaches the repositories you picked. Tap Make my copy on GitHub, then make a token for your copy and sign in with it.")
             case 403, 404:
-                throw GitHubError(message: "GitHub said no to \(what) (\(http.statusCode)). The token needs the repo and workflow permissions on \(repo).")
+                throw GitHubError(message: "GitHub said no to \(what) (\(http.statusCode)). The token needs access to \(repo), with Actions and Contents set to Read and write.")
             default:
                 throw GitHubError(message: "GitHub said \(http.statusCode) to \(what)\(msg.isEmpty ? "" : ": \(msg)").")
             }
