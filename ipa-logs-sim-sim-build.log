@@ -1,0 +1,210 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild -project export/ROTA.xcodeproj -scheme ROTA -configuration Release -sdk iphonesimulator -destination "generic/platform=iOS Simulator" -derivedDataPath export/simdd CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO EXCLUDED_ARCHS= build
+
+Build settings from command line:
+    ARCHS = x86_64
+    CODE_SIGN_IDENTITY = 
+    CODE_SIGNING_ALLOWED = NO
+    CODE_SIGNING_REQUIRED = NO
+    EXCLUDED_ARCHS = 
+    ONLY_ACTIVE_ARCH = NO
+    SDKROOT = iphonesimulator18.5
+
+note: Using codesigning identity override: 
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'ROTA' in project 'ROTA' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch x86_64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -x c++ -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/ibtool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/ROTA/Images.xcassets
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch x86_64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -x c -c /dev/null
+
+Build description signature: 334e55863950826e6f26f79a1e9edf52
+Build description path: /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/XCBuildData/334e55863950826e6f26f79a1e9edf52.xcbuilddata
+CreateBuildDirectory /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/ROTA.xcodeproj
+    builtin-create-build-directory /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products
+
+CreateBuildDirectory /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/ROTA.xcodeproj
+    builtin-create-build-directory /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex
+
+ClangStatCache /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/ROTA.xcodeproj
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphonesimulator
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/ROTA.xcodeproj
+    builtin-create-build-directory /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphonesimulator
+
+CreateBuildDirectory /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/ROTA.xcodeproj
+    builtin-create-build-directory /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA-6a59ce5709e78ecad027b7771c8c3284-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/ROTA.xcodeproj
+    write-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA-6a59ce5709e78ecad027b7771c8c3284-VFS-iphonesimulator/all-product-headers.yaml
+
+ProcessXCFramework /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/ROTA.xcframework /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/libgodot.a ios simulator
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/ROTA.xcodeproj
+    builtin-process-xcframework --xcframework /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/ROTA.xcframework --platform ios --environment simulator --target-path /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/ROTA.hmap (in target 'ROTA' from project 'ROTA')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export
+    write-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/ROTA.hmap
+
+WriteAuxiliaryFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/ROTA.DependencyMetadataFileList (in target 'ROTA' from project 'ROTA')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export
+    write-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/ROTA.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/ROTA.DependencyStaticMetadataFileList (in target 'ROTA' from project 'ROTA')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export
+    write-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/ROTA.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/ROTA-project-headers.hmap (in target 'ROTA' from project 'ROTA')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export
+    write-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/ROTA-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/ROTA-own-target-headers.hmap (in target 'ROTA' from project 'ROTA')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export
+    write-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/ROTA-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/ROTA-generated-files.hmap (in target 'ROTA' from project 'ROTA')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export
+    write-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/ROTA-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/ROTA-all-target-headers.hmap (in target 'ROTA' from project 'ROTA')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export
+    write-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/ROTA-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/ROTA-all-non-framework-target-headers.hmap (in target 'ROTA' from project 'ROTA')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export
+    write-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/ROTA-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/Objects-normal/x86_64/ROTA.LinkFileList (in target 'ROTA' from project 'ROTA')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export
+    write-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/Objects-normal/x86_64/ROTA.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/Objects-normal/x86_64/82b82416624d2658e5098eb0a28c15c5-common-args.resp (in target 'ROTA' from project 'ROTA')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export
+    write-file /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/Objects-normal/x86_64/82b82416624d2658e5098eb0a28c15c5-common-args.resp
+-target x86_64-apple-ios12.0-simulator '-std=gnu++11' '-stdlib=libc++' -fmodules -fno-cxx-modules -gmodules '-fmodules-cache-path=/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/ModuleCache.noindex' -fpascal-strings -Os -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -fasm-blocks -g '-fvisibility=hidden' -fvisibility-inlines-hidden -iquote /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/ROTA-generated-files.hmap -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/ROTA-own-target-headers.hmap -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/ROTA-all-target-headers.hmap -iquote /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/ROTA-project-headers.hmap -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/include -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/DerivedSources-normal/x86_64 -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/DerivedSources/x86_64 -I/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/DerivedSources -F/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator -F. -FROTA -FROTA.xcframework -Fsimdd -FROTA/dylibs -FROTA.xcframework/ios-arm64 -FROTA.xcframework/ios-arm64_x86_64-simulator -Fsimdd/Build -Fsimdd/Logs -Fsimdd/Build/Intermediates.noindex -Fsimdd/Logs/Build -Fsimdd/Logs/Launch -Fsimdd/Logs/Localization -Fsimdd/Logs/Package -Fsimdd/Logs/Test -Fsimdd/Build/Intermediates.noindex/XCBuildData -Fsimdd/Build/Intermediates.noindex/XCBuildData/334e55863950826e6f26f79a1e9edf52.xcbuilddata -Fsimdd/Build/Intermediates.noindex/XCBuildData/PIFCache -Fsimdd/Build/Intermediates.noindex/XCBuildData/334e55863950826e6f26f79a1e9edf52.xcbuilddata/attachments -Fsimdd/Build/Intermediates.noindex/XCBuildData/PIFCache/project -Fsimdd/Build/Intermediates.noindex/XCBuildData/PIFCache/target -Fsimdd/Build/Intermediates.noindex/XCBuildData/PIFCache/workspace
+
+MkDir /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app (in target 'ROTA' from project 'ROTA')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export
+    /bin/mkdir -p /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app
+
+MkDir /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/assetcatalog_output/unthinned (in target 'ROTA' from project 'ROTA')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export
+    /bin/mkdir -p /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/assetcatalog_output/thinned (in target 'ROTA' from project 'ROTA')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export
+    /bin/mkdir -p /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/assetcatalog_output/thinned
+
+CpResource /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app/ROTA.pck /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/ROTA.pck (in target 'ROTA' from project 'ROTA')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/ROTA.pck /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app
+
+GenerateAssetSymbols /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/ROTA/Images.xcassets (in target 'ROTA' from project 'ROTA')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/ROTA/Images.xcassets --compile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region English --target-device iphone --target-device ipad --minimum-deployment-target 12.0 --platform iphonesimulator --bundle-identifier com.duckyisc00l.rota --generate-objc-asset-symbols /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/DerivedSources/GeneratedAssetSymbols.h
+
+
+CpResource /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app/PrivacyInfo.xcprivacy /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/PrivacyInfo.xcprivacy (in target 'ROTA' from project 'ROTA')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/PrivacyInfo.xcprivacy /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app
+
+CopyStringsFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app/en.lproj/InfoPlist.strings /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/ROTA/en.lproj/InfoPlist.strings (in target 'ROTA' from project 'ROTA')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export
+    builtin-copyStrings --validate --outputencoding binary --outfilename InfoPlist.strings --outdir /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app/en.lproj -- /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/ROTA/en.lproj/InfoPlist.strings
+/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/ROTA/en.lproj/InfoPlist.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'ROTA' from project 'ROTA')
+
+CompileStoryboard /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/ROTA/Launch\ Screen.storyboard (in target 'ROTA' from project 'ROTA')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/ibtool --errors --warnings --notices --module ROTA --output-partial-info-plist /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/Launch\ Screen-SBPartialInfo.plist --auto-activate-custom-fonts --target-device iphone --target-device ipad --minimum-deployment-target 12.0 --output-format human-readable-text /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/ROTA/Launch\ Screen.storyboard --compilation-directory /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build
+
+CompileAssetCatalogVariant thinned /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/ROTA/Images.xcassets (in target 'ROTA' from project 'ROTA')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/ROTA/Images.xcassets --compile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region English --target-device iphone --target-device ipad --minimum-deployment-target 12.0 --platform iphonesimulator
+/* com.apple.actool.document.notices */
+/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/ROTA/Images.xcassets:./AppIcon.appiconset/[][ipad][76x76][][][1x][][][][]: notice: 76x76@1x app icons only apply to iPad apps targeting releases of iOS prior to 10.0.
+/* com.apple.actool.compilation-results */
+/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/assetcatalog_output/thinned/Assets.car
+
+
+LinkStoryboards (in target 'ROTA' from project 'ROTA')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/ibtool --errors --warnings --notices --module ROTA --target-device iphone --target-device ipad --minimum-deployment-target 12.0 --output-format human-readable-text --link /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/Launch\ Screen.storyboardc
+
+CompileC /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/Objects-normal/x86_64/dummy.o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/ROTA/dummy.cpp normal x86_64 c++ com.apple.compilers.llvm.clang.1_0.compiler (in target 'ROTA' from project 'ROTA')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export
+    
+    Using response file: /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/Objects-normal/x86_64/82b82416624d2658e5098eb0a28c15c5-common-args.resp
+    
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x c++ -ivfsstatcache /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Werror\=deprecated-objc-isa-usage -Werror\=objc-root-class -Wno-non-virtual-dtor -Wno-overloaded-virtual -Wno-exit-time-destructors -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wno-non-literal-null-conversion -Wno-objc-literal-conversion -Wshorten-64-to-32 -Wno-newline-eof -Wno-c++11-extensions -Wno-implicit-fallthrough -fstrict-aliasing -Wdeprecated-declarations -Winvalid-offsetof -Wno-sign-conversion -Wno-infinite-recursion -Wno-move -Wno-comma -Wno-block-capture-autoreleasing -Wno-strict-prototypes -Wno-range-loop-analysis -Wno-semicolon-before-method-body @/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/Objects-normal/x86_64/82b82416624d2658e5098eb0a28c15c5-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/Objects-normal/x86_64/dummy.d --serialize-diagnostics /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/Objects-normal/x86_64/dummy.dia -c /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/ROTA/dummy.cpp -o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/Objects-normal/x86_64/dummy.o
+
+Ld /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app/ROTA normal (in target 'ROTA' from project 'ROTA')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ -Xlinker -reproducible -target x86_64-apple-ios12.0-simulator -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -Os -L/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphonesimulator -L/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator -L. -LROTA -LROTA.xcframework -Lsimdd -LROTA/dylibs -LROTA.xcframework/ios-arm64 -LROTA.xcframework/ios-arm64_x86_64-simulator -Lsimdd/Build -Lsimdd/Logs -Lsimdd/Build/Intermediates.noindex -Lsimdd/Logs/Build -Lsimdd/Logs/Launch -Lsimdd/Logs/Localization -Lsimdd/Logs/Package -Lsimdd/Logs/Test -Lsimdd/Build/Intermediates.noindex/XCBuildData -Lsimdd/Build/Intermediates.noindex/XCBuildData/334e55863950826e6f26f79a1e9edf52.xcbuilddata -Lsimdd/Build/Intermediates.noindex/XCBuildData/PIFCache -Lsimdd/Build/Intermediates.noindex/XCBuildData/334e55863950826e6f26f79a1e9edf52.xcbuilddata/attachments -Lsimdd/Build/Intermediates.noindex/XCBuildData/PIFCache/project -Lsimdd/Build/Intermediates.noindex/XCBuildData/PIFCache/target -Lsimdd/Build/Intermediates.noindex/XCBuildData/PIFCache/workspace -F/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphonesimulator -F/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator -F. -FROTA -FROTA.xcframework -Fsimdd -FROTA/dylibs -FROTA.xcframework/ios-arm64 -FROTA.xcframework/ios-arm64_x86_64-simulator -Fsimdd/Build -Fsimdd/Logs -Fsimdd/Build/Intermediates.noindex -Fsimdd/Logs/Build -Fsimdd/Logs/Launch -Fsimdd/Logs/Localization -Fsimdd/Logs/Package -Fsimdd/Logs/Test -Fsimdd/Build/Intermediates.noindex/XCBuildData -Fsimdd/Build/Intermediates.noindex/XCBuildData/334e55863950826e6f26f79a1e9edf52.xcbuilddata -Fsimdd/Build/Intermediates.noindex/XCBuildData/PIFCache -Fsimdd/Build/Intermediates.noindex/XCBuildData/334e55863950826e6f26f79a1e9edf52.xcbuilddata/attachments -Fsimdd/Build/Intermediates.noindex/XCBuildData/PIFCache/project -Fsimdd/Build/Intermediates.noindex/XCBuildData/PIFCache/target -Fsimdd/Build/Intermediates.noindex/XCBuildData/PIFCache/workspace -filelist /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/Objects-normal/x86_64/ROTA.LinkFileList -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/Objects-normal/x86_64/ROTA_lto.o -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/Objects-normal/x86_64/ROTA_dependency_info.dat -stdlib\=libc++ -lgodot -o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app/ROTA
+
+LinkAssetCatalog /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/ROTA/Images.xcassets (in target 'ROTA' from project 'ROTA')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export
+    builtin-linkAssetCatalog --thinned /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app --plist-output /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app/Assets.car (in target 'ROTA' from project 'ROTA')
+note: Emplaced /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app/AppIcon76x76@2x~ipad.png (in target 'ROTA' from project 'ROTA')
+note: Emplaced /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app/AppIcon60x60@2x.png (in target 'ROTA' from project 'ROTA')
+
+ProcessInfoPlistFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app/Info.plist /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/ROTA/ROTA-Info.plist (in target 'ROTA' from project 'ROTA')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export
+    builtin-infoPlistUtility /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/ROTA/ROTA-Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/Launch\ Screen-SBPartialInfo.plist -additionalcontentfile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Intermediates.noindex/ROTA.build/Release-iphonesimulator/ROTA.build/assetcatalog_generated_info.plist -o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app/Info.plist
+
+GenerateDSYMFile /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app.dSYM /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app/ROTA (in target 'ROTA' from project 'ROTA')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app/ROTA -o /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app.dSYM
+
+RegisterExecutionPolicyException /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app (in target 'ROTA' from project 'ROTA')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export
+    builtin-RegisterExecutionPolicyException /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app
+
+Validate /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app (in target 'ROTA' from project 'ROTA')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export
+    builtin-validationUtility /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app -validate-for-store -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app (in target 'ROTA' from project 'ROTA')
+    cd /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export
+    /usr/bin/touch -c /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/export/simdd/Build/Products/Release-iphonesimulator/ROTA.app
+
+** BUILD SUCCEEDED **
+
