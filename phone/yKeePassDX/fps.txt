@@ -1,0 +1,44 @@
+-rw-r--r--@ 1 runner  staff  3008758 Dec 29 12:15 /Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/phone/yKeePassDX/sim-steps.mov
+/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/sim/fps.swift:9:25: warning: 'tracks(withMediaType:)' was deprecated in macOS 13.0: Use loadTracks(withMediaType:) instead [#DeprecatedDeclaration]
+ 7 | let url = URL(fileURLWithPath: CommandLine.arguments[1])
+ 8 | let asset = AVURLAsset(url: url)
+ 9 | guard let track = asset.tracks(withMediaType: .video).first, let reader = try? AVAssetReader(asset: asset) else { print("fps: no video"); exit(0) }
+   |                         `- warning: 'tracks(withMediaType:)' was deprecated in macOS 13.0: Use loadTracks(withMediaType:) instead [#DeprecatedDeclaration]
+10 | let out = AVAssetReaderTrackOutput(track: track, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA])
+11 | reader.add(out); reader.startReading()
+
+/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/sim/fps.swift:11:8: warning: 'add' was deprecated in macOS 27.0: Use the appropriate AVAssetReader.outputProvider(for:...) overload for your output and optional adaptor instead [#DeprecatedDeclaration]
+ 9 | guard let track = asset.tracks(withMediaType: .video).first, let reader = try? AVAssetReader(asset: asset) else { print("fps: no video"); exit(0) }
+10 | let out = AVAssetReaderTrackOutput(track: track, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA])
+11 | reader.add(out); reader.startReading()
+   |        `- warning: 'add' was deprecated in macOS 27.0: Use the appropriate AVAssetReader.outputProvider(for:...) overload for your output and optional adaptor instead [#DeprecatedDeclaration]
+12 | let ctx = CIContext(options: [.useSoftwareRenderer: true])
+13 | var prev: [UInt8]? = nil
+
+/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/sim/fps.swift:11:25: warning: 'startReading()' was deprecated in macOS 27.0: Use start() instead [#DeprecatedDeclaration]
+ 9 | guard let track = asset.tracks(withMediaType: .video).first, let reader = try? AVAssetReader(asset: asset) else { print("fps: no video"); exit(0) }
+10 | let out = AVAssetReaderTrackOutput(track: track, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA])
+11 | reader.add(out); reader.startReading()
+   |                         `- warning: 'startReading()' was deprecated in macOS 27.0: Use start() instead [#DeprecatedDeclaration]
+12 | let ctx = CIContext(options: [.useSoftwareRenderer: true])
+13 | var prev: [UInt8]? = nil
+
+IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+/Users/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/ci/sim/fps.swift:16:20: warning: 'copyNextSampleBuffer()' was deprecated in macOS 27.0: Use AVAssetReaderOutput.Provider.next() instead [#DeprecatedDeclaration]
+14 | var perSecond: [Int: Int] = [:]
+15 | var total = 0
+16 | while let sb = out.copyNextSampleBuffer() {
+   |                    `- warning: 'copyNextSampleBuffer()' was deprecated in macOS 27.0: Use AVAssetReaderOutput.Provider.next() instead [#DeprecatedDeclaration]
+17 |     guard let pb = CMSampleBufferGetImageBuffer(sb) else { continue }
+18 |     let t = CMTimeGetSeconds(CMSampleBufferGetPresentationTimeStamp(sb))
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+second 0: 40 new frames
+second 1: 39 new frames
+second 2: 41 new frames
+second 3: 42 new frames
+second 4: 39 new frames
+second 5: 39 new frames
+second 6: 15 new frames
+fps: median 39, p10 15, best 42 over 7 seconds of motion (374 frames decoded)
+fps.swift exit 0

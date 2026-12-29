@@ -1,0 +1,139 @@
+2026-12-29 12:14:45.133 yKeePassDX[49788:138915] perf: probe on
+2026-12-29 12:14:45.244 yKeePassDX[49788:140081] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-29 12:14:45.245 yKeePassDX[49788:140081] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-29 12:14:45.283 yKeePassDX[49788:140081] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@118cf690)
+2026-12-29 12:14:45.284 yKeePassDX[49788:140081] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@118cf270)
+2026-12-29 12:14:45.332 yKeePassDX[49788:140081] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-29 12:14:45.332 yKeePassDX[49788:140081] netcheck: KeyStore BKS ok (0 entries)
+2026-12-29 12:14:45.430 yKeePassDX[49788:138915] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+lx: JNI_OnLoad libaes.so -> 0x10006
+lx: JNI_OnLoad libargon2.so -> 0x10006
+lx: 2 translated libraries started
+lx: libaes.so code at 0x103e1c000, data at 0x106048000
+lx: libargon2.so code at 0x103e30000, data at 0x106050000
+2026-12-29 12:14:45.504 yKeePassDX[49788:140081] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-29 12:14:45.563 yKeePassDX[49788:138915] droid: data in the app group group.com.duckyisc00l.ykeepassdx
+2026-12-29 12:14:45.571 yKeePassDX[49788:138915] droid: screen reader on
+2026-12-29 12:14:45.641 yKeePassDX[49788:138915] droid: locale en_US
+2026-12-29 12:14:45.643 yKeePassDX[49788:138915] droid: start com.kunzisoft.keepass.libre density 3.0 screen 1206x2334
+2026-12-29 12:14:45.659 yKeePassDX[49788:138915] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-29 12:14:45.669 yKeePassDX[49788:138915] D/com.kunzisoft.keepass.activities.stylish.Stylish: Attaching to com.kunzisoft.keepass.libre
+2026-12-29 12:14:45.672 yKeePassDX[49788:138915] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-29 12:14:45.673 yKeePassDX[49788:138915] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-29 12:14:45.802 yKeePassDX[49788:138915] D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+2026-12-29 12:14:45.823 yKeePassDX[49788:138915] D/com.kunzisoft.keepass.utils.DexUtil: Failed to check for DeX mode; likely not Samsung device: java.lang.NoSuchFieldException: SEM_DESKTOP_MODE_ENABLED
+2026-12-29 12:14:45.823 yKeePassDX[49788:138915] D/com.kunzisoft.keepass.utils.MagikeyboardUtil: Setting service state: true
+2026-12-29 12:14:45.837 yKeePassDX[49788:138915] D/ViewUtils: Could not find method computeFitSystemWindows. Oh well.
+2026-12-29 12:14:45.838 yKeePassDX[49788:138915] D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+2026-12-29 12:14:45.872 yKeePassDX[49788:138915] perf: image AppCompatImageButton#ffffffff -> ic_arrow_back_white_24dp.png
+2026-12-29 12:14:45.910 yKeePassDX[49788:138915] perf: image AppCompatImageButton#ffffffff -> ic_info_white_24dp.png
+2026-12-29 12:14:45.945 yKeePassDX[49788:138915] I/com.kunzisoft.keepass.viewmodels.DatabaseFilesViewModel: No default database to prepare
+2026-12-29 12:14:45.953 yKeePassDX[49788:138915] droid: resume com.kunzisoft.keepass.activities.FileDatabaseSelectActivity
+2026-12-29 12:14:45.956 yKeePassDX[49788:138915] perf: image AppCompatImageView#ffffffff -> ic_safety_check_off_white_24dp.png
+2026-12-29 12:14:45.969 yKeePassDX[49788:138915] perf: first text measure on the main thread 1 ms
+2026-12-29 12:14:45.971 yKeePassDX[49788:138915] perf: image image -> ic_settings_white_24dp.png
+2026-12-29 12:14:45.971 yKeePassDX[49788:138915] perf: image image -> ic_help_white_24dp.png
+2026-12-29 12:14:45.972 yKeePassDX[49788:138915] perf: image image -> ic_database_plus_white_24dp.png
+2026-12-29 12:14:45.972 yKeePassDX[49788:138915] perf: image image -> ic_folder_white_24dp.png
+2026-12-29 12:14:45.981 yKeePassDX[49788:138915] frames: display link silent, using timers at 60 Hz
+2026-12-29 12:14:45.986 yKeePassDX[49788:140141] perf: warmed the main font in 42 ms (background, from main())
+2026-12-29 12:14:46.118 yKeePassDX[49788:138915] perf: first frame 4902 ms after launch, 985 ms after main()
+2026-12-29 12:14:46.118 yKeePassDX[49788:138915] perf: startup (ms after main): app delegate 42, didFinishLaunching 298, native libraries 315, droid start 510, Application made 511, providers 524, Application.onCreate 537, window 548, FileDatabaseSelectActivity resumed 826, FileDatabaseSelectActivity.onCreate 826, first frame 985
+2026-12-29 12:14:46.119 yKeePassDX[49788:138915] perf: stall 345 ms = app code (taps, posts) 199 ms (inflating 107 ms, 6 layouts), frame pass 0 ms (measure+layout 5 ms), drawing 105 ms (24 views), other 40 ms
+2026-12-29 12:14:46.119 yKeePassDX[49788:138915] perf:   by view class (own ms x calls): CollapsingToolbarLayout 25 ms (measure 0.1 x2, layout 0.1 x1, create 25.3 x1, attach 0.2 x1); MaterialButton 23 ms (measure 2.1 x4, layout 0.3 x2, create 20.6 x2, attach 0.6 x2); ToolbarSpecial 21 ms (create 20.9 x1, attach 0.1 x1); ConstraintLayout 17 ms (measure 0.7 x4, layout 0.0 x2, create 16.8 x2, attach 0.2 x2); RecyclerView 5 ms (measure 0.0 x2, layout 0.0 x1, create 4.7 x1, attach 0.7 x1); MaterialTextView 4 ms (measure 0.1 x4, layout 0.0 x2, create 3.8 x4, attach 0.4 x4); AppBarLayout 3 ms (measure 0.0 x2, layout 0.0 x1, create 2.6 x1, attach 0.4 x1); CoordinatorLayout 1 ms (measure 0.0 x2, layout 0.2 x1, create 1.0 x1, attach 0.2 x1)
+2026-12-29 12:14:46.119 yKeePassDX[49788:138915] perf: flat views 15, turned real: children 2, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-29 12:14:46.161 yKeePassDX[49788:138915] droid: window focus -> android.app.Activity$1 (held 202 ms for its threads)
+2026-12-29 12:14:46.184 yKeePassDX[49788:138915] perf: stall 65 ms = app code (taps, posts) 12 ms (inflating 0 ms, 0 layouts), frame pass 1 ms (measure+layout 0 ms), drawing 0 ms (3 views), other 51 ms
+objc[49788]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.vzlRps/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x118420310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.vzlRps/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x119e6c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-29 12:14:46.774 yKeePassDX[49788:138915] perf: 24 frames, main thread stalls 2 over 16.7 ms, 2 over 50 ms, longest 345.3 ms, runtime work 147 us avg, 1395 us max | so far 1 s drawing, 2 stalls, 2 over 50 ms, longest 345.3 ms, work max 1395 us
+2026-12-29 12:14:47.415 yKeePassDX[49788:140158] perf: warmed 119 view classes in 5 ms (background)
+2026-12-29 12:14:47.777 yKeePassDX[49788:138915] perf: 57 frames, main thread stalls 2 over 16.7 ms, 0 over 50 ms, longest 29.9 ms, runtime work 74 us avg, 203 us max | so far 2 s drawing, 4 stalls, 2 over 50 ms, longest 345.3 ms, work max 1395 us
+2026-12-29 12:14:48.178 yKeePassDX[49788:138915] ax: check ok, 1 views hold painted text, 2 elements
+2026-12-29 12:14:48.780 yKeePassDX[49788:138915] perf: 57 frames, main thread stalls 2 over 16.7 ms, 0 over 50 ms, longest 18.8 ms, runtime work 75 us avg, 249 us max | so far 3 s drawing, 6 stalls, 2 over 50 ms, longest 345.3 ms, work max 1395 us
+2026-12-29 12:14:49.641 yKeePassDX[49788:140141] perf: warmed fallback fonts in 651 ms (background), each ms: 81 61 14 39 4 10 0 1 1 7 2 0 1 1 0 0 1 0
+2026-12-29 12:14:49.781 yKeePassDX[49788:138915] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.1 ms, runtime work 62 us avg, 140 us max | so far 4 s drawing, 6 stalls, 2 over 50 ms, longest 345.3 ms, work max 1395 us
+2026-12-29 12:14:50.772 yKeePassDX[49788:138915] perf: text input warmed in 80 ms
+2026-12-29 12:14:50.772 yKeePassDX[49788:138915] perf: stall 85 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 85 ms
+2026-12-29 12:14:50.784 yKeePassDX[49788:138915] perf: 54 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 85.1 ms, runtime work 74 us avg, 148 us max | so far 5 s drawing, 7 stalls, 3 over 50 ms, longest 345.3 ms, work max 1395 us
+2026-12-29 12:14:51.567 yKeePassDX[49788:140546] D/ProfileInstaller: Installing profile for com.kunzisoft.keepass.libre
+2026-12-29 12:14:51.787 yKeePassDX[49788:138915] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 15.4 ms, runtime work 63 us avg, 137 us max | so far 6 s drawing, 7 stalls, 3 over 50 ms, longest 345.3 ms, work max 1395 us
+2026-12-29 12:14:52.794 yKeePassDX[49788:138915] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 18.6 ms, runtime work 68 us avg, 223 us max | so far 7 s drawing, 8 stalls, 3 over 50 ms, longest 345.3 ms, work max 1395 us
+2026-12-29 12:14:53.797 yKeePassDX[49788:138915] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.2 ms, runtime work 65 us avg, 148 us max | so far 8 s drawing, 8 stalls, 3 over 50 ms, longest 345.3 ms, work max 1395 us
+2026-12-29 12:14:54.802 yKeePassDX[49788:138915] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.5 ms, runtime work 66 us avg, 179 us max | so far 9 s drawing, 8 stalls, 3 over 50 ms, longest 345.3 ms, work max 1395 us
+2026-12-29 12:14:55.802 yKeePassDX[49788:138915] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.2 ms, runtime work 70 us avg, 149 us max | so far 10 s drawing, 8 stalls, 3 over 50 ms, longest 345.3 ms, work max 1395 us
+2026-12-29 12:14:56.804 yKeePassDX[49788:138915] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.8 ms, runtime work 68 us avg, 127 us max | so far 11 s drawing, 8 stalls, 3 over 50 ms, longest 345.3 ms, work max 1395 us
+2026-12-29 12:14:57.808 yKeePassDX[49788:138915] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.7 ms, runtime work 75 us avg, 181 us max | so far 12 s drawing, 8 stalls, 3 over 50 ms, longest 345.3 ms, work max 1395 us
+2026-12-29 12:14:58.820 yKeePassDX[49788:138915] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.0 ms, runtime work 84 us avg, 343 us max | so far 13 s drawing, 8 stalls, 3 over 50 ms, longest 345.3 ms, work max 1395 us
+2026-12-29 12:14:59.823 yKeePassDX[49788:138915] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 15.3 ms, runtime work 87 us avg, 214 us max | so far 14 s drawing, 8 stalls, 3 over 50 ms, longest 345.3 ms, work max 1395 us
+2026-12-29 12:15:00.138 yKeePassDX[49788:138915] perf: startup at 15 s (ms after main): app delegate 42, didFinishLaunching 298, native libraries 315, droid start 510, Application made 511, providers 524, Application.onCreate 537, window 548, FileDatabaseSelectActivity resumed 826, FileDatabaseSelectActivity.onCreate 826, text input warmed 5639
+2026-12-29 12:15:00.825 yKeePassDX[49788:138915] perf: 57 frames, main thread stalls 3 over 16.7 ms, 0 over 50 ms, longest 19.4 ms, runtime work 106 us avg, 634 us max | so far 15 s drawing, 11 stalls, 3 over 50 ms, longest 345.3 ms, work max 1395 us
+2026-12-29 12:15:01.831 yKeePassDX[49788:138915] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.4 ms, runtime work 65 us avg, 155 us max | so far 16 s drawing, 11 stalls, 3 over 50 ms, longest 345.3 ms, work max 1395 us
+2026-12-29 12:15:02.403 yKeePassDX[49788:138915] ax: first ask from accessibility, 2 elements
+2026-12-29 12:15:02.836 yKeePassDX[49788:138915] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.6 ms, runtime work 68 us avg, 201 us max | so far 17 s drawing, 11 stalls, 3 over 50 ms, longest 345.3 ms, work max 1395 us
+2026-12-29 12:15:03.840 yKeePassDX[49788:138915] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.3 ms, runtime work 62 us avg, 136 us max | so far 18 s drawing, 11 stalls, 3 over 50 ms, longest 345.3 ms, work max 1395 us
+2026-12-29 12:15:04.841 yKeePassDX[49788:138915] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 19.4 ms, runtime work 65 us avg, 153 us max | so far 19 s drawing, 12 stalls, 3 over 50 ms, longest 345.3 ms, work max 1395 us
+2026-12-29 12:15:05.676 yKeePassDX[49788:140155] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:213)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:2032)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:207)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 12:15:05.676 yKeePassDX[49788:140155] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:116)
+2026-12-29 12:15:05.677 yKeePassDX[49788:140155] droid-thread: DefaultDispatcher-worker-1 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:0)
+    at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.park(Unknown Source)
+    at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.tryPark(Unknown Source)
+    at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(Unknown Source)
+    at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(Unknown Source)
+2026-12-29 12:15:05.677 yKeePassDX[49788:140155] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:1446316080)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 12:15:05.677 yKeePassDX[49788:140155] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:213)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 12:15:05.678 yKeePassDX[49788:140155] droid-thread: DefaultDispatcher-worker-2 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:0)
+    at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.park(Unknown Source)
+    at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.tryPark(Unknown Source)
+    at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(Unknown Source)
+    at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(Unknown Source)
+2026-12-29 12:15:05.679 yKeePassDX[49788:140155] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 12:15:05.680 yKeePassDX[49788:140155] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:213)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 12:15:05.847 yKeePassDX[49788:138915] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.5 ms, runtime work 72 us avg, 176 us max | so far 20 s drawing, 12 stalls, 3 over 50 ms, longest 345.3 ms, work max 1395 us
+2026-12-29 12:15:06.849 yKeePassDX[49788:138915] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.1 ms, runtime work 70 us avg, 170 us max | so far 21 s drawing, 12 stalls, 3 over 50 ms, longest 345.3 ms, work max 1395 us
+2026-12-29 12:15:07.849 yKeePassDX[49788:138915] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.0 ms, runtime work 61 us avg, 208 us max | so far 22 s drawing, 12 stalls, 3 over 50 ms, longest 345.3 ms, work max 1395 us
+2026-12-29 12:15:08.852 yKeePassDX[49788:138915] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.4 ms, runtime work 77 us avg, 215 us max | so far 23 s drawing, 12 stalls, 3 over 50 ms, longest 345.3 ms, work max 1395 us
+2026-12-29 12:15:09.854 yKeePassDX[49788:138915] perf: 58 frames, main thread stalls 2 over 16.7 ms, 0 over 50 ms, longest 17.0 ms, runtime work 82 us avg, 617 us max | so far 24 s drawing, 14 stalls, 3 over 50 ms, longest 345.3 ms, work max 1395 us
+2026-12-29 12:15:10.858 yKeePassDX[49788:138915] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.7 ms, runtime work 80 us avg, 261 us max | so far 25 s drawing, 14 stalls, 3 over 50 ms, longest 345.3 ms, work max 1395 us
+2026-12-29 12:15:11.859 yKeePassDX[49788:138915] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 16.0 ms, runtime work 83 us avg, 208 us max | so far 26 s drawing, 14 stalls, 3 over 50 ms, longest 345.3 ms, work max 1395 us
+2026-12-29 12:15:12.006 yKeePassDX[49788:138915] perf: stall 68 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 58 ms (1 views), other 9 ms
+2026-12-29 12:15:12.864 yKeePassDX[49788:138915] perf: 56 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 68.5 ms, runtime work 72 us avg, 227 us max | so far 27 s drawing, 15 stalls, 4 over 50 ms, longest 345.3 ms, work max 1395 us
+2026-12-29 12:15:13.865 yKeePassDX[49788:138915] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.2 ms, runtime work 67 us avg, 194 us max | so far 28 s drawing, 15 stalls, 4 over 50 ms, longest 345.3 ms, work max 1395 us
+2026-12-29 12:15:14.869 yKeePassDX[49788:138915] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.8 ms, runtime work 58 us avg, 152 us max | so far 29 s drawing, 15 stalls, 4 over 50 ms, longest 345.3 ms, work max 1395 us
