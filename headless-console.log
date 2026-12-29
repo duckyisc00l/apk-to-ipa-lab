@@ -1,0 +1,72 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 17 of the app's libraries in memory
+bench: 33 Android functions they import aren't there: AMediaCodec_queueSecureInputBuffer __get_h_errno __libc_init AHardwareBuffer_sendHandleToUnixSocket AHardwareBuffer_recvHandleFromUnixSocket sync_merge AImage_deleteAsync AImage_delete AImageReader_newWithUsage AImageReader_getWindow AImageReader_setImageListener AImageReader_delete AImageReader_acquireNextImageAsync AImage_getHardwareBuffer AMediaCrypto_delete AMediaDrm_closeSession AMediaDrm_release AMediaCrypto_isCryptoSchemeSupported AMediaDrm_createByUUID AMediaDrm_setPropertyString AMediaDrm_setOnEventListener AMediaDrm_openSession AMediaCrypto_new AMediaDrm_getProvisionRequest AMediaDrm_getKeyRequest AMediaDrm_provideKeyResponse AMediaDrm_setPropertyByteArray AMediaCodecCryptoInfo_new AMediaCodecCryptoInfo_setPattern AMediaCodecCryptoInfo_delete AMediaDrm_provideProvisionResponse AMediaDrm_isCryptoSchemeSupported ANativeWindow_toSurface
+bench: 17 native libraries; 80 native methods bound by name, 4 without a Java side here
+lx-jni: field mNativePath J: not found
+lx: JNI_OnLoad libandroidx.graphics.path.so -> 0xffffffff
+lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+Exception in thread "main" java.lang.NoSuchFieldError: android.graphics.Path.mNativePath J
+	at lab.natives.Lx.start0(Native Method)
+	at lab.natives.Lx.start(Lx.java:39)
+	at lab.droid.headless.NativeBench.start(NativeBench.java:61)
+	at lab.droid.headless.Main.main(Main.java:61)
+lx: JNI_OnLoad libjnidispatch.so -> 0x10004
+lx: 17 translated libraries started
+lx: libmozglue.so code at 0xff2c6918b000, data at 0xff2c692bc000
+lx: libGLESv2_angle.so code at 0xff2c69410000, data at 0xff2c697a1000
+lx: libEGL_angle.so code at 0xff2c69c20000, data at 0xff2c69c2d000
+lx: libandroidx.graphics.path.so code at 0xff2cb7400000, data at 0xff2cb7405000
+lx: libnss3.so code at 0xff2c68ecb000, data at 0xff2c69162000
+lx: libclearkey.so code at 0xff2c69bec000, data at 0xff2c69c02000
+lx: libdatastore_shared_counter.so code at 0xff2cafeb0000, data at 0xff2cafeb9000
+lx: libfreebl3.so code at 0xff2c69a3c000, data at 0xff2c69b0d000
+lx: libgkcodecs.so code at 0xff2c68850000, data at 0xff2c68dbd000
+lx: libjnidispatch.so code at 0xff2c69b90000, data at 0xff2c69bbb000
+lx: liblgpllibs.so code at 0xff2c69b50000, data at 0xff2c69b7c000
+lx: libsoftokn3.so code at 0xff2c693b0000, data at 0xff2c69402000
+lx: libmegazord.so code at 0xff2c298c0000, data at 0xff2c2ab95000
+lx: libmozavutil.so code at 0xff2c69839000, data at 0xff2c6989e000
+lx: libmozavcodec.so code at 0xff2c685c0000, data at 0xff2c687d4000
+lx: libplugin-container.so code at 0xff2c944ee000, data at 0xff2c944f2000
+lx: libxul.so code at 0xff2c16450000, data at 0xff2c1f706000
+bench: 2 libraries had a JNI_OnLoad
+droid: start org.mozilla.fennec_fdroid density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+I/lx-jni: native first called: getNativeVersion()Ljava/lang/String;
+I/lx-jni: native first called: sizeof(I)I
+I/lx-jni: native first called: initIDs()V
+I/lx-jni: native first called: malloc(J)J
+I/lx-jni: native first called: setMemory(Lcom/sun/jna/Pointer;JJJB)V
+I/lx-jni: native first called: getLong(Lcom/sun/jna/Pointer;JJ)J
+I/lx-jni: native first called: getShort(Lcom/sun/jna/Pointer;JJ)S
+I/lx-jni: native first called: _getPointer(J)J
+I/lx-jni: native first called: setPointer(Lcom/sun/jna/Pointer;JJJ)V
+I/lx-jni: native first called: setLong(Lcom/sun/jna/Pointer;JJJ)V
+I/lx-jni: native first called: setShort(Lcom/sun/jna/Pointer;JJS)V
+droid-missing: Cannot run program "/sbin/ldconfig": an iPhone app can't start other programs
+I/lx-jni: native first called: open(Ljava/lang/String;I)J
+I/lx-jni: native first called: findSymbol(JLjava/lang/String;)J
+I/lx-jni: native first called: registerMethod(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;[I[J[JIJJLjava/lang/reflect/Method;JIZ[Lcom/sun/jna/ToNativeConverter;Lcom/sun/jna/FromNativeConverter;Ljava/lang/String;)J
+lx: /proc/cpuinfo written for a 64-bit app
+I/lx-jni: native first called: uniffi_remote_settings_fn_init_callback_vtable_remotesettingstelemetry(Lmozilla/appservices/remotesettings/UniffiVTableCallbackInterfaceRemoteSettingsTelemetry;)V
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  SIGBUS (0x7) at pc=0x0000ff2cb93347e0, pid=4097, tid=4098
+#
+# JRE version: OpenJDK Runtime Environment Temurin-17.0.21.1+2 (17.0.21.1+2) (build 17.0.21.1+2)
+# Java VM: OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (17.0.21.1+2, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, linux-aarch64)
+# Problematic frame:
+# j  mozilla.appservices.remotesettings.UniffiLib.uniffi_remote_settings_fn_init_callback_vtable_remotesettingstelemetry(Lmozilla/appservices/remotesettings/UniffiVTableCallbackInterfaceRemoteSettingsTelemetry;)V+0
+#
+# Core dump will be written. Default location: Determined by the following: "/usr/lib/systemd/systemd-coredump %P %u %g %s %t 9223372036854775808 %h %d" (alternatively, falling back to /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/core.4097)
+#
+# An error report file with more information is saved as:
+# /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/hs_err.log
+#
+# If you would like to submit a bug report, please visit:
+#   https://github.com/adoptium/adoptium-support/issues
+# The crash happened outside the Java Virtual Machine in native code.
+# See problematic frame for where to report the bug.
+#
+timeout: the monitored command dumped core
