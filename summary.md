@@ -287,3 +287,51 @@ iOS versions here: iOS 18.5 iOS 18.6 iOS 26.0 iOS 26.1 iOS 26.2
   - log: 2026-12-29 11:32:52.182 vReadMe[61612:403656] droid-crash: Application.onCreate: java.lang.RuntimeException: java.io.FileNotFoundException: /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9
   - log: Caused by: java.io.FileNotFoundException: /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/1DAE6DBC-FFE7-4282-AD1C-68072EBE
 
+## phone
+
+- **vAntennaPod** (iPhone SE): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 36 elements, 3 texts, 6 controls (0 with no name, 0 smaller than 24 pt), 6 off the 375x667 screen
+  - start: ax: 36 elements, 3 texts, 6 controls (0 with no name, 0 smaller than 24 pt), 6 off the 375x667 screen
+  - 2026-12-29 11:34:27.586 vAntennaPod[66424:415350] droid: content frame 0,20 375x647 of 375x667 points
+  - log: 2026-12-29 11:34:27.111 vAntennaPod[66424:415390] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+- **vFossifyCalendar** (iPhone SE): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 87 elements, 3 texts, 57 controls (5 with no name, 5 smaller than 24 pt), 0 off the 375x667 screen
+  - start: ax: 87 elements, 3 texts, 57 controls (5 with no name, 5 smaller than 24 pt), 0 off the 375x667 screen
+  - 2026-12-29 11:35:35.909 vFossifyCalendar[70369:424907] droid: content frame 0,20 375x647 of 375x667 points
+  - log: 2026-12-29 11:35:35.416 vFossifyCalendar[70369:424953] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+- **vFossifyNotes** (iPhone SE): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 34 elements, 2 texts, 5 controls (1 with no name, 0 smaller than 24 pt), 0 off the 375x667 screen
+  - start: ax: 34 elements, 2 texts, 5 controls (1 with no name, 0 smaller than 24 pt), 0 off the 375x667 screen
+  - 2026-12-29 11:36:46.918 vFossifyNotes[74328:434518] droid: content frame 0,20 375x647 of 375x667 points
+  - log: 2026-12-29 11:36:46.551 vFossifyNotes[74328:434561] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+- **vKeePassDX** (iPhone SE): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 31 elements, 2 texts, 6 controls (1 with no name, 0 smaller than 24 pt), 1 off the 375x667 screen
+  - start: ax: 31 elements, 2 texts, 6 controls (1 with no name, 0 smaller than 24 pt), 1 off the 375x667 screen
+  - 2026-12-29 11:37:43.769 vKeePassDX[77732:442691] droid: content frame 0,20 375x647 of 375x667 points
+  - log: 2026-12-29 11:37:43.373 vKeePassDX[77732:442821] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: 2026-12-29 11:37:43.997 vKeePassDX[77732:442691] D/com.kunzisoft.keepass.utils.DexUtil: Failed to check for DeX mode; likely not Samsung device: java.lang.NoSuchFieldException: SEM_DESKTOP_MODE_ENABLE
+- **vMerge2048** (iPhone SE): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: VoiceOver finds NOTHING on this screen (18 elements, no text, no controls)
+  - start: ax: VoiceOver finds NOTHING on this screen (18 elements, no text, no controls)
+  - 2026-12-29 11:38:48.239 vMerge2048[81486:451772] droid: content frame 0,20 375x647 of 375x667 points
+  - 2026-12-29 11:38:48.853 vMerge2048[81486:451772] droid: content frame 0,0 667x375 of 667x375 points
+  - 2026-12-29 11:38:49.223 vMerge2048[81486:451772] droid: content frame 0,0 375x667 of 375x667 points
+  - 2026-12-29 11:38:49.299 vMerge2048[81486:451772] droid: content frame 0,20 375x647 of 375x667 points
+  - log: 2026-12-29 11:38:47.837 vMerge2048[81486:451803] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+- **vParti** (iPhone SE): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 19 elements, 2 texts, 5 controls (3 with no name, 0 smaller than 24 pt), 0 off the 375x667 screen
+  - start: ax: 19 elements, 2 texts, 5 controls (3 with no name, 0 smaller than 24 pt), 0 off the 375x667 screen
+  - 2026-12-29 11:39:44.507 vParti[84139:458832] droid: content frame 0,20 375x647 of 375x667 points
+  - log: 2026-12-29 11:39:44.239 vParti[84139:459009] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+- **vReadMe** (iPhone SE): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 12 elements, 0 texts, 2 controls (0 with no name, 0 smaller than 24 pt), 0 off the 375x667 screen
+  - start: ax: 12 elements, 0 texts, 2 controls (0 with no name, 0 smaller than 24 pt), 0 off the 375x667 screen
+  - 2026-12-29 11:40:43.562 vReadMe[88012:468403] droid: content frame 0,20 375x647 of 375x667 points
+  - log: 2026-12-29 11:40:43.312 vReadMe[88012:468439] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: 2026-12-29 11:40:43.558 vReadMe[88012:468403] droid-crash: Application.onCreate: java.lang.RuntimeException: java.io.FileNotFoundException: /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9
+  - log: Caused by: java.io.FileNotFoundException: /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/5F869793-BD7C-4851-ADEB-B1D2DC45
+
