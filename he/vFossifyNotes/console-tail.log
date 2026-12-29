@@ -1,0 +1,25 @@
+2026-12-29 11:08:48.968 vFossifyNotes[79670:206930] perf: probe on
+2026-12-29 11:08:49.098 vFossifyNotes[79670:207100] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-29 11:08:49.099 vFossifyNotes[79670:207100] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-29 11:08:49.105 vFossifyNotes[79670:207100] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@fc787b0)
+2026-12-29 11:08:49.105 vFossifyNotes[79670:207100] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@fc78390)
+2026-12-29 11:08:49.193 vFossifyNotes[79670:206930] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+lx-jni: field mNativePath J: not found
+lx: JNI_OnLoad libandroidx.graphics.path.so -> 0xffffffff
+lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+Exception occurred: java/lang/NoSuchFieldError
+lx: 1 translated libraries started
+lx: libandroidx.graphics.path.so code at 0x1068f4000, data at 0x107d14000
+2026-12-29 11:08:49.207 vFossifyNotes[79670:207100] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-29 11:08:49.218 vFossifyNotes[79670:207100] netcheck: KeyStore BKS ok (0 entries)
+2026-12-29 11:08:49.390 vFossifyNotes[79670:207100] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+[ERROR] android.System: org.robovm.apple.uikit.UIPanGestureRecognizer.finalize() timed out after 10 seconds
+[ERROR] android.System: java.util.concurrent.TimeoutException: org.robovm.apple.uikit.UIPanGestureRecognizer.finalize() timed out after 10 seconds
+	at org.robovm.objc.ObjCObject.removePeerObject(ObjCObject.java:212)
+	at org.robovm.objc.ObjCObject.dispose(ObjCObject.java:146)
+	at org.robovm.objc.ObjCObject.finalize(ObjCObject.java:1)
+	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:186)
+	at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+	at java.lang.Thread.run(Thread.java)
+
+lx: the app is exiting (exit() was called)
