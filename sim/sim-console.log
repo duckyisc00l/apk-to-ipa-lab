@@ -1,0 +1,69 @@
+2026-12-29 19:28:24.967 TokenCheckLinux[4735:19044] perf: probe on
+2026-12-29 19:28:25.016 TokenCheckLinux[4735:19078] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-29 19:28:25.020 TokenCheckLinux[4735:19078] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-29 19:28:25.024 TokenCheckLinux[4735:19078] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@7ec7450)
+2026-12-29 19:28:25.025 TokenCheckLinux[4735:19078] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@7ec7030)
+2026-12-29 19:28:25.075 TokenCheckLinux[4735:19078] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-29 19:28:25.075 TokenCheckLinux[4735:19078] netcheck: KeyStore BKS ok (0 entries)
+2026-12-29 19:28:25.088 TokenCheckLinux[4735:19044] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-29 19:28:25.187 TokenCheckLinux[4735:19078] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-29 19:28:25.246 TokenCheckLinux[4735:19044] droid: data in this app's own folder
+2026-12-29 19:28:25.258 TokenCheckLinux[4735:19044] droid: locale en_US
+2026-12-29 19:28:25.258 TokenCheckLinux[4735:19044] droid: start lab.droid.check density 2.0 screen 750x1294
+2026-12-29 19:28:25.262 TokenCheckLinux[4735:19044] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-29 19:28:25.270 TokenCheckLinux[4735:19044] droid-check: Locale methods: toLanguageTag | of 19 | toLanguageTag() = en-US
+2026-12-29 19:28:25.271 TokenCheckLinux[4735:19044] droid-check: reflection stack arguments ok
+2026-12-29 19:28:25.273 TokenCheckLinux[4735:19044] droid: content frame 0,20 375x647 of 375x667 points
+2026-12-29 19:28:25.327 TokenCheckLinux[4735:19044] perf: image ImageView#7f050005 -> ic_dot.png
+2026-12-29 19:28:25.341 TokenCheckLinux[4735:19044] droid: resume lab.droid.check.MainActivity
+2026-12-29 19:28:25.346 TokenCheckLinux[4735:19044] perf: first text measure on the main thread 0 ms
+2026-12-29 19:28:25.385 TokenCheckLinux[4735:19087] perf: warmed the main font in 122 ms (background, from main())
+2026-12-29 19:28:25.424 TokenCheckLinux[4735:19044] perf: flat views 14, turned real: children 2, touches 1, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-29 19:28:25.425 TokenCheckLinux[4735:19044] perf: first frame 3571 ms after launch, 458 ms after main()
+2026-12-29 19:28:25.425 TokenCheckLinux[4735:19044] perf: startup (ms after main): app delegate 103, didFinishLaunching 122, native libraries 220, droid start 291, Application made 292, providers 292, Application.onCreate 301, window 312, MainActivity resumed 374, MainActivity.onCreate 375, first frame 458
+2026-12-29 19:28:25.425 TokenCheckLinux[4735:19044] perf: stall 105 ms = app code (taps, posts) 38 ms (inflating 9 ms, 1 layouts), frame pass 0 ms (measure+layout 12 ms), drawing 42 ms (33 views), other 24 ms
+2026-12-29 19:28:25.495 TokenCheckLinux[4735:19044] droid: window focus -> android.app.Activity$1
+2026-12-29 19:28:26.324 TokenCheckLinux[4735:19044] perf: 4 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 105.0 ms, runtime work 97 us avg, 239 us max | so far 1 s drawing, 1 stalls, 1 over 50 ms, longest 105.0 ms, work max 239 us
+2026-12-29 19:28:26.841 TokenCheckLinux[4735:19106] perf: warmed 13 view classes in 4 ms (background)
+2026-12-29 19:28:27.777 TokenCheckLinux[4735:19044] ax: check ok, 5 views hold painted text, 20 elements
+2026-12-29 19:28:29.462 TokenCheckLinux[4735:19087] perf: warmed fallback fonts in 1071 ms (background), each ms: 73 56 35 23 139 15 0 90 7 6 1 3 3 6 0 0 18 0
+2026-12-29 19:28:30.314 TokenCheckLinux[4735:19044] perf: text input warmed in 26 ms
+2026-12-29 19:28:39.973 TokenCheckLinux[4735:19044] perf: startup at 15 s (ms after main): app delegate 103, didFinishLaunching 122, native libraries 220, droid start 291, Application made 292, providers 292, Application.onCreate 301, window 312, MainActivity resumed 374, MainActivity.onCreate 375, text input warmed 5347
+2026-12-29 19:28:45.293 TokenCheckLinux[4735:19104] droid-thread: FinalizerWatchdogDaemon TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:22496)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.sleepFor(Daemons.java:243)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForFinalization(Daemons.java:255)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:213)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 19:28:45.293 TokenCheckLinux[4735:19104] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:293)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 19:28:45.294 TokenCheckLinux[4735:19104] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:22496)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:1061)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 19:28:45.294 TokenCheckLinux[4735:19104] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:116)
+2026-12-29 19:28:45.294 TokenCheckLinux[4735:19104] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 19:28:45.294 TokenCheckLinux[4735:19104] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:369461944)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java)
+    at java.lang.Thread.run(Thread.java)
