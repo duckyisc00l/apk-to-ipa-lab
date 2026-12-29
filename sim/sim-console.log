@@ -1,0 +1,310 @@
+2026-12-29 22:30:22.998 FeatCheckIntel[34703:93063] perf: probe on
+2026-12-29 22:30:23.072 FeatCheckIntel[34703:93133] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-29 22:30:23.073 FeatCheckIntel[34703:93133] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-29 22:30:23.077 FeatCheckIntel[34703:93133] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@1075d540)
+2026-12-29 22:30:23.077 FeatCheckIntel[34703:93133] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@1075d120)
+2026-12-29 22:30:23.404 FeatCheckIntel[34703:93063] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-29 22:30:23.808 FeatCheckIntel[34703:93133] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-29 22:30:23.819 FeatCheckIntel[34703:93133] netcheck: KeyStore BKS ok (0 entries)
+2026-12-29 22:30:24.152 FeatCheckIntel[34703:93063] droid: data in the app group group.com.duckyisc00l.featcheckintel
+2026-12-29 22:30:24.903 FeatCheckIntel[34703:93063] droid: locale en_US
+2026-12-29 22:30:24.904 FeatCheckIntel[34703:93133] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-29 22:30:24.906 FeatCheckIntel[34703:93063] droid: start lab.featcheck density 2.0 screen 750x1294
+2026-12-29 22:30:24.920 FeatCheckIntel[34703:93063] D/WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+2026-12-29 22:30:24.960 FeatCheckIntel[34703:93063] D/WM-PackageManagerHelper: androidx.work.impl.background.systemjob.SystemJobService enabled
+2026-12-29 22:30:24.960 FeatCheckIntel[34703:93063] D/WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+2026-12-29 22:30:25.581 FeatCheckIntel[34703:93063] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-29 22:30:25.594 FeatCheckIntel[34703:93063] droid-check: Locale methods: toLanguageTag | of 19 | toLanguageTag() = en-US
+2026-12-29 22:30:25.594 FeatCheckIntel[34703:93063] droid-check: reflection stack arguments ok
+2026-12-29 22:30:25.605 FeatCheckIntel[34703:93063] droid: content frame 0,20 375x647 of 375x667 points
+2026-12-29 22:30:25.830 FeatCheckIntel[34703:93063] frames: display link silent, using timers at 60 Hz
+2026-12-29 22:30:25.884 FeatCheckIntel[34703:93063] droid: game controller 10 connected: Gamepad (player 1)
+2026-12-29 22:30:26.146 FeatCheckIntel[34703:93063] droid: resume lab.featcheck.MainActivity
+2026-12-29 22:30:26.155 FeatCheckIntel[34703:93063] perf: first text measure on the main thread 0 ms
+2026-12-29 22:30:26.186 FeatCheckIntel[34703:93063] perf: flat views 2, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-29 22:30:26.186 FeatCheckIntel[34703:93063] perf: first frame 13824 ms after launch, 3189 ms after main()
+2026-12-29 22:30:26.187 FeatCheckIntel[34703:93063] perf: startup (ms after main): app delegate 253, didFinishLaunching 408, native libraries 462, droid start 1909, Application made 1910, providers 2034, Application.onCreate 2595, window 2675, MainActivity resumed 3151, MainActivity.onCreate 3151, first frame 3189
+2026-12-29 22:30:26.187 FeatCheckIntel[34703:93063] perf: stall 357 ms = app code (taps, posts) 272 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 2 ms), drawing 54 ms (7 views), other 29 ms
+2026-12-29 22:30:26.195 FeatCheckIntel[34703:93156] perf: warmed the main font in 98 ms (background, from main())
+2026-12-29 22:30:26.195 FeatCheckIntel[34703:93063] I/FeatCheck: PASS notification posted: with 2 buttons
+2026-12-29 22:30:26.481 FeatCheckIntel[34703:93063] I/FeatCheck: PASS haptics: feedback true, amplitude control true
+2026-12-29 22:30:26.482 FeatCheckIntel[34703:93063] perf: stall 241 ms = app code (taps, posts) 237 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 3 ms
+2026-12-29 22:30:26.482 FeatCheckIntel[34703:93063] droid: window focus -> android.app.Activity$1 (held 334 ms for its threads)
+2026-12-29 22:30:26.567 FeatCheckIntel[34703:93063] droid: alarm clock at Tue Dec 29 23:30:26 UTC 2026 (in the app only)
+2026-12-29 22:30:26.567 FeatCheckIntel[34703:93063] I/FeatCheck: PASS alarm clock: next at Tue Dec 29 23:30:26 UTC 2026
+2026-12-29 22:30:26.568 FeatCheckIntel[34703:93063] droid: alarm clock cleared (in the app only)
+2026-12-29 22:30:26.568 FeatCheckIntel[34703:93063] perf: stall 86 ms = app code (taps, posts) 85 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 0 ms
+2026-12-29 22:30:26.591 FeatCheckIntel[34703:93282] I/FeatCheck: PASS work: WorkManager ran the worker
+2026-12-29 22:30:26.593 FeatCheckIntel[34703:93179] I/WM-WorkerWrapper: Worker result SUCCESS for Work [ id=f9c3b5f7-1d4d-49c5-a759-f0028d61dfd2, tags={ lab.featcheck.Worker1 } ]
+2026-12-29 22:30:27.317 FeatCheckIntel[34703:93063] I/FeatCheck: INFO biometric available: code 11
+2026-12-29 22:30:27.362 FeatCheckIntel[34703:93063] perf: stall 620 ms = app code (taps, posts) 607 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 13 ms
+2026-12-29 22:30:27.363 FeatCheckIntel[34703:93063] perf: 7 frames, main thread stalls 5 over 16.7 ms, 4 over 50 ms, longest 620.8 ms, runtime work 550 us avg, 1542 us max | so far 1 s drawing, 5 stalls, 4 over 50 ms, longest 620.8 ms, work max 1542 us
+2026-12-29 22:30:27.379 FeatCheckIntel[34703:93063] I/FeatCheck: FAIL biometric: 11 Biometry is not enrolled.
+2026-12-29 22:30:27.568 FeatCheckIntel[34703:93063] I/FeatCheck: PASS job: ran job 42
+2026-12-29 22:30:27.607 FeatCheckIntel[34703:93063] I/FeatCheck: INFO tile listening: label Feat tile, state 1
+2026-12-29 22:30:27.986 FeatCheckIntel[34703:93063] I/FeatCheck: PASS alarm: rang
+2026-12-29 22:30:28.101 FeatCheckIntel[34703:93063] ax: check ok, 2 views hold painted text, 12 elements
+2026-12-29 22:30:28.362 FeatCheckIntel[34703:93063] perf: 5 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 16.5 ms, runtime work 339 us avg, 453 us max | so far 2 s drawing, 5 stalls, 4 over 50 ms, longest 620.8 ms, work max 1542 us
+2026-12-29 22:30:29.144 FeatCheckIntel[34703:93063] droid: text to [+15550100] goes to the Messages compose sheet for the person to send
+2026-12-29 22:30:29.156 FeatCheckIntel[34703:93063] droid: text could not be sent (no Messages)
+2026-12-29 22:30:29.550 FeatCheckIntel[34703:93063] I/FeatCheck: FAIL contacts query: 0 numbers: 
+2026-12-29 22:30:29.887 FeatCheckIntel[34703:93063] perf: stall 146 ms = app code (taps, posts) 141 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 4 ms
+2026-12-29 22:30:30.375 FeatCheckIntel[34703:93063] perf: 1 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 146.5 ms, runtime work 491 us avg, 491 us max | so far 3 s drawing, 7 stalls, 5 over 50 ms, longest 620.8 ms, work max 1542 us
+2026-12-29 22:30:31.197 FeatCheckIntel[34703:93063] perf: text input warmed in 502 ms
+2026-12-29 22:30:31.473 FeatCheckIntel[34703:93167] perf: main thread busy 766 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:120
+2026-12-29 22:30:31.479 FeatCheckIntel[34703:93063] perf: stall 784 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 784 ms
+2026-12-29 22:30:31.550 FeatCheckIntel[34703:93063] I/FeatCheck: INFO calendar events this week: 0: 
+2026-12-29 22:30:31.553 FeatCheckIntel[34703:93063] I/FeatCheck: INFO calendar query: no calendar to write to
+2026-12-29 22:30:32.026 FeatCheckIntel[34703:93063] Attempt to present <EKEventEditViewController: 0x111888e00> on <j_lab_droid_ios_Controller: 0x10e116d80> which is waiting for a delayed presention of <CNContactPickerViewController: 0x10f832a00> to complete
+2026-12-29 22:30:32.028 FeatCheckIntel[34703:93063] perf: stall 549 ms = app code (taps, posts) 547 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 2 ms
+2026-12-29 22:30:32.135 FeatCheckIntel[34703:93538] D/ProfileInstaller: Installing profile for lab.featcheck
+2026-12-29 22:30:32.482 FeatCheckIntel[34703:93063] perf: 1 frames, main thread stalls 2 over 16.7 ms, 1 over 50 ms, longest 549.8 ms, runtime work 851 us avg, 851 us max | so far 4 s drawing, 11 stalls, 7 over 50 ms, longest 620.8 ms, work max 1542 us
+2026-12-29 22:30:33.757 FeatCheckIntel[34703:93063] Attempt to present <UIAlertController: 0x10f82ac00> on <j_lab_droid_ios_Controller: 0x10e116d80> which is waiting for a delayed presention of <CNContactPickerViewController: 0x10f832a00> to complete
+2026-12-29 22:30:34.957 FeatCheckIntel[34703:93063] I/FeatCheck: INFO brightness: asked for 0.8
+2026-12-29 22:30:35.079 FeatCheckIntel[34703:93063] perf: stall 114 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 13 ms (1 views), other 100 ms
+2026-12-29 22:30:35.200 FeatCheckIntel[34703:93063] perf: stall 124 ms = app code (taps, posts) 11 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 112 ms
+2026-12-29 22:30:37.267 FeatCheckIntel[34703:93167] perf: main thread busy 734 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:120
+2026-12-29 22:30:37.368 FeatCheckIntel[34703:93167] perf: main thread busy 2112 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:120
+2026-12-29 22:30:37.966 FeatCheckIntel[34703:93063] perf: stall 2710 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 2710 ms
+2026-12-29 22:30:37.967 FeatCheckIntel[34703:93063] perf: 1 frames, main thread stalls 5 over 16.7 ms, 3 over 50 ms, longest 2710.3 ms, runtime work 327 us avg, 327 us max | so far 5 s drawing, 18 stalls, 10 over 50 ms, longest 2710.3 ms, work max 1542 us
+2026-12-29 22:30:38.430 FeatCheckIntel[34703:93063] droid: live activity 42 shown: Feat Check download
+2026-12-29 22:30:38.684 FeatCheckIntel[34703:93063] perf: startup at 15 s (ms after main): app delegate 253, didFinishLaunching 408, native libraries 462, droid start 1909, Application made 1910, providers 2034, Application.onCreate 2595, window 2675, MainActivity resumed 3151, MainActivity.onCreate 3151, text input warmed 8200
+2026-12-29 22:30:38.684 FeatCheckIntel[34703:93063] perf: stall 718 ms = app code (taps, posts) 598 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 120 ms
+2026-12-29 22:30:38.685 FeatCheckIntel[34703:93063] droid: print Feat Check page: 6372 bytes of PDF to the print sheet
+2026-12-29 22:30:39.406 FeatCheckIntel[34703:93167] perf: main thread busy 721 ms, at: UIPrintInteractionController.$m$presentAnimated$completionHandler$ < UIPrintInteractionController.present < IosFeatures$13.run:362 < IosFeatures.main:32 < IosFeatures.print:357 < PrintManager$2$1.onWriteFinished:54 < PrintHelper$1.onPostExecute < PrintHelper$1.onPostExecute < AsyncTask$2$1$1.run:26 < Droid.guard:470 < AsyncTask$2$1.run:26 < IosBackend.guard:175 < IosBackend$5.run:100 < RunnableAsObjCBlockMarshaler.invoked:136 < UIApplication.main < UIApplication.main:442 < Main.main:120
+2026-12-29 22:30:39.626 FeatCheckIntel[34703:93156] perf: warmed fallback fonts in 10429 ms (background), each ms: 218 3556 321 33 1004 3530 2 351 1 44 677 256 12 4 6 1 25 0
+2026-12-29 22:30:40.117 FeatCheckIntel[34703:93167] perf: main thread busy 1432 ms, at: UIPrintInteractionController.$m$presentAnimated$completionHandler$ < UIPrintInteractionController.present < IosFeatures$13.run:362 < IosFeatures.main:32 < IosFeatures.print:357 < PrintManager$2$1.onWriteFinished:54 < PrintHelper$1.onPostExecute < PrintHelper$1.onPostExecute < AsyncTask$2$1$1.run:26 < Droid.guard:470 < AsyncTask$2$1.run:26 < IosBackend.guard:175 < IosBackend$5.run:100 < RunnableAsObjCBlockMarshaler.invoked:136 < UIApplication.main < UIApplication.main:442 < Main.main:120
+2026-12-29 22:30:40.386 FeatCheckIntel[34703:93063] I/FeatCheck: INFO bonjour search: _ipp._tcp
+2026-12-29 22:30:40.387 FeatCheckIntel[34703:93063] droid: Bluetooth Unsupported
+2026-12-29 22:30:40.388 FeatCheckIntel[34703:93063] I/FeatCheck: PASS bonjour announce: as Feat Check
+2026-12-29 22:30:40.388 FeatCheckIntel[34703:93852] I/FeatCheck: FAIL bluetooth scan: failed 3
+2026-12-29 22:30:40.390 FeatCheckIntel[34703:93063] perf: stall 1705 ms = app code (taps, posts) 1702 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 3 ms
+2026-12-29 22:30:40.526 FeatCheckIntel[34703:93063] perf: stall 102 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 102 ms
+2026-12-29 22:30:41.073 FeatCheckIntel[34703:93063] perf: stall 547 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 547 ms
+2026-12-29 22:30:41.391 FeatCheckIntel[34703:93063] perf: 1 frames, main thread stalls 2 over 16.7 ms, 2 over 50 ms, longest 547.0 ms, runtime work 890 us avg, 890 us max | so far 6 s drawing, 22 stalls, 14 over 50 ms, longest 2710.3 ms, work max 1542 us
+2026-12-29 22:30:44.438 FeatCheckIntel[34703:93063] I/FeatCheck: PASS foreground service: ran to 100% and ended
+2026-12-29 22:30:45.402 FeatCheckIntel[34703:93063] perf: 1 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.3 ms, runtime work 557 us avg, 557 us max | so far 7 s drawing, 22 stalls, 14 over 50 ms, longest 2710.3 ms, work max 1542 us
+2026-12-29 22:30:45.603 FeatCheckIntel[34703:93196] droid-thread: WM.task-2 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1037)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1097)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 22:30:45.604 FeatCheckIntel[34703:93196] droid-thread: Binder:ble WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1037)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1097)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 22:30:45.604 FeatCheckIntel[34703:93196] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:364)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:231)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:208)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 22:30:45.605 FeatCheckIntel[34703:93196] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:442)
+    at lab.droid.ios.Main.main(Main.java:120)
+2026-12-29 22:30:45.605 FeatCheckIntel[34703:93196] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:991)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:44)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:18)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 22:30:45.606 FeatCheckIntel[34703:93196] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:401)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:102)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 22:30:45.607 FeatCheckIntel[34703:93196] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:574)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:100)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 22:30:45.610 FeatCheckIntel[34703:93196] droid-thread: WM.task-1 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1037)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1097)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 22:30:45.611 FeatCheckIntel[34703:93196] droid-thread: androidx.work-1 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1037)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1097)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 22:30:45.612 FeatCheckIntel[34703:93196] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:364)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:131)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 22:30:45.612 FeatCheckIntel[34703:93196] droid-thread: pool-3-thread-1 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1037)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1097)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 22:30:45.613 FeatCheckIntel[34703:93196] droid-thread: WM.task-3 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1037)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1097)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 22:30:53.393 FeatCheckIntel[34703:93063] perf: stall 62 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 62 ms
+2026-12-29 22:30:55.106 FeatCheckIntel[34703:93063] perf: stall 62 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 62 ms
+2026-12-29 22:30:56.951 FeatCheckIntel[34703:93063] perf: stall 65 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 65 ms
+2026-12-29 22:31:15.176 FeatCheckIntel[34703:93063] perf: stall 55 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 55 ms
+2026-12-29 22:31:15.617 FeatCheckIntel[34703:93196] droid-thread: WM.task-2 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1037)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1097)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 22:31:15.617 FeatCheckIntel[34703:93196] droid-thread: Binder:ble WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1037)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1097)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 22:31:15.617 FeatCheckIntel[34703:93196] droid-thread: Thread-21 RUNNABLE
+2026-12-29 22:31:15.618 FeatCheckIntel[34703:93196] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:364)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:231)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:208)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 22:31:15.618 FeatCheckIntel[34703:93196] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:442)
+    at lab.droid.ios.Main.main(Main.java:120)
+2026-12-29 22:31:15.619 FeatCheckIntel[34703:93196] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:991)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:44)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:18)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 22:31:15.619 FeatCheckIntel[34703:93196] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:401)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:102)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 22:31:15.619 FeatCheckIntel[34703:93196] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:574)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:100)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 22:31:15.620 FeatCheckIntel[34703:93196] droid-thread: WM.task-1 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1037)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1097)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 22:31:15.661 FeatCheckIntel[34703:93196] droid-thread: androidx.work-1 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1037)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1097)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 22:31:15.674 FeatCheckIntel[34703:93196] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:364)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:131)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 22:31:15.675 FeatCheckIntel[34703:93196] droid-thread: pool-3-thread-1 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1037)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1097)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 22:31:15.677 FeatCheckIntel[34703:93196] droid-thread: WM.task-3 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1037)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1097)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 22:31:18.643 FeatCheckIntel[34703:93063] perf: stall 65 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 65 ms
+2026-12-29 22:31:18.733 FeatCheckIntel[34703:93063] perf: stall 83 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 83 ms
+2026-12-29 22:31:23.713 FeatCheckIntel[34703:93063] perf: stall 58 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 58 ms
+2026-12-29 22:31:51.645 FeatCheckIntel[34703:93063] perf: stall 53 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 53 ms
+2026-12-29 22:31:55.773 FeatCheckIntel[34703:93167] perf: main thread busy 768 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:120
+2026-12-29 22:31:57.340 FeatCheckIntel[34703:93167] perf: main thread busy 1566 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:120
+2026-12-29 22:31:58.052 FeatCheckIntel[34703:93167] perf: main thread busy 2834 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:120
+2026-12-29 22:31:59.468 FeatCheckIntel[34703:93167] perf: main thread busy 3545 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:120
+2026-12-29 22:31:59.973 FeatCheckIntel[34703:93167] perf: main thread busy 4961 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:120
+2026-12-29 22:32:02.405 FeatCheckIntel[34703:93167] perf: main thread busy 5668 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:120
+2026-12-29 22:32:06.718 FeatCheckIntel[34703:93063] perf: stall 12110 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 12110 ms
+2026-12-29 22:32:07.178 FeatCheckIntel[34703:93063] perf: stall 460 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 460 ms
+2026-12-29 22:32:10.405 FeatCheckIntel[34703:93063] perf: stall 105 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 105 ms
+2026-12-29 22:32:11.759 FeatCheckIntel[34703:93063] perf: stall 51 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 51 ms
+2026-12-29 22:32:21.497 FeatCheckIntel[34703:93063] perf: stall 474 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 474 ms
