@@ -1,0 +1,35 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffcfdf6
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view LinearLayout [0,0 1170x2289]
+              view AppBarLayout #app_bar_layout [0,0 1170x192]
+                view MaterialToolbar #toolbar [0,0 1170x192]
+                  canvas ActionMenuView [1050,12 120x168]
+                    label ActionMenuItemView #action_scan_qr_code [0,36 120x96]
+                      image [24,12 72x72] img=ic_qr_code_scanner_24dp.png tint=#ff49454f
+                    image ActionMenuPresenter$OverflowMenuButton [120,84 0x0]
+              scroll ScrollView [0,192 1170x2097]
+                view RelativeLayout [0,0 1170x2097]
+                  view LinearLayout #linearLayout [0,1329 1170x768]
+                    view Space [48,0 1074x249]
+                    label MaterialTextView [48,249 645x78] "Join the Conversation"
+                    label MaterialTextView [48,351 1067x51] "Do you already have an XMPP account? This might be the case if you are already using a different XMPP client or have used Conversations before. If not you can create a new XMPP account right now.\nHint: Some email providers also provide XMPP accounts."
+                    button MaterialButton #register_new_account [565,450 557x144] "CREATE NEW ACCOUNT"
+                    button MaterialButton #use_existing [433,594 689x144] "I ALREADY HAVE AN ACCOUNT"
+                  view RelativeLayout [0,0 1170x1329]
+                    image AppCompatImageView [261,340 648x648] img=main_logo.png
+
+# drawn (screen position and size)
+image [1074,60 72x72]
+text 'Join the Conversation' [48,1765 645x66]
+text 'Do you already have an XMPP ac' [48,1869 1009x42]
+text 'the case if you are already us' [48,1870 1047x42]
+text 'or have used Conversations bef' [48,1871 1058x42]
+text 'a new XMPP account right now.' [48,1872 598x42]
+text 'Hint: Some email providers als' [48,1873 1067x42]
+text 'CREATE NEW ACCOUNT' [613,2015 461x42]
+text 'I ALREADY HAVE AN ACCOUNT' [481,2159 593x42]
+image [285,556 600x600]
