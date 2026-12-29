@@ -1,0 +1,129 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 14 of the app's libraries in memory
+bench: 41 Android functions they import aren't there: __get_h_errno ACameraManager_openCamera ACaptureSessionOutputContainer_create ACameraDevice_createCaptureRequest ACaptureRequest_setEntry_u8 ACameraOutputTarget_create ACaptureRequest_addTarget ACaptureSessionOutput_create ACaptureSessionOutputContainer_add AImageReader_new AImageReader_setImageListener AImageReader_getWindow ACameraDevice_createCaptureSession ACameraCaptureSession_setRepeatingRequest ACameraManager_create ACameraManager_getCameraIdList ACameraManager_getCameraCharacteristics ACameraMetadata_getConstEntry ACameraMetadata_free ACameraManager_deleteCameraIdList ACameraManager_delete AImageReader_getFormat AImageReader_acquireLatestImage AImage_delete ACameraDevice_getId ACameraDevice_close ACameraCaptureSession_abortCaptures ACameraCaptureSession_stopRepeating ACameraCaptureSession_close ACaptureRequest_removeTarget ACaptureRequest_free ACameraOutputTarget_free ACaptureSessionOutputContainer_remove ACaptureSessionOutput_free ACaptureSessionOutputContainer_free AImageReader_delete AImage_getWidth AImage_getHeight AImage_getPlaneRowStride AImage_getPlaneData AImage_getPlanePixelStride
+bench: 14 native libraries; 2649 native methods bound by name, 5 without a Java side here
+lx-jni: field mNativePath J: not found
+lx: JNI_OnLoad libandroidx.graphics.path.so -> 0xffffffff
+lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+Exception in thread "main" java.lang.NoSuchFieldError: android.graphics.Path.mNativePath J
+	at lab.natives.Lx.start0(Native Method)
+	at lab.natives.Lx.start(Lx.java:39)
+	at lab.droid.headless.NativeBench.start(NativeBench.java:61)
+	at lab.droid.headless.Main.main(Main.java:61)
+lx: JNI_OnLoad liblinphone.so -> 0x10002
+lx: 14 translated libraries started
+lx: libc++_shared.so code at 0xffc3e5c3c000, data at 0xffc3e5d75000
+lx: libZXing.so code at 0xffc3e6139000, data at 0xffc3e625d000
+lx: libandroidx.graphics.path.so code at 0xffc43d8d0000, data at 0xffc43d8d5000
+lx: libbctoolbox.so code at 0xffc3e5ec8000, data at 0xffc3e5ff1000
+lx: libjpeg.so code at 0xffc3e62b6000, data at 0xffc3e6322000
+lx: libjsoncpp.so code at 0xffc3e6350000, data at 0xffc3e638c000
+lx: libortp.so code at 0xffc3e5de8000, data at 0xffc3e5e43000
+lx: libsrtp2.so code at 0xffc3e5b27000, data at 0xffc3e5ba7000
+lx: libturbojpeg.so code at 0xffc3e5a97000, data at 0xffc3e5b1b000
+lx: libmediastreamer2.so code at 0xffc3e4bf0000, data at 0xffc3e533a000
+lx: liblinphone.so code at 0xffc3b28e0000, data at 0xffc3b3f48000
+lx: libmsaaudio.so code at 0xffc41ba00000, data at 0xffc41ba13000
+lx: libmsandroidcamera2.so code at 0xffc418b20000, data at 0xffc418b31000
+lx: libmswebrtc.so code at 0xffc3e5e58000, data at 0xffc3e5eb4000
+bench: 2 libraries had a JNI_OnLoad
+droid: start org.linphone density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+W/FactoryImpl: Unable to load optional library ffmpeg-linphone: no ffmpeg-linphone in java.library.path: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bench/jl
+I/lx-jni: native first called: nativeHasZrtp()Z
+I/lx-jni: native first called: i(Ljava/lang/String;)V
+I/lx-jni: native first called: init()J
+I/lx-jni: native first called: setLogCollectionPath(JLjava/lang/String;)V
+I/lx-jni: native first called: enableLogCollection(JI)V
+I/lx-jni: native first called: setCacheDir(JLjava/lang/String;)V
+I/Linphone: [Preferences] Overriding /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/files/.linphonerc by linphonerc_default asset
+I/Linphone: [Preferences] Overriding /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/files/linphonerc by linphonerc_factory asset
+I/Linphone: [Preferences] Overriding /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/files/assistant_linphone_default_values by assistant_linphone_default_values asset
+I/Linphone: [Preferences] Overriding /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/files/assistant_third_party_default_values by assistant_third_party_default_values asset
+I/lx-jni: native first called: createConfigWithFactory(JLjava/lang/String;Ljava/lang/String;)Lorg/linphone/core/Config;
+I/lx-jni: native first called: setLoggerDomain(Ljava/lang/String;)V
+I/lx-jni: native first called: get(J)Lorg/linphone/core/LoggingService;
+I/lx-jni: native first called: setLogLevel(JI)V
+I/lx-jni: native first called: getBool(JLjava/lang/String;Ljava/lang/String;Z)Z
+I/lx-jni: native first called: enableLogcatLogs(Z)V
+I/lx-jni: native first called: setDomain(Ljava/lang/String;)V
+I/lx-jni: native first called: i(Ljava/lang/String;Ljava/lang/String;)V
+droid-missing: android.telecom.ConnectionService.<init>
+I/c: hasInvalidBuildVersion: versionSdkInt=[34]
+I/c: hasInvalidBuildVersion: versionSdkInt=[34]
+I/c: hasPlatformV2Apis: versionSdkInt=[34]
+droid-missing: android.telecom.PhoneAccountHandle.<init>
+droid-missing: android.telecom.PhoneAccount.builder()
+I/c: hasPlatformV2Apis: versionSdkInt=[34]
+I/lx-jni: native first called: e(Ljava/lang/String;Ljava/lang/String;)V
+I/lx-jni: native first called: createCoreWithConfig3(JLorg/linphone/core/Config;Ljava/lang/Object;)Lorg/linphone/core/Core;
+I/lx-jni: native first called: d(Ljava/lang/String;Ljava/lang/String;)V
+droid-missing: android.app.ActivityManager.isBackgroundRestricted()
+I/lx-jni: native first called: w(Ljava/lang/String;Ljava/lang/String;)V
+D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+I/lx-jni: native first called: getString(JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+lx-jni: static field TYPE_BUILTIN_MIC I: not found
+lx: signal 11 at ? in libjvm.so, address (nil), thread 4098
+ x0=0 x1=0 x2=0 x3=0
+ x4=ffc3e57dcea8 x5=ffc3e57dce5b x6=6f6620746f6e203a x7=a646e756f662074
+ x8=ffc3e63c24b0 x9=0 x10=49 x11=ffffffd8
+ x12=ffc3e57dcfd0 x13=1 x14=0 x15=0
+ x16=ffc43ce13b00 x17=ffc43d9d81f0 x18=ffc4007185b0 x19=ffc4387a3da0
+ x20=0 x21=ffc4387a4050 x22=ffc4387a40d8 x23=ffc3a8009b60
+ x24=ffc3a8064f90 x25=ffc3e57dfa78 x26=ffc4387610f0 x27=ffc3a804a040
+ x28=ffc3a800acd0 x29=ffc3e57dcfd0 x30=ffc43ce13b88
+lx:   called from ? in libjvm.so
+lx:   from libmediastreamer2.so+0x2db2b4 (ms_android_sound_utils_create+0x4f0)
+lx:   from libmediastreamer2.so+0x2db29c (ms_android_sound_utils_create+0x4d8)
+lx:   from libmediastreamer2.so+0x29d338 (ms_factory_init_voip+0x30)
+lx:   from libmediastreamer2.so+0x29d628 (ms_factory_new_with_voip_and_directories+0x38)
+lx:   from liblinphone.so+0x11e2868 (_linphone_core_stop_async_end+0xab0)
+lx:   from liblinphone.so+0x11e3314 (_Z30_linphone_core_new_with_configP16_LinphoneCoreCbsP9_LpConfigPvS3_hh+0xa0)
+lx:   from liblinphone.so+0x126b738 (Java_org_linphone_core_FactoryImpl_createCoreWithConfig3+0xac)
+I/lx-jni: native first called: getInt(JLjava/lang/String;Ljava/lang/String;I)I
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+[22.843s][warning][safepoint] 
+[22.843s][warning][safepoint] # SafepointSynchronize::begin: Timeout detected:
+[22.843s][warning][safepoint] # SafepointSynchronize::begin: Timed out while spinning to reach a safepoint.
+[22.843s][warning][safepoint] # SafepointSynchronize::begin: Threads which did not reach the safepoint:
+[22.843s][warning][safepoint] # "Core Thread" #17 daemon prio=5 os_prio=0 cpu=31.09ms elapsed=20.09s tid=0x0000ffc4387a3da0 nid=0x1002 runnable  [0x0000ffc3e57dd000]
+[22.843s][warning][safepoint]    java.lang.Thread.State: RUNNABLE
+[22.843s][warning][safepoint] 
+[22.843s][warning][safepoint] # SafepointSynchronize::begin: (End of list)
+lx: signal 4 at pause in libc.so.6, address 0x3e900000fe3, thread 4098
+ x0=fffffffffffffffc x1=0 x2=0 x3=0
+ x4=0 x5=ffc3e64634e2 x6=ffc3e57de8e0 x7=206d6f7266202020
+ x8=49 x9=0 x10=0 x11=0
+ x12=ffc4384582b0 x13=3 x14=4083a9 x15=0
+ x16=1 x17=ffc3e6430270 x18=f x19=ffc3e57db6b0
+ x20=8b x21=23 x22=ffc43da91600 x23=21
+ x24=ffc3e63fd5a8 x25=ffc3e57db520 x26=ffc3e57db6b0 x27=ffc3e57dbea0
+ x28=ffc3a800acd0 x29=ffc3e57db4e0 x30=ffc43d9a6990
+lx:   called from pause in libc.so.6
+lx:   from libmediastreamer2.so+0x2db2b4 (ms_android_sound_utils_create+0x4f0)
+lx:   from libmediastreamer2.so+0x2db29c (ms_android_sound_utils_create+0x4d8)
+lx:   from libmediastreamer2.so+0x29d338 (ms_factory_init_voip+0x30)
+lx:   from libmediastreamer2.so+0x29d628 (ms_factory_new_with_voip_and_directories+0x38)
+lx:   from liblinphone.so+0x11e2868 (_linphone_core_stop_async_end+0xab0)
+lx:   from liblinphone.so+0x11e3314 (_Z30_linphone_core_new_with_configP16_LinphoneCoreCbsP9_LpConfigPvS3_hh+0xa0)
+lx:   from liblinphone.so+0x126b738 (Java_org_linphone_core_FactoryImpl_createCoreWithConfig3+0xac)
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  Internal Error (safepoint.cpp:829), pid=4067, tid=4074
+#  fatal error: Safepoint sync time longer than 20000ms detected when executing ICBufferFull.
+#
+# JRE version: OpenJDK Runtime Environment Temurin-17.0.21.1+2 (17.0.21.1+2) (build 17.0.21.1+2)
+# Java VM: OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (17.0.21.1+2, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, linux-aarch64)
+# Problematic frame:
+# V  [libjvm.so+0xc0ed34]  SafepointSynchronize::print_safepoint_timeout()+0x2a4
+#
+# Core dump will be written. Default location: Determined by the following: "/usr/lib/systemd/systemd-coredump %P %u %g %s %t 9223372036854775808 %h %d" (alternatively, falling back to /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/core.4067)
+#
+# An error report file with more information is saved as:
+# /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/hs_err.log
+#
+# If you would like to submit a bug report, please visit:
+#   https://github.com/adoptium/adoptium-support/issues
+#
+timeout: the monitored command dumped core

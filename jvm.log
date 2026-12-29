@@ -1,0 +1,18 @@
+[0.002s] Using G1
+[0.310s] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 19M->10M(252M) 3.315ms
+[0.310s] Safepoint "G1CollectForAllocation", Time since last: 286804804 ns, Reaching safepoint: 3840 ns, Cleanup: 31729 ns, At safepoint: 3372902 ns, Total: 3408471 ns
+[0.555s] Safepoint "ICBufferFull", Time since last: 244838509 ns, Reaching safepoint: 4632 ns, Cleanup: 64946 ns, At safepoint: 2560 ns, Total: 72138 ns
+[0.567s] GC(1) Pause Young (Normal) (G1 Evacuation Pause) 21M->12M(252M) 4.361ms
+[0.567s] Safepoint "G1CollectForAllocation", Time since last: 7924938 ns, Reaching safepoint: 4128 ns, Cleanup: 13721 ns, At safepoint: 4410936 ns, Total: 4428785 ns
+[1.421s] GC(2) Pause Young (Normal) (G1 Evacuation Pause) 36M->15M(252M) 3.552ms
+[1.421s] Safepoint "G1CollectForAllocation", Time since last: 850319604 ns, Reaching safepoint: 5224 ns, Cleanup: 80962 ns, At safepoint: 3592966 ns, Total: 3679152 ns
+[1.767s] GC(3) Pause Young (Normal) (G1 Evacuation Pause) 56M->16M(252M) 2.998ms
+[1.767s] Safepoint "G1CollectForAllocation", Time since last: 343151655 ns, Reaching safepoint: 4984 ns, Cleanup: 20089 ns, At safepoint: 3034511 ns, Total: 3059584 ns
+[22.843s] 
+[22.843s] # SafepointSynchronize::begin: Timeout detected:
+[22.843s] # SafepointSynchronize::begin: Timed out while spinning to reach a safepoint.
+[22.843s] # SafepointSynchronize::begin: Threads which did not reach the safepoint:
+[22.843s] # "Core Thread" #17 daemon prio=5 os_prio=0 cpu=31.09ms elapsed=20.09s tid=0x0000ffc4387a3da0 nid=0x1002 runnable  [0x0000ffc3e57dd000]
+[22.843s]    java.lang.Thread.State: RUNNABLE
+[22.843s] 
+[22.843s] # SafepointSynchronize::begin: (End of list)
