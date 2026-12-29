@@ -1,0 +1,28 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 122 calls, 9 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x92
+- fixed  java/lang/Runtime.exec(Ljava/lang/String;)Ljava/lang/Process; (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/Runtime.exec([Ljava/lang/String;)Ljava/lang/Process; (in the rt jar, but missing at run time)  x3
+- fixed  java/lang/System.exit(I)V (in the rt jar, but missing at run time)  x14
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x8
+- fixed  java/lang/reflect/Method.isDefault()Z  x1
+- fixed  java/nio/channels/SocketChannel.getRemoteAddress()Ljava/net/SocketAddress;  x1
+- fixed  java/util/HashMap.putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Iterator.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- NO HELPER  java/lang/ClassLoader.registerAsParallelCapable()Z  x1
+- NO HELPER  java/net/URLClassLoader.close()V  x1
+- NO HELPER  java/net/URLClassLoader.registerAsParallelCapable()Z  x1
+- NO HELPER  java/nio/ByteBuffer.put(ILjava/nio/ByteBuffer;II)Ljava/nio/ByteBuffer;  x1
+- class not in rt  java/lang/CharSequence$_CC  x3
+- class not in rt  java/lang/Iterable$_CC  x90
+- class not in rt  java/util/Collection$_CC  x8
+- class not in rt  java/util/Comparator$_CC  x215
+- class not in rt  java/util/Iterator$_CC  x33
+- class not in rt  java/util/List$_CC  x22
+- class not in rt  java/util/Map$_CC  x11
+- class not in rt  java/util/zip/Checksum$_CC  x4
+- class not in rt  javax/microedition/khronos/egl/EGL10  x20
+- class not in rt  javax/microedition/khronos/egl/EGLContext  x3
+- class not in rt  javax/microedition/khronos/opengles/GL10  x9
+- class not in rt  javax/naming/directory/DirContext  x2
+- class not in rt  javax/naming/directory/InitialDirContext  x1

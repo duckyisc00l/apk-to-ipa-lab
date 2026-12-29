@@ -1,0 +1,93 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 2 of the app's libraries in memory
+bench: 2 native libraries; 151 native methods bound by name, 0 without a Java side here
+lx: 2 translated libraries started
+lx: libarc-freetype.so code at 0xffde9ebb1000, data at 0xffde9ec20000
+lx: libarc.so code at 0xffde9ea47000, data at 0xffde9eaee000
+bench: 0 libraries had a JNI_OnLoad
+droid: start io.anuke.mindustry density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+droid-crash: start mindustry.android.AndroidLauncher: java.lang.RuntimeException: can't create activity mindustry.android.AndroidLauncher
+	at lab.droid.Droid$11.run(Droid.java:217)
+	at lab.droid.Droid.guard(Droid.java:385)
+	at lab.droid.Droid.create(Droid.java:214)
+	at lab.droid.Droid$10.run(Droid.java:208)
+	at lab.droid.headless.HeadlessBackend.runReal(HeadlessBackend.java:155)
+	at lab.droid.headless.HeadlessBackend.run(HeadlessBackend.java:130)
+	at lab.droid.headless.Main.main(Main.java:66)
+Caused by: java.lang.ExceptionInInitializerError
+	at java.base/java.lang.Class.forName0(Native Method)
+	at java.base/java.lang.Class.forName(Class.java:377)
+	at lab.droid.Droid$11.run(Droid.java:216)
+	... 6 more
+Caused by: arc.util.ArcRuntimeException: Couldn't load shared library 'libarcarm64.so' for target: Linux, 64-bit
+	at arc.util.SharedLibraryLoader.load(Unknown Source)
+	at arc.util.ArcNativesLoader.load(Unknown Source)
+	at arc.backend.android.AndroidApplication.<clinit>(Unknown Source)
+	... 9 more
+Caused by: arc.util.ArcRuntimeException: Unable to read file for extraction: libarcarm64.so
+	at arc.util.SharedLibraryLoader.readFile(Unknown Source)
+	at arc.util.SharedLibraryLoader.loadFile(Unknown Source)
+	... 12 more
+
+lx: no new frame since the last screenshot (0 so far); the threads inside the app's libraries:
+== bench: exploring past the first screen ==
+native frames: none (no window was asked for)
+SUMMARY: FAIL (app errors logged)
+
+## Steps
+- `wait 3000` -> ok
+- `shot 01-launch` -> saved 01-launch.png
+- `dump 01-launch` -> saved 01-launch.tree.txt
+- `wait 3000` -> ok
+- `shot 02-later` -> saved 02-later.png
+- `explore 8` -> 0 taps, 0 opened a screen, dialog or menu, 0 with an error
+
+## The app's native code
+native frames: none (no window was asked for)
+
+## Missing Android features hit
+
+## App errors (first line of each)
+- droid-crash: start mindustry.android.AndroidLauncher: java.lang.RuntimeException: can't create activity mindustry.android.AndroidLauncher
+
+## Exploring (taps on the app's screens)
+- errors after taps: 0
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.0 ms, 2 views measured
+- one-view relayout: 0.01 ms, 2 views measured
+
+## Notes (system actions)
+
+## Log (last 200 lines)
+```
+droid: start io.anuke.mindustry density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+droid-crash: start mindustry.android.AndroidLauncher: java.lang.RuntimeException: can't create activity mindustry.android.AndroidLauncher
+	at lab.droid.Droid$11.run(Droid.java:217)
+	at lab.droid.Droid.guard(Droid.java:385)
+	at lab.droid.Droid.create(Droid.java:214)
+	at lab.droid.Droid$10.run(Droid.java:208)
+	at lab.droid.headless.HeadlessBackend.runReal(HeadlessBackend.java:155)
+	at lab.droid.headless.HeadlessBackend.run(HeadlessBackend.java:130)
+	at lab.droid.headless.Main.main(Main.java:66)
+Caused by: java.lang.ExceptionInInitializerError
+	at java.base/java.lang.Class.forName0(Native Method)
+	at java.base/java.lang.Class.forName(Class.java:377)
+	at lab.droid.Droid$11.run(Droid.java:216)
+	... 6 more
+Caused by: arc.util.ArcRuntimeException: Couldn't load shared library 'libarcarm64.so' for target: Linux, 64-bit
+	at arc.util.SharedLibraryLoader.load(Unknown Source)
+	at arc.util.ArcNativesLoader.load(Unknown Source)
+	at arc.backend.android.AndroidApplication.<clinit>(Unknown Source)
+	... 9 more
+Caused by: arc.util.ArcRuntimeException: Unable to read file for extraction: libarcarm64.so
+	at arc.util.SharedLibraryLoader.readFile(Unknown Source)
+	at arc.util.SharedLibraryLoader.loadFile(Unknown Source)
+	... 12 more
+
+```
+
