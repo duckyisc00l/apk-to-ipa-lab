@@ -1,0 +1,182 @@
+2026-12-29 10:54:55.213 vMerge2048[31773:88724] perf: probe on
+2026-12-29 10:54:55.343 vMerge2048[31773:88848] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-29 10:54:55.344 vMerge2048[31773:88848] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-29 10:54:55.354 vMerge2048[31773:88848] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@12c6f930)
+2026-12-29 10:54:55.355 vMerge2048[31773:88848] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@12c6f510)
+2026-12-29 10:54:55.410 vMerge2048[31773:88848] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-29 10:54:55.410 vMerge2048[31773:88848] netcheck: KeyStore BKS ok (0 entries)
+2026-12-29 10:54:55.494 vMerge2048[31773:88724] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-29 10:54:55.529 vMerge2048[31773:88848] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+lx: 3 translated libraries started
+lx: libc++_shared.so code at 0x104ba0000, data at 0x10a98c000
+lx: libgodot_android.so code at 0x104ce8000, data at 0x10a9a4000
+lx: libhint_engine.so code at 0x109204000, data at 0x10ad3c000
+2026-12-29 10:54:55.651 vMerge2048[31773:88724] droid: data in this app's own folder
+2026-12-29 10:54:55.653 vMerge2048[31773:88724] droid: screen reader on
+2026-12-29 10:54:55.667 vMerge2048[31773:88724] droid: language en (1 texts; phone: [en-US])
+2026-12-29 10:54:55.667 vMerge2048[31773:88724] droid: locale en_US
+2026-12-29 10:54:55.668 vMerge2048[31773:88724] droid: start com.mahiron.merge2048 density 2.0 screen 750x1294
+2026-12-29 10:54:55.676 vMerge2048[31773:88724] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-29 10:54:55.680 vMerge2048[31773:88724] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-29 10:54:55.681 vMerge2048[31773:88724] droid: content frame 0,20 375x647 of 375x667 points
+2026-12-29 10:54:55.908 vMerge2048[31773:88724] droid: Godot in the Simulator: started on its Compatibility renderer (the Simulator's Metal can't run Godot's Vulkan renderers)
+2026-12-29 10:54:55.909 vMerge2048[31773:88724] D/GodotActivity: Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --edge_to_edge, --background_color, #121019, --rendering-method, gl_compatibility, --rendering-driver, opengl3]
+2026-12-29 10:54:55.909 vMerge2048[31773:88724] D/GodotActivity: Launch intent Intent { act=android.intent.action.MAIN cmp=com.mahiron.merge2048/com.godot.game.GodotApp } with parameters []
+2026-12-29 10:54:55.913 vMerge2048[31773:88724] V/GodotActivity: Creating new Godot fragment instance.
+2026-12-29 10:54:55.921 vMerge2048[31773:88724] V/Godot: Initializing Godot plugin registry
+2026-12-29 10:54:55.921 vMerge2048[31773:88724] I/GodotPluginRegistry: Registering runtime plugin AndroidRuntime
+2026-12-29 10:54:55.922 vMerge2048[31773:88724] V/Godot: InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --edge_to_edge, --background_color, #121019, --rendering-method, gl_compatibility, --rendering-driver, opengl3]
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_initialize
+lx: dlsym libiconv_open: not found
+lx: dlsym libiconv: not found
+lx: dlsym libiconv_close: not found
+lx: dlsym iconv_open: not found
+lx: dlsym iconv: not found
+lx: dlsym iconv_close: not found
+lx: dlsym bsd_iconv_open: not found
+lx: dlsym bsd_iconv: not found
+lx: dlsym bsd_iconv_close: not found
+lx: dlsym rpl_iconv_open: not found
+lx: dlsym rpl_iconv: not found
+lx: dlsym rpl_iconv_close: not found
+lx: dlopen libiconv.2.so: not a translated library
+lx: dlopen libiconv.so: not a translated library
+lx: dlsym locale_charset: not found
+lx: dlopen libcharset.1.so: not a translated library
+lx: dlopen libcharset.so: not a translated library
+2026-12-29 10:54:55.929 vMerge2048[31773:88724] V/Godot: Godot native layer initialization completed: true
+2026-12-29 10:54:55.929 vMerge2048[31773:88724] V/Godot: Setting up native layer with params: [--xr-mode, off, --fullscreen, --rendering-method, gl_compatibility, --rendering-driver, opengl3]
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_setup
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_getProjectResourceDir
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)
+2026-12-29 10:54:56.092 vMerge2048[31773:88724] V/Godot: Godot native layer setup completed
+2026-12-29 10:54:56.092 vMerge2048[31773:88724] V/Godot: OnInitRenderView: GodotFragment{12233930} (ac27eee8-a9db-45c5-8b18-0685eecc0de1 id=0x7f07002c)
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_getGlobal
+2026-12-29 10:54:56.093 vMerge2048[31773:88724] D/Godot: Render view should be transparent: false
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_getRendererInfo
+2026-12-29 10:54:56.095 vMerge2048[31773:88724] D/Godot: renderingDevice: opengl3 (Commandline)
+			renderer: gl_compatibility (Default)
+I/lx-jni: native first called: Java_org_godotengine_godot_plugin_GodotPlugin_nativeRegisterSingleton
+I/lx-jni: native first called: Java_org_godotengine_godot_plugin_GodotPlugin_nativeRegisterMethod
+2026-12-29 10:54:56.099 vMerge2048[31773:88724] V/Godot: OnStart: GodotFragment{12233930} (ac27eee8-a9db-45c5-8b18-0685eecc0de1 id=0x7f07002c)
+2026-12-29 10:54:56.100 vMerge2048[31773:88724] droid: resume com.godot.game.GodotApp
+2026-12-29 10:54:56.100 vMerge2048[31773:88724] V/Godot: OnResume: GodotFragment{12233930} (ac27eee8-a9db-45c5-8b18-0685eecc0de1 id=0x7f07002c)
+2026-12-29 10:54:56.101 vMerge2048[31773:88724] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_focusin
+2026-12-29 10:54:56.101 vMerge2048[31773:88724] droid: SurfaceView 750x1294 attached, 1 callbacks: surface created
+2026-12-29 10:54:56.102 vMerge2048[31773:88724] frames: display link silent, using timers at 60 Hz
+2026-12-29 10:54:56.127 vMerge2048[31773:88724] perf: first frame 4910 ms after launch, 915 ms after main()
+2026-12-29 10:54:56.127 vMerge2048[31773:88724] perf: startup (ms after main): app delegate 88, didFinishLaunching 284, native libraries 342, droid start 456, Application made 456, providers 463, Application.onCreate 467, window 476, GodotApp resumed 888, GodotApp.onCreate 888, first frame 915
+2026-12-29 10:54:56.128 vMerge2048[31773:88724] perf: stall 238 ms = app code (taps, posts) 213 ms (inflating 0 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 35 ms (13 views), other 0 ms
+2026-12-29 10:54:56.128 vMerge2048[31773:88724] perf: flat views 7, turned real: children 2, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-29 10:54:56.138 vMerge2048[31773:88724] droid: SurfaceView 1334x750 attached, 1 callbacks: surface created
+2026-12-29 10:54:56.139 vMerge2048[31773:88724] droid: content frame 0,0 667x375 of 667x375 points
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_onOrientationChange
+2026-12-29 10:54:56.142 vMerge2048[31773:88864] perf: warmed the main font in 65 ms (background, from main())
+2026-12-29 10:54:56.255 vMerge2048[31773:88724] droid: window focus -> android.app.Activity$1
+2026-12-29 10:54:56.255 vMerge2048[31773:88724] droid: SurfaceView 1334x750 attached, 1 callbacks: surface created
+2026-12-29 10:54:56.256 vMerge2048[31773:88932] W/RegularContextFactory: creating OpenGL ES 3.0 context :
+I/lx: EGL: drawing to a window the app's Java side set up
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_newcontext
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_resize
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_onRendererResumed
+I/lx-jni: native first called: Java_org_godotengine_godot_GodotLib_step
+I/godot: Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+2026-12-29 10:54:56.753 vMerge2048[31773:88724] droid: content frame 0,0 375x667 of 375x667 points
+2026-12-29 10:54:56.782 vMerge2048[31773:88724] droid: content frame 0,20 375x647 of 375x667 points
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/1A8CE54A-372C-441F-8C93-B7D2A5149354/Documents/droid-data/files/shader_cache/CopyShaderGLES3/5c7a32ad0ad7fb9d94ba71909f3fc9549f7b2e78637c244d4c9596870a1e5b15/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/1A8CE54A-372C-441F-8C93-B7D2A5149354/Documents/droid-data/files/shader_cache/CopyShaderGLES3/5c7a32ad0ad7fb9d94ba71909f3fc9549f7b2e78637c244d4c9596870a1e5b15/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+2026-12-29 10:54:56.891 vMerge2048[31773:88724] perf: 18 frames, main thread stalls 2 over 16.7 ms, 1 over 50 ms, longest 238.6 ms, runtime work 48 us avg, 419 us max | so far 1 s drawing, 2 stalls, 1 over 50 ms, longest 238.6 ms, work max 419 us
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/1A8CE54A-372C-441F-8C93-B7D2A5149354/Documents/droid-data/files/shader_cache/CopyShaderGLES3/5c7a32ad0ad7fb9d94ba71909f3fc9549f7b2e78637c244d4c9596870a1e5b15/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/1A8CE54A-372C-441F-8C93-B7D2A5149354/Documents/droid-data/files/shader_cache/PostShaderGLES3/50750d758f17146fa1ef9e8989b24fe4b7eba6f42320462f5c83bb88d8082f03/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/1A8CE54A-372C-441F-8C93-B7D2A5149354/Documents/droid-data/files/shader_cache/PostShaderGLES3/50750d758f17146fa1ef9e8989b24fe4b7eba6f42320462f5c83bb88d8082f03/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/1A8CE54A-372C-441F-8C93-B7D2A5149354/Documents/droid-data/files/shader_cache/PostShaderGLES3/50750d758f17146fa1ef9e8989b24fe4b7eba6f42320462f5c83bb88d8082f03/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/1A8CE54A-372C-441F-8C93-B7D2A5149354/Documents/droid-data/files/shader_cache/FeedShaderGLES3/7eb4861350516cfbc5981bcda497905e39e92df7cf9b6adf3ebe5087a89f800c/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/1A8CE54A-372C-441F-8C93-B7D2A5149354/Documents/droid-data/files/shader_cache/FeedShaderGLES3/7eb4861350516cfbc5981bcda497905e39e92df7cf9b6adf3ebe5087a89f800c/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/1A8CE54A-372C-441F-8C93-B7D2A5149354/Documents/droid-data/files/shader_cache/FeedShaderGLES3/7eb4861350516cfbc5981bcda497905e39e92df7cf9b6adf3ebe5087a89f800c/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/1A8CE54A-372C-441F-8C93-B7D2A5149354/Documents/droid-data/files/shader_cache/SceneShaderGLES3/b332d4b5400bccc5db7095a825f95d8f7fdb726e845d0dbfbc060cb2125d681e/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/1A8CE54A-372C-441F-8C93-B7D2A5149354/Documents/droid-data/files/shader_cache/SceneShaderGLES3/b332d4b5400bccc5db7095a825f95d8f7fdb726e845d0dbfbc060cb2125d681e/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/1A8CE54A-372C-441F-8C93-B7D2A5149354/Documents/droid-data/files/shader_cache/SceneShaderGLES3/b332d4b5400bccc5db7095a825f95d8f7fdb726e845d0dbfbc060cb2125d681e/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+I/godot: OpenGL API OpenGL ES 3.0 APPLE-23.0.2 - Compatibility - Using Device: Apple Inc. - Apple Software Renderer
+
+2026-12-29 10:54:57.430 vMerge2048[31773:88905] perf: warmed 9 view classes in 3 ms (background)
+I/godot: 
+
+2026-12-29 10:54:58.452 vMerge2048[31773:88932] perf: GL frames shown 1, first one (1334x750)
+2026-12-29 10:54:58.569 vMerge2048[31773:88932] perf: GL frames shown 1, first one (750x1294)
+2026-12-29 10:54:59.094 vMerge2048[31773:88932] V/Godot: OnGodotSetupCompleted
+I/godot: 2048 Merge 1.3.1: hints on the native engine
+
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/1A8CE54A-372C-441F-8C93-B7D2A5149354/Documents/droid-data/files/save.json: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/1A8CE54A-372C-441F-8C93-B7D2A5149354/Documents/droid-data/files/save.json: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/1A8CE54A-372C-441F-8C93-B7D2A5149354/Documents/droid-data/files/save.json.bak: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/1A8CE54A-372C-441F-8C93-B7D2A5149354/Documents/droid-data/files/save.json.bak: No such file or directory
+I/lx-jni: native first called: Java_org_godotengine_godot_variant_Callable_nativeCall
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/1A8CE54A-372C-441F-8C93-B7D2A5149354/Documents/droid-data/files/save.json.tmp: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/1A8CE54A-372C-441F-8C93-B7D2A5149354/Documents/droid-data/files/save.json: No such file or directory
+2026-12-29 10:54:59.317 vMerge2048[31773:88932] V/Godot: OnGodotMainLoopStarted
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/1A8CE54A-372C-441F-8C93-B7D2A5149354/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/10dd901793ed2682cb5423946913cb7c04ce4b67cc76495f1ee7e8c281824994/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/1A8CE54A-372C-441F-8C93-B7D2A5149354/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/10dd901793ed2682cb5423946913cb7c04ce4b67cc76495f1ee7e8c281824994/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/1A8CE54A-372C-441F-8C93-B7D2A5149354/Documents/droid-data/files/shader_cache/CanvasShaderGLES3/10dd901793ed2682cb5423946913cb7c04ce4b67cc76495f1ee7e8c281824994/fa7b62523470356194bdf709eb2639ab149a07cc.cache: No such file or directory
+2026-12-29 10:55:00.100 vMerge2048[31773:88864] perf: warmed fallback fonts in 950 ms (background), each ms: 128 130 46 12 9 32 0 26 36 16 17 0 0 0 0 0 0 0
+2026-12-29 10:55:00.728 vMerge2048[31773:88724] perf: text input warmed in 30 ms
+2026-12-29 10:55:01.244 vMerge2048[31773:89429] D/ProfileInstaller: Installing profile for com.mahiron.merge2048
+2026-12-29 10:55:04.841 vMerge2048[31773:88932] perf: GL frames shown 10, 1.4 fps since the first (750x1294)
+lx: a condition wait has lasted 10 s; thread 0x16decb000 calls:
+lx:   at 0x102b183b0 (not translated code: lxs_pthread_cond_wait+0x1f4 in vMerge2048)
+lx:   at libc++_shared.so+0xe95ac
+lx:   at libgodot_android.so+0x3b01244
+lx:   at libgodot_android.so+0x3998b5c
+lx:   at libgodot_android.so+0x39991cc
+lx:   at 0x11061e5ac (not translated code: _pthread_start+0x68 in libsystem_pthread.dylib)
+lx:   at 0x110619998 (not translated code: thread_start+0x8 in libsystem_pthread.dylib)
+lx:   stack libc++_shared.so+0xe95ac
+lx:   stack libgodot_android.so+0x3b01244
+lx:   stack libgodot_android.so+0x3998b5c
+lx:   stack libgodot_android.so+0x3b01184
+lx:   stack libgodot_android.so+0x39991cc
+2026-12-29 10:55:10.216 vMerge2048[31773:88724] perf: startup at 15 s (ms after main): app delegate 88, didFinishLaunching 284, native libraries 342, droid start 456, Application made 456, providers 463, Application.onCreate 467, window 476, GodotApp resumed 888, GodotApp.onCreate 888, text input warmed 5516
+2026-12-29 10:55:15.685 vMerge2048[31773:88896] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:5)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:69)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 10:55:15.685 vMerge2048[31773:88896] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:117)
+2026-12-29 10:55:15.686 vMerge2048[31773:88896] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:1056633200)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 10:55:15.686 vMerge2048[31773:88896] droid-thread: GLThread 12 RUNNABLE
+    at org.godotengine.godot.GodotLib.step(Native Method)
+    at org.godotengine.godot.gl.GodotRenderer.onDrawFrame(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.guardedRun(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.run(Unknown Source)
+2026-12-29 10:55:15.688 vMerge2048[31773:88896] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:213)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 10:55:15.689 vMerge2048[31773:88896] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:0)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 10:55:15.689 vMerge2048[31773:88896] droid-thread: Thread-13 RUNNABLE
+2026-12-29 10:55:15.691 vMerge2048[31773:88896] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 10:55:25.702 vMerge2048[31773:88724] ax: check ok, 0 views hold painted text, 0 elements

@@ -1,0 +1,169 @@
+2026-12-29 10:57:53.354 vReadMe[39897:109405] perf: probe on
+2026-12-29 10:57:53.637 vReadMe[39897:109602] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-29 10:57:53.637 vReadMe[39897:109602] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-29 10:57:53.642 vReadMe[39897:109602] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@9ecf3f0)
+2026-12-29 10:57:53.642 vReadMe[39897:109602] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@9edbfc0)
+2026-12-29 10:57:53.690 vReadMe[39897:109602] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-29 10:57:53.691 vReadMe[39897:109602] netcheck: KeyStore BKS ok (0 entries)
+2026-12-29 10:57:53.772 vReadMe[39897:109405] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-29 10:57:54.006 vReadMe[39897:109602] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-29 10:57:54.096 vReadMe[39897:109405] droid: data in the app group group.com.duckyisc00l.vreadme
+2026-12-29 10:57:54.098 vReadMe[39897:109405] droid: screen reader on
+2026-12-29 10:57:54.120 vReadMe[39897:109405] droid: language en-AU (36 texts; phone: [en-US])
+2026-12-29 10:57:54.120 vReadMe[39897:109405] droid: locale en_US
+2026-12-29 10:57:54.121 vReadMe[39897:109405] droid: start io.loopstring.readme density 2.0 screen 750x1294
+2026-12-29 10:57:54.144 vReadMe[39897:109405] D/WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+2026-12-29 10:57:54.180 vReadMe[39897:109405] D/WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+2026-12-29 10:57:54.182 vReadMe[39897:109744] D/WM-ForceStopRunnable: The default process name was not specified.
+2026-12-29 10:57:54.183 vReadMe[39897:109744] D/WM-ForceStopRunnable: Performing cleanup operations.
+2026-12-29 10:57:54.192 vReadMe[39897:109405] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-29 10:57:54.198 vReadMe[39897:109405] W/SoLoader: Initializing SoLoader: 0
+2026-12-29 10:57:54.198 vReadMe[39897:109405] W/SoLoader: Recording new base apk path: /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/42478466-1F7E-42DE-875F-051F15A62363/vReadMe.app/droid
+Previously recorded 0 base apk paths.
+2026-12-29 10:57:54.200 vReadMe[39897:109405] I/SoLoader: Preparing SO source: DirectorySoSource[root = /vendor/lib64 flags = 2]
+2026-12-29 10:57:54.200 vReadMe[39897:109405] I/SoLoader: Preparing SO source: DirectorySoSource[root = /system/lib64 flags = 2]
+2026-12-29 10:57:54.200 vReadMe[39897:109405] I/SoLoader: Preparing SO source: DirectApkSoSource[root = [/Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/42478466-1F7E-42DE-875F-051F15A62363/vReadMe.app/droid!/lib/arm64-v8a]]
+2026-12-29 10:57:54.202 vReadMe[39897:109405] droid-crash: Application.onCreate: java.lang.RuntimeException: java.io.FileNotFoundException: /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/42478466-1F7E-42DE-875F-051F15A62363/vReadMe.app/droid: open failed: EISDIR (Is a directory)
+	at io.loopstring.readme.MainApplication.onCreate(Unknown Source)
+	at lab.droid.Droid$7.run(Droid.java:186)
+	at lab.droid.Droid.guard(Droid.java)
+	at lab.droid.Droid.boot(Droid.java:33760)
+	at lab.droid.Droid.start(Droid.java:58)
+	at lab.droid.ios.Controller.layout(Controller.java:142)
+	at lab.droid.ios.Controller.viewSafeAreaInsetsDidChange(Controller.java:197)
+	at lab.droid.ios.Controller.$cb$viewSafeAreaInsetsDidChange(Controller.java)
+	at org.robovm.objc.$M.void_objc_msgSend(Native Method)
+	at org.robovm.objc.$M.void_objc_msgSend_instance($M.java:32747)
+	at org.robovm.apple.uikit.UIWindow.makeKeyAndVisible(UIWindow.java)
+	at lab.droid.ios.Main.didFinishLaunching(Main.java:65555)
+	at lab.droid.ios.Main.$cb$application$didFinishLaunchingWithOptions$(Main.java)
+	at org.robovm.apple.uikit.UIApplication.main(Native Method)
+	at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+	at lab.droid.ios.Main.main(Main.java:117)
+Caused by: java.io.FileNotFoundException: /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/42478466-1F7E-42DE-875F-051F15A62363/vReadMe.app/droid: open failed: EISDIR (Is a directory)
+	at libcore.io.IoBridge.open(IoBridge.java:405)
+	at java.io.RandomAccessFile.<init>(RandomAccessFile.java:118)
+	at java.io.RandomAccessFile.<init>(RandomAccessFile.java)
+	at java.util.zip.ZipFile.<init>(ZipFile.java:149)
+	at java.util.zip.ZipFile.<init>(ZipFile.java:123)
+	at com.facebook.soloader.a.i(Unknown Source)
+	at com.facebook.soloader.a.d(Unknown Source)
+	at com.facebook.soloader.SoLoader.h(Unknown Source)
+	at com.facebook.soloader.SoLoader.init(Unknown Source)
+	... 16 more
+Caused by: libcore.io.ErrnoException: open failed: EISDIR (Is a directory)
+	at libcore.io.IoBridge.open(IoBridge.java:398)
+	... 24 more
+2026-12-29 10:57:54.207 vReadMe[39897:109405] droid-check: Locale methods: toLanguageTag | of 19 | toLanguageTag() = en-US
+2026-12-29 10:57:54.209 vReadMe[39897:109405] droid: content frame 0,20 375x647 of 375x667 points
+2026-12-29 10:57:54.209 vReadMe[39897:109744] E/WM-SerialExecutorImpl: Delegate executor failed to execute
+java.lang.NoSuchMethodError: sun.misc.Unsafe.getAndSetObject(Ljava/lang/Object;JLjava/lang/Object;)Ljava/lang/Object;
+	at aj1.a(Unknown Source)
+	at ak.g(Unknown Source)
+	at ak.o(Unknown Source)
+	at ak.execute(Unknown Source)
+	at t11.a(Unknown Source)
+	at j.run(Unknown Source)
+	at q71.run(Unknown Source)
+	at yj.run(Unknown Source)
+2026-12-29 10:57:54.209 vReadMe[39897:109744] droid-crash: uncaught on DefaultDispatcher-worker-1: java.lang.NoSuchMethodError: sun.misc.Unsafe.getAndSetObject(Ljava/lang/Object;JLjava/lang/Object;)Ljava/lang/Object;
+	at aj1.a(Unknown Source)
+	at ak.g(Unknown Source)
+	at ak.o(Unknown Source)
+	at ak.execute(Unknown Source)
+	at t11.a(Unknown Source)
+	at j.run(Unknown Source)
+	at q71.run(Unknown Source)
+	at yj.run(Unknown Source)
+2026-12-29 10:57:54.209 vReadMe[39897:109744] droid-crash: uncaught on DefaultDispatcher-worker-1 (again, x2): java.lang.NoSuchMethodError: sun.misc.Unsafe.getAndSetObject(Ljava/lang/Object;JLjava/lang/Object;)Ljava/lang/Object;
+2026-12-29 10:57:54.225 vReadMe[39897:109405] perf: first text measure on the main thread 0 ms
+2026-12-29 10:57:54.339 vReadMe[39897:109405] perf: slow draw 114 ms in android.widget.TextView#ffffffff 0x0
+2026-12-29 10:57:54.557 vReadMe[39897:109405] frames: display link silent, using timers at 60 Hz
+2026-12-29 10:57:54.562 vReadMe[39897:109405] D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+2026-12-29 10:57:54.571 vReadMe[39897:109405] droid-crash: start io.loopstring.readme.MainActivity: java.lang.UnsatisfiedLinkError: Couldn't load react_featureflagsjni from loader java.lang.PathClassLoader[/Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/42478466-1F7E-42DE-875F-051F15A62363/vReadMe.app/lib/classes0.jar:/Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/42478466-1F7E-42DE-875F-051F15A62363/vReadMe.app/lib/app.jar:/Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/42478466-1F7E-42DE-875F-051F15A62363/vReadMe.app/lib/robovm-objc.jar:/Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/42478466-1F7E-42DE-875F-051F15A62363/vReadMe.app/lib/robovm-cocoatouch.jar]: findLibrary returned null
+	at java.lang.Runtime.loadLibrary(Runtime.java:396)
+	at java.lang.System.loadLibrary(System.java:708)
+	at lab.natives.Natives.loadLibrary(Natives.java:37)
+	at com.facebook.soloader.SoLoader.l(Unknown Source)
+	at com.facebook.soloader.SoLoader.k(Unknown Source)
+	at com.facebook.react.internal.featureflags.ReactNativeFeatureFlagsCxxInterop.<clinit>(Unknown Source)
+	at ks0.enableBridgelessArchitecture(Unknown Source)
+	at np0.run(Unknown Source)
+	at io.loopstring.readme.MainActivity.onCreate(Unknown Source)
+	at android.app.Activity.performCreate(Activity.java:102)
+	at lab.droid.Droid$12.run(Droid.java:278)
+	at lab.droid.Droid.guard(Droid.java)
+	at lab.droid.Droid.create(Droid.java)
+	at lab.droid.Droid$11.run(Droid.java:256)
+	at lab.droid.ios.IosBackend.guard(IosBackend.java:171)
+	at lab.droid.ios.IosBackend$5.run(IosBackend.java:96)
+	at org.robovm.objc.RunnableAsObjCBlockMarshaler.invoked(RunnableAsObjCBlockMarshaler.java:5724)
+	at org.robovm.apple.uikit.UIApplication.main(Native Method)
+	at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+	at lab.droid.ios.Main.main(Main.java:117)
+2026-12-29 10:57:54.586 vReadMe[39897:109649] perf: warmed the main font in 292 ms (background, from main())
+2026-12-29 10:57:54.640 vReadMe[39897:109405] droid: resume io.loopstring.readme.MainActivity
+2026-12-29 10:57:54.642 vReadMe[39897:109405] droid-crash: onResume: java.lang.NullPointerException
+	at java.util.Objects.requireNonNull(Objects.java:3760)
+	at io.loopstring.readme.MainActivity.r(Unknown Source)
+	at io.loopstring.readme.MainActivity.onResume(Unknown Source)
+	at android.app.Activity.performResume(Activity.java:65664)
+	at lab.droid.Droid$20.run(Droid.java:443)
+	at lab.droid.Droid.guard(Droid.java)
+	at lab.droid.Droid.lifecycle(Droid.java:892942196)
+	at lab.droid.ios.Main.didBecomeActive(Main.java:45)
+	at lab.droid.ios.Main.$cb$applicationDidBecomeActive$(Main.java)
+	at org.robovm.apple.uikit.UIApplication.main(Native Method)
+	at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+	at lab.droid.ios.Main.main(Main.java:117)
+2026-12-29 10:57:54.647 vReadMe[39897:109405] perf: first frame 4931 ms after launch, 1295 ms after main()
+2026-12-29 10:57:54.648 vReadMe[39897:109405] perf: startup (ms after main): app delegate 218, didFinishLaunching 422, native libraries 654, droid start 769, Application made 772, providers 834, Application.onCreate 853, window 862, MainActivity.onCreate 1218, first frame 1295
+2026-12-29 10:57:54.648 vReadMe[39897:109405] perf: stall 90 ms = app code (taps, posts) 29 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 13 ms), drawing 137 ms (7 views), other 0 ms
+2026-12-29 10:57:55.558 vReadMe[39897:109405] perf: 2 frames, main thread stalls 3 over 16.7 ms, 1 over 50 ms, longest 90.5 ms, runtime work 7 us avg, 7 us max | so far 1 s drawing, 3 stalls, 1 over 50 ms, longest 90.5 ms, work max 7 us
+2026-12-29 10:57:58.166 vReadMe[39897:109649] perf: warmed fallback fonts in 577 ms (background), each ms: 57 59 16 13 3 11 0 1 7 3 1 1 0 0 0 1 0 0
+2026-12-29 10:57:59.271 vReadMe[39897:109405] perf: text input warmed in 37 ms
+2026-12-29 10:58:00.544 vReadMe[39897:110871] D/ProfileInstaller: Installing profile for io.loopstring.readme
+2026-12-29 10:58:08.355 vReadMe[39897:109405] perf: startup at 15 s (ms after main): app delegate 218, didFinishLaunching 422, native libraries 654, droid start 769, Application made 772, providers 834, Application.onCreate 853, window 862, MainActivity.onCreate 1218, text input warmed 5924
+2026-12-29 10:58:14.215 vReadMe[39897:109750] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:15296)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 10:58:14.216 vReadMe[39897:109750] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:213)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 10:58:14.216 vReadMe[39897:109750] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:117)
+2026-12-29 10:58:14.217 vReadMe[39897:109750] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:277)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 10:58:14.220 vReadMe[39897:109750] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:197)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 10:58:14.221 vReadMe[39897:109750] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:277)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:207)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 10:58:14.221 vReadMe[39897:109750] droid-thread: DefaultDispatcher-worker-2 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:3268)
+    at yj.run(Unknown Source)
+2026-12-29 10:58:24.233 vReadMe[39897:109405] ax: check ok, 0 views hold painted text, 0 elements
