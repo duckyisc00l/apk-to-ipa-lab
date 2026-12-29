@@ -1,0 +1,16 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 8 of the app's libraries in memory
+bench: 8 native libraries; 493 native methods bound by name, 5 without a Java side here
+lx-jni: field mNativePath J: not found
+lx: JNI_OnLoad libandroidx.graphics.path.so -> 0xffffffff
+lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+Exception in thread "main" java.lang.NoSuchFieldError: android.graphics.Path.mNativePath J
+	at lab.natives.Lx.start0(Native Method)
+	at lab.natives.Lx.start(Lx.java:39)
+	at lab.droid.headless.NativeBench.start(NativeBench.java:61)
+	at lab.droid.headless.Main.main(Main.java:61)
+lx-jni: field descriptor I: not found
+E/NativeCrypto: could not find field descriptor
+lx: abort() was called
+lx:   from libconscrypt_jni.so+0x101988 (JNI_OnLoad+0xdc8)
+lx:   from libconscrypt_jni.so+0x100c30 (JNI_OnLoad+0x70)
