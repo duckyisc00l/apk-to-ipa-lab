@@ -234,3 +234,50 @@ iOS versions here: iOS 27.0 iOS 27.1 iOS 27.2
   - log: E/flutter: [ERROR:flutter/lib/ui/ui_dart_state.cc(209)] Unhandled Exception: Location with the name "UTC" doesn't exist
   - log: E/flutter: [ERROR:flutter/lib/ui/ui_dart_state.cc(209)] Unhandled Exception: SqliteException(3850): disk I/O error, disk I/O error (code 3850)
 
+## ipad (iPad)
+
+- **yAntennaPod** (iPad Pro 11-inch): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 40 elements, 3 texts, 6 controls (0 with no name, 0 smaller than 24 pt), 0 off the 834x1210 screen
+  - start: ax: no tree (Expecting value: line 1 column 1 (char 0))
+  - 2026-12-29 12:46:02.183 yAntennaPod[25061:327079] droid: content frame 0,32 834x1153 of 834x1210 points
+  - log: 2026-12-29 12:46:01.899 yAntennaPod[25061:327165] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: androidx.work.impl.WorkerStoppedException
+- **yFossifyCalendar** (iPad Pro 11-inch): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 92 elements, 3 texts, 58 controls (5 with no name, 5 smaller than 24 pt), 0 off the 834x1210 screen
+  - start: ax: 92 elements, 3 texts, 58 controls (5 with no name, 5 smaller than 24 pt), 0 off the 834x1210 screen
+  - 2026-12-29 12:48:58.816 yFossifyCalendar[28702:338240] droid: content frame 0,32 834x1153 of 834x1210 points
+  - log: 2026-12-29 12:48:58.313 yFossifyCalendar[28702:338321] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+- **yFossifyNotes** (iPad Pro 11-inch): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 40 elements, 2 texts, 7 controls (1 with no name, 0 smaller than 24 pt), 0 off the 834x1210 screen
+  - start: ax: 40 elements, 2 texts, 7 controls (1 with no name, 0 smaller than 24 pt), 0 off the 834x1210 screen
+  - 2026-12-29 12:51:08.275 yFossifyNotes[33063:349501] droid: content frame 0,32 834x1153 of 834x1210 points
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+  - log: 2026-12-29 12:51:08.062 yFossifyNotes[33063:349666] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+- **yKeePassDX** (iPad Pro 11-inch): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 35 elements, 2 texts, 6 controls (1 with no name, 0 smaller than 24 pt), 0 off the 834x1210 screen
+  - start: ax: 35 elements, 2 texts, 6 controls (1 with no name, 0 smaller than 24 pt), 0 off the 834x1210 screen
+  - 2026-12-29 12:52:31.173 yKeePassDX[37078:359576] droid: content frame 0,32 834x1153 of 834x1210 points
+  - log: 2026-12-29 12:52:30.663 yKeePassDX[37078:360026] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: 2026-12-29 12:52:31.354 yKeePassDX[37078:359576] D/com.kunzisoft.keepass.utils.DexUtil: Failed to check for DeX mode; likely not Samsung device: java.lang.NoSuchFieldException: SEM_DESKTOP_MODE_ENABLE
+- **yParti** (iPad Pro 11-inch): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: VoiceOver finds NOTHING on this screen (18 elements, no text, no controls)
+  - start: ax: VoiceOver finds NOTHING on this screen (18 elements, no text, no controls)
+  - 2026-12-29 12:54:33.958 yParti[41742:370988] droid: content frame 0,32 834x1153 of 834x1210 points
+  - log: java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+- **yReadMe** (iPad Pro 11-inch): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: 34 elements, 2 texts, 5 controls (0 with no name, 0 smaller than 24 pt), 0 off the 834x1210 screen
+  - start: ax: 34 elements, 2 texts, 5 controls (0 with no name, 0 smaller than 24 pt), 0 off the 834x1210 screen
+  - 2026-12-29 12:55:52.963 yReadMe[45540:380427] droid: content frame 0,32 834x1153 of 834x1210 points
+  - log: 2026-12-29 12:55:52.601 yReadMe[45540:380520] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: I/lx-jni: native first called: initHybrid(Lcom/facebook/react/runtime/JSRuntimeFactory;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/face
+- **yShorey** (iPad Pro 11-inch): PASS. launched, still running, crash reports 0, steps 0 ok / 0 failed, expects 0 passed / 0 failed
+  - main: ax: VoiceOver finds NOTHING on this screen (19 elements, no text, no controls)
+  - start: ax: VoiceOver finds NOTHING on this screen (19 elements, no text, no controls)
+  - 2026-12-29 12:56:55.882 yShorey[49060:389192] droid: content frame 0,32 834x1153 of 834x1210 points
+  - log: 2026-12-29 12:56:55.550 yShorey[49060:389664] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: E/flutter: [ERROR:flutter/lib/ui/ui_dart_state.cc(209)] Unhandled Exception: Location with the name "UTC" doesn't exist
+  - log: E/flutter: [ERROR:flutter/lib/ui/ui_dart_state.cc(209)] Unhandled Exception: SqliteException(3850): disk I/O error, disk I/O error (code 3850)
+
