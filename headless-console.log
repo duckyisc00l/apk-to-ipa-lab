@@ -1,0 +1,69 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 8 of the app's libraries in memory
+bench: 8 native libraries; 272 native methods bound by name, 1 without a Java side here
+lx-jni: field mNativePath J: not found
+lx: JNI_OnLoad libandroidx.graphics.path.so -> 0xffffffff
+lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+Exception in thread "main" java.lang.NoSuchFieldError: android.graphics.Path.mNativePath J
+	at lab.natives.Lx.start0(Native Method)
+	at lab.natives.Lx.start(Lx.java:39)
+	at lab.droid.headless.NativeBench.start(NativeBench.java:61)
+	at lab.droid.headless.Main.main(Main.java:61)
+lx: JNI_OnLoad libjingle_peerconnection_so.so -> 0x10006
+lx: JNI_OnLoad libjnidispatch.so -> 0x10004
+lx: JNI_OnLoad libmaplibre.so -> 0x10006
+E/SQLiteLog: setEnvarToCacheDirectory unable to obtain cache directory from JNIEnv
+lx: JNI_OnLoad libsqlcipher.so -> 0x10004
+lx: 8 translated libraries started
+lx: libandroidx.graphics.path.so code at 0xff6e80260000, data at 0xff6e80265000
+lx: libimage_processing_util_jni.so code at 0xff6e7c0a0000, data at 0xff6e7c0ab000
+lx: libjingle_peerconnection_so.so code at 0xff6df3770000, data at 0xff6df3fd5000
+lx: libjnidispatch.so code at 0xff6e7c047000, data at 0xff6e7c072000
+lx: liblibthreema.so code at 0xff6e4c510000, data at 0xff6e4c7af000
+lx: libmaplibre.so code at 0xff6df1df0000, data at 0xff6df298b000
+lx: libsqlcipher.so code at 0xff6e4c853000, data at 0xff6e4ca49000
+lx: libsurface_util_jni.so code at 0xff6e7c090000, data at 0xff6e7c094000
+bench: 5 libraries had a JNI_OnLoad
+droid: start ch.threema.app.libre density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+I/lx-jni: native first called: getNativeVersion()Ljava/lang/String;
+I/lx-jni: native first called: sizeof(I)I
+I/lx-jni: native first called: initIDs()V
+I/lx-jni: native first called: malloc(J)J
+I/lx-jni: native first called: setMemory(Lcom/sun/jna/Pointer;JJJB)V
+I/lx-jni: native first called: getLong(Lcom/sun/jna/Pointer;JJ)J
+I/lx-jni: native first called: getShort(Lcom/sun/jna/Pointer;JJ)S
+I/lx-jni: native first called: _getPointer(J)J
+I/lx-jni: native first called: setPointer(Lcom/sun/jna/Pointer;JJJ)V
+I/lx-jni: native first called: setLong(Lcom/sun/jna/Pointer;JJJ)V
+I/lx-jni: native first called: setShort(Lcom/sun/jna/Pointer;JJS)V
+droid-missing: Cannot run program "/sbin/ldconfig": an iPhone app can't start other programs
+I/lx-jni: native first called: open(Ljava/lang/String;I)J
+I/lx-jni: native first called: findSymbol(JLjava/lang/String;)J
+I/lx-jni: native first called: registerMethod(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;[I[J[JIJJLjava/lang/reflect/Method;JIZ[Lcom/sun/jna/ToNativeConverter;Lcom/sun/jna/FromNativeConverter;Ljava/lang/String;)J
+lx: /proc/cpuinfo written for a 64-bit app
+I/lx-jni: native first called: uniffi_libthreema_fn_init_callback_vtable_logdispatcher(Lch/threema/libthreema/UniffiVTableCallbackInterfaceLogDispatcher;)V
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  SIGBUS (0x7) at pc=0x0000ff6e7ef3bd80, pid=4790, tid=4791
+#
+# JRE version: OpenJDK Runtime Environment Temurin-17.0.21.1+2 (17.0.21.1+2) (build 17.0.21.1+2)
+# Java VM: OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (17.0.21.1+2, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, linux-aarch64)
+# Problematic frame:
+# j  ch.threema.libthreema.UniffiLib.uniffi_libthreema_fn_init_callback_vtable_logdispatcher(Lch/threema/libthreema/UniffiVTableCallbackInterfaceLogDispatcher;)V+0
+#
+# Core dump will be written. Default location: Determined by the following: "/usr/lib/systemd/systemd-coredump %P %u %g %s %t 9223372036854775808 %h %d" (alternatively, falling back to /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/core.4790)
+#
+# An error report file with more information is saved as:
+# /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/hs_err.log
+#
+# If you would like to submit a bug report, please visit:
+#   https://github.com/adoptium/adoptium-support/issues
+# The crash happened outside the Java Virtual Machine in native code.
+# See problematic frame for where to report the bug.
+#
+timeout: the monitored command dumped core
