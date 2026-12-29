@@ -1,0 +1,85 @@
+== org.dmfs.tasks.groupings.TabConfig.load
+  public static org.dmfs.tasks.groupings.TabConfig load(android.content.Context, int);
+    Code:
+       0: new           #65                 // class org/dmfs/xmlobjects/pull/XmlObjectPull
+       3: dup
+       4: aload_0
+       5: invokevirtual #71                 // Method android/content/Context.getResources:()Landroid/content/res/Resources;
+       8: iload_1
+       9: invokevirtual #77                 // Method android/content/res/Resources.getXml:(I)Landroid/content/res/XmlResourceParser;
+      12: new           #79                 // class org/dmfs/android/xmlmagic/AndroidParserContext
+      15: dup
+      16: aload_0
+      17: aconst_null
+      18: invokespecial #82                 // Method org/dmfs/android/xmlmagic/AndroidParserContext."<init>":(Landroid/content/Context;Lorg/dmfs/android/xmlmagic/tokenresolvers/ITokenResolver;)V
+      21: invokespecial #85                 // Method org/dmfs/xmlobjects/pull/XmlObjectPull."<init>":(Lorg/xmlpull/v1/XmlPullParser;Lorg/dmfs/xmlobjects/pull/ParserContext;)V
+      24: getstatic     #49                 // Field DESCRIPTOR:Lorg/dmfs/xmlobjects/ElementDescriptor;
+      27: aconst_null
+      28: new           #87                 // class org/dmfs/xmlobjects/pull/XmlPath
+      31: dup
+      32: iconst_0
+      33: anewarray     #43                 // class org/dmfs/xmlobjects/ElementDescriptor
+      36: invokespecial #90                 // Method org/dmfs/xmlobjects/pull/XmlPath."<init>":([Lorg/dmfs/xmlobjects/ElementDescriptor;)V
+      39: invokevirtual #94                 // Method org/dmfs/xmlobjects/pull/XmlObjectPull.pull:(Lorg/dmfs/xmlobjects/ElementDescriptor;Ljava/lang/Object;Lorg/dmfs/xmlobjects/pull/XmlPath;)Ljava/lang/Object;
+      42: checkcast     #2                  // class org/dmfs/tasks/groupings/TabConfig
+      45: astore_0
+      46: aload_0
+      47: invokespecial #97                 // Method updateVisible:()V
+      50: aload_0
+      51: areturn
+
+== org.dmfs.tasks.TaskGroupPagerAdapter.<init>
+  public org.dmfs.tasks.TaskGroupPagerAdapter(androidx.fragment.app.FragmentManager, org.dmfs.tasks.groupings.AbstractGroupingFactory[], android.content.Context, int);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #20                 // Method androidx/fragment/app/FragmentStatePagerAdapter."<init>":(Landroidx/fragment/app/FragmentManager;)V
+       5: aload_0
+       6: new           #22                 // class java/util/HashMap
+       9: dup
+      10: bipush        16
+      12: invokespecial #25                 // Method java/util/HashMap."<init>":(I)V
+      15: putfield      #27                 // Field mGroupingFactories:Ljava/util/Map;
+      18: aload_0
+      19: aload_3
+      20: iload         4
+      22: invokestatic  #33                 // Method org/dmfs/tasks/groupings/TabConfig.load:(Landroid/content/Context;I)Lorg/dmfs/tasks/groupings/TabConfig;
+      25: putfield      #35                 // Field mTabConfig:Lorg/dmfs/tasks/groupings/TabConfig;
+      28: aload_2
+      29: arraylength
+      30: istore        5
+      32: iconst_0
+      33: istore        4
+      35: iload         4
+      37: iload         5
+      39: if_icmpge     71
+      42: aload_2
+      43: iload         4
+      45: aaload
+      46: astore_1
+      47: aload_0
+      48: getfield      #27                 // Field mGroupingFactories:Ljava/util/Map;
+      51: aload_1
+      52: invokevirtual #41                 // Method org/dmfs/tasks/groupings/AbstractGroupingFactory.getId:()I
+      55: invokestatic  #47                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      58: aload_1
+      59: invokeinterface #53,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      64: pop
+      65: iinc          4, 1
+      68: goto          35
+      71: return
+
+== org.dmfs.tasks.TaskListActivity.a
+  public org.dmfs.tasks.TaskGroupPagerAdapter a();
+    Code:
+       0: new           #204                // class org/dmfs/tasks/TaskGroupPagerAdapter
+       3: dup
+       4: aload_0
+       5: invokevirtual #154                // Method androidx/fragment/app/FragmentActivity.getSupportFragmentManager:()Landroidx/fragment/app/FragmentManager;
+       8: aload_0
+       9: getfield      #305                // Field mGroupingFactories:[Lorg/dmfs/tasks/groupings/AbstractGroupingFactory;
+      12: aload_0
+      13: ldc_w         #306                // int 2132017155
+      16: invokespecial #309                // Method org/dmfs/tasks/TaskGroupPagerAdapter."<init>":(Landroidx/fragment/app/FragmentManager;[Lorg/dmfs/tasks/groupings/AbstractGroupingFactory;Landroid/content/Context;I)V
+      19: areturn
+

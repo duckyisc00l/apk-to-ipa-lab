@@ -1,0 +1,211 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view DrawerLayout #drawer_layout [0,0 1170x2289]
+              view LinearLayout [0,0 1170x2289] bg=#ff000000
+                view LinearLayout [0,0 1170x1144] bg=#ff000000
+                  view LinearLayout [0,0 1170x602] bg=#ff000000
+                    view FrameLayout #resultListFragmentContainer [0,0 1170x431]
+                      view FrameLayout [0,0 1170x431]
+                        view FrameLayout [0,0 1170x431]
+                          scroll ListView [0,0 1170x431]
+                    view LinearLayout #resultPreviewContainer [0,431 1170x3]
+                      view View #prev_curr_exp_divider [0,0 1170x3] bg=#ff252525
+                    view View #prev_curr_exp_divider2 [0,434 1170x6] bg=#ff252525
+                    edit EditTextDisplay #textDisplay [6,440 1137x162] "Equate" bg=#ff000000
+                  view LinearLayout #unit_container [0,602 1170x542] bg=#ff000000
+                    hscroll TabPageIndicator #unit_type_titles [0,0 1170x76] scrolled=63,0
+                      canvas IcsLinearLayout [0,0 2695x76]
+                        label TabView [0,0 212x76] "Currency"
+                        label TabView [212,0 164x76] "Temp"
+                        label TabView [376,0 182x76] "Weight"
+                        label TabView [558,0 180x76] "Length"
+                        label TabView [738,0 146x76] "Area"
+                        label TabView [884,0 194x76] "Volume"
+                        label TabView [1078,0 171x76] "Speed"
+                        label TabView [1249,0 152x76] "Time"
+                        label TabView [1401,0 208x76] "Fuel Eco"
+                        label TabView [1609,0 173x76] "Power"
+                        label TabView [1782,0 179x76] "Energy"
+                        label TabView [1961,0 163x76] "Force"
+                        label TabView [2124,0 186x76] "Torque"
+                        label TabView [2310,0 213x76] "Pressure"
+                        label TabView [2523,0 172x76] "Digital"
+                    view ViewPager #unit_pager [0,76 1170x466]
+                      view LinearLayout [-1170,0 1170x466] bg=#ff000000
+                        view LinearLayout [0,0 1170x233]
+                          button ConvertButton #convert_button1 [2,2 230x229] "OZ" bg=#ff191919
+                          button ConvertButton #convert_button2 [236,2 230x229] "LB" bg=#ff191919
+                          button ConvertButton #convert_button3 [470,2 230x229] "TON US" bg=#ff191919
+                          button ConvertButton #convert_button4 [704,2 230x229] "TON UK" bg=#ff191919
+                          button ConvertButton #convert_button5 [938,2 230x229] "ST" bg=#ff191919
+                        view LinearLayout [0,233 1170x233]
+                          button ConvertButton #convert_button6 [2,2 230x229] "ΜG" bg=#ff191919
+                          button ConvertButton #convert_button7 [236,2 230x229] "MG" bg=#ff191919
+                          button ConvertButton #convert_button8 [470,2 230x229] "G" bg=#ff191919
+                          button ConvertButton #convert_button9 [704,2 230x229] "KG" bg=#ff191919
+                          button ConvertButton #convert_button10 [938,2 230x229] "MORE…" bg=#ff191919
+                      view LinearLayout [0,0 1170x466] bg=#ff000000
+                        view LinearLayout [0,0 1170x233]
+                          button ConvertButton #convert_button1 [2,2 230x229] "IN" bg=#ff191919
+                          button ConvertButton #convert_button2 [236,2 230x229] "FT" bg=#ff191919
+                          button ConvertButton #convert_button3 [470,2 230x229] "YD" bg=#ff191919
+                          button ConvertButton #convert_button4 [704,2 230x229] "MI" bg=#ff191919
+                          button ConvertButton #convert_button5 [938,2 230x229] "KM" bg=#ff191919
+                        view LinearLayout [0,233 1170x233]
+                          button ConvertButton #convert_button6 [2,2 230x229] "ΜM" bg=#ff191919
+                          button ConvertButton #convert_button7 [236,2 230x229] "MM" bg=#ff191919
+                          button ConvertButton #convert_button8 [470,2 230x229] "CM" bg=#ff191919
+                          button ConvertButton #convert_button9 [704,2 230x229] "M" bg=#ff191919
+                          button ConvertButton #convert_button10 [938,2 230x229] "MORE…" bg=#ff191919
+                      view LinearLayout [1170,0 1170x466] bg=#ff000000
+                        view LinearLayout [0,0 1170x233]
+                          button ConvertButton #convert_button1 [2,2 230x229] "IN²" bg=#ff191919
+                          button ConvertButton #convert_button2 [236,2 230x229] "FT²" bg=#ff191919
+                          button ConvertButton #convert_button3 [470,2 230x229] "YD²" bg=#ff191919
+                          button ConvertButton #convert_button4 [704,2 230x229] "ACRE" bg=#ff191919
+                          button ConvertButton #convert_button5 [938,2 230x229] "MI²" bg=#ff191919
+                        view LinearLayout [0,233 1170x233]
+                          button ConvertButton #convert_button6 [2,2 230x229] "MM²" bg=#ff191919
+                          button ConvertButton #convert_button7 [236,2 230x229] "CM²" bg=#ff191919
+                          button ConvertButton #convert_button8 [470,2 230x229] "M²" bg=#ff191919
+                          button ConvertButton #convert_button9 [704,2 230x229] "KM²" bg=#ff191919
+                          button ConvertButton #convert_button10 [938,2 230x229] "MORE…" bg=#ff191919
+                view LinearLayout [0,1144 1170x1145] bg=#ff000000
+                  view LinearLayout [0,0 1170x229] bg=#ff000000
+                    button AppCompatButton #clear_button [2,2 288x225] "C" bg=#ff282828
+                    button AnimatedHoldButton #percent_button [294,2 288x225] "%" bg=#ff282828
+                    button AnimatedHoldButton #divide_button [586,2 289x225] "÷" bg=#ff282828
+                    image AppCompatImageButton #backspace_button [879,2 289x225] bg=#ff282828 img=ic_action_backspace.png
+                  view LinearLayout [0,229 1170x229] bg=#ff000000
+                    button AppCompatButton #seven_button [2,2 288x225] "7" bg=#ff191919
+                    button AppCompatButton #eight_button [294,2 288x225] "8" bg=#ff191919
+                    button AppCompatButton #nine_button [586,2 289x225] "9" bg=#ff191919
+                    button AnimatedHoldButton #multiply_button [879,2 289x225] "×" bg=#ff282828
+                  view LinearLayout [0,458 1170x229] bg=#ff000000
+                    button AppCompatButton #four_button [2,2 288x225] "4" bg=#ff191919
+                    button AppCompatButton #five_button [294,2 288x225] "5" bg=#ff191919
+                    button AppCompatButton #six_button [586,2 289x225] "6" bg=#ff191919
+                    button AnimatedHoldButton #minus_button [879,2 289x225] "-" bg=#ff282828
+                  view LinearLayout [0,687 1170x229] bg=#ff000000
+                    button AppCompatButton #one_button [2,2 288x225] "1" bg=#ff191919
+                    button AppCompatButton #two_button [294,2 288x225] "2" bg=#ff191919
+                    button AppCompatButton #three_button [586,2 289x225] "3" bg=#ff191919
+                    button AppCompatButton #plus_button [879,2 289x225] "+" bg=#ff282828
+                  view LinearLayout [0,916 1170x229] bg=#ff000000
+                    button AppCompatButton #zero_button [2,2 288x225] "0" bg=#ff191919
+                    button AppCompatButton #decimal_button [294,2 288x225] "." bg=#ff191919
+                    view LinearLayout [586,2 289x225] bg=#ff000000
+                      button AnimatedHoldButton #open_para_button [0,0 142x225] "(" bg=#ff191919
+                      button AnimatedHoldButton #close_para_button [146,0 143x225] ")" bg=#ff191919
+                    button AnimatedHoldButton #equals_button [879,2 289x225] "=" bg=#ff176b17
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,806 1002x677] bg=#ffffffff
+      view LinearLayout [0,0 1002x677]
+        view FrameLayout [0,0 1002x677]
+          view LinearLayout [0,0 1002x677]
+            label TextView [0,60 1002x107] "Whats new in v2.0"
+            scroll ScrollView [0,167 1002x318]
+              label TextView [0,0 1002x318] "— Hotfix for currency updater. \n\nIf you like the app and want to support the dev, tip!\ngithub.com/EvanRespaut/Equate"
+            view LinearLayout [0,485 1002x168]
+              button Button [786,24 192x144] "OK"
+
+# drawn (screen position and size)
+text 'Equate' [760,417 371x120]
+image [-63,602 212x76]
+text 'Currency' [-27,606 140x36]
+image [149,602 164x76]
+text 'Temp' [185,606 92x36]
+image [313,602 182x76]
+text 'Weight' [349,606 110x36]
+image [495,602 180x76]
+text 'Length' [531,606 108x36]
+image [675,602 146x76]
+text 'Area' [711,606 74x36]
+image [821,602 194x76]
+text 'Volume' [857,606 122x36]
+image [1015,602 171x76]
+text 'Speed' [1051,606 100x36]
+image [1186,602 152x76]
+text 'Time' [1222,606 80x36]
+image [1338,602 208x76]
+text 'Fuel Eco' [1374,606 136x36]
+image [1546,602 173x76]
+text 'Power' [1582,606 102x36]
+image [1719,602 179x76]
+text 'Energy' [1755,606 107x36]
+image [1898,602 163x76]
+text 'Force' [1934,606 91x36]
+image [2061,602 186x76]
+text 'Torque' [2097,606 114x36]
+image [2247,602 213x76]
+text 'Pressure' [2283,606 142x36]
+image [2460,602 172x76]
+text 'Digital' [2496,606 100x36]
+text 'OZ' [-1092,755 78x60]
+text 'LB' [-855,755 71x60]
+text 'TON' [-646,720 121x60]
+text 'US' [-623,790 76x60]
+text 'TON' [-412,720 121x60]
+text 'UK' [-389,790 77x60]
+text 'ST' [-154,755 74x60]
+text 'ΜG' [-1100,988 94x60]
+text 'MG' [-866,988 94x60]
+text 'G' [-605,988 41x60]
+text 'KG' [-390,988 79x60]
+text 'MOR' [-184,953 133x60]
+text 'E…' [-156,1023 78x60]
+text 'IN' [87,755 59x60]
+text 'FT' [316,755 70x60]
+text 'YD' [547,755 76x60]
+text 'MI' [784,755 70x60]
+text 'KM' [1008,755 91x60]
+text 'ΜM' [64,988 106x60]
+text 'MM' [298,988 106x60]
+text 'CM' [539,988 93x60]
+text 'M' [793,988 53x60]
+text 'MOR' [986,953 133x60]
+text 'E…' [1014,1023 78x60]
+text 'IN²' [1246,755 82x60]
+text 'FT²' [1475,755 93x60]
+text 'YD²' [1705,755 99x60]
+text 'ACR' [1930,720 118x60]
+text 'E' [1972,790 34x60]
+text 'MI²' [2177,755 93x60]
+text 'MM²' [1223,988 129x60]
+text 'CM²' [1463,988 116x60]
+text 'M²' [1717,988 76x60]
+text 'KM²' [1932,988 114x60]
+text 'MOR' [2156,953 133x60]
+text 'E…' [2184,1023 78x60]
+text 'C' [117,1199 59x90]
+text '%' [405,1199 66x90]
+text '÷' [705,1199 51x90]
+image [976,1211 96x96]
+text '7' [120,1428 52x90]
+text '8' [412,1428 52x90]
+text '9' [705,1428 52x90]
+text '×' [1000,1428 48x90]
+text '4' [120,1657 52x90]
+text '5' [412,1657 52x90]
+text '6' [705,1657 52x90]
+text '-' [1006,1657 35x90]
+text '1' [120,1886 52x90]
+text '2' [412,1886 52x90]
+text '3' [705,1886 52x90]
+text '+' [999,1886 49x90]
+text '0' [120,2115 52x90]
+text '.' [425,2115 26x90]
+text '(' [642,2115 31x90]
+text ')' [788,2115 31x90]
+text '=' [998,2115 51x90]
+text 'Whats new in v2.0' [156,862 493x60]
+text '— Hotfix for currency updater.' [156,970 646x48]
+text '' [156,1026 0x48]
+text 'If you like the app and want t' [156,1082 817x48]
+text 'the dev, tip!' [156,1138 244x48]
+text 'github.com/EvanRespaut/Equate' [156,1195 707x48]
+text 'OK' [938,1359 56x42]

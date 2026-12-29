@@ -1,0 +1,32 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view LinearLayout [0,0 1170x168] bg=#ff6200ee
+        label TextView [12,48 1146x71] "Tutorial"
+        view LinearLayout [1158,0 0x168]
+      view FrameLayout [0,168 1170x2121]
+        view LinearLayout [0,0 1170x2121]
+          view ViewFlipper #flipper [0,0 1170x1902]
+            scroll ScrollView #p1 [0,594 1170x714]
+              view LinearLayout [0,0 1170x714]
+                image ImageView [75,75 1020x192] drawn
+                label TextView [75,267 1020x50] "URLCheck"
+                label TextView [75,392 1020x247] "Thanks for downloading the app!\n\nThis is the tutorial, if you want to skip it you can do so with the button below. You can always come back to this tutorial from the settings menu."
+          view LinearLayout [0,1902 1170x219]
+            button Button #bBack [30,30 370x159] "SKIP TUTORIAL" bg=#ffd6d7d7
+            label TextView #pageIndex [400,30 370x159] "1/5"
+            button Button #bNext [770,30 370x144] "NEXT" bg=#ffd6d7d7
+
+# drawn (screen position and size)
+text 'Tutorial' [48,44 212x60]
+image [441,789 288x288]
+text 'URLCheck' [489,1026 191x42]
+text 'Thanks for downloading the app' [276,1151 619x42]
+text '' [585,1201 0x42]
+text 'This is the tutorial, if you w' [81,1250 1013x42]
+text 'with the button below. You can' [89,1299 989x42]
+text 'this tutorial from the setting' [244,1348 684x42]
+text 'SKIP' [169,2127 91x42]
+text 'TUTORIAL' [116,2176 198x42]
+text '1/5' [553,2152 65x42]
+text 'NEXT' [902,2144 107x42]

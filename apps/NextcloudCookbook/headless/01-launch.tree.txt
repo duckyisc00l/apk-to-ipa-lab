@@ -1,0 +1,19 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ffffffff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            scroll ScrollView #scrollView [0,0 1170x2289]
+              view ConstraintLayout [0,0 1170x2289]
+                image AppCompatImageView #image [441,416 288x288] bg=#ff1699e1 img=appicon_unscaled.png
+                label MaterialTextView #welcome_text [250,776 670x85] "Nextcloud Cookbook"
+                button MaterialButton #buttonLogin [477,1072 217x146] "LOGIN" bg=#1f000000
+                button MaterialButton #buttonSkip [280,1290 610x146] "SKIP FOR LOCAL STORAGE" bg=#1f000000
+                label MaterialTextView #progress_text [585,1814 0x50]
+
+# drawn (screen position and size)
+image [513,488 144x144]
+text 'Nextcloud Cookbook' [250,771 669x72]
+text 'LOGIN' [525,1117 121x42]
+text 'SKIP FOR LOCAL STORAGE' [328,1335 514x42]

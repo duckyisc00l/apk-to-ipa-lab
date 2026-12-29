@@ -1,0 +1,25 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 675 calls, 23 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x31
+- fixed  java/lang/Boolean.hashCode(Z)I  x43
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x9
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x127
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x283
+- fixed  java/lang/Math.addExact(II)I  x1
+- fixed  java/lang/Math.addExact(JJ)J  x12
+- fixed  java/lang/Math.floorDiv(JJ)J  x10
+- fixed  java/lang/Math.floorMod(JJ)J  x12
+- fixed  java/lang/Math.multiplyExact(JJ)J  x22
+- fixed  java/lang/Math.subtractExact(JJ)J  x2
+- fixed  java/lang/Math.toIntExact(J)I  x22
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x82
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale; (in the rt jar, but missing at run time)  x2
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String; (in the rt jar, but missing at run time)  x6
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Map.putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x2
+- fixed  java/util/Map.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x2
+- fixed  java/util/concurrent/atomic/AtomicReference.updateAndGet(Llab/j8/function/UnaryOperator;)Ljava/lang/Object;  x2

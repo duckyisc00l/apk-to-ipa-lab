@@ -1,0 +1,112 @@
+## j0.c.doInBackground
+# AsyncTask.doInBackground: java.lang.NullPointerException: Cannot read field "activityInfo" because the return value of "android.content.pm.PackageManager.resolv
+  public final java.lang.Object doInBackground(java.lang.Object[]);
+    Code:
+       0: aload_1
+       1: checkcast     #19                 // class "[Ljava/lang/Void;"
+       4: astore_1
+       5: bipush        8
+       7: anewarray     #21                 // class java/lang/String
+      10: dup
+      11: astore        6
+      13: astore_1
+      14: aload         6
+      16: ldc           #23                 // String
+      18: invokestatic  #29                 // Method java/util/Arrays.fill:([Ljava/lang/Object;Ljava/lang/Object;)V
+      21: aload         6
+      23: iconst_0
+      24: getstatic     #35                 // Field o0/c.d:Ljava/lang/String;
+      27: aastore
+      28: aload_0
+      29: getfield      #12                 // Field b:Lcom/farmerbb/secondscreen/activity/MainActivity;
+      32: astore_3
+      33: aload         6
+      35: iconst_3
+      36: aload_3
+      37: ldc           #37                 // String reset
+      39: invokestatic  #41                 // Method o0/c.Z:(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+      42: aastore
+      43: aload_3
+      44: invokevirtual #47                 // Method android/content/Context.getPackageManager:()Landroid/content/pm/PackageManager;
+      47: astore        4
+      49: aload         4
+      51: ldc           #49                 // String com.cyanogenmod.android
+      53: invokevirtual #55                 // Method android/content/pm/PackageManager.hasSystemFeature:(Ljava/lang/String;)Z
+      56: ifeq          67
+      59: getstatic     #61                 // Field android/os/Build$VERSION.SDK_INT:I
+      62: bipush        22
+      64: if_icmpeq     153
+      67: new           #63                 // class android/content/Intent
+      70: dup
+      71: ldc           #65                 // String android.intent.action.MAIN
+      73: invokespecial #68                 // Method android/content/Intent."<init>":(Ljava/lang/String;)V
+      76: astore        5
+      78: aload         5
+      80: ldc           #70                 // String android.intent.category.HOME
+      82: invokevirtual #74                 // Method android/content/Intent.addCategory:(Ljava/lang/String;)Landroid/content/Intent;
+      85: pop
+      86: aload         4
+      88: aload         5
+      90: ldc           #75                 // int 65536
+      92: invokevirtual #79                 // Method android/content/pm/PackageManager.resolveActivity:(Landroid/content/Intent;I)Landroid/content/pm/ResolveInfo;
+      95: getfield      #85                 // Field android/content/pm/ResolveInfo.activityInfo:Landroid/content/pm/ActivityInfo;
+      98: astore        4
+     100: aload         4
+     102: getfield      #90                 // Field android/content/pm/ActivityInfo.packageName:Ljava/lang/String;
+     105: ldc           #92                 // String com.farmerbb.taskbar
+     107: invokevirtual #95                 // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+     110: ifeq          133
+     113: aload         4
+     115: getfield      #98                 // Field android/content/pm/ActivityInfo.name:Ljava/lang/String;
+     118: ldc           #100                // String HSLActivity
+     120: invokevirtual #103                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+     123: ifeq          133
+     126: aload_3
+     127: invokestatic  #106                // Method o0/c.I:(Landroid/content/Context;)Z
+     130: ifne          153
+     133: aload_3
+     134: ldc           #37                 // String reset
+     136: invokestatic  #109                // Method o0/c.l:(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+     139: astore        4
+     141: aload         6
+     143: iconst_1
+     144: aload         4
+     146: aastore
+     147: aload         6
+     149: iconst_2
+     150: aload         4
+     152: aastore
+     153: getstatic     #61                 // Field android/os/Build$VERSION.SDK_INT:I
+     156: istore_2
+     157: aload         6
+     159: iconst_4
+     160: aload_3
+     161: ldc           #37                 // String reset
+     163: invokestatic  #112                // Method o0/c.O:(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+     166: aastore
+     167: aload         6
+     169: iconst_5
+     170: ldc           #114                // String do-nothing
+     172: invokestatic  #118                // Method o0/c.E:(Ljava/lang/String;)Ljava/lang/String;
+     175: aastore
+     176: iload_2
+     177: bipush        24
+     179: if_icmplt     196
+     182: aload_3
+     183: invokestatic  #122                // Method o0/c.z:(Landroid/content/Context;)Ljava/lang/String;
+     186: ifnonnull     196
+     189: aload         6
+     191: bipush        6
+     193: ldc           #124                // String settings put global enable_freeform_support 0
+     195: aastore
+     196: aload         6
+     198: bipush        7
+     200: ldc           #126                // String setprop persist.demo.hdmirotation landscape
+     202: aastore
+     203: aload_3
+     204: aload         6
+     206: iconst_0
+     207: invokestatic  #130                // Method o0/c.Q:(Landroid/content/Context;[Ljava/lang/String;Z)V
+     210: aconst_null
+     211: areturn
+  ...

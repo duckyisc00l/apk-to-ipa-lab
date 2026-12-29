@@ -1,0 +1,40 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view ActionBarOverlayLayout #decor_content_parent [0,0 1170x2289]
+          view ActionBarOverlayLayout$NoSystemUiLayoutFlagView [0,0 0x0]
+          view ContentFrameLayout [0,0 1170x2289]
+            view FragmentContainerView #fragment_container_view [0,0 1170x2289]
+              view LinearLayout [0,0 1170x2289]
+                image AppCompatImageView #logo [72,72 1026x857] img=mpv_logo.png
+                view LinearLayout [72,929 1026x572]
+                  button AppCompatButton #docBtn [0,0 513x572] "OPEN DOCUMENT TREE" bg=#ffd6d7d7
+                    image [184,30 144x144] img=ic_file_open_48dp.png
+                  button AppCompatButton #urlBtn [513,0 513x572] "OPEN URL" bg=#ffd6d7d7
+                    image [184,30 144x144] img=ic_link_48dp.png
+                view LinearLayout [72,1501 1026x572]
+                  button AppCompatButton #filepickerBtn [0,0 513x572] "FILE PICKER\n(LEGACY)" bg=#ffd6d7d7
+                    image [184,30 144x144] img=ic_folder_white_48dp.png
+                  button AppCompatButton #settingsBtn [513,0 513x572] "SETTINGS" bg=#ffd6d7d7
+                    image [184,30 144x144] img=ic_settings_black_48dp.png
+                button SwitchCompat #switch1 [72,2073 1026x144] "Remember choice on next startup"
+          view ActionBarContainer #action_bar_container [0,0 1170x168]
+            view Toolbar #action_bar [0,0 1170x168]
+              label AppCompatTextView [48,59 82x50] "mpv"
+              canvas ActionMenuView [1170,0 0x168]
+
+# drawn (screen position and size)
+image [157,72 857x857]
+text 'OPEN DOCUMENT' [154,1235 349x42]
+text 'TREE' [278,1284 101x42]
+image [256,959 144x144]
+text 'OPEN URL' [743,1259 197x42]
+image [769,959 144x144]
+text 'FILE PICKER' [210,1807 237x42]
+text '(LEGACY)' [235,1856 187x42]
+image [256,1531 144x144]
+text 'SETTINGS' [744,1831 196x42]
+image [769,1531 144x144]
+text 'Remember choice on next startu' [204,2117 637x42]
+text 'mpv' [48,56 82x42]

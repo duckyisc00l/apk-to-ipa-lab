@@ -1,0 +1,47 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ffffffff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view ActionBarOverlayLayout #decor_content_parent [0,0 1170x2289]
+          view e [0,0 0x0]
+          view ContentFrameLayout [0,0 1170x2289]
+            view LinearLayout #layoutMain [0,0 1170x2289] bg=#ffa3c638
+              view LinearLayout #profileViewEdit [0,0 1170x2289] bg=#ffffffff
+              view LinearLayout #profileList [0,2289 1170x0] bg=#ffffffff
+          view ActionBarContainer #action_bar_container [0,0 1170x168]
+            view Toolbar #action_bar [0,0 1170x168]
+              label e0 [48,59 275x50] "SecondScreen"
+              canvas ActionMenuView [1170,0 0x168]
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,958 1002x372] bg=#ffffffff
+      view LinearLayout [0,0 1002x372]
+        view FrameLayout [0,0 1002x372]
+          view LinearLayout [0,0 1002x372]
+            view LinearLayout [0,60 1002x288]
+              progress ProgressBar [72,72 144x144]
+              label TextView [216,87 714x113] "Checking for superuser access… please wait."
+  label TextView [0,0 1170x2289] "The app hit an error (AsyncTask.doInBackground):\n\njava.lang.NullPointerException: Cannot read field "activityInfo" because the return value of "android.content.pm.PackageManager.resolveActivity(android.content.Intent, int)" is null\n	at j0.c.doInBackground(Unknown Source)\n	at android.os.AsyncTask$1.call(AsyncTask.java:18)\n	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)\n	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)\n	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)\n	at java.base/java.lang.Thread.run(Thread.java:840)\n\n\nTap to dismiss." bg=#e0300000
+
+# drawn (screen position and size)
+text 'SecondScreen' [48,56 270x42]
+text 'Checking for superuser' [348,1102 488x48]
+text 'access… please wait.' [348,1158 448x48]
+text 'The app hit an error (AsyncTas' [48,142 732x33]
+text '' [48,180 0x33]
+text 'java.lang.NullPointerException' [48,219 1030x33]
+text 'the return value of' [48,258 264x33]
+text '"android.content.pm.PackageMan' [48,296 1070x33]
+text 'ent, int)" is null' [48,335 213x33]
+text '	at j0.c.doInBackground(Unknow' [48,374 601x33]
+text '	at android.os.AsyncTask$1.cal' [48,412 763x33]
+text '	at java.base/java.util.concur' [48,451 1018x33]
+text '	at' [48,490 29x33]
+text 'java.base/java.util.concurrent' [48,528 1065x33]
+text 'lExecutor.java:1136)' [48,567 299x33]
+text '	at' [48,606 29x33]
+text 'java.base/java.util.concurrent' [48,644 1066x33]
+text 'olExecutor.java:635)' [48,683 298x33]
+text '	at java.base/java.lang.Thread' [48,722 748x33]
+text '' [48,760 0x33]
+text '' [48,799 0x33]
+text 'Tap to dismiss.' [48,838 227x33]

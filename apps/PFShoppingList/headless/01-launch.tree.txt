@@ -1,0 +1,86 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view RelativeLayout [0,0 1170x2289]
+              canvas ViewPager #view_pager [0,0 1170x2289]
+                view RelativeLayout [0,0 1170x2289] bg=#ff0274b2
+                  view LinearLayout [7,812 1155x665]
+                    label AppCompatTextView [388,0 379x106] "Welcome"
+                    image AppCompatImageView [397,106 360x360]
+                    label AppCompatTextView [0,496 1155x169] "With this app you can create and manage shopping lists. Lists can be prioritized, have deadlines, reminders and more."
+                view RelativeLayout [1170,0 1170x2289] bg=#ff0274b2
+                  scroll ScrollView [45,590 1080x1108]
+                    view LinearLayout [0,0 1080x1108]
+                      label AppCompatTextView [0,0 1080x166] "Manage Lists"
+                      label AppCompatTextView [0,166 1080x57] "How to..."
+                      view RelativeLayout [0,223 1080x120]
+                        image AppCompatImageView [912,0 120x120] bg=#ff0274b2
+                        image AppCompatImageView #imageView2 [516,24 72x72] img=ic_keyboard_arrow_right_black_24sp.png tint=#ffffffff
+                        label AppCompatTextView #textView [0,31 516x57] "... create a new list?"
+                      view RelativeLayout [0,373 1080x120]
+                        image AppCompatImageView #imageView3 [580,24 72x72] img=ic_keyboard_arrow_right_black_24sp.png tint=#ffffffff
+                        label AppCompatTextView #textView2 [0,31 580x57] "... delete multiple lists?"
+                        image AppCompatImageView [912,0 120x120] img=ic_delete_white_24sp.png tint=#ffffffff
+                      view RelativeLayout [0,523 1080x120]
+                        image AppCompatImageView [351,24 72x72] img=ic_keyboard_arrow_right_black_24sp.png tint=#ffffffff
+                        label AppCompatTextView #textView3 [0,31 351x57] "... sort lists?"
+                        image AppCompatImageView [912,0 120x120] img=ic_sort_white_24sp.png tint=#ffffffff
+                      view RelativeLayout [0,673 1080x120]
+                        image AppCompatImageView [471,24 72x72] img=ic_keyboard_arrow_right_black_24sp.png tint=#ffffffff
+                        image AppCompatImageView [912,0 120x120] img=ic_keyboard_arrow_down_white_48sp.png tint=#ffffffff
+                        label AppCompatTextView #textView4 [0,31 471x57] "... see list details?"
+                      label AppCompatTextView [0,823 1080x57] "Icons"
+                      view LinearLayout [0,880 1080x228]
+                        view LinearLayout [24,24 1032x60]
+                          image AppCompatImageView #imageview_high_prio_icon [0,0 60x60] img=ic_error_black_24sp.png tint=#fff6d126
+                          label AppCompatTextView [60,1 356x57] "High priority list"
+                        view LinearLayout [24,84 1032x60]
+                          image AppCompatImageView [0,0 60x60] drawn
+                          label AppCompatTextView [60,1 964x57] "Reminder is set. Notifications are turned  on."
+                        view LinearLayout [24,144 1032x60]
+                          image AppCompatImageView [0,0 60x60] drawn
+                          label AppCompatTextView [60,1 972x57] "Reminder is set. Notifications are turned  off."
+              view LinearLayout #layoutDots [0,2139 1170x90]
+                label TextView [515,0 35x90] "•"
+                label TextView [550,0 35x90] "•"
+                label TextView [585,0 35x90] "•"
+                label TextView [620,0 35x90] "•"
+              view View [0,2136 1170x3] bg=#ffffffff alpha=0.5
+              button AppCompatButton #btn_next [967,2145 203x144] "NEXT"
+              button AppCompatButton #btn_skip [0,2145 192x144] "SKIP"
+
+# drawn (screen position and size)
+text 'Welcome' [395,806 378x90]
+image [404,918 360x360]
+text 'With this app you can create a' [145,1305 883x48]
+text 'shopping lists. Lists can be p' [127,1361 922x48]
+text 'deadlines, reminders and more.' [255,1417 664x48]
+text 'Manage Lists' [1275,584 545x90]
+text 'How to...' [1275,753 196x48]
+image [1731,837 72x72]
+text '... create a new list?' [1311,841 420x48]
+image [1795,987 72x72]
+text '... delete multiple lists?' [1311,991 486x48]
+image [2157,993 60x60]
+image [1566,1137 72x72]
+text '... sort lists?' [1311,1141 255x48]
+image [2157,1143 60x60]
+image [1686,1287 72x72]
+image [2157,1293 60x60]
+text '... see list details?' [1311,1291 376x48]
+text 'Icons' [1275,1410 118x48]
+image [1239,1494 60x60]
+text 'High priority list' [1323,1492 334x48]
+image [1299,1614 -60x-60]
+text 'Reminder is set. Notifications' [1323,1552 942x48]
+image [1300,1674 -62x-60]
+text 'Reminder is set. Notifications' [1323,1612 950x48]
+text '•' [515,2131 35x105]
+text '•' [550,2131 35x105]
+text '•' [585,2131 35x105]
+text '•' [620,2131 35x105]
+text 'NEXT' [1015,2189 107x42]
+text 'SKIP' [50,2189 91x42]

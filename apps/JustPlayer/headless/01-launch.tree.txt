@@ -1,0 +1,47 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ff000000
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        canvas CoordinatorLayout #coordinatorLayout [0,0 1170x2289]
+          view DoubleTapPlayerView #video_view [0,0 1170x2289]
+            view AspectRatioFrameLayout #exo_content_frame [0,0 1170x2289]
+              surface SurfaceView [0,0 1170x2289]
+              view View #exo_shutter [0,0 1170x2289] bg=#ff000000
+            view SubtitleView #exo_subtitles [0,0 1170x2289]
+              view CanvasSubtitleOutput [0,0 1170x2289]
+            view FrameLayout #exo_ad_overlay [0,0 1170x2289]
+            view FrameLayout #exo_overlay [0,0 1170x2289]
+            view PlayerControlView #exo_controller [0,0 1170x2289]
+              view FrameLayout #exo_controls_background [0,0 1170x2289]
+              view FrameLayout #exo_bottom_bar [0,2109 1170x180] bg=#98000000
+                view LinearLayout #exo_time [0,65 360x50]
+                  label TextView #exo_position [30,0 132x50] "00:00"
+                  label TextView [162,0 36x50] "·"
+                  label TextView #exo_duration [198,0 132x50] "00:00"
+                view LinearLayout #exo_basic_controls [60,18 1110x144]
+                  hscroll HorizontalScrollView #controls_scroll_view [0,0 1110x144]
+                    view LinearLayout #controls [510,0 600x144]
+                      image ImageButton [0,0 144x144] img=ic_folder_open_24dp.png
+                      image ImageButton #exo_subtitle [150,0 144x144] img=exo_ic_subtitle_off.png alpha=0.33
+                      image ImageButton [300,0 144x144] img=ic_aspect_ratio_24dp.png alpha=0.33
+                      image ImageButton #exo_settings [450,0 144x144] img=exo_ic_settings.png
+              canvas CustomDefaultTimeBar #exo_progress [0,1992 1170x144]
+              view LinearLayout #exo_center_controls [153,937 864x414]
+                image ImageButton #exo_play_pause [297,72 270x270] drawn alpha=0.33
+              view View #exo_top [0,0 1170x0] bg=#98000000
+              view View #exo_left [0,0 0x2289] bg=#98000000
+              view View #exo_right [1170,0 0x2289] bg=#98000000
+    canvas TapTargetView [0,0 1170x2289]
+
+# drawn (screen position and size)
+text '00:00' [42,2171 109x42]
+text '·' [174,2171 13x42]
+text '00:00' [210,2171 109x42]
+image [606,2163 72x72]
+image [756,2163 72x72]
+image [906,2163 72x72]
+image [1056,2163 72x72]
+image [465,1024 240x240]
+text 'Choose a video to play' [120,1865 670x66]
+text 'Tap to open a video file. Long' [120,1969 764x42]
+text 'external subtitles.' [120,2019 337x42]

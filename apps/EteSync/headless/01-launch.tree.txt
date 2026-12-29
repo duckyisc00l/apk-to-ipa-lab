@@ -1,0 +1,42 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas DrawerLayout #drawer_layout [0,0 1170x2289]
+              canvas CoordinatorLayout #coordinator [0,0 1170x2289]
+                view AppBarLayout [0,0 1170x168]
+                  view Toolbar #toolbar [0,0 1170x168] bg=#ffffc107
+                    label AppCompatTextView [216,48 216x71] "EteSync"
+                    image AppCompatImageButton [0,0 72x168] drawn
+                    canvas ActionMenuView [1170,0 0x168]
+                view LinearLayout #account_list [0,168 1170x2121]
+                  scroll ListView [0,0 1170x48]
+                  label MaterialTextView [48,96 1074x1977] "Welcome to EteSync!"
+                image FloatingActionButton #fab [954,1806 168x168] img=ic_add_light.png tint=#ffffffff
+                view SnackbarLayout [24,2022 1122x243] bg=#ff333333
+                  view SnackbarContentLayout [36,0 1050x243]
+                    label MaterialTextView #snackbar_text [0,0 800x243] "System-wide automatic synchronization is disabled" alpha=0.87
+                    button MaterialButton #snackbar_action [800,48 250x146] "ENABLE"
+            canvas FrameLayoutWithHole [0,0 1170x2289]
+              image FloatingActionButton [951,2070 174x174] alpha=0.0 transform=1.0/0.9994801/0.0
+    view LinearLayout [0,1873 984x230]
+      view LinearLayout #toolTip_container [0,0 984x230] bg=#ff3498db
+        label MaterialTextView #title [299,30 385x71] "Did you know?"
+        label MaterialTextView #description [87,101 810x99] "You need to add an account in order to use EteSync. Click here to add one..."
+
+# drawn (screen position and size)
+text 'EteSync' [216,44 216x60]
+path #de000000 [64,35 -56x0]
+path #de000000 [64,19 -56x0]
+path #de000000 [64,51 -56x0]
+text 'Welcome to EteSync!' [385,1225 397x42]
+image [1002,1854 72x72]
+text 'System-wide automatic' [96,2091 448x42]
+text 'synchronization is disabled' [96,2140 515x42]
+text 'ENABLE' [908,2115 154x42]
+image [0,1873 984x230]
+text 'Did you know?' [299,1899 385x60]
+text 'You need to add an account in ' [87,1971 806x42]
+text 'EteSync. Click here to add one' [192,2020 599x42]

@@ -1,0 +1,35 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 44 calls, 6 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x20
+- fixed  java/io/File.toPath()Llab/nio/file/Path;  x2
+- fixed  java/lang/Runtime.exec(Ljava/lang/String;)Ljava/lang/Process; (in the rt jar, but missing at run time)  x3
+- fixed  java/lang/System.exit(I)V (in the rt jar, but missing at run time)  x7
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x11
+- fixed  java/util/Arrays.stream([Ljava/lang/Object;)Llab/j8/stream/Stream;  x1
+- NO HELPER  java/security/cert/PKIXCertPathChecker.check(Ljava/security/cert/Certificate;)V  x1
+- class not in rt  java/security/cert/Extension  x3
+- class not in rt  java/security/cert/PKIXRevocationChecker  x1
+- class not in rt  javax/naming/NamingEnumeration  x10
+- class not in rt  javax/naming/directory/Attribute  x3
+- class not in rt  javax/naming/directory/Attributes  x3
+- class not in rt  javax/naming/directory/DirContext  x7
+- class not in rt  javax/naming/directory/InitialDirContext  x3
+- class not in rt  javax/naming/directory/SearchControls  x8
+- class not in rt  javax/naming/directory/SearchResult  x2
+- class not in rt  javax/security/auth/callback/NameCallback  x1
+- class not in rt  javax/security/auth/kerberos/KerberosKey  x5
+- class not in rt  javax/security/auth/kerberos/KerberosPrincipal  x3
+- class not in rt  javax/security/auth/kerberos/KerberosTicket  x3
+- class not in rt  javax/security/auth/login/AppConfigurationEntry  x1
+- class not in rt  javax/security/auth/login/Configuration  x2
+- class not in rt  javax/security/auth/login/LoginContext  x8
+- class not in rt  javax/servlet/FilterChain  x1
+- class not in rt  javax/servlet/FilterConfig  x2
+- class not in rt  javax/servlet/ServletConfig  x2
+- class not in rt  javax/servlet/ServletException  x5
+- class not in rt  javax/servlet/ServletOutputStream  x1
+- class not in rt  javax/servlet/http/HttpServlet  x4
+- class not in rt  javax/servlet/http/HttpServletRequest  x24
+- class not in rt  javax/servlet/http/HttpServletRequestWrapper  x1
+- class not in rt  javax/servlet/http/HttpServletResponse  x44
+- class not in rt  javax/servlet/http/HttpSession  x13

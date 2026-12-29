@@ -1,0 +1,74 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas DrawerLayout #menu_drawer [0,0 1170x2289]
+              canvas CoordinatorLayout [0,0 1170x2289]
+                view AppBarLayout #appbar [0,0 1170x168] bg=#ff024265
+                  view Toolbar #toolbar [0,0 1170x168] bg=#ff024265
+                    label AppCompatTextView [216,59 243x50] "Memo Game"
+                    image AppCompatImageButton [0,0 72x168] drawn
+                    canvas ActionMenuView [1170,0 0x168]
+                view LinearLayout [0,168 1170x2121]
+                  view LinearLayout [39,39 1092x2043]
+                    view RelativeLayout [0,0 1092x998]
+                      canvas ViewPager #scroller [0,0 1092x998]
+                        view LinearLayout [0,0 1092x998]
+                          label AppCompatTextView #section_label [368,145 356x177] "Single Player"
+                          image AppCompatImageView #gameTypeImage [39,322 1014x530] img=ic_person_black_24px.png
+                        view LinearLayout [1092,0 1092x998]
+                          label AppCompatTextView #section_label [395,145 302x177] "Dual player"
+                          image AppCompatImageView #gameTypeImage [39,322 1014x530] img=ic_people_black_24px.png
+                      image AppCompatImageView #arrow_right [903,424 150x150] img=ic_keyboard_arrow_right_black_24dp.png
+                    label AppCompatTextView #difficultyText [435,1013 222x124] "Easy"
+                    seek AppCompatRatingBar #difficultyBar [306,1137 480x150]
+                    button AppCompatButton #playButton [90,1377 912x333] "NEW GAME" bg=#ff024265
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,542 1002x1204] bg=#ffffffff
+      view LinearLayout [0,0 1002x1204]
+        view FrameLayout [0,0 1002x1204]
+          view LinearLayout [0,0 1002x1204]
+            label TextView [0,60 1002x107] "Welcome"
+            scroll ScrollView [0,167 1002x845]
+              view LinearLayout [0,0 1002x845]
+                view Space [486,39 30x15]
+                label AppCompatTextView [247,54 507x50] "Let's play the Memo Game!"
+                view Space [486,104 30x45]
+                label AppCompatTextView [360,149 282x50] "1. Game mode:"
+                view LinearLayout [315,199 372x300]
+                  image AppCompatImageView [0,114 72x72] img=ic_keyboard_arrow_left_black_24dp.png
+                  image AppCompatImageView [72,0 300x300] img=ic_people_black_24px.png
+                label AppCompatTextView [46,499 909x99] "Swipe or press the arrow buttons on the left and right to change the game mode."
+                view Space [471,598 60x60]
+                label AppCompatTextView [385,658 231x50] "2. Difficulty:"
+                seek AppCompatRatingBar #difficultyBar [261,708 480x48]
+                label AppCompatTextView [46,756 910x50] "Press or swipe the stars to change the difficulty."
+            view LinearLayout [0,1012 1002x168]
+              button Button [461,24 311x144] "VIEW HELP"
+              button Button [772,24 206x144] "OKAY"
+
+# drawn (screen position and size)
+text 'Memo Game' [216,56 241x42]
+path #8a000000 [64,35 -56x0]
+path #8a000000 [64,19 -56x0]
+path #8a000000 [64,51 -56x0]
+text 'Single Player' [407,348 357x60]
+image [320,529 530x530]
+text 'Dual player' [1526,348 302x60]
+image [1412,529 530x530]
+image [981,670 72x72]
+text 'Easy' [474,1212 222x105]
+text 'NEW GAME' [390,1701 390x75]
+text 'Welcome' [156,598 253x60]
+text 'Let's play the Memo Game!' [331,760 508x42]
+text '1. Game mode:' [444,855 284x42]
+image [399,1022 72x72]
+image [471,908 300x300]
+text 'Swipe or press the arrow butto' [130,1205 904x42]
+text 'right to change the game mode.' [282,1254 603x42]
+text '2. Difficulty:' [469,1364 235x42]
+text 'Press or swipe the stars to ch' [130,1462 909x42]
+text 'VIEW HELP' [593,1622 214x42]
+text 'OKAY' [904,1622 110x42]

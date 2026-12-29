@@ -1,0 +1,71 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 1003 calls, 58 methods
+- backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x352
+- fixed  java/io/BufferedReader.lines()Llab/j8/stream/Stream;  x1
+- fixed  java/io/File.toPath()Llab/nio/file/Path;  x12
+- fixed  java/lang/Boolean.hashCode(Z)I  x61
+- fixed  java/lang/Byte.hashCode(B)I  x1
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Character.hashCode(C)I  x3
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x7
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x105
+- fixed  java/lang/Iterable.forEach(Llab/j8/function/Consumer;)V  x7
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x103
+- fixed  java/lang/Math.addExact(II)I  x3
+- fixed  java/lang/Math.addExact(JJ)J  x26
+- fixed  java/lang/Math.floorDiv(JJ)J  x15
+- fixed  java/lang/Math.floorMod(II)I  x4
+- fixed  java/lang/Math.floorMod(JJ)J  x15
+- fixed  java/lang/Math.multiplyExact(II)I  x2
+- fixed  java/lang/Math.multiplyExact(JJ)J  x47
+- fixed  java/lang/Math.subtractExact(JJ)J  x38
+- fixed  java/lang/Math.toIntExact(J)I  x5
+- fixed  java/lang/ProcessBuilder.start()Ljava/lang/Process; (in the rt jar, but missing at run time)  x4
+- fixed  java/lang/Runtime.exec(Ljava/lang/String;)Ljava/lang/Process; (in the rt jar, but missing at run time)  x2
+- fixed  java/lang/Runtime.exec([Ljava/lang/String;)Ljava/lang/Process; (in the rt jar, but missing at run time)  x2
+- fixed  java/lang/Runtime.exec([Ljava/lang/String;[Ljava/lang/String;Ljava/io/File;)Ljava/lang/Process; (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/Short.hashCode(S)I (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/String.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/System.exit(I)V (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x57
+- fixed  java/nio/channels/FileChannel.open(Llab/nio/file/Path;[Llab/nio/file/OpenOption;)Ljava/nio/channels/FileChannel;  x1
+- fixed  java/util/AbstractMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/ArrayList.forEach(Llab/j8/function/Consumer;)V  x2
+- fixed  java/util/ArrayList.removeIf(Llab/j8/function/Predicate;)Z  x2
+- fixed  java/util/Arrays.stream([Ljava/lang/Object;)Llab/j8/stream/Stream;  x6
+- fixed  java/util/Collection.removeIf(Llab/j8/function/Predicate;)Z  x7
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x59
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;)Ljava/util/Comparator;  x2
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;Ljava/util/Comparator;)Ljava/util/Comparator;  x4
+- fixed  java/util/Comparator.comparingLong(Llab/j8/function/ToLongFunction;)Ljava/util/Comparator;  x2
+- fixed  java/util/Comparator.reverseOrder()Ljava/util/Comparator;  x1
+- fixed  java/util/Comparator.reversed()Ljava/util/Comparator;  x2
+- fixed  java/util/Comparator.thenComparing(Ljava/util/Comparator;)Ljava/util/Comparator;  x1
+- fixed  java/util/HashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x2
+- fixed  java/util/Iterator.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  java/util/List.replaceAll(Llab/j8/function/UnaryOperator;)V  x1
+- fixed  java/util/List.sort(Ljava/util/Comparator;)V  x1
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale; (in the rt jar, but missing at run time)  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String; (in the rt jar, but missing at run time)  x6
+- fixed  java/util/Map.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x8
+- fixed  java/util/Map.computeIfPresent(Ljava/lang/Object;Llab/j8/function/BiFunction;)Ljava/lang/Object;  x1
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Map.putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x3
+- fixed  java/util/Map.remove(Ljava/lang/Object;Ljava/lang/Object;)Z  x1
+- fixed  java/util/Map.replace(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Z  x1
+- fixed  java/util/Map.replaceAll(Llab/j8/function/BiFunction;)V  x1
+- fixed  java/util/Objects.nonNull(Ljava/lang/Object;)Z  x5
+- fixed  java/util/concurrent/atomic/AtomicInteger.updateAndGet(Llab/j8/function/IntUnaryOperator;)I  x1
+- fixed  java/util/concurrent/atomic/AtomicReference.updateAndGet(Llab/j8/function/UnaryOperator;)Ljava/lang/Object;  x1
+- NO HELPER  java/lang/Process.waitFor(JLjava/util/concurrent/TimeUnit;)Z  x2
+- NO HELPER  java/net/HttpCookie.isHttpOnly()Z  x1
+- NO HELPER  java/net/HttpCookie.setHttpOnly(Z)V  x1
+- NO HELPER  java/sql/Timestamp.from(Lj$/time/Instant;)Ljava/sql/Timestamp;  x1
+- NO HELPER  javax/crypto/spec/PBEParameterSpec.<init>([BILjava/security/spec/AlgorithmParameterSpec;)V  x1
+- class not in rt  java/lang/management/ManagementFactory  x1
+- class not in rt  javax/inject/Provider  x79
+- class not in rt  javax/management/JMException  x1
+- class not in rt  javax/management/MBeanServer  x3
+- class not in rt  javax/management/ObjectName  x1

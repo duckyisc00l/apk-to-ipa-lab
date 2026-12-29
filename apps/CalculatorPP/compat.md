@@ -1,0 +1,59 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 115 calls, 6 methods
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x6
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x105
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale; (in the rt jar, but missing at run time)  x1
+- fixed  java/util/Locale.getDefault(Llab/Compat$LocaleCategory;)Ljava/util/Locale;  x1
+- class not in rt  javax/measure/DecimalMeasure  x12
+- class not in rt  javax/measure/Measurable  x1
+- class not in rt  javax/measure/Measure  x46
+- class not in rt  javax/measure/Measure$Double  x4
+- class not in rt  javax/measure/Measure$Float  x3
+- class not in rt  javax/measure/Measure$Integer  x3
+- class not in rt  javax/measure/Measure$Long  x4
+- class not in rt  javax/measure/MeasureFormat  x1
+- class not in rt  javax/measure/MeasureFormat$NumberUnit  x14
+- class not in rt  javax/measure/VectorMeasure  x5
+- class not in rt  javax/measure/VectorMeasure$MultiDimensional  x6
+- class not in rt  javax/measure/VectorMeasure$ThreeDimensional  x6
+- class not in rt  javax/measure/VectorMeasure$TwoDimensional  x6
+- class not in rt  javax/measure/converter/AddConverter  x6
+- class not in rt  javax/measure/converter/ConversionException  x7
+- class not in rt  javax/measure/converter/LogConverter  x3
+- class not in rt  javax/measure/converter/LogConverter$Inverse  x2
+- class not in rt  javax/measure/converter/MultiplyConverter  x12
+- class not in rt  javax/measure/converter/RationalConverter  x32
+- class not in rt  javax/measure/converter/UnitConverter  x60
+- class not in rt  javax/measure/converter/UnitConverter$Compound  x3
+- class not in rt  javax/measure/converter/UnitConverter$Identity  x2
+- class not in rt  javax/measure/unit/AlternateUnit  x27
+- class not in rt  javax/measure/unit/BaseUnit  x20
+- class not in rt  javax/measure/unit/CompoundUnit  x5
+- class not in rt  javax/measure/unit/DerivedUnit  x6
+- class not in rt  javax/measure/unit/Dimension  x22
+- class not in rt  javax/measure/unit/Dimension$Model  x2
+- class not in rt  javax/measure/unit/Dimension$Model$1  x1
+- class not in rt  javax/measure/unit/NonSI  x83
+- class not in rt  javax/measure/unit/ProductUnit  x50
+- class not in rt  javax/measure/unit/ProductUnit$Element  x56
+- class not in rt  javax/measure/unit/SI  x47
+- class not in rt  javax/measure/unit/SystemOfUnits  x2
+- class not in rt  javax/measure/unit/TransformedUnit  x6
+- class not in rt  javax/measure/unit/Unit  x309
+- class not in rt  javax/measure/unit/UnitFormat  x19
+- class not in rt  javax/measure/unit/UnitFormat$1  x1
+- class not in rt  javax/measure/unit/UnitFormat$ASCIIFormat  x3
+- class not in rt  javax/measure/unit/UnitFormat$DefaultFormat  x143
+- class not in rt  javax/measure/unit/UnitFormat$Exponent  x1
+- class not in rt  javax/microedition/khronos/egl/EGL10  x3
+- class not in rt  javax/microedition/khronos/opengles/GL10  x48
+- class not in rt  javax/microedition/khronos/opengles/GL11  x15
+- class not in rt  javax/xml/stream/Location  x1
+- class not in rt  javax/xml/stream/XMLEventReader  x1
+- class not in rt  javax/xml/stream/XMLInputFactory  x3
+- class not in rt  javax/xml/stream/events/Attribute  x4
+- class not in rt  javax/xml/stream/events/Characters  x1
+- class not in rt  javax/xml/stream/events/StartElement  x4
+- class not in rt  javax/xml/stream/events/XMLEvent  x7

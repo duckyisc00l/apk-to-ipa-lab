@@ -1,0 +1,37 @@
+SUMMARY: PASS
+
+## Steps
+- `wait 3000` -> ok
+- `shot 01-launch` -> saved 01-launch.png
+- `dump 01-launch` -> saved 01-launch.tree.txt
+- `wait 3000` -> ok
+- `shot 02-later` -> saved 02-later.png
+- `explore 8` -> 5 taps, 1 opened a screen, dialog or menu, 0 with an error
+
+## Missing Android features hit
+
+## Exploring (taps on the app's screens)
+- tap 'Do not show again' -> the screen changed
+- tap 'OK' -> the screen changed
+- tap 'SHRINK' -> nothing changed
+- tap 'max. w&h' -> opened a dialog
+- tap 'Load a picture from your galle' -> nothing changed
+- errors after taps: 0
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.3 ms, 61 views measured
+- one-view relayout: 0.06 ms, 8 views measured
+
+## Speed on the bench (taps)
+- tap response: median 0.5 ms, worst 6.3 ms over 5 taps
+- frame rate after taps: 60.0 fps (0 of 450 frames dropped)
+
+## Notes (system actions)
+
+## Log (last 200 lines)
+```
+droid: start de.kaffeemitkoffein.imagepipe density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+```

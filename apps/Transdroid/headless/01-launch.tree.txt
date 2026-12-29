@@ -1,0 +1,30 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ffffffff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas DrawerLayout #drawer_layout [0,0 1170x2289]
+              view RelativeLayout [0,0 1170x2289]
+                view Toolbar #torrents_toolbar [0,0 1170x168]
+                  view ServerSelectionView_ [48,29 12x110]
+                    view LinearLayout [0,0 12x110]
+                      label AppCompatTextView #filter_text [6,6 0x60]
+                      label AppCompatTextView #server_text [6,54 0x50]
+                  canvas ActionMenuView [828,0 342x168]
+                    label ActionMenuItemView #action_help [0,47 135x74] "Help"
+                    label ActionMenuItemView #action_settings [135,47 207x74] "Settings"
+                view FrameLayout #torrents_fragment [0,168 1170x2121]
+                  view SwipeRefreshLayout #swipe_refresh_layout [0,0 1170x2121]
+                  label AppCompatTextView #nosettings_text [38,703 1094x715] "Transdroid allows you to monitor and manage the torrent client you run at home or on your seedbox. Setting things up can be a bit tricky, but we offer step-by-step guides and promise it'll be worth it!"
+                    image [355,48 384x384] img=ic_empty_details_light.png
+                view View [0,0 1170x9]
+
+# drawn (screen position and size)
+text 'Help' [852,56 85x42]
+text 'Settings' [987,56 158x42]
+text 'Transdroid allows you to monit' [88,1324 994x45]
+text 'torrent client you run at home' [86,1377 998x45]
+text 'Setting things up can be a bit' [102,1429 967x45]
+text 'step-by-step guides and promis' [108,1482 955x45]
+image [393,919 384x384]

@@ -1,0 +1,114 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffef7ff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view RelativeLayout [0,0 1170x2289] bg=#ffffffff
+              view LinearLayout [0,0 1170x2289]
+                view View [0,0 1170x278]
+                scroll ScrollView #scroll_view [135,278 900x1540]
+                  view LinearLayout #rootLinearLayout [0,0 900x1540]
+                    image AppCompatImageView [0,0 900x300] img=ic_logo_colored_horizontal.png
+                    view TextInputLayout #emailTextField [0,300 900x160]
+                      view FrameLayout [0,16 900x144]
+                        edit TextInputEditText [0,0 900x144]
+                          image [825,40 63x63] img=ic_close_fill_21dp.png tint=#ffee307c
+                    view TextInputLayout #passwordTextField [0,460 900x172]
+                      view FrameLayout [0,28 900x144]
+                        edit TextInputEditText [0,0 900x144]
+                        view EndCompoundLayout [744,0 156x144]
+                          view FrameLayout [0,0 156x144]
+                            image CheckableImageButton #text_input_end_icon [12,0 144x144] img=design_ic_visibility.png tint=#ffee307c
+                    button AppCompatButton #loginButton [0,704 900x144] "SIGN IN" bg=#ffee307c
+                    label MaterialTextView [431,860 38x50] "or"
+                    button AppCompatButton #loginWithProtonButton [0,934 900x144] "LOG IN WITH PROTON" bg=#ffffffff
+                      image [48,48 36x48] img=ic_proton.png
+                    view LinearLayout [0,1102 900x144]
+                      button MaterialButton #forgotPasswordButton [0,0 538x144] "Forgot password"
+                      button MaterialButton #signUpButton [538,0 362x144] "Sign up"
+                    view View [0,1246 900x3] bg=#ff424242 alpha=0.1
+                    button MaterialButton #apiKeyButton [191,1249 518x144] "SIGN IN WITH API KEY"
+                    view View [0,1393 900x3] bg=#ff424242 alpha=0.1
+                    button MaterialButton #changeApiUrlButton [249,1396 401x144] "Change API URL"
+                view View [0,1818 1170x279]
+                view LinearLayout #app_version_and_about_linear_layout [60,2157 1050x72]
+                  label MaterialTextView #appVersionTextView [0,0 792x50] "SimpleLogin v1.22.0"
+                  label MaterialTextView #aboutUsTextView [792,0 258x72] "About Us"
+                    image [0,0 72x72] img=ic_about_24dp.png tint=#ffee307c
+              canvas CoordinatorLayout [0,0 1170x2289]
+                view RelativeLayout #forgotPasswordBottomSheet [0,2289 1170x2060] bg=#ffffffff
+                  view MaterialToolbar #toolbar [0,0 1170x192] bg=#ffffffff
+                    label MaterialTextView #toolbarTitleText [335,57 500x78] "Forgot password"
+                  view LinearLayout [0,192 1170x879] bg=#ffffffff
+                    label MaterialTextView [60,60 1050x296] "For security reason and to avoid database leak, all "forgot password" requests are taken into account silently without you being informed if a request is successful or not.\n\nSo make sure that you enter the correct email address."
+                    view TextInputLayout #emailTextField [60,356 1050x175]
+                      view FrameLayout [0,31 1050x144]
+                        edit TextInputEditText [0,0 1050x144]
+                    button MaterialButton #resetButton [332,531 505x144] "RESET PASSWORD"
+                    button MaterialButton #cancelButton [446,675 277x144] "CANCEL"
+                  view View #separatorView [0,192 1170x3] bg=#ffdbdce0
+                view RelativeLayout #apiKeyBottomSheet [0,2289 1170x2060] bg=#ffffffff
+                  view MaterialToolbar #toolbar [0,0 1170x192] bg=#ffffffff
+                    label MaterialTextView #toolbarTitleText [391,57 388x78] "Enter API key"
+                  view LinearLayout [0,192 1170x731] bg=#ffffffff
+                    label MaterialTextView [60,60 1050x148] "To get your API key, you must sign in SimpleLogin by using a browser, then navigate to "API Key" tab, create one if not already then copy and paste the key here."
+                    view TextInputLayout [60,208 1050x175]
+                      view FrameLayout [0,31 1050x144]
+                        edit TextInputEditText #apiKeyEditText [0,0 1050x144]
+                    button MaterialButton #setButton [400,383 369x144] "SET API KEY"
+                    button MaterialButton #cancelButton [446,527 277x144] "CANCEL"
+                  view View #separatorView [0,192 1170x3] bg=#ffdbdce0
+                view RelativeLayout #changeApiUrlBottomSheet [0,2289 1170x2060] bg=#ffffffff
+                  view MaterialToolbar #toolbar [0,0 1170x192] bg=#ffffffff
+                    button MaterialButton #cancelButton [48,24 277x144] "CANCEL"
+                    label MaterialTextView #toolbarTitleText [433,71 305x50] "Change API URL"
+                  view LinearLayout [0,192 1170x830]
+                    label MaterialTextView [60,60 1050x197] "DO NOT change API URL unless you are hosting SimpleLogin with your own server. change API URL unless you are hosting SimpleLogin with your own server."
+                    label MaterialTextView [60,257 1050x50] "The default value is https://app.simplelogin.io"
+                    view TextInputLayout #apiUrlTextField [60,307 1050x175]
+                      view FrameLayout [0,31 1050x144]
+                        edit TextInputEditText [0,0 1050x144]
+                    button MaterialButton #setButton [383,482 403x144] "APPLY CHANGE"
+                    button MaterialButton #resetButton [242,626 685x144] "RESET TO DEFAULT VALUE"
+                  view View #separatorView [0,192 1170x3] bg=#ffdbdce0
+
+# drawn (screen position and size)
+image [135,360 900x136]
+image [960,634 63x63]
+image [927,802 72x72]
+text 'SIGN IN' [512,1026 147x42]
+text 'or' [566,1135 38x42]
+text 'LOG IN WITH PROTON' [390,1256 425x42]
+image [183,1260 36x48]
+text 'Forgot password' [245,1424 319x42]
+text 'Sign up' [783,1424 142x42]
+text 'SIGN IN WITH API KEY' [374,1571 422x42]
+text 'Change API URL' [432,1718 304x42]
+text 'SimpleLogin v1.22.0' [60,2154 383x42]
+text 'About Us' [939,2154 171x42]
+image [852,2157 72x72]
+text 'Forgot password' [335,2341 500x66]
+text 'For security reason and to avo' [60,2538 936x42]
+text '"forgot password" requests are' [60,2587 944x42]
+text 'silently without you being inf' [60,2636 929x42]
+text 'successful or not.' [60,2686 337x42]
+text '' [60,2735 0x42]
+text 'So make sure that you enter th' [60,2784 1027x42]
+text 'RESET PASSWORD' [380,3052 406x48]
+text 'CANCEL' [494,3196 181x48]
+text 'Enter API key' [391,2341 388x66]
+text 'To get your API key, you must ' [60,2538 991x42]
+text 'using a browser, then navigate' [60,2587 1013x42]
+text 'one if not already then copy a' [60,2636 964x42]
+text 'SET API KEY' [448,2904 270x48]
+text 'CANCEL' [494,3048 181x48]
+text 'CANCEL' [96,2353 181x48]
+text 'Change API URL' [433,2357 304x42]
+text 'DO NOT change API URL unless y' [60,2538 892x42]
+text 'SimpleLogin with your own serv' [60,2587 953x42]
+text 'unless you are hosting SimpleL' [60,2636 944x42]
+text 'server.' [60,2686 125x42]
+text 'The default value is https://a' [60,2735 869x42]
+text 'APPLY CHANGE' [431,3007 307x42]
+text 'RESET TO DEFAULT VALUE' [290,3147 588x48]

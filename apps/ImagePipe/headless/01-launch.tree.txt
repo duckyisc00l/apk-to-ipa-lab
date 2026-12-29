@@ -1,0 +1,83 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view LinearLayout [0,0 1170x168] bg=#ffab47bc
+        label TextView [12,48 708x71] "Imagepipe"
+        view LinearLayout [720,0 438x168]
+          image ImageView [0,0 144x168] img=ic_add_white_24dp.png
+          image ImageView [144,0 144x168] img=ic_share_white_24dp.png
+          label TextView [288,0 150x168] "⋮"
+      view FrameLayout [0,168 1170x2121]
+        view RelativeLayout #receiver_mainrelativelayout [0,0 1170x2121]
+          label TextView #imageproperties_text [0,0 280x43] "Image Properties:"
+          view LinearLayout #tools_container [0,43 1170x72]
+            view FrameLayout #tools_zoom_frame [0,0 130x72] bg=#ff80d6ff
+              image ImageButton #tools_zoom [29,0 72x72] img=ic_zoom_out_map_white_24dp.png
+            view FrameLayout #tools_crop_frame [130,0 130x72]
+              image ImageButton #tools_crop [29,0 72x72] img=ic_crop_white_24dp.png
+            view FrameLayout #tools_blur_frame [260,0 130x72]
+              image ImageButton #tools_blur [29,0 72x72] img=ic_blur_circular_white_24dp.png
+            view FrameLayout #tools_text_frame [390,0 130x72]
+              image ImageButton #tools_text [29,0 72x72] img=ic_text_fields_white_24dp.png
+            view FrameLayout #tools_paint_frame [520,0 130x72]
+              image ImageButton #tools_paint [29,0 72x72] img=ic_brush_white_24dp.png
+            view FrameLayout #tools_color_frame [650,0 130x72]
+              image ImageButton #tools_color [29,0 72x72] img=ic_palette_white_24dp.png tint=#ffffffff
+            view FrameLayout #tools_colorpicker_frame [780,0 130x72]
+              image ImageButton #tools_colorpicker [29,0 72x72] img=ic_colorize_white_24dp.png
+            view FrameLayout #tools_undo_frame [910,0 130x72]
+              image ImageButton #tools_undo [29,0 72x72] img=ic_undo_white_24dp.png
+            view FrameLayout #tools_redo_frame [1040,0 130x72]
+              image ImageButton #tools_redo [29,0 72x72] img=ic_redo_white_24dp.png
+          view RelativeLayout #image_placeholder [0,115 1170x1703]
+            image ImageView #pipedimage [0,0 1170x1703]
+            image ImageView #noimageview [0,0 1170x1703] drawn
+            image ImageButton #new_canvas [1053,1586 72x72] img=ic_crop_square_white_24dp.png
+          view RelativeLayout #popup_hook [0,115 1170x0]
+          view LinearLayout #tablecontainer [0,1962 1170x159]
+            view LinearLayout [0,0 1170x159]
+              image ImageButton #filter_imagebutton [0,58 117x72] img=ic_filter_white_24dp.png
+              image ImageButton #flip_imagebutton [117,58 117x72] img=ic_flip_white_24dp.png
+              image ImageButton #rotateleft_imagebutton [234,58 117x72] img=ic_rotate_left_white_24dp.png
+              image ImageButton #rotateright_imagebutton [351,58 117x72] img=ic_rotate_right_white_24dp.png
+              button Button #process_button [468,22 351x144] "SHRINK" bg=#ffd6d7d7
+                image [48,36 72x72] img=ic_resize_white_24dp.png
+              button Button #reload_button [819,22 351x144] "RELOAD" bg=#ffd6d7d7 alpha=0.3
+                image [48,36 72x72] img=ic_frame_reload_white_24dp.png
+          view LinearLayout #portrait_imagesize_container [0,1818 1170x144]
+            view RelativeLayout [0,24 468x120]
+              seek SeekBar #seekBar_quality [0,0 468x120]
+              label TextView #quality_text [0,0 468x0] "Quality:"
+            view Spinner #textView_size [468,0 468x144] bg=#a000000
+              label TextView [0,19 256x105] "max. w&h"
+            edit EditText #editText_size [936,0 234x144] "1024"
+
+# drawn (screen position and size)
+text 'Imagepipe' [48,44 283x60]
+image [756,48 72x72]
+image [900,48 72x72]
+text '⋮' [1050,41 66x66]
+text 'Image Properties:' [0,165 281x36]
+image [29,211 72x72]
+image [159,211 72x72]
+image [289,211 72x72]
+image [419,211 72x72]
+image [549,211 72x72]
+image [679,211 72x72]
+image [809,211 72x72]
+image [939,211 72x72]
+image [1069,211 72x72]
+image [513,1063 144x144]
+text 'Load a picture from your galle' [29,831 1096x77]
+image [1053,1869 72x72]
+image [23,2188 72x72]
+image [140,2188 72x72]
+image [257,2188 72x72]
+image [374,2188 72x72]
+text 'SHRINK' [627,2204 106x30]
+image [516,2188 72x72]
+text 'RELOAD' [975,2204 112x30]
+image [867,2188 72x72]
+text 'Quality:' [0,1965 118x36]
+text 'max. w&h' [492,2026 209x48]
+text '1024' [948,2018 120x54]

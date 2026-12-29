@@ -1,0 +1,41 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view RelativeLayout [0,0 1170x2289] bg=#ff388e3c
+              canvas ViewPager #viewPager [0,0 1170x2289]
+                view RelativeLayout [0,0 1170x2289] bg=#ff0274b2
+                  view LinearLayout [21,812 1128x665]
+                    label MaterialTextView [374,0 379x106] "Welcome"
+                    image AppCompatImageView [384,106 360x360]
+                    label MaterialTextView [0,496 1128x169] "Welcome to Privacy friendly QR scanner. This tutorial will cover the most important things you need to know."
+                view RelativeLayout [1170,0 1170x2289] bg=#ff0274b2
+                  view LinearLayout [7,840 1156x609]
+                    label MaterialTextView [117,0 921x106] "What are the features?"
+                    image AppCompatImageView [398,106 360x360]
+                    label MaterialTextView [0,496 1156x113] "With this app you can both scan and create QR codes."
+              view View [0,2136 1170x3] bg=#ffffffff alpha=0.5
+              view LinearLayout #dotsLayout [0,2139 1170x90]
+                label TextView [532,0 35x90] "•"
+                label TextView [567,0 35x90] "•"
+                label TextView [602,0 35x90] "•"
+              button MaterialButton #btSkip [0,2143 192x146] "SKIP"
+              button MaterialButton #btNext [967,2143 203x146] "NEXT"
+
+# drawn (screen position and size)
+text 'Welcome' [395,806 378x90]
+image [405,918 360x360]
+text 'Welcome to Privacy friendly QR' [157,1305 858x48]
+text 'This tutorial will cover the m' [141,1361 889x48]
+text 'things you need to know.' [323,1417 527x48]
+text 'What are the features?' [1294,834 921x90]
+image [1575,946 360x360]
+text 'With this app you can both sca' [1297,1333 920x48]
+text 'QR codes.' [1649,1389 214x48]
+text '•' [532,2131 35x105]
+text '•' [567,2131 35x105]
+text '•' [602,2131 35x105]
+text 'SKIP' [51,2188 90x42]
+text 'NEXT' [1015,2188 107x42]

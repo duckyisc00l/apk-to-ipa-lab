@@ -1,0 +1,47 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 872 calls, 15 methods
+- backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x751
+- fixed  j$/util/PrimitiveIterator$OfDouble.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/PrimitiveIterator$OfInt.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  j$/util/PrimitiveIterator$OfLong.forEachRemaining(Llab/j8/function/Consumer;)V  x1
+- fixed  java/lang/ProcessBuilder.start()Ljava/lang/Process; (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/Runtime.exec([Ljava/lang/String;)Ljava/lang/Process; (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/System.exit(I)V (in the rt jar, but missing at run time)  x1
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x108
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale; (in the rt jar, but missing at run time)  x1
+- fixed  javax/net/ssl/SSLEngine.getHandshakeSession()Ljavax/net/ssl/SSLSession;  x1
+- fixed  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x1
+- fixed  javax/net/ssl/SSLServerSocket.getSSLParameters()Ljavax/net/ssl/SSLParameters;  x1
+- fixed  javax/net/ssl/SSLServerSocket.setSSLParameters(Ljavax/net/ssl/SSLParameters;)V  x1
+- fixed  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x1
+- fixed  javax/net/ssl/SSLSocket.getHandshakeSession()Ljavax/net/ssl/SSLSession;  x1
+- NO HELPER  java/security/cert/CertPathValidator.getRevocationChecker()Ljava/security/cert/CertPathChecker;  x1
+- NO HELPER  java/sql/Date.toLocalDate()Lj$/time/LocalDate;  x1
+- NO HELPER  java/sql/Date.valueOf(Lj$/time/LocalDate;)Ljava/sql/Date;  x1
+- NO HELPER  java/sql/Time.toLocalTime()Lj$/time/LocalTime;  x1
+- NO HELPER  java/sql/Time.valueOf(Lj$/time/LocalTime;)Ljava/sql/Time;  x1
+- NO HELPER  java/sql/Timestamp.from(Lj$/time/Instant;)Ljava/sql/Timestamp;  x2
+- NO HELPER  java/sql/Timestamp.toLocalDateTime()Lj$/time/LocalDateTime;  x1
+- NO HELPER  java/sql/Timestamp.valueOf(Lj$/time/LocalDateTime;)Ljava/sql/Timestamp;  x1
+- NO HELPER  java/util/Calendar.getWeekYear()I  x1
+- NO HELPER  javax/net/ssl/SSLParameters.getEndpointIdentificationAlgorithm()Ljava/lang/String;  x1
+- class not in rt  java/security/cert/PKIXRevocationChecker  x2
+- class not in rt  javax/cache/Cache  x4
+- class not in rt  javax/cache/CacheManager  x3
+- class not in rt  javax/cache/Caching  x1
+- class not in rt  javax/cache/configuration/MutableConfiguration  x2
+- class not in rt  javax/cache/spi/CachingProvider  x1
+- class not in rt  javax/mail/Address  x1
+- class not in rt  javax/mail/MessagingException  x3
+- class not in rt  javax/mail/Provider  x6
+- class not in rt  javax/mail/Provider$Type  x2
+- class not in rt  javax/mail/internet/AddressException  x33
+- class not in rt  javax/mail/internet/InternetAddress  x30
+- class not in rt  javax/mail/internet/MimeUtility  x16
+- class not in rt  javax/mail/internet/MimeUtility$1NullInputStream  x1
+- class not in rt  javax/mail/internet/ParseException  x3
+- class not in rt  javax/naming/InitialContext  x2
+- class not in rt  javax/sql/rowset/serial/SerialBlob  x1
+- class not in rt  javax/transaction/TransactionSynchronizationRegistry  x4
+- class not in rt  javax/transaction/UserTransaction  x3

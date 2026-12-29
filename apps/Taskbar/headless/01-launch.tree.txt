@@ -1,0 +1,44 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view LinearLayout #main_activity_layout [0,0 1170x2289] bg=#fff0f0f0
+              view Toolbar #toolbar [0,0 1170x168] bg=#ff3f51b5
+                view LinearLayout [840,0 330x168]
+                  button SwitchCompat #the_switch [186,12 144x144]
+                label F [48,59 153x50] "Taskbar"
+                canvas ActionMenuView [1170,0 0x168]
+              view LinearLayout #fragmentContainer [0,168 1170x2121] bg=#fffafafa
+  label TextView [0,0 1170x2289] "The app hit an error (start com.farmerbb.taskbar.activity.MainActivity):\n\njava.lang.ExceptionInInitializerError\n	at org.lsposed.hiddenapibypass.k.<clinit>(Unknown Source)\n	at com.farmerbb.taskbar.util.g0.u(Unknown Source)\n	at com.farmerbb.taskbar.util.g0.E0(Unknown Source)\n	at com.farmerbb.taskbar.util.g0.T0(Unknown Source)\n	at com.farmerbb.taskbar.util.g0.R0(Unknown Source)\n	at com.farmerbb.taskbar.util.g0.P0(Unknown Source)\n	at com.farmerbb.taskbar.activity.MainActivity.O0(Unknown Source)\n	at com.farmerbb.taskbar.activity.MainActivity.onCreate(Unknown Source)\n	at android.app.Activity.performCreate(Activity.java:104)\n	at lab.droid.Droid$13.run(Droid.java:312)\n	at lab.droid.Droid.guard(Droid.java:467)\n	at lab.droid.Droid.create(Droid.java:296)\n	at lab.droid.Droid$12.run(Droid.java:290)\n	at lab.droid.headless.HeadlessBackend.run0(HeadlessBackend.java:140)\n	at lab.droid.headless.HeadlessBackend.run(HeadlessBackend.java:127)\n	at lab.droid.headless.Main.main(Main.java:70)\nCaused by: java.lang.NoSuchMethodException: sun.misc.Unsafe.getUnsafe()\n	at java.base/java.lang.Class.getDeclaredMethod(Class.java:2677)\n	... 16 more\n\n\nTap to dismiss." bg=#e0300000
+
+# drawn (screen position and size)
+text 'Taskbar' [48,56 152x42]
+text 'The app hit an error (start co' [48,142 1024x33]
+text '' [48,180 0x33]
+text 'java.lang.ExceptionInInitializ' [48,219 511x33]
+text '	at org.lsposed.hiddenapibypas' [48,258 870x33]
+text '	at com.farmerbb.taskbar.util.' [48,296 755x33]
+text '	at com.farmerbb.taskbar.util.' [48,335 775x33]
+text '	at com.farmerbb.taskbar.util.' [48,374 776x33]
+text '	at com.farmerbb.taskbar.util.' [48,412 777x33]
+text '	at com.farmerbb.taskbar.util.' [48,451 777x33]
+text '	at com.farmerbb.taskbar.activ' [48,490 978x33]
+text '	at com.farmerbb.taskbar.activ' [48,528 1067x33]
+text '	at android.app.Activity.perfo' [48,567 811x33]
+text '	at lab.droid.Droid$13.run(Dro' [48,606 596x33]
+text '	at lab.droid.Droid.guard(Droi' [48,644 577x33]
+text '	at lab.droid.Droid.create(Dro' [48,683 583x33]
+text '	at lab.droid.Droid$12.run(Dro' [48,722 596x33]
+text '	at' [48,760 29x33]
+text 'lab.droid.headless.HeadlessBac' [48,799 1042x33]
+text '	at lab.droid.headless.Headles' [48,838 1060x33]
+text '	at lab.droid.headless.Main.ma' [48,876 678x33]
+text 'Caused by: java.lang.NoSuchMet' [48,915 686x33]
+text 'sun.misc.Unsafe.getUnsafe()' [48,954 429x33]
+text '	at java.base/java.lang.Class.' [48,992 971x33]
+text '	... 16 more' [48,1031 156x33]
+text '' [48,1070 0x33]
+text '' [48,1109 0x33]
+text 'Tap to dismiss.' [48,1147 227x33]

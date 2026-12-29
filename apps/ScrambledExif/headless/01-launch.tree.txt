@@ -1,0 +1,48 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ffffffff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view ActionBarOverlayLayout #decor_content_parent [0,0 1170x2289]
+          view ActionBarOverlayLayout$NoSystemUiLayoutFlagView [0,0 0x0]
+          view ContentFrameLayout [0,0 1170x2289]
+            view ConstraintLayout [0,0 1170x2289] bg=#ff383838
+              scroll ScrollView [0,0 1170x2289] bg=#ffffffff
+                view LinearLayout [60,60 1050x1366]
+                  image AppCompatImageView [0,0 1050x690] img=ic_lonely_egg_in_pan.png
+                  label MaterialTextView #instructions_title [0,720 1050x50] "Instructions"
+                  view TableLayout #instructions_table [0,800 1050x407]
+                    view TableRow [0,0 1050x99]
+                      label MaterialTextView #instructions_number_1 [0,0 44x50] "1. "
+                      label MaterialTextView #instructions_value_1 [44,0 1006x99] "Select the pictures you wish to share from your gallery and tap on the share icon."
+                    view TableRow [0,99 1050x99]
+                      label MaterialTextView #instructions_number_2 [0,0 44x50] "2. "
+                      label MaterialTextView #instructions_value_2 [44,0 1006x99] "Select Scrambled Exif from the app list. from the app list."
+                    view TableRow [0,228 1050x50]
+                      label MaterialTextView #instructions_number_2_1 [0,0 44x50]
+                      label MaterialTextView #instructions_value_2_1 [44,0 1006x50] "At this point, the metadata is being deleted!"
+                    view TableRow [0,308 1050x99]
+                      label MaterialTextView #instructions_number_3 [0,0 44x50] "3. "
+                      label MaterialTextView #instructions_value_3 [44,0 1006x99] "Once this is done, the app list appears again. Just share the pictures like you normally would."
+                  label MaterialTextView #instructions_voila [0,1237 1050x99] "Et voilà! You just shared some pictures without metadata with the world!"
+          view ActionBarContainer #action_bar_container [0,0 1170x168]
+            view Toolbar #action_bar [0,0 1170x168]
+              label AppCompatTextView [48,48 405x71] "Scrambled Exif"
+              canvas ActionMenuView [1170,0 0x168]
+                image ActionMenuPresenter$OverflowMenuButton [0,84 0x0]
+
+# drawn (screen position and size)
+image [240,60 690x690]
+text 'Instructions' [60,777 226x42]
+text '1. ' [60,857 45x42]
+text 'Select the pictures you wish t' [104,857 885x42]
+text 'gallery and tap on the share i' [104,906 622x42]
+text '2. ' [60,956 45x42]
+text 'Select Scrambled Exif from the' [104,956 994x42]
+text 'list.' [104,1005 69x42]
+text 'At this point, the metadata is' [104,1085 823x42]
+text '3. ' [60,1165 45x42]
+text 'Once this is done, the app lis' [104,1165 936x42]
+text 'share the pictures like you no' [104,1214 800x42]
+text 'Et voilà! You just shared some' [60,1294 886x42]
+text 'metadata with the world!' [60,1343 471x42]
+text 'Scrambled Exif' [48,44 405x60]

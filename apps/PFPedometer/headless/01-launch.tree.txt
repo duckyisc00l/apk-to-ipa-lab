@@ -1,0 +1,53 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view RelativeLayout [0,0 1170x2289]
+              canvas ViewPager #view_pager [0,0 1170x2289]
+                view RelativeLayout [0,0 1170x2289] bg=#ff0274b2
+                  view LinearLayout [10,812 1150x665]
+                    label AppCompatTextView [373,0 403x106] "Welcome!"
+                    image AppCompatImageView [395,106 360x360]
+                    label AppCompatTextView [0,496 1150x169] "Privacy Friendly Pedometer can count your steps in background and provides an overview about walked steps."
+                scroll ScrollView [1170,0 1170x2289] bg=#ff0274b2
+                  view ConstraintLayout [0,0 1170x2289]
+                    view LinearLayout [5,639 1161x1011]
+                      image AppCompatImageView [400,0 360x360]
+                      label AppCompatTextView [363,360 435x106] "Customize"
+                      label AppCompatTextView [0,496 1161x169] "To improve the calculation of the calories you have burned by walking please customize your personal settings."
+                      label AppCompatTextView [31,725 1099x113] "You can switch your current walking modes using the context menu in the toolbar."
+                      label AppCompatTextView #textView5 [0,898 1161x113] "In the settings you can define your own walking modes with different step lengths."
+              view LinearLayout #layoutDots [0,2139 1170x90]
+                label TextView [497,0 35x90] "•"
+                label TextView [532,0 35x90] "•"
+                label TextView [567,0 35x90] "•"
+                label TextView [602,0 35x90] "•"
+                label TextView [637,0 35x90] "•"
+              view View #view [0,2136 1170x3] bg=#ffffffff alpha=0.5
+              button AppCompatButton #btn_next [937,2145 203x144] "NEXT"
+              button AppCompatButton #btn_skip [30,2136 192x144] "SKIP"
+
+# drawn (screen position and size)
+text 'Welcome!' [383,806 402x90]
+image [405,918 360x360]
+text 'Privacy Friendly Pedometer can' [133,1305 906x48]
+text 'steps in background and provid' [100,1361 977x48]
+text 'about walked steps.' [373,1417 428x48]
+image [1575,639 360x360]
+text 'Customize' [1538,993 435x90]
+text 'To improve the calculation of ' [1272,1132 968x48]
+text 'have burned by walking please ' [1265,1188 986x48]
+text 'personal settings.' [1567,1244 379x48]
+text 'You can switch your current wa' [1296,1361 922x48]
+text 'using the context menu in the ' [1355,1417 804x48]
+text 'In the settings you can define' [1343,1534 828x48]
+text 'walking modes with different s' [1308,1590 901x48]
+text '•' [497,2131 35x105]
+text '•' [532,2131 35x105]
+text '•' [567,2131 35x105]
+text '•' [602,2131 35x105]
+text '•' [637,2131 35x105]
+text 'NEXT' [985,2189 107x42]
+text 'SKIP' [80,2180 91x42]

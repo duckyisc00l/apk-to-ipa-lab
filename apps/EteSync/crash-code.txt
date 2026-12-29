@@ -1,0 +1,242 @@
+## tourguide.tourguide.FrameLayoutWithHole.onDraw
+# onDraw: java.lang.NullPointerException: Cannot invoke "android.graphics.Bitmap.eraseColor(int)" because "this.mEraserBitmap" is null
+  public void onDraw(android.graphics.Canvas);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #368                // Method android/widget/FrameLayout.onDraw:(Landroid/graphics/Canvas;)V
+       5: aload_0
+       6: getfield      #261                // Field mEraserBitmap:Landroid/graphics/Bitmap;
+       9: iconst_0
+      10: invokevirtual #371                // Method android/graphics/Bitmap.eraseColor:(I)V
+      13: aload_0
+      14: getfield      #59                 // Field mOverlay:Ltourguide/tourguide/Overlay;
+      17: astore        5
+      19: aload         5
+      21: ifnull        422
+      24: aload_0
+      25: getfield      #268                // Field mEraserCanvas:Landroid/graphics/Canvas;
+      28: aload         5
+      30: getfield      #374                // Field tourguide/tourguide/Overlay.mBackgroundColor:I
+      33: invokevirtual #377                // Method android/graphics/Canvas.drawColor:(I)V
+      36: aload_0
+      37: getfield      #59                 // Field mOverlay:Ltourguide/tourguide/Overlay;
+      40: getfield      #112                // Field tourguide/tourguide/Overlay.mPaddingDp:I
+      43: i2f
+      44: aload_0
+      45: getfield      #86                 // Field mDensity:F
+      48: fmul
+      49: f2i
+      50: istore_3
+      51: ldc_w         #379                // String TOURGUIDE
+      54: ldc_w         #381                // String **********PADDING: %s**********
+      57: iconst_1
+      58: anewarray     #383                // class java/lang/Object
+      61: dup
+      62: iconst_0
+      63: iload_3
+      64: invokestatic  #389                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      67: aastore
+      68: invokestatic  #395                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      71: invokestatic  #398                // Method android/util/Log.i:(Ljava/lang/String;Ljava/lang/String;)I
+      74: pop
+      75: aload_0
+      76: getfield      #59                 // Field mOverlay:Ltourguide/tourguide/Overlay;
+      79: astore        5
+      81: aload         5
+      83: getfield      #104                // Field tourguide/tourguide/Overlay.mStyle:Ltourguide/tourguide/Overlay$Style;
+      86: astore        6
+      88: aload         6
+      90: getstatic     #401                // Field tourguide/tourguide/Overlay$Style.RECTANGLE:Ltourguide/tourguide/Overlay$Style;
+      93: if_acmpne     196
+      96: aload_0
+      97: getfield      #268                // Field mEraserCanvas:Landroid/graphics/Canvas;
+     100: astore        7
+     102: aload_0
+     103: getfield      #67                 // Field mPos:[I
+     106: astore        6
+     108: aload         6
+     110: iconst_0
+     111: iaload
+     112: istore        4
+     114: aload         7
+     116: iload         4
+     118: iload_3
+     119: isub
+     120: aload         5
+     122: getfield      #117                // Field tourguide/tourguide/Overlay.mHoleOffsetLeft:I
+     125: iadd
+     126: i2f
+     127: aload         6
+     129: iconst_1
+     130: iaload
+     131: iload_3
+     132: isub
+     133: aload         5
+     135: getfield      #120                // Field tourguide/tourguide/Overlay.mHoleOffsetTop:I
+     138: iadd
+     139: i2f
+     140: iload         4
+     142: aload_0
+     143: getfield      #49                 // Field mViewHole:Landroid/view/View;
+     146: invokevirtual #94                 // Method android/view/View.getWidth:()I
+     149: iadd
+     150: iload_3
+     151: iadd
+     152: aload_0
+     153: getfield      #59                 // Field mOverlay:Ltourguide/tourguide/Overlay;
+     156: getfield      #117                // Field tourguide/tourguide/Overlay.mHoleOffsetLeft:I
+     159: iadd
+     160: i2f
+     161: aload_0
+     162: getfield      #67                 // Field mPos:[I
+     165: iconst_1
+     166: iaload
+     167: aload_0
+     168: getfield      #49                 // Field mViewHole:Landroid/view/View;
+     171: invokevirtual #91                 // Method android/view/View.getHeight:()I
+     174: iadd
+     175: iload_3
+     176: iadd
+     177: aload_0
+     178: getfield      #59                 // Field mOverlay:Ltourguide/tourguide/Overlay;
+     181: getfield      #120                // Field tourguide/tourguide/Overlay.mHoleOffsetTop:I
+     184: iadd
+     185: i2f
+     186: aload_0
+     187: getfield      #300                // Field mEraser:Landroid/graphics/Paint;
+     190: invokevirtual #405                // Method android/graphics/Canvas.drawRect:(FFFFLandroid/graphics/Paint;)V
+     193: goto          422
+     196: aload         6
+     198: getstatic     #408                // Field tourguide/tourguide/Overlay$Style.NO_HOLE:Ltourguide/tourguide/Overlay$Style;
+     201: if_acmpne     269
+     204: aload_0
+     205: getfield      #268                // Field mEraserCanvas:Landroid/graphics/Canvas;
+     208: aload_0
+     209: getfield      #67                 // Field mPos:[I
+     212: iconst_0
+     213: iaload
+     214: aload_0
+     215: getfield      #49                 // Field mViewHole:Landroid/view/View;
+     218: invokevirtual #94                 // Method android/view/View.getWidth:()I
+     221: iconst_2
+     222: idiv
+     223: iadd
+     224: aload_0
+     225: getfield      #59                 // Field mOverlay:Ltourguide/tourguide/Overlay;
+     228: getfield      #117                // Field tourguide/tourguide/Overlay.mHoleOffsetLeft:I
+     231: iadd
+     232: i2f
+     233: aload_0
+     234: getfield      #67                 // Field mPos:[I
+     237: iconst_1
+     238: iaload
+     239: aload_0
+     240: getfield      #49                 // Field mViewHole:Landroid/view/View;
+     243: invokevirtual #91                 // Method android/view/View.getHeight:()I
+     246: iconst_2
+     247: idiv
+     248: iadd
+     249: aload_0
+     250: getfield      #59                 // Field mOverlay:Ltourguide/tourguide/Overlay;
+     253: getfield      #120                // Field tourguide/tourguide/Overlay.mHoleOffsetTop:I
+     256: iadd
+     257: i2f
+     258: fconst_0
+     259: aload_0
+     260: getfield      #300                // Field mEraser:Landroid/graphics/Paint;
+     263: invokevirtual #412                // Method android/graphics/Canvas.drawCircle:(FFFLandroid/graphics/Paint;)V
+     266: goto          422
+     269: aload         6
+     271: getstatic     #109                // Field tourguide/tourguide/Overlay$Style.ROUNDED_RECTANGLE:Ltourguide/tourguide/Overlay$Style;
+     274: if_acmpne     340
+     277: aload         5
+     279: getfield      #415                // Field tourguide/tourguide/Overlay.mRoundedCornerRadiusDp:I
+     282: istore_3
+     283: iload_3
+     284: ifeq          299
+     287: iload_3
+     288: i2f
+     289: aload_0
+     290: getfield      #86                 // Field mDensity:F
+     293: fmul
+     294: f2i
+     295: istore_3
+     296: goto          309
+     299: aload_0
+     300: getfield      #86                 // Field mDensity:F
+     303: ldc_w         #416                // float 10.0f
+     306: fmul
+     307: f2i
+     308: istore_3
+     309: aload_0
+     310: getfield      #268                // Field mEraserCanvas:Landroid/graphics/Canvas;
+     313: astore        5
+     315: aload_0
+     316: getfield      #125                // Field mRectF:Landroid/graphics/RectF;
+     319: astore        6
+     321: iload_3
+     322: i2f
+     323: fstore_2
+     324: aload         5
+     326: aload         6
+     328: fload_2
+     329: fload_2
+     330: aload_0
+     331: getfield      #300                // Field mEraser:Landroid/graphics/Paint;
+     334: invokevirtual #420                // Method android/graphics/Canvas.drawRoundRect:(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+     337: goto          422
+     340: aload         5
+     342: getfield      #423                // Field tourguide/tourguide/Overlay.mHoleRadius:I
+     345: istore_3
+     346: iload_3
+     347: iconst_m1
+     348: if_icmpeq     354
+     351: goto          359
+     354: aload_0
+     355: getfield      #96                 // Field mRadius:I
+     358: istore_3
+     359: aload_0
+     360: getfield      #268                // Field mEraserCanvas:Landroid/graphics/Canvas;
+     363: aload_0
+     364: getfield      #67                 // Field mPos:[I
+     367: iconst_0
+     368: iaload
+     369: aload_0
+     370: getfield      #49                 // Field mViewHole:Landroid/view/View;
+     373: invokevirtual #94                 // Method android/view/View.getWidth:()I
+     376: iconst_2
+     377: idiv
+     378: iadd
+     379: aload_0
+     380: getfield      #59                 // Field mOverlay:Ltourguide/tourguide/Overlay;
+     383: getfield      #117                // Field tourguide/tourguide/Overlay.mHoleOffsetLeft:I
+     386: iadd
+     387: i2f
+     388: aload_0
+     389: getfield      #67                 // Field mPos:[I
+     392: iconst_1
+     393: iaload
+     394: aload_0
+     395: getfield      #49                 // Field mViewHole:Landroid/view/View;
+     398: invokevirtual #91                 // Method android/view/View.getHeight:()I
+     401: iconst_2
+     402: idiv
+     403: iadd
+     404: aload_0
+     405: getfield      #59                 // Field mOverlay:Ltourguide/tourguide/Overlay;
+     408: getfield      #120                // Field tourguide/tourguide/Overlay.mHoleOffsetTop:I
+     411: iadd
+     412: i2f
+     413: iload_3
+     414: i2f
+     415: aload_0
+     416: getfield      #300                // Field mEraser:Landroid/graphics/Paint;
+     419: invokevirtual #412                // Method android/graphics/Canvas.drawCircle:(FFFLandroid/graphics/Paint;)V
+     422: aload_1
+     423: aload_0
+     424: getfield      #261                // Field mEraserBitmap:Landroid/graphics/Bitmap;
+     427: fconst_0
+     428: fconst_0
+     429: aconst_null
+     430: invokevirtual #427                // Method android/graphics/Canvas.drawBitmap:(Landroid/graphics/Bitmap;FFLandroid/graphics/Paint;)V

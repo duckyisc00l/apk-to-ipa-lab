@@ -1,0 +1,69 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view ConstraintLayout [0,0 1170x2289] bg=#ffedb641
+              button MaterialButton #language_button [460,36 368x144] "English (US)"
+                image [48,45 54x54] img=earth_americas_solid.png tint=#ffffffff
+              button MaterialButton #game_mode_button [864,36 270x144] "Sprint"
+                image [48,45 54x54] img=trophy_solid.png tint=#ffffffff
+              label MaterialTextView #high_score_label [835,180 335x100] "High Score"
+              label MaterialTextView #high_score [1061,280 109x78] "0"
+              canvas LexicaLogo #lexicaLogo [0,358 1170x1643]
+              button MaterialButton #new_game [0,2001 780x144] "New Game"
+                image [48,30 84x84] img=circle_play_solid.png tint=#ffffffff
+              button MaterialButton #new_multiplayer_game [780,2001 390x144] "Multiplayer"
+                image [153,30 84x84] img=users_solid.png tint=#ffffffff
+              view LinearLayout #button_wrapper [0,2145 1170x144]
+                button MaterialButton #about [0,0 390x144] "About"
+                  image [153,30 84x84] img=circle_question_solid.png tint=#ffffffff
+                button MaterialButton #restore_game [390,0 390x144] "Restore Game"
+                  image [153,30 84x84] img=rotate_solid.png tint=#ffffffff
+                button MaterialButton #preferences [780,0 390x144] "Preferences"
+                  image [153,30 84x84] img=gear_solid.png tint=#ffffffff
+
+# drawn (screen position and size)
+text 'English (US)' [586,84 196x36]
+image [508,81 54x54]
+text 'Sprint' [990,84 95x36]
+image [912,81 54x54]
+text 'High Score' [871,212 262x54]
+text '0' [1097,275 37x66]
+text 'E' [347,1826 67x117]
+text 'A' [386,1823 76x117]
+text 'U' [680,440 76x117]
+text 'X' [163,1783 73x117]
+text 'P' [901,685 74x117]
+text 'S' [395,880 69x117]
+text 'J' [155,877 64x117]
+text 'O' [61,1271 80x117]
+text 'N' [922,1686 83x117]
+text 'X' [353,1112 73x117]
+text 'D' [191,1124 77x117]
+text 'J' [953,1542 64x117]
+text 'V' [47,1154 74x117]
+text 'C' [42,1517 76x117]
+text 'J' [499,975 64x117]
+text 'U' [151,1480 76x117]
+text 'S' [410,1422 69x117]
+text 'S' [299,1370 69x117]
+text 'R' [926,1643 72x117]
+text 'N' [682,798 83x117]
+text 'L' [76,1085 69x128]
+text 'E' [264,1085 73x128]
+text 'X' [450,1085 80x128]
+text 'I' [663,1085 34x128]
+text 'C' [829,1085 83x128]
+text 'A' [1018,1085 84x128]
+text 'New Game' [269,2026 351x72]
+image [48,2031 84x84]
+text 'Multiplayer' [869,2099 213x42]
+image [933,2031 84x84]
+text 'About' [138,2243 115x42]
+image [153,2175 84x84]
+text 'Restore Game' [451,2243 268x42]
+image [543,2175 84x84]
+text 'Preferences' [861,2243 228x42]
+image [933,2175 84x84]

@@ -1,0 +1,61 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view LinearLayout #content [0,0 1170x2121]
+          hscroll VanillaTabLayout #sliding_tabs [0,0 1170x146] bg=#ff0277bd
+            view SlidingTabStrip [0,0 1554x146]
+              label TextView [0,0 265x146] "ARTISTS"
+              label TextView [265,0 263x146] "ALBUMS"
+              label TextView [528,0 257x146] "TRACKS"
+              label TextView [785,0 312x146] "PLAYLISTS"
+              label TextView [1097,0 254x146] "GENRES"
+              label TextView [1351,0 203x146] "FILES"
+          canvas ViewPager #pager [0,146 1170x1975]
+            scroll FastScrollGuardedListView [0,0 1170x1975]
+              view DraggableRow [0,0 1170x168]
+                label TextView #text [42,0 1128x168] "Play all"
+            scroll FastScrollGuardedListView [1170,0 1170x1975]
+              view DraggableRow [0,0 1170x168]
+                label TextView #text [42,0 1128x168] "Play all"
+        view SlidingView #sliding_view [0,2121 1170x2289] bg=#fffafafa
+          view LinearLayout [0,0 1170x168] bg=#ff303030
+            view BottomBarControls #bottombar_controls [0,0 1170x168] bg=#ff0277bd
+              view LinearLayout #content_controls [0,0 1170x168]
+                image ImageView #cover [42,18 132x132]
+                view LinearLayout [216,37 762x93]
+                  label TextView #title [0,0 762x50]
+                  label TextView #artist [0,50 762x43]
+                image ImageButton [978,48 72x72] img=ic_menu_search_material.png
+                image ImageButton [1050,48 108x72] img=ic_menu_moreoverflow.png
+                view View [1158,0 12x168]
+          view LinearLayout [0,168 1170x162] bg=#ff303030
+            label TextView #elapsed [0,56 121x50] "00:00"
+            seek SeekBar #seek_bar [121,0 928x162]
+            label TextView #duration [1049,56 121x50] "00:00"
+          view LinearLayout [0,330 1170x216] bg=#ff303030
+            image VanillaImageButton #shuffle [0,0 234x216] img=shuffle_inactive.png tint=#ffe0e0e0
+            image VanillaImageButton #previous [234,0 234x216] img=previous.png tint=#ffe0e0e0
+            image VanillaImageButton #play_pause [468,0 234x216] img=play.png tint=#ffe0e0e0
+            image VanillaImageButton #next [702,0 234x216] img=next.png tint=#ffe0e0e0
+            image VanillaImageButton #end_action [936,0 234x216] img=repeat_inactive.png tint=#ffe0e0e0
+          view View #queue [0,546 1170x1743]
+
+# drawn (screen position and size)
+text 'ARTISTS' [48,45 169x42]
+text 'ALBUMS' [313,45 167x42]
+text 'TRACKS' [576,45 161x42]
+text 'PLAYLISTS' [833,45 215x42]
+text 'GENRES' [1145,45 158x42]
+text 'FILES' [1399,45 107x42]
+text 'Play all' [42,202 132x42]
+text 'Play all' [1212,202 132x42]
+image [978,2169 72x72]
+image [1068,2169 72x72]
+text '00:00' [15,2342 107x42]
+text '00:00' [1049,2342 107x42]
+image [45,2487 144x144]
+image [279,2487 144x144]
+image [513,2487 144x144]
+image [747,2487 144x144]
+image [981,2487 144x144]

@@ -1,0 +1,15 @@
+## xyz.zedler.patrick.grocy.activity.SplashActivity$$ExternalSyntheticAPIConversion0.m
+# splash screen exit: java.lang.NoSuchMethodError: 'org.threeten.bp.Instant android.window.SplashScreenView.getIconAnimationStart()'
+  public static android.window.OnBackInvokedDispatcher m(java.lang.Object);
+    Code:
+       0: aload_0
+       1: checkcast     #8                  // class android/window/OnBackInvokedDispatcher
+       4: areturn
+  ...
+  public static j$.time.Instant m(android.window.SplashScreenView);
+    Code:
+       0: aload_0
+       1: invokevirtual #15                 // Method android/window/SplashScreenView.getIconAnimationStart:()Lorg/threeten/bp/Instant;
+       4: invokestatic  #21                 // Method j$/time/TimeConversions.convert:(Lorg/threeten/bp/Instant;)Lj$/time/Instant;
+       7: areturn
+}

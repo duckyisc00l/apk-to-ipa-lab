@@ -1,0 +1,207 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view LinearLayout [0,0 1170x168] bg=#ff6200ee
+        view LinearLayout [864,0 294x168]
+          image ImageView [0,0 144x168] img=ic_menu_goto.png
+          label TextView [144,0 150x168] "⋮"
+      view FrameLayout [0,168 1170x2121]
+        view FrameLayout [0,0 1170x2121]
+          view LinearLayout #main [0,0 1170x2121]
+            view LinearLayout #titles [0,0 1170x103] bg=#ffeeeeee
+              label TextView #left_dir [0,0 585x103] bg=#ffacd8ff
+              label TextView #right_dir [585,0 585x103] bg=#facd8ff
+            hscroll LockableScrollView #hrz_scroll [0,103 1170x1868]
+              view PanelsView #panels [0,0 2341x1868]
+                view LinearLayout #left_stat [0,1793 1170x75] bg=#ffebebeb
+                  image ImageView #left_icon [6,6 60x60] drawn
+                  view LinearLayout [72,0 1074x60]
+                    label TextView #left_location [0,0 1074x32] "HOME"
+                    label TextView #left_stat_text [0,32 1074x28] "0 items"
+                  label TextView #left_sorting [1146,0 24x32]
+                scroll ListView #left_list [0,0 1170x1793] bg=#ffffffff
+                  view FrameLayout [3,0 1164x128]
+                    view RelativeLayout #narrow_layout [0,0 1164x126]
+                      image ImageView #fld_icon [2,15 96x96] img=favs.png
+                      label TextView #fld_name [98,15 1064x43] "Favorites"
+                      label TextView #fld_attr [98,58 1064x32] "View and manage your list of favorite folders and sites"
+                    view View [0,126 1164x2] bg=#1f000000
+                  view FrameLayout [3,128 1164x128]
+                    view RelativeLayout #narrow_layout [0,0 1164x126]
+                      image ImageView #fld_icon [2,15 96x96] img=fs.png
+                      label TextView #fld_name [98,15 1064x43] "Internal storage"
+                      label TextView #fld_attr [98,58 1064x32] "Browse, organize and modify the contents of the primary file system"
+                    view View [0,126 1164x2] bg=#1f000000
+                  view FrameLayout [3,256 1164x128]
+                    view RelativeLayout #narrow_layout [0,0 1164x126]
+                      image ImageView #fld_icon [2,15 96x96] img=saf.png
+                      label TextView #fld_name [98,15 1064x43] "Storage Access Framework"
+                      label TextView #fld_attr [98,58 1064x32] "Gives a modification-enabled access to the files where the native access is forbidden"
+                    view View [0,126 1164x2] bg=#1f000000
+                  view FrameLayout [3,384 1164x128]
+                    view RelativeLayout #narrow_layout [0,0 1164x126]
+                      image ImageView #fld_icon [2,15 96x96] img=ftp.png
+                      label TextView #fld_name [98,15 1064x43] "FTP site"
+                      label TextView #fld_attr [98,58 1064x32] "Connect to an FTP server"
+                    view View [0,126 1164x2] bg=#1f000000
+                  view FrameLayout [3,512 1164x128]
+                    view RelativeLayout #narrow_layout [0,0 1164x126]
+                      image ImageView #fld_icon [2,15 96x96] img=sftp.png
+                      label TextView #fld_name [98,15 1064x43] "SFTP site"
+                      label TextView #fld_attr [98,58 1064x32] "Connect to an SSH FTP (sftp) server"
+                    view View [0,126 1164x2] bg=#1f000000
+                  view FrameLayout [3,640 1164x128]
+                    view RelativeLayout #narrow_layout [0,0 1164x126]
+                      image ImageView #fld_icon [2,15 96x96] img=smb.png
+                      label TextView #fld_name [98,15 1064x43] "Windows share"
+                      label TextView #fld_attr [98,58 1064x32] "Connect to shared Windows folders"
+                    view View [0,126 1164x2] bg=#1f000000
+                  view FrameLayout [3,768 1164x128]
+                    view RelativeLayout #narrow_layout [0,0 1164x126]
+                      image ImageView #fld_icon [2,15 96x96] img=android.png
+                      label TextView #fld_name [98,15 1064x43] "Apps"
+                      label TextView #fld_attr [98,58 1064x32] "View and manage installed packages"
+                    view View [0,126 1164x2] bg=#1f000000
+                  view FrameLayout [3,896 1164x126]
+                    view RelativeLayout #narrow_layout [0,0 1164x126]
+                      image ImageView #fld_icon [2,15 96x96] img=exit.png
+                      label TextView #fld_name [98,15 1064x43] "Exit"
+                      label TextView #fld_attr [98,58 1064x32] "Close the app"
+                view View #divider [1170,0 1x1868]
+                view LinearLayout #right_stat [1171,1793 1170x75] bg=#ffebebeb
+                  image ImageView #right_icon [6,6 60x60] drawn
+                  view LinearLayout [72,0 1074x60]
+                    label TextView #right_location [0,0 1074x32] "HOME"
+                    label TextView #right_stat_text [0,32 1074x28] "0 items"
+                  label TextView #right_sorting [1146,0 24x32]
+                scroll ListView #right_list [1171,0 1170x1793] bg=#ffffffff
+                  view FrameLayout [3,0 1164x128]
+                    view RelativeLayout #narrow_layout [0,0 1164x126]
+                      image ImageView #fld_icon [2,15 96x96] img=favs.png
+                      label TextView #fld_name [98,15 1064x43] "Favorites"
+                      label TextView #fld_attr [98,58 1064x32] "View and manage your list of favorite folders and sites"
+                    view View [0,126 1164x2] bg=#1f000000
+                  view FrameLayout [3,128 1164x128]
+                    view RelativeLayout #narrow_layout [0,0 1164x126]
+                      image ImageView #fld_icon [2,15 96x96] img=fs.png
+                      label TextView #fld_name [98,15 1064x43] "Internal storage"
+                      label TextView #fld_attr [98,58 1064x32] "Browse, organize and modify the contents of the primary file system"
+                    view View [0,126 1164x2] bg=#1f000000
+                  view FrameLayout [3,256 1164x128]
+                    view RelativeLayout #narrow_layout [0,0 1164x126]
+                      image ImageView #fld_icon [2,15 96x96] img=saf.png
+                      label TextView #fld_name [98,15 1064x43] "Storage Access Framework"
+                      label TextView #fld_attr [98,58 1064x32] "Gives a modification-enabled access to the files where the native access is forbidden"
+                    view View [0,126 1164x2] bg=#1f000000
+                  view FrameLayout [3,384 1164x128]
+                    view RelativeLayout #narrow_layout [0,0 1164x126]
+                      image ImageView #fld_icon [2,15 96x96] img=ftp.png
+                      label TextView #fld_name [98,15 1064x43] "FTP site"
+                      label TextView #fld_attr [98,58 1064x32] "Connect to an FTP server"
+                    view View [0,126 1164x2] bg=#1f000000
+                  view FrameLayout [3,512 1164x128]
+                    view RelativeLayout #narrow_layout [0,0 1164x126]
+                      image ImageView #fld_icon [2,15 96x96] img=sftp.png
+                      label TextView #fld_name [98,15 1064x43] "SFTP site"
+                      label TextView #fld_attr [98,58 1064x32] "Connect to an SSH FTP (sftp) server"
+                    view View [0,126 1164x2] bg=#1f000000
+                  view FrameLayout [3,640 1164x128]
+                    view RelativeLayout #narrow_layout [0,0 1164x126]
+                      image ImageView #fld_icon [2,15 96x96] img=smb.png
+                      label TextView #fld_name [98,15 1064x43] "Windows share"
+                      label TextView #fld_attr [98,58 1064x32] "Connect to shared Windows folders"
+                    view View [0,126 1164x2] bg=#1f000000
+                  view FrameLayout [3,768 1164x128]
+                    view RelativeLayout #narrow_layout [0,0 1164x126]
+                      image ImageView #fld_icon [2,15 96x96] img=android.png
+                      label TextView #fld_name [98,15 1064x43] "Apps"
+                      label TextView #fld_attr [98,58 1064x32] "View and manage installed packages"
+                    view View [0,126 1164x2] bg=#1f000000
+                  view FrameLayout [3,896 1164x126]
+                    view RelativeLayout #narrow_layout [0,0 1164x126]
+                      image ImageView #fld_icon [2,15 96x96] img=exit.png
+                      label TextView #fld_name [98,15 1064x43] "Exit"
+                      label TextView #fld_attr [98,58 1064x32] "Close the app"
+            hscroll HorizontalScrollView #tb_scroll [0,1971 1170x150]
+              view LinearLayout #toolbar [0,0 970x150] bg=#ff333333
+                button Button #F1 [0,3 192x144] "❔ HELP" bg=#fff4f2f4
+                button Button #F9 [194,3 192x144] "🔧 PREFS" bg=#fff4f2f4
+                button Button #F10 [388,3 192x144] "🏁 EXIT" bg=#fff4f2f4
+                button Button #eq [582,3 192x144] "🎌 SAME" bg=#fff4f2f4
+                button Button #swap [776,3 192x144] "🔀 SWAP" bg=#fff4f2f4
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,120 1002x2049] bg=#ffffffff
+      view LinearLayout [0,0 1002x2049]
+        view FrameLayout [0,0 1002x2049]
+          view LinearLayout [0,0 1002x2049]
+            label TextView [0,60 1002x107] "Information"
+            view FrameLayout [0,167 1002x1690]
+              scroll ScrollView #scroll_view [0,20 1002x1670]
+                label TextView #text_view [0,0 1002x1670]
+            view LinearLayout [0,1857 1002x168]
+              button Button [786,24 192x144] "OK"
+
+# drawn (screen position and size)
+image [900,48 72x72]
+text '⋮' [1050,41 66x66]
+image [-9,2055 90x90]
+text 'HOME' [96,2062 76x27]
+text '0 items' [96,2094 80x24]
+image [11,292 90x90]
+text 'Favorites' [113,283 148x36]
+text 'View and manage your list of f' [113,327 651x27]
+image [11,420 90x90]
+text 'Internal storage' [113,411 251x36]
+text 'Browse, organize and modify th' [113,455 819x27]
+image [11,548 90x90]
+text 'Storage Access Framework' [113,539 441x36]
+text 'Gives a modification-enabled a' [113,583 1015x27]
+image [11,676 90x90]
+text 'FTP site' [113,667 132x36]
+text 'Connect to an FTP server' [113,711 307x27]
+image [11,804 90x90]
+text 'SFTP site' [113,795 153x36]
+text 'Connect to an SSH FTP (sftp) s' [113,839 439x27]
+image [11,932 90x90]
+text 'Windows share' [113,923 245x36]
+text 'Connect to shared Windows fold' [113,967 429x27]
+image [11,1060 90x90]
+text 'Apps' [113,1051 82x36]
+text 'View and manage installed pack' [113,1095 438x27]
+image [11,1188 90x90]
+text 'Exit' [113,1179 58x36]
+text 'Close the app' [113,1223 164x27]
+image [1162,2055 90x90]
+text 'HOME' [1267,2062 76x27]
+text '0 items' [1267,2094 80x24]
+image [1182,292 90x90]
+text 'Favorites' [1284,283 148x36]
+text 'View and manage your list of f' [1284,327 651x27]
+image [1182,420 90x90]
+text 'Internal storage' [1284,411 251x36]
+text 'Browse, organize and modify th' [1284,455 819x27]
+image [1182,548 90x90]
+text 'Storage Access Framework' [1284,539 441x36]
+text 'Gives a modification-enabled a' [1284,583 1015x27]
+image [1182,676 90x90]
+text 'FTP site' [1284,667 132x36]
+text 'Connect to an FTP server' [1284,711 307x27]
+image [1182,804 90x90]
+text 'SFTP site' [1284,795 153x36]
+text 'Connect to an SSH FTP (sftp) s' [1284,839 439x27]
+image [1182,932 90x90]
+text 'Windows share' [1284,923 245x36]
+text 'Connect to shared Windows fold' [1284,967 429x27]
+image [1182,1060 90x90]
+text 'Apps' [1284,1051 82x36]
+text 'View and manage installed pack' [1284,1095 438x27]
+image [1182,1188 90x90]
+text 'Exit' [1284,1179 58x36]
+text 'Close the app' [1284,1223 164x27]
+text '❔ HELP' [28,2186 137x42]
+text '🔧 PREFS' [207,2186 166x42]
+text '🏁 EXIT' [424,2186 121x42]
+text '🎌 SAME' [604,2186 149x42]
+text '🔀 SWAP' [795,2186 155x42]
+text 'Information' [156,176 318x60]
+text 'OK' [938,2045 56x42]

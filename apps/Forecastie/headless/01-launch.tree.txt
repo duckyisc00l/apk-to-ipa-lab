@@ -1,0 +1,68 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view SwipeRefreshLayout #swipeRefreshLayout [0,0 1170x2289]
+              canvas CoordinatorLayout #viewApp [0,0 1170x2289]
+                view AppBarLayout #appBarLayout [0,0 1170x946]
+                  view CollapsingToolbarLayout [0,0 1170x802]
+                    view Toolbar #toolbar [0,0 1170x168] bg=#ff2196f3
+                      label AppCompatTextView [48,59 199x50] "Forecastie"
+                      canvas ActionMenuView [930,0 240x168]
+                        label ActionMenuItemView #action_refresh [0,36 120x96]
+                          image [24,12 72x72] img=ic_refresh_white_24dp.png
+                        label ActionMenuItemView #action_search [120,36 120x96]
+                          image [24,12 72x72] img=ic_magnify_white_24dp.png
+                        image OverflowMenuButton [240,84 0x0]
+                    view LinearLayout [48,18 1122x718]
+                      view LinearLayout [0,168 0x550]
+                        label AppCompatTextView #todayTemperature [0,0 0x127]
+                        label AppCompatTextView #todayDescription [0,127 0x57]
+                        label AppCompatTextView #todayWind [0,208 0x57]
+                        label AppCompatTextView #todayPressure [0,265 0x57]
+                        label AppCompatTextView #todayHumidity [0,322 0x57]
+                        label AppCompatTextView #todaySunrise [0,379 0x57]
+                        label AppCompatTextView #todaySunset [0,436 0x57]
+                        label AppCompatTextView #todayUvIndex [0,493 0x57]
+                      view LinearLayout [0,168 1122x550]
+                        view LinearLayout #linearLayout_tap_for_graphs [996,0 126x244]
+                          label AppCompatTextView #todayIcon [0,0 126x254]
+                          label AppCompatTextView #tapGraph [0,194 126x50]
+                        label AppCompatTextView #lastUpdate [1074,244 48x306]
+                  hscroll TabLayout #tabs [0,802 1170x144]
+                    view SlidingTabIndicator [0,0 1170x144]
+                canvas ViewPager #viewPager [0,946 1170x2145]
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,958 1002x372] bg=#ffffffff
+      view LinearLayout [0,0 1002x372]
+        view FrameLayout [0,0 1002x372]
+          view LinearLayout [0,0 1002x372]
+            view LinearLayout [0,60 1002x288]
+              progress ProgressBar [72,72 144x144]
+              label TextView [216,115 714x57] "Downloading your data ..."
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,958 1002x372] bg=#ffffffff
+      view LinearLayout [0,0 1002x372]
+        view FrameLayout [0,0 1002x372]
+          view LinearLayout [0,0 1002x372]
+            view LinearLayout [0,60 1002x288]
+              progress ProgressBar [72,72 144x144]
+              label TextView [216,115 714x57] "Downloading your data ..."
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,958 1002x372] bg=#ffffffff
+      view LinearLayout [0,0 1002x372]
+        view FrameLayout [0,0 1002x372]
+          view LinearLayout [0,0 1002x372]
+            view LinearLayout [0,60 1002x288]
+              progress ProgressBar [72,72 144x144]
+              label TextView [216,115 714x57] "Downloading your data ..."
+
+# drawn (screen position and size)
+text 'Forecastie' [48,56 198x42]
+image [954,48 72x72]
+image [1074,48 72x72]
+text 'Downloading your data ...' [348,1130 539x48]
+text 'Downloading your data ...' [348,1130 539x48]
+text 'Downloading your data ...' [348,1130 539x48]

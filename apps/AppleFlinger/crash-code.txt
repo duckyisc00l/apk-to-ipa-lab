@@ -1,0 +1,21 @@
+## m0.e.d
+# uncaught: java.lang.ExceptionInInitializerError
+  public static java.lang.String d();
+    Code:
+       0: getstatic     #44                 // Field e:Ljava/lang/String;
+       3: ifnonnull     34
+       6: getstatic     #36                 // Field a:La/p;
+       9: astore_1
+      10: ldc           #133                // String player1
+      12: invokestatic  #137                // Method n0/b.c:(Ljava/lang/String;)Ljava/lang/String;
+      15: astore_0
+      16: aload_1
+      17: checkcast     #91                 // class e/n
+      20: getfield      #94                 // Field e/n.a:Landroid/content/SharedPreferences;
+      23: ldc           #139                // String player1name
+      25: aload_0
+      26: invokeinterface #116,  3          // InterfaceMethod android/content/SharedPreferences.getString:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      31: putstatic     #44                 // Field e:Ljava/lang/String;
+      34: getstatic     #44                 // Field e:Ljava/lang/String;
+      37: areturn
+  ...

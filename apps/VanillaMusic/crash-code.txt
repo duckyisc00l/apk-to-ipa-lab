@@ -1,0 +1,36 @@
+## ch.blinkenlights.android.vanilla.LibraryPagerAdapter.onItemClick
+# onItemClick: java.lang.NullPointerException: Cannot invoke "java.lang.Integer.intValue()" because the return value of "android.view.View.getTag()" is null
+  public void onItemClick(android.widget.AdapterView<?>, android.view.View, int, long);
+    Code:
+       0: lload         4
+       2: ldc2_w        #143                // long -1l
+       5: lcmp
+       6: ifne          17
+       9: aload_2
+      10: invokestatic  #500                // Method createHeaderIntent:(Landroid/view/View;)Landroid/content/Intent;
+      13: astore_1
+      14: goto          28
+      17: aload_0
+      18: getfield      #283                // Field mCurrentAdapter:Lch/blinkenlights/android/vanilla/LibraryAdapter;
+      21: aload_2
+      22: invokeinterface #503,  2          // InterfaceMethod ch/blinkenlights/android/vanilla/LibraryAdapter.createData:(Landroid/view/View;)Landroid/content/Intent;
+      27: astore_1
+      28: aload_2
+      29: invokevirtual #127                // Method android/view/View.getParent:()Landroid/view/ViewParent;
+      32: checkcast     #123                // class android/view/View
+      35: invokevirtual #131                // Method android/view/View.getTag:()Ljava/lang/Object;
+      38: checkcast     #133                // class java/lang/Integer
+      41: invokevirtual #137                // Method java/lang/Integer.intValue:()I
+      44: bipush        7
+      46: if_icmpne     60
+      49: aload_0
+      50: getfield      #204                // Field mFilesAdapter:Lch/blinkenlights/android/vanilla/FileSystemAdapter;
+      53: aload_1
+      54: invokevirtual #507                // Method ch/blinkenlights/android/vanilla/FileSystemAdapter.onItemClicked:(Landroid/content/Intent;)V
+      57: goto          68
+      60: aload_0
+      61: getfield      #105                // Field mActivity:Lch/blinkenlights/android/vanilla/LibraryActivity;
+      64: aload_1
+      65: invokevirtual #510                // Method ch/blinkenlights/android/vanilla/LibraryActivity.onItemClicked:(Landroid/content/Intent;)V
+      68: return
+  ...

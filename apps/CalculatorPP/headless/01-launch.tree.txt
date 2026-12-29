@@ -1,0 +1,50 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ff101010
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view LinearLayout #main [0,0 1170x2289]
+              canvas ViewPager #pager [0,0 1170x2198]
+                view LinearLayout [0,0 1170x2198]
+                  scroll ScrollView #wizard_content [135,15 900x2009]
+                    view FrameLayout [0,0 900x2009]
+                      label MaterialTextView #wizard_welcome_message [0,906 900x197] "Thank you for choosing Calculator++!\n\nCalculator++ is a powerful tool for making everyday calculations."
+                        image [66,0 768x531] img=logo_wizard.png
+                  view LinearLayout [275,2054 619x144]
+                    button MaterialButton #wizard_prev [0,0 192x144] "SKIP"
+                    view Space [192,0 24x24]
+                    button MaterialButton #wizard_next [216,0 403x144] "START WIZARD"
+                view LinearLayout [1170,0 1170x2198]
+                  scroll ScrollView #wizard_content [135,15 900x2009]
+                    view LinearLayout [0,0 900x2009]
+                      label MaterialTextView [318,575 263x50] "Choose mode"
+                      view AppCompatSpinner #wizard_mode_spinner [348,685 203x144] bg=#a000000
+                        label MaterialTextView [0,47 131x50] "Simple"
+                      view LinearLayout [7,889 885x545]
+                        view FrameLayout [283,0 318x318] bg=#ff101010
+                          button DirectionDragButton #wizard_mode_button [9,9 300x300] "7" bg=#ff0d47a1
+                        label MaterialTextView #wizard_mode_description [0,348 885x197] "In simple mode only basic functionality will be available from the main screen. Result is rounded up to 5 digits, degrees are used as the default angle units."
+                  view LinearLayout [366,2054 437x144]
+                    button MaterialButton #wizard_prev [0,0 207x144] "BACK"
+                    view Space [207,0 24x24]
+                    button MaterialButton #wizard_next [231,0 206x144] "NEXT"
+              canvas CirclePageIndicator #pager_indicator [0,2198 1170x91]
+
+# drawn (screen position and size)
+text 'Thank you for choosing Calcula' [234,1244 703x42]
+text '' [585,1293 0x42]
+text 'Calculator++ is a powerful too' [191,1342 788x42]
+text 'everyday calculations.' [377,1391 416x42]
+image [201,921 768x531]
+text 'SKIP' [323,2098 94x42]
+text 'START WIZARD' [539,2098 305x42]
+text 'Choose mode' [1623,587 261x42]
+text 'Simple' [1653,744 130x42]
+text '7' [1709,964 90x150]
+text 'In simple mode only basic func' [1322,1249 868x42]
+text 'available from the main screen' [1373,1298 762x42]
+text 'rounded up to 5 digits, degree' [1312,1347 879x42]
+text 'default angle units.' [1573,1397 363x42]
+text 'BACK' [1584,2098 110x42]
+text 'NEXT' [1815,2098 108x42]
