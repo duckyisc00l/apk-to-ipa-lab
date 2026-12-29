@@ -1,0 +1,102 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 3 of the app's libraries in memory
+bench: 1 Android functions they import aren't there: __libc_init
+bench: 3 native libraries; 35 native methods bound by name, 2 without a Java side here
+lx-jni: field mNativePath J: not found
+lx: JNI_OnLoad libandroidx.graphics.path.so -> 0xffffffff
+lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+Exception in thread "main" java.lang.NoSuchFieldError: android.graphics.Path.mNativePath J
+	at lab.natives.Lx.start0(Native Method)
+	at lab.natives.Lx.start(Lx.java:39)
+	at lab.droid.headless.NativeBench.start(NativeBench.java:61)
+	at lab.droid.headless.Main.main(Main.java:61)
+lx: JNI_OnLoad libpuzzles.so -> 0x10006
+lx: 3 translated libraries started
+lx: libandroidx.graphics.path.so code at 0xff7125006000, data at 0xff712500b000
+lx: libpuzzles.so code at 0xff70ab3ef000, data at 0xff70ab52d000
+lx: libpuzzlesgen.so code at 0xff7124010000, data at 0xff7124014000
+bench: 2 libraries had a JNI_OnLoad
+droid: start name.boyle.chris.sgtpuzzles density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+droid-toast: Puzzles is missing a required file! Try reinstalling from Google Play
+headless: open https://play.google.com/store/apps/details?id=name.boyle.chris.sgtpuzzles
+droid-toast: Puzzles is missing a required file! Try reinstalling from Google Play
+headless: open https://play.google.com/store/apps/details?id=name.boyle.chris.sgtpuzzles
+droid-toast: Puzzles is missing a required file! Try reinstalling from Google Play
+headless: open https://play.google.com/store/apps/details?id=name.boyle.chris.sgtpuzzles
+droid-toast: Puzzles is missing a required file! Try reinstalling from Google Play
+headless: open https://play.google.com/store/apps/details?id=name.boyle.chris.sgtpuzzles
+droid-toast: Puzzles is missing a required file! Try reinstalling from Google Play
+headless: open https://play.google.com/store/apps/details?id=name.boyle.chris.sgtpuzzles
+droid-toast: Puzzles is missing a required file! Try reinstalling from Google Play
+headless: open https://play.google.com/store/apps/details?id=name.boyle.chris.sgtpuzzles
+droid-toast: Puzzles is missing a required file! Try reinstalling from Google Play
+headless: open https://play.google.com/store/apps/details?id=name.boyle.chris.sgtpuzzles
+droid-toast: Puzzles is missing a required file! Try reinstalling from Google Play
+headless: open https://play.google.com/store/apps/details?id=name.boyle.chris.sgtpuzzles
+droid-crash: the app closed its first screen 8 times in a row at launch; not restarting it again
+D/ProfileInstaller: Installing profile for name.boyle.chris.sgtpuzzles
+lx: no new frame since the last screenshot (0 so far); the threads inside the app's libraries:
+== bench: exploring past the first screen ==
+native frames: none (no window was asked for)
+SUMMARY: FAIL (app errors logged)
+
+## Steps
+- `wait 3000` -> ok
+- `shot 01-launch` -> saved 01-launch.png
+- `dump 01-launch` -> saved 01-launch.tree.txt
+- `wait 3000` -> ok
+- `shot 02-later` -> saved 02-later.png
+- `explore 8` -> 0 taps, 0 opened a screen, dialog or menu, 0 with an error
+
+## The app's native code
+native frames: none (no window was asked for)
+
+## Missing Android features hit
+
+## App errors (first line of each)
+- droid-crash: the app closed its first screen 8 times in a row at launch; not restarting it again
+
+## Exploring (taps on the app's screens)
+- errors after taps: 0
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.0 ms, 7 views measured
+- one-view relayout: 0.03 ms, 5 views measured
+
+## Notes (system actions)
+- open https://play.google.com/store/apps/details?id=name.boyle.chris.sgtpuzzles
+- open https://play.google.com/store/apps/details?id=name.boyle.chris.sgtpuzzles
+- open https://play.google.com/store/apps/details?id=name.boyle.chris.sgtpuzzles
+- open https://play.google.com/store/apps/details?id=name.boyle.chris.sgtpuzzles
+- open https://play.google.com/store/apps/details?id=name.boyle.chris.sgtpuzzles
+- open https://play.google.com/store/apps/details?id=name.boyle.chris.sgtpuzzles
+- open https://play.google.com/store/apps/details?id=name.boyle.chris.sgtpuzzles
+- open https://play.google.com/store/apps/details?id=name.boyle.chris.sgtpuzzles
+
+## Log (last 200 lines)
+```
+droid: start name.boyle.chris.sgtpuzzles density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+droid-toast: Puzzles is missing a required file! Try reinstalling from Google Play
+headless: open https://play.google.com/store/apps/details?id=name.boyle.chris.sgtpuzzles
+droid-toast: Puzzles is missing a required file! Try reinstalling from Google Play
+headless: open https://play.google.com/store/apps/details?id=name.boyle.chris.sgtpuzzles
+droid-toast: Puzzles is missing a required file! Try reinstalling from Google Play
+headless: open https://play.google.com/store/apps/details?id=name.boyle.chris.sgtpuzzles
+droid-toast: Puzzles is missing a required file! Try reinstalling from Google Play
+headless: open https://play.google.com/store/apps/details?id=name.boyle.chris.sgtpuzzles
+droid-toast: Puzzles is missing a required file! Try reinstalling from Google Play
+headless: open https://play.google.com/store/apps/details?id=name.boyle.chris.sgtpuzzles
+droid-toast: Puzzles is missing a required file! Try reinstalling from Google Play
+headless: open https://play.google.com/store/apps/details?id=name.boyle.chris.sgtpuzzles
+droid-toast: Puzzles is missing a required file! Try reinstalling from Google Play
+headless: open https://play.google.com/store/apps/details?id=name.boyle.chris.sgtpuzzles
+droid-toast: Puzzles is missing a required file! Try reinstalling from Google Play
+headless: open https://play.google.com/store/apps/details?id=name.boyle.chris.sgtpuzzles
+droid-crash: the app closed its first screen 8 times in a row at launch; not restarting it again
+D/ProfileInstaller: Installing profile for name.boyle.chris.sgtpuzzles
+```
+
