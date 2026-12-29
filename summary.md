@@ -143,3 +143,94 @@ iOS versions here: iOS 27.0 iOS 27.1 iOS 27.2
   - log: E/flutter: [ERROR:flutter/lib/ui/ui_dart_state.cc(209)] Unhandled Exception: Location with the name "UTC" doesn't exist
   - log: E/flutter: [ERROR:flutter/lib/ui/ui_dart_state.cc(209)] Unhandled Exception: SqliteException(3850): disk I/O error, disk I/O error (code 3850)
 
+## rotate
+
+- **yAntennaPod** (iPhone 18 Pro): PASS. launched, still running, crash reports 0, steps 2 ok / 0 failed, expects 0 passed / 0 failed
+  - back: ax: 38 elements, 3 texts, 6 controls (0 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - left: ax: 36 elements, 3 texts, 6 controls (0 with no name, 0 smaller than 24 pt), 0 off the 874x402 screen
+  - start: ax: 37 elements, 3 texts, 6 controls (0 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - up: ax: 37 elements, 3 texts, 6 controls (0 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - 2026-12-29 12:27:37.954 yAntennaPod[89729:238163] droid: content frame 0,62 402x778 of 402x874 points
+  - 2026-12-29 12:28:05.122 yAntennaPod[89729:238163] droid: content frame 62,0 750x382 of 874x402 points
+  - 2026-12-29 12:28:14.521 Df yAntennaPod[89729:3a253] droid: content frame 0,62 402x778 of 402x874 points
+  - 2026-12-29 12:28:14.838 yAntennaPod[89729:238163] droid: content frame 0,62 402x778 of 402x874 points
+  - rotate left
+  - rotate portrait
+  - log: 2026-12-29 12:27:37.378 yAntennaPod[89729:238914] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+- **yFossifyCalendar** (iPhone 18 Pro): PASS. launched, still running, crash reports 0, steps 2 ok / 0 failed, expects 0 passed / 0 failed
+  - back: ax: 88 elements, 3 texts, 57 controls (5 with no name, 5 smaller than 24 pt), 1 off the 402x874 screen
+  - left: ax: 108 elements, 3 texts, 72 controls (5 with no name, 5 smaller than 24 pt), 19 off the 874x402 screen
+  - start: ax: 88 elements, 3 texts, 57 controls (5 with no name, 5 smaller than 24 pt), 0 off the 402x874 screen
+  - up: ax: 88 elements, 3 texts, 57 controls (5 with no name, 5 smaller than 24 pt), 0 off the 402x874 screen
+  - 2026-12-29 12:29:19.147 yFossifyCalendar[94361:249411] droid: content frame 0,62 402x778 of 402x874 points
+  - 2026-12-29 12:29:50.908 yFossifyCalendar[94361:249411] droid: content frame 62,0 750x382 of 874x402 points
+  - 2026-12-29 12:30:00.945 yFossifyCalendar[94361:249411] droid: content frame 0,62 402x778 of 402x874 points
+  - rotate left
+  - rotate portrait
+  - log: 2026-12-29 12:29:18.642 yFossifyCalendar[94361:249820] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+- **yFossifyNotes** (iPhone 18 Pro): PASS. launched, still running, crash reports 0, steps 2 ok / 0 failed, expects 0 passed / 0 failed
+  - back: ax: 35 elements, 2 texts, 5 controls (1 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - left: ax: 34 elements, 2 texts, 5 controls (1 with no name, 0 smaller than 24 pt), 0 off the 874x402 screen
+  - start: ax: 35 elements, 2 texts, 5 controls (1 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - up: ax: 35 elements, 2 texts, 5 controls (1 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - 2026-12-29 12:30:50.351 yFossifyNotes[99133:260818] droid: content frame 0,62 402x778 of 402x874 points
+  - 2026-12-29 12:31:15.120 yFossifyNotes[99133:260818] droid: content frame 62,0 750x382 of 874x402 points
+  - 2026-12-29 12:31:24.260 Df yFossifyNotes[99133:3fad2] droid: content frame 0,62 402x778 of 402x874 points
+  - 2026-12-29 12:31:24.577 yFossifyNotes[99133:260818] droid: content frame 0,62 402x778 of 402x874 points
+  - rotate left
+  - rotate portrait
+  - log: 2026-12-29 12:30:49.855 yFossifyNotes[99133:261820] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+  - log: Exception occurred: java/lang/NoSuchFieldError
+- **yKeePassDX** (iPhone 18 Pro): PASS. launched, still running, crash reports 0, steps 2 ok / 0 failed, expects 0 passed / 0 failed
+  - back: ax: 32 elements, 2 texts, 6 controls (1 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - left: ax: 31 elements, 2 texts, 6 controls (1 with no name, 0 smaller than 24 pt), 0 off the 874x402 screen
+  - start: ax: 32 elements, 2 texts, 6 controls (1 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - up: ax: 32 elements, 2 texts, 6 controls (1 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - 2026-12-29 12:32:32.250 yKeePassDX[4967:272939] droid: content frame 0,62 402x778 of 402x874 points
+  - 2026-12-29 12:33:17.989 yKeePassDX[4967:272939] droid: content frame 62,0 750x382 of 874x402 points
+  - 2026-12-29 12:33:27.494 yKeePassDX[4967:272939] droid: content frame 0,62 402x778 of 402x874 points
+  - rotate left
+  - rotate portrait
+  - log: 2026-12-29 12:32:31.685 yKeePassDX[4967:273153] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: 2026-12-29 12:32:32.436 yKeePassDX[4967:272939] D/com.kunzisoft.keepass.utils.DexUtil: Failed to check for DeX mode; likely not Samsung device: java.lang.NoSuchFieldException: SEM_DESKTOP_MODE_ENABLED
+- **yParti** (iPhone 18 Pro): PASS. launched, still running, crash reports 0, steps 2 ok / 0 failed, expects 0 passed / 0 failed
+  - back: ax: 20 elements, 2 texts, 5 controls (3 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - left: ax: 19 elements, 2 texts, 5 controls (3 with no name, 0 smaller than 24 pt), 0 off the 874x402 screen
+  - start: ax: 20 elements, 2 texts, 5 controls (3 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - up: ax: 20 elements, 2 texts, 5 controls (3 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - 2026-12-29 12:35:29.926 yParti[10150:285998] droid: content frame 0,62 402x778 of 402x874 points
+  - 2026-12-29 12:36:03.917 yParti[10150:285998] droid: content frame 62,0 750x382 of 874x402 points
+  - 2026-12-29 12:36:12.391 yParti[10150:285998] droid: content frame 0,62 402x778 of 402x874 points
+  - rotate left
+  - rotate portrait
+  - log: 2026-12-29 12:35:29.176 yParti[10150:286752] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+- **yReadMe** (iPhone 18 Pro): PASS. launched, still running, crash reports 0, steps 2 ok / 0 failed, expects 0 passed / 0 failed
+  - back: ax: 31 elements, 2 texts, 5 controls (0 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - left: ax: 30 elements, 2 texts, 5 controls (0 with no name, 0 smaller than 24 pt), 0 off the 874x402 screen
+  - start: ax: 31 elements, 2 texts, 5 controls (0 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - up: ax: 31 elements, 2 texts, 5 controls (0 with no name, 0 smaller than 24 pt), 0 off the 402x874 screen
+  - 2026-12-29 12:36:57.133 yReadMe[14617:296753] droid: content frame 0,62 402x778 of 402x874 points
+  - 2026-12-29 12:37:24.795 yReadMe[14617:296753] droid: content frame 62,0 750x382 of 874x402 points
+  - 2026-12-29 12:37:31.925 Df yReadMe[14617:48731] droid: content frame 0,62 402x778 of 402x874 points
+  - 2026-12-29 12:37:32.241 yReadMe[14617:296753] droid: content frame 0,62 402x778 of 402x874 points
+  - rotate left
+  - rotate portrait
+  - log: 2026-12-29 12:36:56.728 yReadMe[14617:297040] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: I/lx-jni: native first called: initHybrid(Lcom/facebook/react/runtime/JSRuntimeFactory;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/facebook/react/bridge/queue/MessageQueueThread;Lcom/face
+- **yShorey** (iPhone 18 Pro): PASS. launched, still running, crash reports 0, steps 2 ok / 0 failed, expects 0 passed / 0 failed
+  - back: ax: 26 elements, 4 texts, 8 controls (2 with no name, 1 smaller than 24 pt), 7 off the 402x874 screen
+  - left: ax: 26 elements, 4 texts, 8 controls (2 with no name, 1 smaller than 24 pt), 7 off the 402x874 screen
+  - start: ax: 26 elements, 4 texts, 8 controls (2 with no name, 1 smaller than 24 pt), 7 off the 402x874 screen
+  - up: ax: 26 elements, 4 texts, 8 controls (2 with no name, 1 smaller than 24 pt), 7 off the 402x874 screen
+  - 2026-12-29 12:38:22.282 yShorey[19381:308103] droid: content frame 0,62 402x778 of 402x874 points
+  - 2026-12-29 12:38:47.620 Df yShorey[19381:4b387] (labrotate.dylib) lab-rotate: refused 1 left: None of the requested orientations are supported by the view controller. Requested: landscapeLeft; Supported: portrait
+  - 2026-12-29 12:38:47.936 yShorey[19381:308103] lab-rotate: refused 1 left: None of the requested orientations are supported by the view controller. Requested: landscapeLeft; Supported: portrait
+  - rotate left (the app: refused 1 left: None of the requested orientations are supported by the view controller. Requested: landscapeLeft; Supported: portrait)
+  - rotate portrait (the app: refused 1 left: None of the requested orientations are supported by the view controller. Requested: landscapeLeft; Supported: portrait)
+  - log: 2026-12-29 12:38:21.703 yShorey[19381:308927] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+  - log: E/flutter: [ERROR:flutter/lib/ui/ui_dart_state.cc(209)] Unhandled Exception: Location with the name "UTC" doesn't exist
+  - log: E/flutter: [ERROR:flutter/lib/ui/ui_dart_state.cc(209)] Unhandled Exception: SqliteException(3850): disk I/O error, disk I/O error (code 3850)
+

@@ -1,0 +1,270 @@
+2026-12-29 12:29:18.456 yFossifyCalendar[94361:249411] perf: probe on
+2026-12-29 12:29:18.641 yFossifyCalendar[94361:249820] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-29 12:29:18.642 yFossifyCalendar[94361:249820] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-29 12:29:18.656 yFossifyCalendar[94361:249820] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@d482540)
+2026-12-29 12:29:18.660 yFossifyCalendar[94361:249820] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@d482120)
+2026-12-29 12:29:18.821 yFossifyCalendar[94361:249411] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+lx-jni: field mNativePath J: not found
+lx: JNI_OnLoad libandroidx.graphics.path.so -> 0xffffffff
+lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+Exception occurred: java/lang/NoSuchFieldError
+lx: 1 translated libraries started
+lx: libandroidx.graphics.path.so code at 0x1049d0000, data at 0x105e3c000
+2026-12-29 12:29:18.881 yFossifyCalendar[94361:249820] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-29 12:29:18.884 yFossifyCalendar[94361:249820] netcheck: KeyStore BKS ok (0 entries)
+2026-12-29 12:29:18.950 yFossifyCalendar[94361:249411] droid: data in the app group group.com.duckyisc00l.yfossifycalendar
+2026-12-29 12:29:18.956 yFossifyCalendar[94361:249411] droid: screen reader on
+2026-12-29 12:29:19.042 yFossifyCalendar[94361:249411] droid: locale en_US
+2026-12-29 12:29:19.043 yFossifyCalendar[94361:249411] droid: start org.fossify.calendar density 3.0 screen 1206x2334
+2026-12-29 12:29:19.071 yFossifyCalendar[94361:249411] D/WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+2026-12-29 12:29:19.099 yFossifyCalendar[94361:249411] D/WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+2026-12-29 12:29:19.103 yFossifyCalendar[94361:249867] D/WM-ForceStopRunnable: The default process name was not specified.
+2026-12-29 12:29:19.107 yFossifyCalendar[94361:249867] D/WM-ForceStopRunnable: Performing cleanup operations.
+2026-12-29 12:29:19.111 yFossifyCalendar[94361:249820] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-29 12:29:19.117 yFossifyCalendar[94361:249411] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-29 12:29:19.145 yFossifyCalendar[94361:249411] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-29 12:29:19.147 yFossifyCalendar[94361:249411] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-29 12:29:19.264 yFossifyCalendar[94361:249869] droid: widgets: WidgetKit can't be told to reload (java.lang.UnsatisfiedLinkError: Library 'LabWidgets' not found); iPhone widgets refresh every 15 minutes
+2026-12-29 12:29:19.354 yFossifyCalendar[94361:249411] D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+2026-12-29 12:29:19.403 yFossifyCalendar[94361:249411] perf: stall 57 ms = app code (taps, posts) 20 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 44 ms (1 views), other 0 ms
+2026-12-29 12:29:19.404 yFossifyCalendar[94361:249411] I/AppCompatDelegate: The Activity's LayoutInflater already has a Factory installed so we can not install AppCompat's
+2026-12-29 12:29:19.430 yFossifyCalendar[94361:249411] perf: image AppCompatImageView#7f09052b -> ic_search_vector.png
+2026-12-29 12:29:19.456 yFossifyCalendar[94361:249411] perf: image AppCompatImageView#7f090243 -> ic_task_vector.png
+2026-12-29 12:29:19.456 yFossifyCalendar[94361:249411] I/FloatingActionButton: Setting a custom background is not supported.
+2026-12-29 12:29:19.461 yFossifyCalendar[94361:249411] perf: image MyFloatingActionButton#7f0900a5 -> ic_plus_vector.png
+2026-12-29 12:29:19.466 yFossifyCalendar[94361:249411] D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+2026-12-29 12:29:19.490 yFossifyCalendar[94361:249411] perf: image image -> ic_today_vector.png
+2026-12-29 12:29:19.490 yFossifyCalendar[94361:249411] perf: image image -> ic_change_view_vector.png
+2026-12-29 12:29:19.490 yFossifyCalendar[94361:249411] perf: image image -> ic_change_view_vector.png
+2026-12-29 12:29:19.491 yFossifyCalendar[94361:249411] perf: image image -> ic_repeat_outline_vector.png
+2026-12-29 12:29:19.491 yFossifyCalendar[94361:249411] perf: image image -> ic_settings_cog_vector.png
+2026-12-29 12:29:19.493 yFossifyCalendar[94361:249867] E/WM-SerialExecutorImpl: Delegate executor failed to execute
+java.lang.NoSuchMethodError: sun.misc.Unsafe.getAndSetObject(Ljava/lang/Object;JLjava/lang/Object;)Ljava/lang/Object;
+	at s80.e(Unknown Source)
+	at s80.i(Unknown Source)
+	at s80.execute(Unknown Source)
+	at bq2.a(Unknown Source)
+	at l3.run(Unknown Source)
+	at q23.run(Unknown Source)
+	at q80.run(Unknown Source)
+2026-12-29 12:29:19.511 yFossifyCalendar[94361:249867] droid-crash: uncaught on DefaultDispatcher-worker-2: java.lang.NoSuchMethodError: sun.misc.Unsafe.getAndSetObject(Ljava/lang/Object;JLjava/lang/Object;)Ljava/lang/Object;
+	at s80.e(Unknown Source)
+	at s80.i(Unknown Source)
+	at s80.execute(Unknown Source)
+	at bq2.a(Unknown Source)
+	at l3.run(Unknown Source)
+	at q23.run(Unknown Source)
+	at q80.run(Unknown Source)
+2026-12-29 12:29:19.513 yFossifyCalendar[94361:249867] droid-crash: uncaught on DefaultDispatcher-worker-2 (again, x2): java.lang.NoSuchMethodError: sun.misc.Unsafe.getAndSetObject(Ljava/lang/Object;JLjava/lang/Object;)Ljava/lang/Object;
+2026-12-29 12:29:19.534 yFossifyCalendar[94361:249411] droid: resume org.fossify.calendar.activities.MainActivity
+2026-12-29 12:29:19.537 yFossifyCalendar[94361:249411] perf: image m3#ffffffff -> ic_three_dots_vector.png
+2026-12-29 12:29:19.557 yFossifyCalendar[94361:249411] perf: first text measure on the main thread 0 ms
+2026-12-29 12:29:19.559 yFossifyCalendar[94361:249411] perf: image AppCompatImageView#7f090526 -> ic_chevron_left_vector.png
+2026-12-29 12:29:19.560 yFossifyCalendar[94361:249411] perf: image AppCompatImageView#7f090528 -> ic_chevron_right_vector.png
+2026-12-29 12:29:19.567 yFossifyCalendar[94361:249411] perf: image AppCompatImageView#7f090526 -> ic_chevron_left_vector.png
+2026-12-29 12:29:19.569 yFossifyCalendar[94361:249411] perf: image AppCompatImageView#7f090528 -> ic_chevron_right_vector.png
+2026-12-29 12:29:19.571 yFossifyCalendar[94361:249411] perf: image AppCompatImageView#7f090526 -> ic_chevron_left_vector.png
+2026-12-29 12:29:19.572 yFossifyCalendar[94361:249411] perf: image AppCompatImageView#7f090528 -> ic_chevron_right_vector.png
+2026-12-29 12:29:19.583 yFossifyCalendar[94361:249411] W/RecyclerView: No adapter attached; skipping layout
+2026-12-29 12:29:19.581 yFossifyCalendar[94361:249848] perf: warmed the main font in 324 ms (background, from main())
+2026-12-29 12:29:19.793 yFossifyCalendar[94361:249411] perf: flat views 20, turned real: children 3, touches 10, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-29 12:29:19.794 yFossifyCalendar[94361:249411] perf: first frame 7787 ms after launch, 1339 ms after main()
+2026-12-29 12:29:19.794 yFossifyCalendar[94361:249411] perf: startup (ms after main): app delegate 49, didFinishLaunching 367, native libraries 376, droid start 588, Application made 589, providers 659, Application.onCreate 690, window 730, SplashActivity.onCreate 911, MainActivity resumed 1100, MainActivity.onCreate 1100, first frame 1339
+2026-12-29 12:29:19.794 yFossifyCalendar[94361:249411] perf: stall 390 ms = app code (taps, posts) 241 ms (inflating 112 ms, 147 layouts), frame pass 0 ms (measure+layout 88 ms), drawing 125 ms (175 views), other 23 ms
+2026-12-29 12:29:19.795 yFossifyCalendar[94361:249411] perf:   by view class (own ms x calls): MySearchMenu 14 ms (measure 0.0 x2, layout 0.0 x1, create 14.0 x1, attach 0.3 x1); MyViewPager 12 ms (measure 11.9 x2, layout 0.0 x1); SmartSwipeRefreshLayout 9 ms (measure 0.0 x2, layout 0.0 x1, create 9.6 x1, attach 0.1 x1); AppCompatImageView 7 ms (measure 0.0 x14, layout 0.0 x7, create 2.8 x8, attach 4.3 x8); ConstraintLayout 6 ms (measure 0.3 x2, layout 0.0 x1, create 5.7 x1, attach 0.0 x1); MyFloatingActionButton 5 ms (measure 0.0 x2, layout 0.0 x1, create 4.8 x1, attach 0.4 x1); wg 5 ms (measure 0.4 x2, layout 0.0 x1, create 4.6 x1, attach 0.2 x1); MyTextView 4 ms (measure 2.5 x6, layout 0.0 x3, create 1.4 x7, attach 0.6 x7)
+2026-12-29 12:29:19.797 yFossifyCalendar[94361:249411] frames: display link silent, using timers at 60 Hz
+2026-12-29 12:29:19.840 yFossifyCalendar[94361:249411] droid: window focus -> android.app.Activity$1 (held 285 ms for its threads)
+2026-12-29 12:29:19.844 yFossifyCalendar[94361:249411] perf: stall 50 ms = app code (taps, posts) 8 ms (inflating 0 ms, 0 layouts), frame pass 3 ms (measure+layout 3 ms), drawing 0 ms (0 views), other 38 ms
+objc[94361]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.vzlRps/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1138a4310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.vzlRps/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1166f4398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-29 12:29:20.351 yFossifyCalendar[94361:249411] perf: 4 frames, main thread stalls 5 over 16.7 ms, 3 over 50 ms, longest 390.6 ms, runtime work 1220 us avg, 3547 us max | so far 1 s drawing, 5 stalls, 3 over 50 ms, longest 390.6 ms, work max 3547 us
+2026-12-29 12:29:20.655 yFossifyCalendar[94361:249411] droid: 3 widget provider(s) drawing their iPhone widgets
+2026-12-29 12:29:20.971 yFossifyCalendar[94361:249411] perf: flat views 23, turned real: children 3, touches 10, fade or turn 1, moving 0, overlap 0, used directly 0
+2026-12-29 12:29:21.066 yFossifyCalendar[94361:249411] droid: widget org_fossify_calendar_helpers_MyWidgetDateProvider-small drawn 510x510 px, 1 place(s) to tap, in 108 ms
+2026-12-29 12:29:21.066 yFossifyCalendar[94361:249411] perf: stall 112 ms = app code (taps, posts) 108 ms (inflating 1 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (4 views), other 3 ms
+2026-12-29 12:29:21.109 yFossifyCalendar[94361:249888] perf: warmed 91 view classes in 74 ms (background)
+2026-12-29 12:29:21.143 yFossifyCalendar[94361:249411] droid: widget org_fossify_calendar_helpers_MyWidgetDateProvider-medium drawn 1092x510 px, 1 place(s) to tap, in 58 ms
+2026-12-29 12:29:21.146 yFossifyCalendar[94361:249411] perf: stall 65 ms = app code (taps, posts) 58 ms (inflating 0 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (4 views), other 6 ms
+2026-12-29 12:29:21.252 yFossifyCalendar[94361:249411] droid: widget org_fossify_calendar_helpers_MyWidgetDateProvider-large drawn 1092x1146 px, 1 place(s) to tap, in 93 ms
+2026-12-29 12:29:21.256 yFossifyCalendar[94361:249411] perf: stall 97 ms = app code (taps, posts) 93 ms (inflating 0 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (4 views), other 3 ms
+2026-12-29 12:29:21.270 yFossifyCalendar[94361:249411] perf: image ImageView#7f09057b -> ic_today_vector.png
+2026-12-29 12:29:21.270 yFossifyCalendar[94361:249411] perf: image ImageView#7f090581 -> ic_plus_vector.png
+2026-12-29 12:29:21.364 yFossifyCalendar[94361:249411] droid: widget org_fossify_calendar_helpers_MyWidgetListProvider-small drawn 510x510 px, 0 place(s) to tap, in 95 ms
+2026-12-29 12:29:21.369 yFossifyCalendar[94361:249411] perf: stall 102 ms = app code (taps, posts) 95 ms (inflating 15 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (4 views), other 6 ms
+2026-12-29 12:29:21.369 yFossifyCalendar[94361:249411] perf: 3 frames, main thread stalls 5 over 16.7 ms, 4 over 50 ms, longest 112.7 ms, runtime work 65 us avg, 73 us max | so far 2 s drawing, 10 stalls, 7 over 50 ms, longest 390.6 ms, work max 3547 us
+2026-12-29 12:29:21.383 yFossifyCalendar[94361:249411] perf: image ImageView#7f09057b -> ic_today_vector.png
+2026-12-29 12:29:21.383 yFossifyCalendar[94361:249411] perf: image ImageView#7f090581 -> ic_plus_vector.png
+2026-12-29 12:29:21.434 yFossifyCalendar[94361:249411] droid: widget org_fossify_calendar_helpers_MyWidgetListProvider-medium drawn 1092x510 px, 0 place(s) to tap, in 52 ms
+2026-12-29 12:29:21.444 yFossifyCalendar[94361:249411] perf: stall 63 ms = app code (taps, posts) 52 ms (inflating 3 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (4 views), other 10 ms
+2026-12-29 12:29:21.452 yFossifyCalendar[94361:249411] perf: image ImageView#7f09057b -> ic_today_vector.png
+2026-12-29 12:29:21.452 yFossifyCalendar[94361:249411] perf: image ImageView#7f090581 -> ic_plus_vector.png
+2026-12-29 12:29:21.551 yFossifyCalendar[94361:249411] droid: widget org_fossify_calendar_helpers_MyWidgetListProvider-large drawn 1092x1146 px, 0 place(s) to tap, in 100 ms
+2026-12-29 12:29:21.565 yFossifyCalendar[94361:249411] perf: stall 115 ms = app code (taps, posts) 100 ms (inflating 1 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (4 views), other 14 ms
+2026-12-29 12:29:21.569 yFossifyCalendar[94361:249411] perf: image ImageView#7f090526 -> ic_chevron_left_vector.png
+2026-12-29 12:29:21.569 yFossifyCalendar[94361:249411] perf: image ImageView#7f090525 -> ic_today_vector.png
+2026-12-29 12:29:21.570 yFossifyCalendar[94361:249411] perf: image ImageView#7f090528 -> ic_chevron_right_vector.png
+2026-12-29 12:29:21.570 yFossifyCalendar[94361:249411] perf: image ImageView#7f090527 -> ic_plus_vector.png
+2026-12-29 12:29:21.644 yFossifyCalendar[94361:249411] droid: widget org_fossify_calendar_helpers_MyWidgetMonthlyProvider-small drawn 510x510 px, 44 place(s) to tap, in 76 ms
+2026-12-29 12:29:21.657 yFossifyCalendar[94361:249411] perf: stall 92 ms = app code (taps, posts) 76 ms (inflating 9 ms, 43 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 3 ms (97 views), other 12 ms
+2026-12-29 12:29:21.663 yFossifyCalendar[94361:249411] perf: image ImageView#7f090526 -> ic_chevron_left_vector.png
+2026-12-29 12:29:21.665 yFossifyCalendar[94361:249411] perf: image ImageView#7f090525 -> ic_today_vector.png
+2026-12-29 12:29:21.666 yFossifyCalendar[94361:249411] perf: image ImageView#7f090528 -> ic_chevron_right_vector.png
+2026-12-29 12:29:21.666 yFossifyCalendar[94361:249411] perf: image ImageView#7f090527 -> ic_plus_vector.png
+2026-12-29 12:29:21.767 yFossifyCalendar[94361:249411] droid: widget org_fossify_calendar_helpers_MyWidgetMonthlyProvider-medium drawn 1092x510 px, 44 place(s) to tap, in 105 ms
+2026-12-29 12:29:21.767 yFossifyCalendar[94361:249411] perf: stall 110 ms = app code (taps, posts) 106 ms (inflating 16 ms, 43 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 4 ms (97 views), other 0 ms
+2026-12-29 12:29:21.786 yFossifyCalendar[94361:249411] perf: image ImageView#7f090526 -> ic_chevron_left_vector.png
+2026-12-29 12:29:21.786 yFossifyCalendar[94361:249411] perf: image ImageView#7f090525 -> ic_today_vector.png
+2026-12-29 12:29:21.787 yFossifyCalendar[94361:249411] perf: image ImageView#7f090528 -> ic_chevron_right_vector.png
+2026-12-29 12:29:21.787 yFossifyCalendar[94361:249411] perf: image ImageView#7f090527 -> ic_plus_vector.png
+2026-12-29 12:29:21.942 yFossifyCalendar[94361:249411] droid: widget org_fossify_calendar_helpers_MyWidgetMonthlyProvider-large drawn 1092x1146 px, 44 place(s) to tap, in 156 ms
+2026-12-29 12:29:21.944 yFossifyCalendar[94361:249411] perf: stall 163 ms = app code (taps, posts) 157 ms (inflating 27 ms, 43 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 3 ms (97 views), other 2 ms
+2026-12-29 12:29:22.371 yFossifyCalendar[94361:249411] perf: 3 frames, main thread stalls 6 over 16.7 ms, 5 over 50 ms, longest 163.9 ms, runtime work 65 us avg, 94 us max | so far 3 s drawing, 16 stalls, 12 over 50 ms, longest 390.6 ms, work max 3547 us
+2026-12-29 12:29:23.282 yFossifyCalendar[94361:249848] perf: warmed fallback fonts in 695 ms (background), each ms: 104 73 11 9 10 33 0 1 8 16 2 1 8 1 11 0 1 0
+2026-12-29 12:29:24.358 yFossifyCalendar[94361:249411] perf: text input warmed in 111 ms
+2026-12-29 12:29:24.359 yFossifyCalendar[94361:249411] perf: stall 114 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 114 ms
+2026-12-29 12:29:25.275 yFossifyCalendar[94361:250674] D/ProfileInstaller: Installing profile for org.fossify.calendar
+2026-12-29 12:29:33.457 yFossifyCalendar[94361:249411] perf: startup at 15 s (ms after main): app delegate 49, didFinishLaunching 367, native libraries 376, droid start 588, Application made 589, providers 659, Application.onCreate 690, window 730, SplashActivity.onCreate 911, MainActivity resumed 1100, MainActivity.onCreate 1100, text input warmed 5903
+2026-12-29 12:29:39.159 yFossifyCalendar[94361:249868] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:116)
+2026-12-29 12:29:39.160 yFossifyCalendar[94361:249868] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:197)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:1548)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:207)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 12:29:39.160 yFossifyCalendar[94361:249868] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:10908)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:277)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 12:29:39.160 yFossifyCalendar[94361:249868] droid-thread: pool-1-thread-1 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1050)
+    at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:778)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 12:29:39.161 yFossifyCalendar[94361:249868] droid-thread: DefaultDispatcher-worker-1 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:3391)
+    at q80.run(Unknown Source)
+2026-12-29 12:29:39.161 yFossifyCalendar[94361:249868] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:197)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 12:29:39.162 yFossifyCalendar[94361:249868] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:0)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 12:29:39.168 yFossifyCalendar[94361:249868] droid-thread: arch_disk_io_0 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:45466)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 12:29:39.170 yFossifyCalendar[94361:249868] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 12:29:49.187 yFossifyCalendar[94361:249411] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-29 12:29:50.833 yFossifyCalendar[94361:249411] lab-rotate: asked for 1 left
+2026-12-29 12:29:50.908 yFossifyCalendar[94361:249411] droid: content frame 62,0 750x382 of 874x402 points
+2026-12-29 12:29:50.985 yFossifyCalendar[94361:249411] perf: stall 116 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 24 ms), drawing 0 ms (0 views), other 116 ms
+2026-12-29 12:29:50.985 yFossifyCalendar[94361:249411] perf: flat views 482, turned real: children 129, touches 10, fade or turn 9, moving 0, overlap 6, used directly 0
+2026-12-29 12:29:51.417 yFossifyCalendar[94361:249411] perf: stall 100 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 100 ms
+2026-12-29 12:29:51.447 yFossifyCalendar[94361:249411] perf: 1 frames, main thread stalls 3 over 16.7 ms, 2 over 50 ms, longest 116.0 ms, runtime work 50 us avg, 50 us max | so far 4 s drawing, 22 stalls, 15 over 50 ms, longest 390.6 ms, work max 3547 us
+2026-12-29 12:29:59.872 yFossifyCalendar[94361:249411] perf: stall 61 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 61 ms
+2026-12-29 12:30:00.847 yFossifyCalendar[94361:249411] lab-rotate: asked for 2 portrait
+2026-12-29 12:30:00.945 yFossifyCalendar[94361:249411] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-29 12:30:01.019 yFossifyCalendar[94361:249411] perf: stall 126 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 31 ms), drawing 0 ms (0 views), other 126 ms
+2026-12-29 12:30:01.019 yFossifyCalendar[94361:249411] perf:   by view class (own ms x calls): MonthViewWrapper 23 ms (measure 0.5 x3, layout 22.8 x3); SmartSwipeRefreshLayout 1 ms (measure 0.0 x1, layout 1.2 x1); RelativeLayout 1 ms (measure 0.1 x4, layout 0.9 x4)
+2026-12-29 12:30:01.019 yFossifyCalendar[94361:249411] perf: flat views 482, turned real: children 129, touches 10, fade or turn 9, moving 1, overlap 6, used directly 0
+2026-12-29 12:30:01.504 yFossifyCalendar[94361:249411] perf: stall 150 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 150 ms
+2026-12-29 12:30:01.505 yFossifyCalendar[94361:249411] perf: 1 frames, main thread stalls 4 over 16.7 ms, 2 over 50 ms, longest 150.5 ms, runtime work 21 us avg, 21 us max | so far 5 s drawing, 27 stalls, 18 over 50 ms, longest 390.6 ms, work max 3547 us
+2026-12-29 12:30:09.174 yFossifyCalendar[94361:249868] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:116)
+2026-12-29 12:30:09.174 yFossifyCalendar[94361:249868] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:197)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:1548)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:207)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 12:30:09.175 yFossifyCalendar[94361:249868] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:10908)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:277)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 12:30:09.175 yFossifyCalendar[94361:249868] droid-thread: pool-1-thread-1 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1050)
+    at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:778)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 12:30:09.176 yFossifyCalendar[94361:249868] droid-thread: DefaultDispatcher-worker-1 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:3391)
+    at q80.run(Unknown Source)
+2026-12-29 12:30:09.177 yFossifyCalendar[94361:249868] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:197)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 12:30:09.178 yFossifyCalendar[94361:249868] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:0)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:84)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 12:30:09.178 yFossifyCalendar[94361:249868] droid-thread: arch_disk_io_0 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:45466)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-29 12:30:09.178 yFossifyCalendar[94361:249868] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java)
