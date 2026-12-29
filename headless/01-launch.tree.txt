@@ -1,0 +1,30 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ffffffff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            scroll ScrollView #scroll [0,0 1170x2289] bg=#ff0082c9
+              view LinearLayout [0,0 1170x2289]
+                image AppCompatImageView #image_logo [48,457 1074x288] img=ic_logo.png
+                view LinearLayout [48,793 1074x1039]
+                  view TextInputLayout #serverEntryTextInputLayout [24,24 1026x160]
+                    view FrameLayout [0,16 1026x144]
+                      edit TextInputEditText #serverEntryTextInputEditText [0,0 1026x144]
+                      view hc2 [870,0 156x144]
+                        view FrameLayout [0,0 156x144]
+                          image CheckableImageButton #text_input_end_icon [12,0 144x144] img=ic_arrow_forward_white_24px.png tint=#ffffffff
+                  label MaterialTextView #host_url_input_helper_text [24,184 1026x127] "The link to your Nextcloud web interface when you open it in the browser."
+                  image fn #scan_Qr [477,311 120x120] img=outline_qr_code_24.png tint=#ffffffff
+                  label MaterialTextView #import_or_choose_provider_text [147,557 780x205] "Do you not have a server yet?\nClick here to get one from a provider"
+                  label MaterialTextView #cert_text_view [185,810 703x205] "Select authentication certificate"
+
+# drawn (screen position and size)
+image [441,457 288x288]
+image [990,869 72x72]
+text 'The link to your Nextcloud web' [120,986 946x42]
+text 'open it in the browser.' [120,1045 419x42]
+image [525,1104 120x120]
+text 'Do you not have a server yet?' [243,1395 545x42]
+text 'Click here to get one from a p' [243,1454 680x42]
+text 'Select authentication certific' [281,1648 605x42]
