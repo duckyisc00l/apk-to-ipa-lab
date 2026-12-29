@@ -1,0 +1,50 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffef7ff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas CoordinatorLayout #coordinator_main [0,0 1170x2289] bg=#fffef7ff
+              view FragmentContainerView #fragment_main_nav_host [0,0 1170x2289]
+                view FragmentContainerView #fragment_main_nav_host [0,0 1170x2289]
+                  view LinearLayout #linear_container [0,0 1170x2289] bg=#fffef7ff
+                    view ViewPager2 #pager_onboarding [0,48 1170x1857]
+                      canvas RecyclerViewImpl [0,0 1170x1857]
+                        view FrameLayout [0,0 1170x1857]
+                          view LinearLayout [0,0 1170x1857]
+                            view FrameLayout [0,0 1170x1565]
+                              view FrameLayout #frame_onboarding_container [48,245 1074x1074]
+                                image AppCompatImageView #image_onboarding_back [0,0 1074x1074] img=onboarding_1_b.png tint=#ffe6e1e5
+                                image AppCompatImageView #image_onboarding_focused [0,0 1074x1074] img=onboarding_1_m.png tint=#ff7d5260
+                                image AppCompatImageView #image_onboarding_rotate [0,0 1074x1074] img=onboarding_1_r.png
+                                image AppCompatImageView #image_onboarding_front [0,0 1074x1074] img=onboarding_1_f.png
+                            view LinearLayout [0,1565 1170x292]
+                              label MaterialTextView #text_onboarding_title [48,0 1074x50] "Grocy for Android"
+                              label MaterialTextView #text_onboarding_description [48,98 1074x194] "Self-hosted grocery management for your home"
+                    button MaterialButton #button_onboarding_start [404,1953 361x144] "GET STARTED"
+                    view LinearLayout [0,2097 1170x192]
+                      button MaterialButton #button_onboarding_previous [48,24 192x144] alpha=0.0
+                        image [48,36 72x72] img=ic_round_chevron_left_anim.png tint=#ff49454f
+                      view LinearLayout [240,0 690x192]
+                        hscroll TabLayout #tabs_onboarding [273,84 144x24]
+                          view SlidingTabIndicator [0,0 144x24]
+                            view TabView [0,0 48x24]
+                            view TabView [48,0 48x24]
+                            view TabView [96,0 48x24]
+                      button MaterialButton #button_onboarding_next [930,24 192x144]
+                        image [48,36 72x72] img=ic_round_chevron_right_anim.png tint=#ff49454f
+              view BottomAppBar #bottom_app_bar [0,2289 1170x240]
+                canvas ActionMenuView [144,0 0x240]
+                image AppCompatImageButton [0,0 144x240] img=ic_round_menu_anim.png tint=#ff49454f
+
+# drawn (screen position and size)
+image [48,293 1074x1074]
+image [48,293 1074x1074]
+image [48,293 1074x1074]
+image [48,293 1074x1074]
+text 'Grocy for Android' [48,1610 351x42]
+text 'Self-hosted grocery management' [114,1708 931x42]
+text 'GET STARTED' [452,1997 258x42]
+image [978,2157 72x72]
+path #fff3edf7 [0,2289 1170x240]
+image [36,2373 72x72]

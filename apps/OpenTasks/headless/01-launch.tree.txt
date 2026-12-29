@@ -1,0 +1,42 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas CoordinatorLayout [0,0 1170x2289]
+              view AppBarLayout [0,0 1170x312]
+                view Toolbar #toolbar [0,0 1170x168]
+                  label AppCompatTextView [48,48 163x71] "Tasks"
+                  canvas ActionMenuView [1170,0 0x168]
+                    image ActionMenuPresenter$OverflowMenuButton [0,84 0x0]
+                hscroll TabLayout #tabs [0,168 1170x144]
+                  view g [0,0 1170x144]
+                    view k [0,0 195x144]
+                      image AppCompatImageView [49,24 96x96] img=ic_tab_list.png tint=#ff009688
+                    view k [195,0 195x144]
+                      image AppCompatImageView [49,24 96x96] img=ic_tab_due.png tint=#ff009688
+                    view k [390,0 195x144]
+                      image AppCompatImageView [49,24 96x96] img=ic_tab_start.png tint=#ff009688
+                    view k [585,0 195x144]
+                      image AppCompatImageView [49,24 96x96] img=ic_tab_priority.png tint=#ff009688
+                    view k [780,0 195x144]
+                      image AppCompatImageView [49,24 96x96] img=ic_tab_progress.png tint=#ff009688
+                    view k [975,0 195x144]
+                      image AppCompatImageView [49,24 96x96] img=ic_tab_search.png tint=#ff009688
+              canvas ViewPager #pager [0,312 1170x1977]
+                view LinearLayout [0,0 1170x1977] bg=#fffafafa
+                  scroll RetainExpandableListView [0,0 1170x1977]
+                view LinearLayout [1170,0 1170x1977] bg=#fffafafa
+                  scroll RetainExpandableListView [0,0 1170x1977]
+              image FloatingActionButton #floating_action_button [954,2073 168x168] img=ic_action_add.png tint=#ffffffff
+
+# drawn (screen position and size)
+text 'Tasks' [48,44 163x60]
+image [49,192 96x96]
+image [244,192 96x96]
+image [439,192 96x96]
+image [634,192 96x96]
+image [829,192 96x96]
+image [1024,192 96x96]
+image [1002,2121 96x96]

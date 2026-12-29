@@ -1,0 +1,83 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view LinearLayout #main_activity_layout [0,0 1170x2289] bg=#fff0f0f0
+              view Toolbar #toolbar [0,0 1170x168] bg=#ff3f51b5
+                view LinearLayout [840,0 330x168]
+                  button SwitchCompat #the_switch [186,12 144x144]
+                label F [48,59 153x50] "Taskbar"
+                canvas ActionMenuView [1170,0 0x168]
+              view LinearLayout #fragmentContainer [0,168 1170x2121] bg=#fffafafa
+                view LinearLayout [0,0 1170x1611]
+                  scroll ListView [0,0 1170x1611]
+                    view FrameLayout [0,0 1170x168]
+                      view LinearLayout [0,0 1170x168]
+                        view FrameLayout [48,48 168x72]
+                          image ImageView [0,0 72x72] img=tb_settings.png tint=#ff000000
+                        view LinearLayout [216,13 906x141]
+                          label TextView [0,42 906x57] "General settings"
+                    view FrameLayout [0,168 1170x168]
+                      view LinearLayout [0,0 1170x168]
+                        view FrameLayout [48,48 168x72]
+                          image ImageView [0,0 72x72] img=tb_brush.png tint=#ff000000
+                        view LinearLayout [216,13 906x141]
+                          label TextView [0,42 906x57] "Appearance"
+                    view FrameLayout [0,336 1170x168]
+                      view LinearLayout [0,0 1170x168]
+                        view FrameLayout [48,48 168x72]
+                          image ImageView [0,0 72x72] img=tb_apps.png tint=#ff000000
+                        view LinearLayout [216,13 906x141]
+                          label TextView [0,42 906x57] "Recent apps"
+                    view FrameLayout [0,504 1170x168]
+                      view LinearLayout [0,0 1170x168]
+                        view FrameLayout [48,48 168x72]
+                          image ImageView [0,0 72x72] img=tb_web_asset.png tint=#ff000000
+                        view LinearLayout [216,13 906x141]
+                          label TextView [0,42 906x57] "Freeform mode"
+                    view FrameLayout [0,672 1170x168]
+                      view LinearLayout [0,0 1170x168]
+                        view FrameLayout [48,48 168x72]
+                          image ImageView [0,0 72x72] img=tb_error_outline.png tint=#ff000000
+                        view LinearLayout [216,13 906x141]
+                          label TextView [0,42 906x57] "Advanced features"
+                    view FrameLayout [0,840 1170x122]
+                      label TextView [0,0 1170x122] "About Taskbar"
+                    view FrameLayout [0,962 1170x429]
+                      view LinearLayout [0,0 1170x429]
+                        view LinearLayout [48,0 1074x429]
+                          label TextView [0,42 1074x345] "Taskbar: PC-style productivity for Android\n\n© 2024 Braden Farmer\nApp logo by Mark Morilla\n\nClick here to check for updates or leave a rating! 😁"
+                    view FrameLayout [0,1391 1170x220]
+                      label TextView [0,0 1170x220] "\n\n"
+            view SnackbarLayout [0,2145 1170x144] bg=#ff323232
+              view SnackbarContentLayout [36,0 1098x144]
+                label F #snackbar_text [0,5 902x134] "See what's new in this release"
+                button f #snackbar_action [902,0 196x144] "VIEW" bg=#ffd6d7d7
+
+# drawn (screen position and size)
+text 'Taskbar' [48,56 152x42]
+image [48,216 72x72]
+text 'General settings' [216,220 347x48]
+image [48,384 72x72]
+text 'Appearance' [216,388 256x48]
+image [48,552 72x72]
+text 'Recent apps' [216,556 264x48]
+image [48,720 72x72]
+text 'Freeform mode' [216,724 327x48]
+image [48,888 72x72]
+text 'Advanced features' [216,892 400x48]
+text 'About Taskbar' [48,1053 274x42]
+text 'Taskbar: PC-style productivity' [48,1169 782x42]
+text '' [48,1218 0x42]
+text '© 2024 Braden Farmer' [48,1267 425x42]
+text 'App logo by Mark Morilla' [48,1317 463x42]
+text '' [48,1366 0x42]
+text 'Click here to check for update' [48,1415 900x42]
+text '😁' [48,1464 44x42]
+text '' [48,1604 0x42]
+text '' [48,1653 0x42]
+text '' [48,1702 0x42]
+text 'See what's new in this release' [72,2189 562x42]
+text 'VIEW' [986,2189 100x42]

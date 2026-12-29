@@ -1,0 +1,54 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ffffffff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view ActionBarOverlayLayout #decor_content_parent [0,0 1170x2289]
+          view e [0,0 0x0]
+          view ContentFrameLayout [0,0 1170x2289]
+            view LinearLayout #layoutMain [0,0 1170x2289] bg=#ffa3c638
+              view LinearLayout #profileViewEdit [0,0 1170x2289] bg=#ffffffff
+              view LinearLayout #profileList [0,2289 1170x0] bg=#ffffffff
+          view ActionBarContainer #action_bar_container [0,0 1170x168]
+            view Toolbar #action_bar [0,0 1170x168]
+              label e0 [48,59 275x50] "SecondScreen"
+              canvas ActionMenuView [1170,0 0x168]
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,627 1002x1035] bg=#ffffffff
+      view LinearLayout [0,0 1002x1035]
+        view FrameLayout [0,0 1002x1035]
+          view FitWindowsFrameLayout #action_bar_root [0,0 1002x1035]
+            view ContentFrameLayout [0,0 1002x1035]
+              canvas AlertDialogLayout #parentPanel [0,0 1002x1035]
+                view LinearLayout #topPanel [0,0 1002x128]
+                  view LinearLayout #title_template [0,0 1002x104]
+                    label DialogTitle #alertTitle [72,54 858x50] "Welcome to SecondScreen"
+                  view Space #titleDividerNoCustom [0,104 1002x24]
+                view FrameLayout #contentPanel [0,128 1002x739]
+                  view NestedScrollView #scrollView [0,0 1002x739]
+                    view LinearLayout [0,0 1002x739]
+                      label e0 [0,0 1002x739] "This app requires elevated permissions to operate! As with all apps of this nature, improper use may potentially render your device unusable.\n\nThis app is intended for devices with AOSP or Google experience ROMs only! It is not guaranteed to function properly on devices with manufacturer-skinned ROMs.\n\nBy pressing Accept, you acknowledge that you are SOLELY held responsible for how you use this app, for the type of device you use it on, and for the methods of obtaining elevated permissions on your device."
+                scroll ScrollView #buttonPanel [0,867 1002x168]
+                  view ButtonBarLayout [0,0 1002x168]
+                    button p [379,12 265x144] "DECLINE" bg=#ffd6d7d7
+                    button p [644,12 322x144] "ACCEPT (2)" bg=#ffd6d7d7
+
+# drawn (screen position and size)
+text 'SecondScreen' [48,56 270x42]
+text 'Welcome to SecondScreen' [156,678 504x42]
+text 'This app requires elevated per' [156,752 787x42]
+text 'operate! As with all apps of t' [156,801 734x42]
+text 'improper use may potentially r' [156,850 770x42]
+text 'device unusable.' [156,900 315x42]
+text '' [156,949 0x42]
+text 'This app is intended for devic' [156,998 854x42]
+text 'Google experience ROMs only! I' [156,1047 719x42]
+text 'guaranteed to function properl' [156,1097 806x42]
+text 'with manufacturer-skinned ROMs' [156,1146 642x42]
+text '' [156,1195 0x42]
+text 'By pressing Accept, you acknow' [156,1244 792x42]
+text 'you are SOLELY held responsibl' [156,1293 843x42]
+text 'use this app, for the type of ' [156,1343 837x42]
+text 'on, and for the methods of obt' [156,1392 690x42]
+text 'elevated permissions on your d' [156,1441 694x42]
+text 'DECLINE' [511,1550 169x42]
+text 'ACCEPT (2)' [776,1550 225x42]

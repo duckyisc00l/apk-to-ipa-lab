@@ -1,0 +1,80 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            canvas DrawerLayout #drawer_layout [0,0 1170x2289]
+              canvas CoordinatorLayout [0,0 1170x2289]
+                view AppBarLayout [0,0 1170x168]
+                  view Toolbar #toolbar [0,0 1170x168] bg=#ff024265
+                    label AppCompatTextView [216,59 96x50] "Ruler"
+                    image AppCompatImageButton [0,0 72x168] drawn
+                    canvas ActionMenuView [1170,0 0x168]
+                      image OverflowMenuButton [0,84 0x0]
+                view RelativeLayout #ruler [0,168 1170x2121] bg=#ffffffff
+                  canvas RulerView [0,0 1170x2121]
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,554 1002x1181] bg=#ffffffff
+      view LinearLayout [0,0 1002x1181]
+        view FrameLayout [0,0 1002x1181]
+          view FitWindowsFrameLayout #action_bar_root [0,0 1002x1181]
+            view ContentFrameLayout [0,0 1002x1181]
+              canvas AlertDialogLayout #parentPanel [0,0 1002x1181]
+                view LinearLayout #topPanel [0,0 1002x150]
+                  view LinearLayout #title_template [0,0 1002x150]
+                    image AppCompatImageView [72,54 96x96] img=icon_drawer.png
+                    label DialogTitle #alertTitle [192,54 738x50] "Welcome"
+                view FrameLayout #customPanel [0,150 1002x1031]
+                  view FrameLayout #custom [0,0 1002x1031]
+                    scroll ScrollView [0,0 1002x1031]
+                      view LinearLayout [0,0 1002x1031]
+                        label AppCompatTextView [50,48 902x99] "This app provides rulers and angle measures on Your screen."
+                        view Space [471,147 60x60]
+                        label AppCompatTextView [76,207 850x148] "You can change the units of measurement in the settings. In the action menu You can calibrate the ruler (optional)."
+                        view Space [471,355 60x60]
+                        label AppCompatTextView [82,415 838x247] "This App is not a professionally calibrated measuring device. This App can be manually calibrated which may minimize the error. However, depending on the device there still could be rounding errors."
+                        view Space [471,662 60x30]
+                        check AppCompatCheckBox #readCheckBox [127,692 748x147] "I have read the disclaimer about potential rounding issues." (off)
+                        view LinearLayout [48,839 906x144]
+                          button AppCompatButton #helpButton [0,0 505x144] "VIEW HELP"
+                          button AppCompatButton #okayButton [505,0 401x144] "OKAY"
+
+# drawn (screen position and size)
+text 'Ruler' [216,56 95x42]
+path #8a000000 [64,35 -56x0]
+path #8a000000 [64,19 -56x0]
+path #8a000000 [64,51 -56x0]
+text '0' [160,168 26x47]
+text '1' [160,357 26x47]
+text '2' [160,546 26x47]
+text '3' [160,735 26x47]
+text '4' [160,924 26x47]
+text '5' [160,1113 26x47]
+text '6' [160,1302 26x47]
+text '7' [160,1491 26x47]
+text '8' [160,1680 26x47]
+text '9' [160,1869 26x47]
+text '10' [160,2058 52x47]
+text '11' [160,2247 52x47]
+text '0' [1010,2195 26x47]
+text '1' [1010,1715 26x47]
+text '2' [1010,1235 26x47]
+text '3' [1010,755 26x47]
+text '4' [1010,275 26x47]
+image [156,608 96x96]
+text 'Welcome' [276,605 175x42]
+text 'This app provides rulers and a' [134,749 899x42]
+text 'Your screen.' [134,798 234x42]
+text 'You can change the units of me' [160,908 846x42]
+text 'the settings. In the action me' [160,957 763x42]
+text 'calibrate the ruler (optional)' [160,1006 535x42]
+text 'This App is not a professional' [166,1116 789x42]
+text 'measuring device. This App can' [166,1165 838x42]
+text 'calibrated which may minimize ' [166,1214 767x42]
+text 'However, depending on the devi' [166,1264 826x42]
+text 'could be rounding errors.' [166,1313 470x42]
+text 'I have read the disclaimer abo' [343,1417 602x42]
+text 'potential rounding issues.' [343,1466 491x42]
+text 'VIEW HELP' [277,1587 214x42]
+text 'OKAY' [783,1587 110x42]
