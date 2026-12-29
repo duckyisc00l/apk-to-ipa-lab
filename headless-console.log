@@ -1,0 +1,439 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 20 of the app's libraries in memory
+bench: 35 Android functions they import aren't there: __get_h_errno AMediaCodec_queueSecureInputBuffer __pthread_cleanup_push __pthread_cleanup_pop __libc_init AHardwareBuffer_sendHandleToUnixSocket AHardwareBuffer_recvHandleFromUnixSocket sync_merge AImage_deleteAsync AImage_delete AImageReader_newWithUsage AImageReader_getWindow AImageReader_setImageListener AImageReader_delete AImageReader_acquireNextImageAsync AImage_getHardwareBuffer AMediaDrm_closeSession AMediaDrm_release AMediaCrypto_isCryptoSchemeSupported AMediaDrm_createByUUID AMediaDrm_setPropertyString AMediaDrm_setOnEventListener AMediaCrypto_new AMediaDrm_getProvisionRequest AMediaDrm_getKeyRequest AMediaDrm_provideKeyResponse AMediaDrm_setPropertyByteArray AMediaCodecCryptoInfo_new AMediaCodecCryptoInfo_setPattern AMediaCrypto_delete AMediaCodecCryptoInfo_delete AMediaDrm_provideProvisionResponse AMediaDrm_openSession AMediaDrm_isCryptoSchemeSupported ANativeWindow_toSurface
+bench: 20 native libraries; 85 native methods bound by name, 7 without a Java side here
+lx-jni: field mNativePath J: not found
+lx: JNI_OnLoad libandroidx.graphics.path.so -> 0xffffffff
+lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+Exception in thread "main" java.lang.NoSuchFieldError: android.graphics.Path.mNativePath J
+	at lab.natives.Lx.start0(Native Method)
+	at lab.natives.Lx.start(Lx.java:39)
+	at lab.droid.headless.NativeBench.start(NativeBench.java:61)
+	at lab.droid.headless.Main.main(Main.java:61)
+lx: JNI_OnLoad libcrashtools.so -> 0x10006
+lx: JNI_OnLoad libjnidispatch.so -> 0x10004
+lx: 20 translated libraries started
+lx: libmozglue.so code at 0xff3503d30000, data at 0xff3503e53000
+lx: libGLESv2_angle.so code at 0xff3548c40000, data at 0xff3548fa9000
+lx: libEGL_angle.so code at 0xff356ea01000, data at 0xff356ea0d000
+lx: libandroidx.graphics.path.so code at 0xff358ee06000, data at 0xff358ee0b000
+lx: libnss3.so code at 0xff3503320000, data at 0xff35035ce000
+lx: libclearkey.so code at 0xff356c000000, data at 0xff356c014000
+lx: libcrashhelper.so code at 0xff3549140000, data at 0xff354948a000
+lx: libcrashtools.so code at 0xff3548030000, data at 0xff35485c4000
+lx: libdatastore_shared_counter.so code at 0xff358c008000, data at 0xff358c011000
+lx: libfreebl3.so code at 0xff3548b60000, data at 0xff3548c31000
+lx: libgkcodecs.so code at 0xff3548650000, data at 0xff3548b14000
+lx: libjnidispatch.so code at 0xff354bd44000, data at 0xff354bd6f000
+lx: liblgpllibs.so code at 0xff354bd04000, data at 0xff354bd2e000
+lx: libmegazord.so code at 0xff3501410000, data at 0xff3502955000
+lx: libmozavutil.so code at 0xff3503e70000, data at 0xff3503ed3000
+lx: libmozavcodec.so code at 0xff3503990000, data at 0xff3503b82000
+lx: libplugin-container.so code at 0xff3587eb0000, data at 0xff3587eb4000
+lx: libsigner.so code at 0xff35036c6000, data at 0xff350381e000
+lx: libsoftokn3.so code at 0xff3549090000, data at 0xff35490e1000
+lx: libxul.so code at 0xff34ee880000, data at 0xff34f7708000
+bench: 3 libraries had a JNI_OnLoad
+droid: start org.mozilla.firefox density 3.0 screen 1170x2289
+I/FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+W/FirebaseMessaging: Failed to resolve IID implementation package, falling back
+W/FirebaseMessaging: Failed to find package android.content.pm.PackageManager$NameNotFoundException: com.google.android.gms
+I/FirebaseInitProvider: FirebaseApp initialization successful
+W/Metadata: Failed to find package android.content.pm.PackageManager$NameNotFoundException: com.google.android.gms
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+droid-crash: Application.onCreate: java.lang.UnsatisfiedLinkError: Native library (com/sun/jna/linux-aarch64/libjnidispatch.so) not found in resource path ([file:/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/rt-headless/, file:/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/app.jar])
+	at com.sun.jna.Native.loadNativeDispatchLibraryFromClasspath(Unknown Source)
+	at com.sun.jna.Native.loadNativeDispatchLibrary(Unknown Source)
+	at com.sun.jna.Native.<clinit>(Unknown Source)
+	at com.sun.jna.Memory.malloc(Unknown Source)
+	at com.sun.jna.Memory.<init>(Unknown Source)
+	at mozilla.appservices.remotesettings.RemoteSettingsService.<init>(Unknown Source)
+	at j4f.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at k4f.a(Unknown Source)
+	at org.mozilla.fenix.components.Components.g(Unknown Source)
+	at ea3.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at org.mozilla.fenix.components.Components.getNimbus(Unknown Source)
+	at org.mozilla.fenix.components.Components.L(Unknown Source)
+	at tb1.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at org.mozilla.fenix.components.Components.getAnalytics(Unknown Source)
+	at org.mozilla.fenix.FenixApplication.onCreate(Unknown Source)
+	at lab.droid.Droid$6.run(Droid.java:140)
+	at lab.droid.Droid.guard(Droid.java:385)
+	at lab.droid.Droid.boot(Droid.java:140)
+	at lab.droid.Droid.start(Droid.java:58)
+	at lab.droid.headless.Main.main(Main.java:66)
+
+droid-crash: start org.mozilla.fenix.HomeActivity: java.lang.NoClassDefFoundError: Could not initialize class com.sun.jna.Native
+	at com.sun.jna.Memory.malloc(Unknown Source)
+	at com.sun.jna.Memory.<init>(Unknown Source)
+	at mozilla.appservices.remotesettings.RemoteSettingsService.<init>(Unknown Source)
+	at j4f.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at k4f.a(Unknown Source)
+	at org.mozilla.fenix.components.Components.g(Unknown Source)
+	at ea3.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at org.mozilla.fenix.components.Components.getNimbus(Unknown Source)
+	at org.mozilla.fenix.components.Components.L(Unknown Source)
+	at tb1.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at org.mozilla.fenix.components.Components.getAnalytics(Unknown Source)
+	at org.mozilla.fenix.components.Components.F(Unknown Source)
+	at l93.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at org.mozilla.fenix.components.Components.getCore(Unknown Source)
+	at org.mozilla.fenix.perf.StrictModeManager.allowViolation(Unknown Source)
+	at org.mozilla.fenix.HomeActivity.attachBaseContext(Unknown Source)
+	at android.app.Activity.attach(Activity.java:39)
+	at lab.droid.Droid$11.run(Droid.java:224)
+	at lab.droid.Droid.guard(Droid.java:385)
+	at lab.droid.Droid.create(Droid.java:214)
+	at lab.droid.Droid$10.run(Droid.java:208)
+	at lab.droid.headless.HeadlessBackend.runReal(HeadlessBackend.java:155)
+	at lab.droid.headless.HeadlessBackend.run(HeadlessBackend.java:130)
+	at lab.droid.headless.Main.main(Main.java:66)
+Caused by: java.lang.ExceptionInInitializerError: Exception java.lang.UnsatisfiedLinkError: Native library (com/sun/jna/linux-aarch64/libjnidispatch.so) not found in resource path ([file:/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/rt-headless/, file:/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/app.jar]) [in thread "main"]
+	at com.sun.jna.Native.loadNativeDispatchLibraryFromClasspath(Unknown Source)
+	at com.sun.jna.Native.loadNativeDispatchLibrary(Unknown Source)
+	at com.sun.jna.Native.<clinit>(Unknown Source)
+	at com.sun.jna.Memory.malloc(Unknown Source)
+	at com.sun.jna.Memory.<init>(Unknown Source)
+	at mozilla.appservices.remotesettings.RemoteSettingsService.<init>(Unknown Source)
+	at j4f.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at k4f.a(Unknown Source)
+	at org.mozilla.fenix.components.Components.g(Unknown Source)
+	at ea3.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at org.mozilla.fenix.components.Components.getNimbus(Unknown Source)
+	at org.mozilla.fenix.components.Components.L(Unknown Source)
+	at tb1.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at org.mozilla.fenix.components.Components.getAnalytics(Unknown Source)
+	at org.mozilla.fenix.FenixApplication.onCreate(Unknown Source)
+	at lab.droid.Droid$6.run(Droid.java:140)
+	at lab.droid.Droid.guard(Droid.java:385)
+	at lab.droid.Droid.boot(Droid.java:140)
+	at lab.droid.Droid.start(Droid.java:58)
+	... 1 more
+
+droid-gms: client-side Play services check answered by the stand-in (GoogleApiAvailability reports SUCCESS)
+droid-gms: Firebase Cloud Messaging -> APNs: the app's push token is the iPhone's APNs device token; the developer's server sends through APNs (needs the aps-environment entitlement and an APNs key)
+headless: push: asked for notifications (allowed), APNs token issued
+I/AbstractFirebasePushService: Got new Firebase token: 1abpus4700000000000000000000000000000000000000000000000000000001
+droid-crash: uncaught on Firebase-Messaging-Intent-Handle: java.lang.IllegalStateException: You need to call PushProcessor.install() on your Push instance from Application.onCreate().
+	at id2.a(Unknown Source)
+	at s4.onNewToken(Unknown Source)
+	at com.google.firebase.messaging.FirebaseMessagingService.handleIntent(Unknown Source)
+	at hm6.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at fok.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+
+droid: 4 widget provider(s) drawing their iPhone widgets
+droid: widget drawing (no widget placed yet) org.mozilla.gecko.search.SearchWidgetProvider: java.lang.NoClassDefFoundError: Could not initialize class com.sun.jna.Native
+E/GlanceAppWidget: BroadcastReceiver execution failed
+java.lang.NoClassDefFoundError: Could not initialize class com.sun.jna.Native
+	at com.sun.jna.Memory.malloc(Unknown Source)
+	at com.sun.jna.Memory.<init>(Unknown Source)
+	at mozilla.appservices.remotesettings.RemoteSettingsService.<init>(Unknown Source)
+	at j4f.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at k4f.a(Unknown Source)
+	at org.mozilla.fenix.components.Components.g(Unknown Source)
+	at ea3.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at org.mozilla.fenix.components.Components.getNimbus(Unknown Source)
+	at org.mozilla.fenix.components.Components.L(Unknown Source)
+	at tb1.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at org.mozilla.fenix.components.Components.getAnalytics(Unknown Source)
+	at org.mozilla.fenix.components.Components.F(Unknown Source)
+	at l93.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at org.mozilla.fenix.components.Components.getCore(Unknown Source)
+	at la3.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at org.mozilla.fenix.components.UseCases.r(Unknown Source)
+	at v15.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at org.mozilla.fenix.components.UseCases.getTrackingProtectionUseCases(Unknown Source)
+	at org.mozilla.fenix.FenixApplication.getWorkManagerConfiguration(Unknown Source)
+	at sck.g(Unknown Source)
+	at wck$a.b(Unknown Source)
+	at ibg.a(Unknown Source)
+	at il8.invokeSuspend(Unknown Source)
+	at il8.invoke(Unknown Source)
+	at jbg.b(Unknown Source)
+	at ebg.invokeSuspend(Unknown Source)
+	at wi1.resumeWith(Unknown Source)
+	at aq5.run(Unknown Source)
+	at oc4$a.run(Unknown Source)
+Caused by: java.lang.ExceptionInInitializerError: Exception java.lang.UnsatisfiedLinkError: Native library (com/sun/jna/linux-aarch64/libjnidispatch.so) not found in resource path ([file:/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/rt-headless/, file:/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/app.jar]) [in thread "main"]
+	at com.sun.jna.Native.loadNativeDispatchLibraryFromClasspath(Unknown Source)
+	at com.sun.jna.Native.loadNativeDispatchLibrary(Unknown Source)
+	at com.sun.jna.Native.<clinit>(Unknown Source)
+	at com.sun.jna.Memory.malloc(Unknown Source)
+	at com.sun.jna.Memory.<init>(Unknown Source)
+	at mozilla.appservices.remotesettings.RemoteSettingsService.<init>(Unknown Source)
+	at j4f.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at k4f.a(Unknown Source)
+	at org.mozilla.fenix.components.Components.g(Unknown Source)
+	at ea3.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at org.mozilla.fenix.components.Components.getNimbus(Unknown Source)
+	at org.mozilla.fenix.components.Components.L(Unknown Source)
+	at tb1.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at org.mozilla.fenix.components.Components.getAnalytics(Unknown Source)
+	at org.mozilla.fenix.FenixApplication.onCreate(Unknown Source)
+	at lab.droid.Droid$6.run(Droid.java:140)
+	at lab.droid.Droid.guard(Droid.java:385)
+	at lab.droid.Droid.boot(Droid.java:140)
+	at lab.droid.Droid.start(Droid.java:58)
+	at lab.droid.headless.Main.main(Main.java:66)
+
+E/GlanceAppWidget: BroadcastReceiver execution failed
+java.lang.NoClassDefFoundError: Could not initialize class com.sun.jna.Native
+	at com.sun.jna.Memory.malloc(Unknown Source)
+	at com.sun.jna.Memory.<init>(Unknown Source)
+	at mozilla.appservices.remotesettings.RemoteSettingsService.<init>(Unknown Source)
+	at j4f.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at k4f.a(Unknown Source)
+	at org.mozilla.fenix.components.Components.g(Unknown Source)
+	at ea3.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at org.mozilla.fenix.components.Components.getNimbus(Unknown Source)
+	at org.mozilla.fenix.components.Components.L(Unknown Source)
+	at tb1.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at org.mozilla.fenix.components.Components.getAnalytics(Unknown Source)
+	at org.mozilla.fenix.components.Components.F(Unknown Source)
+	at l93.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at org.mozilla.fenix.components.Components.getCore(Unknown Source)
+	at la3.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at org.mozilla.fenix.components.UseCases.r(Unknown Source)
+	at v15.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at org.mozilla.fenix.components.UseCases.getTrackingProtectionUseCases(Unknown Source)
+	at org.mozilla.fenix.FenixApplication.getWorkManagerConfiguration(Unknown Source)
+	at sck.g(Unknown Source)
+	at wck$a.b(Unknown Source)
+	at ibg.a(Unknown Source)
+	at il8.invokeSuspend(Unknown Source)
+	at il8.invoke(Unknown Source)
+	at jbg.b(Unknown Source)
+	at ebg.invokeSuspend(Unknown Source)
+	at wi1.resumeWith(Unknown Source)
+	at aq5.run(Unknown Source)
+	at oc4$a.run(Unknown Source)
+Caused by: java.lang.ExceptionInInitializerError: Exception java.lang.UnsatisfiedLinkError: Native library (com/sun/jna/linux-aarch64/libjnidispatch.so) not found in resource path ([file:/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/rt-headless/, file:/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/app.jar]) [in thread "main"]
+	at com.sun.jna.Native.loadNativeDispatchLibraryFromClasspath(Unknown Source)
+	at com.sun.jna.Native.loadNativeDispatchLibrary(Unknown Source)
+	at com.sun.jna.Native.<clinit>(Unknown Source)
+	at com.sun.jna.Memory.malloc(Unknown Source)
+	at com.sun.jna.Memory.<init>(Unknown Source)
+	at mozilla.appservices.remotesettings.RemoteSettingsService.<init>(Unknown Source)
+	at j4f.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at k4f.a(Unknown Source)
+	at org.mozilla.fenix.components.Components.g(Unknown Source)
+	at ea3.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at org.mozilla.fenix.components.Components.getNimbus(Unknown Source)
+	at org.mozilla.fenix.components.Components.L(Unknown Source)
+	at tb1.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at org.mozilla.fenix.components.Components.getAnalytics(Unknown Source)
+	at org.mozilla.fenix.FenixApplication.onCreate(Unknown Source)
+	at lab.droid.Droid$6.run(Droid.java:140)
+	at lab.droid.Droid.guard(Droid.java:385)
+	at lab.droid.Droid.boot(Droid.java:140)
+	at lab.droid.Droid.start(Droid.java:58)
+	at lab.droid.headless.Main.main(Main.java:66)
+
+E/GlanceAppWidget: BroadcastReceiver execution failed
+java.lang.NoClassDefFoundError: Could not initialize class com.sun.jna.Native
+	at com.sun.jna.Memory.malloc(Unknown Source)
+	at com.sun.jna.Memory.<init>(Unknown Source)
+	at mozilla.appservices.remotesettings.RemoteSettingsService.<init>(Unknown Source)
+	at j4f.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at k4f.a(Unknown Source)
+	at org.mozilla.fenix.components.Components.g(Unknown Source)
+	at ea3.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at org.mozilla.fenix.components.Components.getNimbus(Unknown Source)
+	at org.mozilla.fenix.components.Components.L(Unknown Source)
+	at tb1.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at org.mozilla.fenix.components.Components.getAnalytics(Unknown Source)
+	at org.mozilla.fenix.components.Components.F(Unknown Source)
+	at l93.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at org.mozilla.fenix.components.Components.getCore(Unknown Source)
+	at la3.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at org.mozilla.fenix.components.UseCases.r(Unknown Source)
+	at v15.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at org.mozilla.fenix.components.UseCases.getTrackingProtectionUseCases(Unknown Source)
+	at org.mozilla.fenix.FenixApplication.getWorkManagerConfiguration(Unknown Source)
+	at sck.g(Unknown Source)
+	at wck$a.b(Unknown Source)
+	at ibg.a(Unknown Source)
+	at il8.invokeSuspend(Unknown Source)
+	at il8.invoke(Unknown Source)
+	at jbg.b(Unknown Source)
+	at ml8.getOrCreateAppWidgetSession$glance_appwidget(Unknown Source)
+	at zl8.invokeSuspend(Unknown Source)
+	at wi1.resumeWith(Unknown Source)
+	at aq5.run(Unknown Source)
+	at oc4$a.run(Unknown Source)
+	Suppressed: java.lang.NoClassDefFoundError: Could not initialize class com.sun.jna.Native
+		at com.sun.jna.Memory.malloc(Unknown Source)
+		at com.sun.jna.Memory.<init>(Unknown Source)
+		at mozilla.appservices.remotesettings.RemoteSettingsService.<init>(Unknown Source)
+		at j4f.invoke(Unknown Source)
+		at xrh.getValue(Unknown Source)
+		at k4f.a(Unknown Source)
+		at org.mozilla.fenix.components.Components.g(Unknown Source)
+		at ea3.invoke(Unknown Source)
+		at xrh.getValue(Unknown Source)
+		at org.mozilla.fenix.components.Components.getNimbus(Unknown Source)
+		at org.mozilla.fenix.components.Components.L(Unknown Source)
+		at tb1.invoke(Unknown Source)
+		at xrh.getValue(Unknown Source)
+		at org.mozilla.fenix.components.Components.getAnalytics(Unknown Source)
+		at org.mozilla.fenix.components.Components.F(Unknown Source)
+		at l93.invoke(Unknown Source)
+		at xrh.getValue(Unknown Source)
+		at org.mozilla.fenix.components.Components.getCore(Unknown Source)
+		at la3.invoke(Unknown Source)
+		at xrh.getValue(Unknown Source)
+		at org.mozilla.fenix.components.UseCases.r(Unknown Source)
+		at v15.invoke(Unknown Source)
+		at xrh.getValue(Unknown Source)
+		at org.mozilla.fenix.components.UseCases.getTrackingProtectionUseCases(Unknown Source)
+		at org.mozilla.fenix.FenixApplication.getWorkManagerConfiguration(Unknown Source)
+		at sck.g(Unknown Source)
+		at wck$a.b(Unknown Source)
+		at ibg.a(Unknown Source)
+		at il8.invokeSuspend(Unknown Source)
+		at il8.invoke(Unknown Source)
+		at jbg.b(Unknown Source)
+		at ebg.invokeSuspend(Unknown Source)
+		... 3 more
+	Caused by: java.lang.ExceptionInInitializerError: Exception java.lang.UnsatisfiedLinkError: Native library (com/sun/jna/linux-aarch64/libjnidispatch.so) not found in resource path ([file:/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/rt-headless/, file:/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/app.jar]) [in thread "main"]
+		at com.sun.jna.Native.loadNativeDispatchLibraryFromClasspath(Unknown Source)
+		at com.sun.jna.Native.loadNativeDispatchLibrary(Unknown Source)
+		at com.sun.jna.Native.<clinit>(Unknown Source)
+		at com.sun.jna.Memory.malloc(Unknown Source)
+		at com.sun.jna.Memory.<init>(Unknown Source)
+		at mozilla.appservices.remotesettings.RemoteSettingsService.<init>(Unknown Source)
+		at j4f.invoke(Unknown Source)
+		at xrh.getValue(Unknown Source)
+		at k4f.a(Unknown Source)
+		at org.mozilla.fenix.components.Components.g(Unknown Source)
+		at ea3.invoke(Unknown Source)
+		at xrh.getValue(Unknown Source)
+		at org.mozilla.fenix.components.Components.getNimbus(Unknown Source)
+		at org.mozilla.fenix.components.Components.L(Unknown Source)
+		at tb1.invoke(Unknown Source)
+		at xrh.getValue(Unknown Source)
+		at org.mozilla.fenix.components.Components.getAnalytics(Unknown Source)
+		at org.mozilla.fenix.FenixApplication.onCreate(Unknown Source)
+		at lab.droid.Droid$6.run(Droid.java:140)
+		at lab.droid.Droid.guard(Droid.java:385)
+		at lab.droid.Droid.boot(Droid.java:140)
+		at lab.droid.Droid.start(Droid.java:58)
+		at lab.droid.headless.Main.main(Main.java:66)
+Caused by: [CIRCULAR REFERENCE: java.lang.ExceptionInInitializerError: Exception java.lang.UnsatisfiedLinkError: Native library (com/sun/jna/linux-aarch64/libjnidispatch.so) not found in resource path ([file:/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/rt-headless/, file:/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/app.jar]) [in thread "main"]]
+
+lx: no new frame since the last screenshot (0 so far); the threads inside the app's libraries:
+== bench: exploring past the first screen ==
+native frames: none (no window was asked for)
+SUMMARY: FAIL (app errors logged)
+
+## Steps
+- `wait 3000` -> ok
+- `shot 01-launch` -> saved 01-launch.png
+- `dump 01-launch` -> saved 01-launch.tree.txt
+- `wait 3000` -> ok
+- `shot 02-later` -> saved 02-later.png
+- `explore 8` -> 0 taps, 0 opened a screen, dialog or menu, 0 with an error
+
+## The app's native code
+native frames: none (no window was asked for)
+
+## Missing Android features hit
+
+## App errors (first line of each)
+- droid-crash: Application.onCreate: java.lang.UnsatisfiedLinkError: Native library (com/sun/jna/linux-aarch64/libjnidispatch.so) not found in resource path ([file:/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/rt-headless/, file:/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/app.j
+- droid-crash: start org.mozilla.fenix.HomeActivity: java.lang.NoClassDefFoundError: Could not initialize class com.sun.jna.Native
+- droid-crash: uncaught on Firebase-Messaging-Intent-Handle: java.lang.IllegalStateException: You need to call PushProcessor.install() on your Push instance from Application.onCreate().
+
+## Exploring (taps on the app's screens)
+- errors after taps: 0
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.0 ms, 3 views measured
+- one-view relayout: 0.01 ms, 2 views measured
+
+## Notes (system actions)
+- push: asked for notifications (allowed), APNs token issued
+
+## Log (last 200 lines)
+```
+droid: start org.mozilla.firefox density 3.0 screen 1170x2289
+I/FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+W/FirebaseMessaging: Failed to resolve IID implementation package, falling back
+W/FirebaseMessaging: Failed to find package android.content.pm.PackageManager$NameNotFoundException: com.google.android.gms
+I/FirebaseInitProvider: FirebaseApp initialization successful
+W/Metadata: Failed to find package android.content.pm.PackageManager$NameNotFoundException: com.google.android.gms
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+droid-crash: Application.onCreate: java.lang.UnsatisfiedLinkError: Native library (com/sun/jna/linux-aarch64/libjnidispatch.so) not found in resource path ([file:/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/rt-headless/, file:/home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/app.jar])
+	at com.sun.jna.Native.loadNativeDispatchLibraryFromClasspath(Unknown Source)
+	at com.sun.jna.Native.loadNativeDispatchLibrary(Unknown Source)
+	at com.sun.jna.Native.<clinit>(Unknown Source)
+	at com.sun.jna.Memory.malloc(Unknown Source)
+	at com.sun.jna.Memory.<init>(Unknown Source)
+	at mozilla.appservices.remotesettings.RemoteSettingsService.<init>(Unknown Source)
+	at j4f.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at k4f.a(Unknown Source)
+	at org.mozilla.fenix.components.Components.g(Unknown Source)
+	at ea3.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at org.mozilla.fenix.components.Components.getNimbus(Unknown Source)
+	at org.mozilla.fenix.components.Components.L(Unknown Source)
+	at tb1.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at org.mozilla.fenix.components.Components.getAnalytics(Unknown Source)
+	at org.mozilla.fenix.FenixApplication.onCreate(Unknown Source)
+	at lab.droid.Droid$6.run(Droid.java:140)
+	at lab.droid.Droid.guard(Droid.java:385)
+	at lab.droid.Droid.boot(Droid.java:140)
+	at lab.droid.Droid.start(Droid.java:58)
+	at lab.droid.headless.Main.main(Main.java:66)
+
+droid-crash: start org.mozilla.fenix.HomeActivity: java.lang.NoClassDefFoundError: Could not initialize class com.sun.jna.Native
+	at com.sun.jna.Memory.malloc(Unknown Source)
+	at com.sun.jna.Memory.<init>(Unknown Source)
+	at mozilla.appservices.remotesettings.RemoteSettingsService.<init>(Unknown Source)
+	at j4f.invoke(Unknown Source)
+	at xrh.getValue(Unknown Source)
+	at k4f.a(Unknown Source)
+	at org.mozilla.fenix.components.Components.g(Unknown Source)
+	at ea3.invoke(Unknown Source)
+	at xrh.getValue(Unknown S
