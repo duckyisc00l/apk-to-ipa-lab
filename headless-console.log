@@ -1,0 +1,80 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 20 of the app's libraries in memory
+bench: 35 Android functions they import aren't there: __get_h_errno AMediaCodec_queueSecureInputBuffer __pthread_cleanup_push __pthread_cleanup_pop __libc_init AHardwareBuffer_sendHandleToUnixSocket AHardwareBuffer_recvHandleFromUnixSocket sync_merge AImage_deleteAsync AImage_delete AImageReader_newWithUsage AImageReader_getWindow AImageReader_setImageListener AImageReader_delete AImageReader_acquireNextImageAsync AImage_getHardwareBuffer AMediaDrm_closeSession AMediaDrm_release AMediaCrypto_isCryptoSchemeSupported AMediaDrm_createByUUID AMediaDrm_setPropertyString AMediaDrm_setOnEventListener AMediaCrypto_new AMediaDrm_getProvisionRequest AMediaDrm_getKeyRequest AMediaDrm_provideKeyResponse AMediaDrm_setPropertyByteArray AMediaCodecCryptoInfo_new AMediaCodecCryptoInfo_setPattern AMediaCrypto_delete AMediaCodecCryptoInfo_delete AMediaDrm_provideProvisionResponse AMediaDrm_openSession AMediaDrm_isCryptoSchemeSupported ANativeWindow_toSurface
+bench: 20 native libraries; 87 native methods bound by name, 5 without a Java side here
+lx-jni: field mNativePath J: not found
+lx: JNI_OnLoad libandroidx.graphics.path.so -> 0xffffffff
+lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+Exception in thread "main" java.lang.NoSuchFieldError: android.graphics.Path.mNativePath J
+	at lab.natives.Lx.start0(Native Method)
+	at lab.natives.Lx.start(Lx.java:39)
+	at lab.droid.headless.NativeBench.start(NativeBench.java:61)
+	at lab.droid.headless.Main.main(Main.java:61)
+lx: JNI_OnLoad libcrashtools.so -> 0x10006
+lx: JNI_OnLoad libjnidispatch.so -> 0x10004
+lx: 20 translated libraries started
+lx: libmozglue.so code at 0xffb5d2898000, data at 0xffb5d29bb000
+lx: libGLESv2_angle.so code at 0xffb5d2e40000, data at 0xffb5d31a9000
+lx: libEGL_angle.so code at 0xffb64c003000, data at 0xffb64c00f000
+lx: libandroidx.graphics.path.so code at 0xffb64eb80000, data at 0xffb64eb85000
+lx: libnss3.so code at 0xffb5d1ce0000, data at 0xffb5d1f8e000
+lx: libclearkey.so code at 0xffb61c030000, data at 0xffb61c044000
+lx: libcrashhelper.so code at 0xffb5d32c0000, data at 0xffb5d360a000
+lx: libcrashtools.so code at 0xffb5d2230000, data at 0xffb5d27c4000
+lx: libdatastore_shared_counter.so code at 0xffb64ce00000, data at 0xffb64ce09000
+lx: libfreebl3.so code at 0xffb5d2c90000, data at 0xffb5d2d61000
+lx: libgkcodecs.so code at 0xffb5d16f0000, data at 0xffb5d1bb4000
+lx: libjnidispatch.so code at 0xffb5d3290000, data at 0xffb5d32bb000
+lx: liblgpllibs.so code at 0xffb5d3250000, data at 0xffb5d327a000
+lx: libmegazord.so code at 0xffb5d0100000, data at 0xffb5d1645000
+lx: libmozavutil.so code at 0xffb5d2b00000, data at 0xffb5d2b63000
+lx: libmozavcodec.so code at 0xffb5d1fc0000, data at 0xffb5d21b2000
+lx: libplugin-container.so code at 0xffb647eb0000, data at 0xffb647eb4000
+lx: libsigner.so code at 0xffb5c3d36000, data at 0xffb5c3e8e000
+lx: libsoftokn3.so code at 0xffb5d2de0000, data at 0xffb5d2e31000
+lx: libxul.so code at 0xffb5a9480000, data at 0xffb5b2308000
+bench: 3 libraries had a JNI_OnLoad
+droid: start org.mozilla.firefox density 3.0 screen 1170x2289
+I/FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+W/FirebaseMessaging: Failed to resolve IID implementation package, falling back
+I/FirebaseInitProvider: FirebaseApp initialization successful
+W/FirebaseMessaging: Failed to find package android.content.pm.PackageManager$NameNotFoundException: com.google.android.gms
+W/Metadata: Failed to find package android.content.pm.PackageManager$NameNotFoundException: com.google.android.gms
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+I/lx-jni: native first called: getNativeVersion()Ljava/lang/String;
+I/lx-jni: native first called: sizeof(I)I
+I/lx-jni: native first called: initIDs()V
+I/lx-jni: native first called: malloc(J)J
+I/lx-jni: native first called: setLong(Lcom/sun/jna/Pointer;JJJ)V
+droid-missing: Cannot run program "/sbin/ldconfig": an iPhone app can't start other programs
+I/lx-jni: native first called: open(Ljava/lang/String;I)J
+I/lx-jni: native first called: setMemory(Lcom/sun/jna/Pointer;JJJB)V
+I/lx-jni: native first called: getLong(Lcom/sun/jna/Pointer;JJ)J
+I/lx-jni: native first called: getShort(Lcom/sun/jna/Pointer;JJ)S
+I/lx-jni: native first called: _getPointer(J)J
+I/lx-jni: native first called: findSymbol(JLjava/lang/String;)J
+I/lx-jni: native first called: registerMethod(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;[I[J[JIJJLjava/lang/reflect/Method;JIZ[Lcom/sun/jna/ToNativeConverter;Lcom/sun/jna/FromNativeConverter;Ljava/lang/String;)J
+lx: /proc/cpuinfo written for a 64-bit app
+I/lx-jni: native first called: createNativeCallback(Lcom/sun/jna/Callback;Ljava/lang/reflect/Method;[Ljava/lang/Class;Ljava/lang/Class;IILjava/lang/String;)J
+I/lx-jni: native first called: uniffi_ptr_remote_settings_fn_init_callback_vtable_remotesettingstelemetry(Lcom/sun/jna/Pointer;)V
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  SIGBUS (0x7) at pc=0x0000ffb64d85bec0, pid=4606, tid=4607
+#
+# JRE version: OpenJDK Runtime Environment Temurin-17.0.21.1+2 (17.0.21.1+2) (build 17.0.21.1+2)
+# Java VM: OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (17.0.21.1+2, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, linux-aarch64)
+# Problematic frame:
+# j  mozilla.appservices.remotesettings.UniffiLib.uniffi_ptr_remote_settings_fn_init_callback_vtable_remotesettingstelemetry(Lcom/sun/jna/Pointer;)V+0
+#
+# Core dump will be written. Default location: Determined by the following: "/usr/lib/systemd/systemd-coredump %P %u %g %s %t 9223372036854775808 %h %d" (alternatively, falling back to /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/core.4606)
+#
+# An error report file with more information is saved as:
+# /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/hs_err.log
+#
+# If you would like to submit a bug report, please visit:
+#   https://github.com/adoptium/adoptium-support/issues
+# The crash happened outside the Java Virtual Machine in native code.
+# See problematic frame for where to report the bug.
+#
+timeout: the monitored command dumped core
