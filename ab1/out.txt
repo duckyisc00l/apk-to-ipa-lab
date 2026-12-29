@@ -1,0 +1,354 @@
+udid 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE
+CapybaraAdventure.app
+/tmp/libab.dylib: replacing existing signature
+===== plain: app console (Metal lines)
+84:I/lx: EGL: OpenGL ES drawn through Metal (ANGLE)
+85:I/lx: EGL: ANGLE 1.5 on Metal (1.5 (ANGLE 2.1.1 git hash: d39da9a2abc4))
+86:I/lx: EGL: ANGLE gave an OpenGL ES 3.0 context
+87:I/lx: EGL: window surface on Metal, 2250x1146
+113:D/Unity:  GL_AMD_performance_monitor GL_ANGLE_blob_cache GL_ANGLE_client_arrays GL_ANGLE_clip_cull_distance GL_ANGLE_compressed_texture_etc GL_ANGLE_depth_texture GL_ANGLE_framebuffer_blit GL_ANGLE_framebuffer_multisample GL_ANGLE_get_serialized_context_string GL_ANGLE_get_tex_level_parameter GL_ANGLE_instanced_arrays GL_ANGLE_memory_size GL_ANGLE_pack_reverse_row_order GL_ANGLE_polygon_mode GL_ANGLE_program_binary_readiness_query GL_ANGLE_program_cache_control GL_ANGLE_provoking_vertex GL_ANGLE_renderability_validation GL_ANGLE_request_extension GL_ANGLE_robust_client_memory GL_ANGLE_shader_pixel_local_storage GL_ANGLE_shader_pixel_local_storage_coherent GL_ANGLE_stencil_texturing GL_ANGLE_translated_shader_source GL_ANGLE_trim_memory GL_APPLE_clip_distance GL_ARM_rgba8 GL_CHROMIUM_bind_generates_resource GL_CHROMIUM_bind_uniform_location GL_CHROMIUM_copy_texture GL_CHROMIUM_lose_context GL_EXT_blend_func_extended GL_EXT_blend_minmax GL_EXT_clip_control GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT
+132:I/lx: EGL: frame 1 shown on Metal (2250x1146), middle pixel 35,31,32,255
+144:lx: signal 6 outside translated code, address 0x10ef80b14, with translated code below it on the stack
+150:lx:   from 0x113f26f80 (not translated code: _ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC1B9nqe210106ILi0EEEPKc+0x0 in MTLSimDriver)
+151:lx:   from 0x113f226d4 (not translated code: _Z27sendXPCMessageWithReplySyncPU24objcproto13OS_xpc_object8NSObjectS1_+0xc4 in MTLSimDriver)
+152:lx:   from 0x113f21a78 (not translated code: _Z25dispatchOperationWihReplyPU24objcproto13OS_xpc_object8NSObjectPU27objcproto16OS_dispatch_dataS_yU13block_pointerFvS1_EU13block_pointerFvPKvmE+0x9c in MTLSimDriver)
+153:lx:   from 0x113f21504 (not translated code: -[MTLSimArgumentEncoder setBuffers:offsets:withRange:]+0x9c in MTLSimDriver)
+154:lx:   from 0x113f2145c (not translated code: -[MTLSimArgumentEncoder setBuffer:offset:atIndex:]+0x20 in MTLSimDriver)
+155:lx:   from 0x117cb7a40 (not translated code: _ZN2rx20ProgramExecutableMtl38encodeUniformBuffersInfoArgumentBufferEPNS_10ContextMtlEPNS_3mtl20RenderCommandEncoderEN2gl10ShaderTypeE+0x1ec in libLabGL.dylib)
+156:lx:   from 0x117cb6b28 (not translated code: _ZN2rx20ProgramExecutableMtl20updateUniformBuffersEPNS_10ContextMtlEPNS_3mtl20RenderCommandEncoderERKNS3_18RenderPipelineDescE+0x190 in libLabGL.dylib)
+157:lx:   from 0x117cb5e78 (not translated code: _ZN2rx20ProgramExecutableMtl9setupDrawEPKN2gl7ContextEPNS_3mtl20RenderCommandEncoderERKNS5_18RenderPipelineDescEbbb+0x188 in libLabGL.dylib)
+===== plain: system log
+				"RunningBoardLaunchedIdentity" => <dictionary: 0x86e4afa80> { count = 7, transaction: 0, voucher = 0x0, contents =
+					"e" => <int64: 0x812f6ca2d1dba5ff>: 501
+					"TYPE" => <int64: 0x812f6ca2d1dbaa77>: 4
+					"v" => <data: 0x86ecd5540>: { length = 175 bytes, contents = 0x7b226164646974696f6e616c456e7669726f6e6d656e7456... }
+					"h" => <int64: 0x812f6ca2d1db13af>: 5951
+					"i" => <string: 0x86e4a3b70> { string cache = 0x0, length = 28, contents = "com.apple.mlhost.CloudWorker" }
+					"r" => <int64: 0x812f6ca2d1dbaa47>: 2
+					"H" => <dictionary: 0x86e4aeac0> { count = 5, transaction: 0, voucher = 0x0, contents =
+						"l" => <string: 0x86e4a3a80> { string cache = 0x0, length = 17, contents = "com.apple.mlhostd" }
+						"t" => <int64: 0x812f6ca2d1dbaa47>: 2
+						"TYPE" => <int64: 0x812f6ca2d1dbaa67>: 6
+						"a" => <int64: 0x812f6ca2d1dba5ff>: 501
+						"p" => <int64: 0x812f6ca2d1dbaa57>: 0
+					}
+				}
+				"RunningBoardLaunched" => <bool: 0x1f445dba0>: true
+				"LaunchRequestEndpointIdentifiers" => <dictionary: 0x86e4af900> { count = 2, transaction: 0, voucher = 0x0, contents =
+					"com.apple.mlhost.CloudWorker" => <bool: 0x1f445dba0>: true
+					"com.apple.mlhost.CloudWorker.xpc-session" => <bool: 0x1f445dba0>: true
+				}
+			}
+		}
+		"EnvironmentVariables" => <dictionary: 0x86e4ae940> { count = 2, transaction: 0, voucher = 0x0, contents =
+			"EXTENSION_KIT_EXTENSION_TYPE" => <string: 0x86e4a3de0> { string cache = 0x0, length = 1, contents = "1" }
+			"BSServiceDomains" => <string: 0x86e4a2a30> { string cache = 0x0, length = 46, contents = "{"XPCService":{"Services":{"MainService":{}}}}" }
+		}
+		"_OmitSandboxParameters" => <bool: 0x1f445dba0>: true
+		"_AbandonCoalition" => <bool: 0x1f445dba0>: true
+		"_MultipleInstances" => <bool: 0x1f445dba0>: true
+		"ServiceType" => <string: 0x86e4a3d50> { string cache = 0x0, length = 11, contents = "Application" }
+		"ProgramArguments" => <array: 0x86e4a3d20> { count = 3, capacity = 8, contents =
+			0: <string: 0x86e4a3b40> { string cache = 0x0, length = 84, contents = "/System/Library/ExtensionKit/Extensions/CloudWorker.appex/Contents/MacOS/CloudWorker" }
+			1: <string: 0x86e4a34e0> { string cache = 0x0, length = 16, contents = "-LaunchArguments" }
+			2: <string: 0x86e4a2dc0> { string cache = 0x0, length = 108, contents = "eyJzZXJ2aWNlTmFtZSI6ImNvbS5hcHBsZS5tbGhvc3QuQ2xvdWRXb3JrZXIiLCJ0eXBlIjoxLCJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZX0=" }
+		}
+		"_ManagedBy_Services" => <array: 0x86e4a3e40> { count = 2, capacity = 8, contents =
+			0: <string: 0x86e4a3e10> { string cache = 0x0, length = 28, contents = "com.apple.mlhost.CloudWorker" }
+			1: <string: 0x86e4a3db0> { string cache = 0x0, length = 40, contents = "com.apple.mlhost.CloudWorker.xpc-session" }
+		}
+	}
+	"CFBundlePackageType" => <string: 0x86e4a3690> { string cache = 0x0, length = 4, contents = "XPC!" }
+}
+2026-12-29 09:13:43.724 E  runningboardd[163:580b] [com.apple.runningboard:jetsam] memorystatus_control error: MEMORYSTATUS_CMD_CONVERT_MEMLIMIT_MB(-1) returned -1 22 (Invalid argument)
+2026-12-29 09:13:43.724 E  runningboardd[163:580b] [com.apple.runningboard:jetsam] memorystatus_control error: MEMORYSTATUS_CMD_CONVERT_MEMLIMIT_MB(0) returned -1 22 (Invalid argument)
+2026-12-29 09:13:43.724 E  runningboardd[163:580b] [com.apple.runningboard:jetsam] memorystatus_control error: MEMORYSTATUS_CMD_CONVERT_MEMLIMIT_MB(-1) returned -1 22 (Invalid argument)
+2026-12-29 09:13:43.724 E  runningboardd[163:580b] [com.apple.runningboard:jetsam] memorystatus_control error: MEMORYSTATUS_CMD_CONVERT_MEMLIMIT_MB(0) returned -1 22 (Invalid argument)
+2026-12-29 09:13:43.724 E  runningboardd[163:580b] [com.apple.runningboard:process] [xpcservice<com.apple.mlhost.CloudWorker([osservice<com.apple.mlhostd(501)>:5951])(501)>{vt hash: 145023239}[uuid:D5FF7097-C448-4CB3-B008-0E719AAE53EC]{definition:com.apple.mlhost.CloudWorker[extension][client]}:6513] Memorystatus failed with unexpected error: Invalid argument (22)
+2026-12-29 09:13:45.169 E  runningboardd[163:5261] [com.apple.runningboard:jetsam] memorystatus_control error: MEMORYSTATUS_CMD_CONVERT_MEMLIMIT_MB(-1) returned -1 22 (Invalid argument)
+2026-12-29 09:13:45.169 E  runningboardd[163:5261] [com.apple.runningboard:jetsam] memorystatus_control error: MEMORYSTATUS_CMD_CONVERT_MEMLIMIT_MB(0) returned -1 22 (Invalid argument)
+2026-12-29 09:13:47.299 Df log[6527:5ef4] [com.apple.log:] log run noninteractively, parent: 2170 (bash), args: 'log' 'show' '--start' '2026-12-29 09:12:10' '--predicate' 'process == "SimMetalHost" OR process CONTAINS "MTLSim" OR eventMessage CONTAINS "SimMetalHost" OR eventMessage CONTAINS[c] "argument"' '--info
+===== watch: app console (Metal lines)
+1:2026-12-29 09:13:53.243 CapybaraAdventure[6661:24698] ab: device Apple iOS simulator GPU argumentBuffersSupport 0
+2:2026-12-29 09:13:53.243 CapybaraAdventure[6661:24698] ab: watching MTLSimArgumentEncoder (LAB_AB=)
+60:I/lx: EGL: OpenGL ES drawn through Metal (ANGLE)
+61:I/lx: EGL: ANGLE 1.5 on Metal (1.5 (ANGLE 2.1.1 git hash: d39da9a2abc4))
+62:I/lx: EGL: ANGLE gave an OpenGL ES 3.0 context
+63:I/lx: EGL: window surface on Metal, 2250x1146
+89:D/Unity:  GL_AMD_performance_monitor GL_ANGLE_blob_cache GL_ANGLE_client_arrays GL_ANGLE_clip_cull_distance GL_ANGLE_compressed_texture_etc GL_ANGLE_depth_texture GL_ANGLE_framebuffer_blit GL_ANGLE_framebuffer_multisample GL_ANGLE_get_serialized_context_string GL_ANGLE_get_tex_level_parameter GL_ANGLE_instanced_arrays GL_ANGLE_memory_size GL_ANGLE_pack_reverse_row_order GL_ANGLE_polygon_mode GL_ANGLE_program_binary_readiness_query GL_ANGLE_program_cache_control GL_ANGLE_provoking_vertex GL_ANGLE_renderability_validation GL_ANGLE_request_extension GL_ANGLE_robust_client_memory GL_ANGLE_shader_pixel_local_storage GL_ANGLE_shader_pixel_local_storage_coherent GL_ANGLE_stencil_texturing GL_ANGLE_translated_shader_source GL_ANGLE_trim_memory GL_APPLE_clip_distance GL_ARM_rgba8 GL_CHROMIUM_bind_generates_resource GL_CHROMIUM_bind_uniform_location GL_CHROMIUM_copy_texture GL_CHROMIUM_lose_context GL_EXT_blend_func_extended GL_EXT_blend_minmax GL_EXT_clip_control GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT
+120:I/lx: EGL: frame 1 shown on Metal (2250x1146), middle pixel 35,31,32,255
+121:I/lx: EGL: frame 30 shown on Metal (2250x1146), middle pixel 35,31,32,255
+135:2026-12-29 09:14:02.948 CapybaraAdventure[6661:25698] ab: setArgumentBuffer len 65536 storage 0 off 0, encodedLength 0 align 0
+136:2026-12-29 09:14:02.962 CapybaraAdventure[6661:25698] ab: setBuffer len 656 storage 0 off 0 index 0 gpuAddress 1502a20000 (argbuf len 65536 off 0)
+138:lx: signal 6 outside translated code, address 0x10f27cb14, with translated code below it on the stack
+144:lx:   from 0x10f7f2f80 (not translated code: _ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC1B9nqe210106ILi0EEEPKc+0x0 in MTLSimDriver)
+145:lx:   from 0x10f7ee6d4 (not translated code: _Z27sendXPCMessageWithReplySyncPU24objcproto13OS_xpc_object8NSObjectS1_+0xc4 in MTLSimDriver)
+146:lx:   from 0x10f7eda78 (not translated code: _Z25dispatchOperationWihReplyPU24objcproto13OS_xpc_object8NSObjectPU27objcproto16OS_dispatch_dataS_yU13block_pointerFvS1_EU13block_pointerFvPKvmE+0x9c in MTLSimDriver)
+147:lx:   from 0x10f7ed504 (not translated code: -[MTLSimArgumentEncoder setBuffers:offsets:withRange:]+0x9c in MTLSimDriver)
+148:lx:   from 0x10f7ed45c (not translated code: -[MTLSimArgumentEncoder setBuffer:offset:atIndex:]+0x20 in MTLSimDriver)
+150:lx:   from 0x1180b7a40 (not translated code: _ZN2rx20ProgramExecutableMtl38encodeUniformBuffersInfoArgumentBufferEPNS_10ContextMtlEPNS_3mtl20RenderCommandEncoderEN2gl10ShaderTypeE+0x1ec in libLabGL.dylib)
+151:lx:   from 0x1180b6b28 (not translated code: _ZN2rx20ProgramExecutableMtl20updateUniformBuffersEPNS_10ContextMtlEPNS_3mtl20RenderCommandEncoderERKNS3_18RenderPipelineDescE+0x190 in libLabGL.dylib)
+152:lx:   from 0x1180b5e78 (not translated code: _ZN2rx20ProgramExecutableMtl9setupDrawEPKN2gl7ContextEPNS_3mtl20RenderCommandEncoderERKNS5_18RenderPipelineDescEbbb+0x188 in libLabGL.dylib)
+===== watch: system log
+					"TYPE" => <int64: 0x812f6ca2d1dbaa77>: 4
+					"v" => <data: 0x86ecd41c0>: { length = 201 bytes, contents = 0x7b226164646974696f6e616c456e7669726f6e6d656e7456... }
+					"h" => <int64: 0x812f6ca2d1db13af>: 5951
+					"i" => <string: 0x86e4b0090> { string cache = 0x0, length = 44, contents = "com.apple.siri.metrics.AssetMetricsExtension" }
+					"r" => <int64: 0x812f6ca2d1dbaa47>: 2
+					"H" => <dictionary: 0x86e40e9a0> { count = 5, transaction: 0, voucher = 0x0, contents =
+						"l" => <string: 0x86e4b00c0> { string cache = 0x0, length = 17, contents = "com.apple.mlhostd" }
+						"t" => <int64: 0x812f6ca2d1dbaa47>: 2
+						"TYPE" => <int64: 0x812f6ca2d1dbaa67>: 6
+						"a" => <int64: 0x812f6ca2d1dba5ff>: 501
+						"p" => <int64: 0x812f6ca2d1dbaa57>: 0
+					}
+				}
+				"RunningBoardLaunched" => <bool: 0x1f445dba0>: true
+				"LaunchRequestEndpointIdentifiers" => <dictionary: 0x86e40daa0> { count = 2, transaction: 0, voucher = 0x0, contents =
+					"com.apple.siri.metrics.AssetMetricsExtension" => <bool: 0x1f445dba0>: true
+					"com.apple.siri.metrics.AssetMetricsExtension.xpc-session" => <bool: 0x1f445dba0>: true
+				}
+			}
+		}
+		"EnvironmentVariables" => <dictionary: 0x86ee7eac0> { count = 2, transaction: 0, voucher = 0x0, contents =
+			"EXTENSION_KIT_EXTENSION_TYPE" => <string: 0x86e4b0300> { string cache = 0x0, length = 1, contents = "1" }
+			"BSServiceDomains" => <string: 0x86e4b02a0> { string cache = 0x0, length = 46, contents = "{"XPCService":{"Services":{"MainService":{}}}}" }
+		}
+		"_OmitSandboxParameters" => <bool: 0x1f445dba0>: true
+		"_AbandonCoalition" => <bool: 0x1f445dba0>: true
+		"_MultipleInstances" => <bool: 0x1f445dba0>: true
+		"ServiceType" => <string: 0x86e4b01e0> { string cache = 0x0, length = 11, contents = "Application" }
+		"ProgramArguments" => <array: 0x86e4b0000> { count = 3, capacity = 8, contents =
+			0: <string: 0x86e4b0180> { string cache = 0x0, length = 104, contents = "/System/Library/ExtensionKit/Extensions/AssetMetricsExtension.appex/Contents/MacOS/AssetMetricsExtension" }
+			1: <string: 0x86e4b00f0> { string cache = 0x0, length = 16, contents = "-LaunchArguments" }
+			2: <string: 0x86e4b0150> { string cache = 0x0, length = 128, contents = "eyJ0eXBlIjoxLCJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuc2lyaS5tZXRyaWNzLkFzc2V0TWV0cmljc0V4dGVuc2lvbiJ9" }
+		}
+		"_ManagedBy_Services" => <array: 0x86e4b02d0> { count = 2, capacity = 8, contents =
+			0: <string: 0x86e4b0270> { string cache = 0x0, length = 44, contents = "com.apple.siri.metrics.AssetMetricsExtension" }
+			1: <string: 0x86e4b01b0> { string cache = 0x0, length = 56, contents = "com.apple.siri.metrics.AssetMetricsExtension.xpc-session" }
+		}
+	}
+	"CFBundlePackageType" => <string: 0x86e4b0120> { string cache = 0x0, length = 4, contents = "XPC!" }
+}
+2026-12-29 09:14:42.572 E  runningboardd[163:66d2] [com.apple.runningboard:jetsam] memorystatus_control error: MEMORYSTATUS_CMD_CONVERT_MEMLIMIT_MB(-1) returned -1 22 (Invalid argument)
+2026-12-29 09:14:42.572 E  runningboardd[163:66d2] [com.apple.runningboard:jetsam] memorystatus_control error: MEMORYSTATUS_CMD_CONVERT_MEMLIMIT_MB(0) returned -1 22 (Invalid argument)
+2026-12-29 09:14:42.575 E  runningboardd[163:66d2] [com.apple.runningboard:jetsam] memorystatus_control error: MEMORYSTATUS_CMD_CONVERT_MEMLIMIT_MB(-1) returned -1 22 (Invalid argument)
+2026-12-29 09:14:42.575 E  runningboardd[163:66d2] [com.apple.runningboard:jetsam] memorystatus_control error: MEMORYSTATUS_CMD_CONVERT_MEMLIMIT_MB(0) returned -1 22 (Invalid argument)
+2026-12-29 09:14:42.576 E  runningboardd[163:66d2] [com.apple.runningboard:process] [xpcservice<com.apple.siri.metrics.AssetMetricsExtension([osservice<com.apple.mlhostd(501)>:5951])(501)>{vt hash: 144613294}[uuid:8973993D-EF98-4172-B17B-E936BA92DA18]{definition:com.apple.siri.metrics.AssetMetricsExtension[extension][client]}:7991] Memorystatus failed with unexpected error: Invalid argument (22)
+2026-12-29 09:14:54.951 E  runningboardd[163:66cb] [com.apple.runningboard:jetsam] memorystatus_control error: MEMORYSTATUS_CMD_CONVERT_MEMLIMIT_MB(-1) returned -1 22 (Invalid argument)
+2026-12-29 09:14:54.951 E  runningboardd[163:66cb] [com.apple.runningboard:jetsam] memorystatus_control error: MEMORYSTATUS_CMD_CONVERT_MEMLIMIT_MB(0) returned -1 22 (Invalid argument)
+2026-12-29 09:14:57.483 Df ReportCrash[501:4856] ASI found [SimMetalHost] (sensitive) 'SimMetalHost (default)'
+2026-12-29 09:14:57.483 Df ReportCrash[501:4856] ASI found [SimMetalHost] (sensitive) 'iPhone 17 (2842ADE0-EA39-4B18-B79F-3874B9EB5ECE)'
+2026-12-29 09:14:59.052 Df log[8759:76c8] [com.apple.log:] log run noninteractively, parent: 2170 (bash), args: 'log' 'show' '--start' '2026-12-29 09:13:50' '--predicate' 'process == "SimMetalHost" OR process CONTAINS "MTLSim" OR eventMessage CONTAINS "SimMetalHost" OR eventMessage CONTAINS[c] "argument"' '--info
+===== raw: app console (Metal lines)
+1:2026-12-29 09:15:07.869 CapybaraAdventure[9175:31449] ab: device Apple iOS simulator GPU argumentBuffersSupport 0
+2:2026-12-29 09:15:07.869 CapybaraAdventure[9175:31449] ab: watching MTLSimArgumentEncoder (LAB_AB=raw)
+60:I/lx: EGL: OpenGL ES drawn through Metal (ANGLE)
+61:I/lx: EGL: ANGLE 1.5 on Metal (1.5 (ANGLE 2.1.1 git hash: d39da9a2abc4))
+62:I/lx: EGL: ANGLE gave an OpenGL ES 3.0 context
+63:I/lx: EGL: window surface on Metal, 2250x1146
+89:D/Unity:  GL_AMD_performance_monitor GL_ANGLE_blob_cache GL_ANGLE_client_arrays GL_ANGLE_clip_cull_distance GL_ANGLE_compressed_texture_etc GL_ANGLE_depth_texture GL_ANGLE_framebuffer_blit GL_ANGLE_framebuffer_multisample GL_ANGLE_get_serialized_context_string GL_ANGLE_get_tex_level_parameter GL_ANGLE_instanced_arrays GL_ANGLE_memory_size GL_ANGLE_pack_reverse_row_order GL_ANGLE_polygon_mode GL_ANGLE_program_binary_readiness_query GL_ANGLE_program_cache_control GL_ANGLE_provoking_vertex GL_ANGLE_renderability_validation GL_ANGLE_request_extension GL_ANGLE_robust_client_memory GL_ANGLE_shader_pixel_local_storage GL_ANGLE_shader_pixel_local_storage_coherent GL_ANGLE_stencil_texturing GL_ANGLE_translated_shader_source GL_ANGLE_trim_memory GL_APPLE_clip_distance GL_ARM_rgba8 GL_CHROMIUM_bind_generates_resource GL_CHROMIUM_bind_uniform_location GL_CHROMIUM_copy_texture GL_CHROMIUM_lose_context GL_EXT_blend_func_extended GL_EXT_blend_minmax GL_EXT_clip_control GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT
+121:lx: signal 6 outside translated code, address 0x10c9b4b14, with translated code below it on the stack
+127:lx:   from 0x10cf36f80 (not translated code: _ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC1B9nqe210106ILi0EEEPKc+0x0 in MTLSimDriver)
+128:lx:   from 0x10cf326d4 (not translated code: _Z27sendXPCMessageWithReplySyncPU24objcproto13OS_xpc_object8NSObjectS1_+0xc4 in MTLSimDriver)
+129:lx:   from 0x10cf31b84 (not translated code: _Z24_MTLNewObject_DeprecatedPU24objcproto13OS_xpc_object8NSObjectPU27objcproto16OS_dispatch_dataS_U13block_pointerFvS1_EU13block_pointerFvPKvmE+0x98 in MTLSimDriver)
+130:lx:   from 0x10cf34abc (not translated code: -[MTLSimDevice newTextureWithDescriptor:]+0x1b4 in MTLSimDriver)
+===== raw: system log
+2026-12-29 09:15:50.471 Df SimMetalHost[10469:88a0] [com.apple.xpc:connection] [0xbe3074f00] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-29 09:15:50.472 I  SimMetalHost[10469:88a0] [com.apple.SkyLight:processes] 0[outside of RPC]: SLSSetFrontProcessWithInfo(0x0-0x2 window=0 options=0x1
+2026-12-29 09:15:50.472 Df SimMetalHost[10469:88a0] [com.apple.AppKit:AutomaticTermination] void _NSEnableAutomaticTerminationAndLog(NSString *) Restoring windows
+2026-12-29 09:15:50.473 I  SimMetalHost[10469:88a0] [com.apple.launchservices:cas] information in shared memory for 0x0-0x30030 with seed 524 was still valid, so using cached info { "ApplicationType"="BackgroundOnly", "BuildMachineOSBuild"="23A344014", "BundleIdentifierLowerCase"="com.apple.coresimulator.simrenderingservices.simmetalhost", "CFBundleDevelopmentRegion"="English", "CFBundleDisplayName"="SimMetalHost", "CFBundleExecutable"="SimMetalHost", "CFBundleExecutablePath"="/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/SimRenderingServices.simdeviceio/Contents/XPCServices/SimMetalHost.xpc/Contents/MacOS/SimMetalHost", "CFBundleExecutablePathDeviceID"=16777231, "CFBundleExecutablePathINode"=2385964, "CFBundleIdentifier"="com.apple.CoreSimulator.SimRenderingServices.SimMetalHost", "CFBundleInfoDictionaryVersion"="6.0", "CFBundleName"="SimMetalHost", "CFBundleNameLowerCase"="simmetalhost", "CFBundleNumericVersion"=0, "CFBundlePackageType"="XPC!", "CFBundleShortVersionString"="1051.55", "CFBundleSignature"="????", "CFBundleSupportedPlatforms"=( "MacOSX"), "CFBundleVersion"="1051.55", "ChangeCount"=524, "DTCompiler"="com.appl<…>
+2026-12-29 09:15:50.474 I  SimMetalHost[10469:88a0] [com.apple.launchservices:cas] information in shared memory for 0x0-0x30030 with seed 524 was still valid, so using cached info { "ApplicationType"="BackgroundOnly", "BuildMachineOSBuild"="23A344014", "BundleIdentifierLowerCase"="com.apple.coresimulator.simrenderingservices.simmetalhost", "CFBundleDevelopmentRegion"="English", "CFBundleDisplayName"="SimMetalHost", "CFBundleExecutable"="SimMetalHost", "CFBundleExecutablePath"="/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/SimRenderingServices.simdeviceio/Contents/XPCServices/SimMetalHost.xpc/Contents/MacOS/SimMetalHost", "CFBundleExecutablePathDeviceID"=16777231, "CFBundleExecutablePathINode"=2385964, "CFBundleIdentifier"="com.apple.CoreSimulator.SimRenderingServices.SimMetalHost", "CFBundleInfoDictionaryVersion"="6.0", "CFBundleName"="SimMetalHost", "CFBundleNameLowerCase"="simmetalhost", "CFBundleNumericVersion"=0, "CFBundlePackageType"="XPC!", "CFBundleShortVersionString"="1051.55", "CFBundleSignature"="????", "CFBundleSupportedPlatforms"=( "MacOSX"), "CFBundleVersion"="1051.55", "ChangeCount"=524, "DTCompiler"="com.appl<…>
+2026-12-29 09:15:50.475 Df SimMetalHost[10469:88a7] [com.apple.BoardServices:XPCErrors] [C:1] Alloc <private>
+2026-12-29 09:15:50.475 Df SimMetalHost[10469:88a7] [com.apple.xpc:connection] [0xbe3075180] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-29 09:15:50.475 I  runningboardd[163:8217] [com.apple.runningboard:assertion] xpcservice<com.apple.CoreSimulator.SimRenderingServices.SimMetalHost([xpcservice<com.apple.CoreSimulator.SimRenderingServices.SimRenderServer([xpcservice<com.apple.CoreSimulator.CoreSimulatorService(no host)(501)>{vt hash: 0}{definition:com.apple.CoreSimulator.CoreSimulatorService[standard][user]}:1227:1227])(501)>{vt hash: 0}[uuid:66759D6E-C557-4FCB-9912-9CAFCDD24404]{definition:com.apple.CoreSimulator.SimRenderingServices.SimRenderServer[standard][client]}:1422:1422])(501)>{vt hash: 0}[uuid:190D7905-D3E7-4273-B681-A2C7F89933E8]{definition:com.apple.CoreSimulator.SimRenderingServices.SimMetalHost[standard][client]}:10469 is now targeted by 2 assertions
+2026-12-29 09:15:50.475 Df SimMetalHost[10469:88a0] [com.apple.xpc:connection] [0xbe2ce8180] activating connection: mach=false listener=true peer=false name=com.apple.CoreSimulator.SimRenderingServices.SimMetalHost.bootstrap
+2026-12-29 09:15:50.476 Df gamepolicyd[955:889e] [com.apple.runningboard:monitor] Received state update for 10469 (xpcservice<com.apple.CoreSimulator.SimRenderingServices.SimMetalHost([xpcservice<com.apple.CoreSimulator.SimRenderingServices.SimRenderServer([xpcservice<com.apple.CoreSimulator.CoreSimulatorService(no host)(501)>{vt hash: 0}{definition:com.apple.CoreSimulator.CoreSimulatorService[standard][user]}:1227:1227])(501)>{vt hash: 0}[uuid:66759D6E-C557-4FCB-9912-9CAFCDD24404]{definition:com.apple.CoreSimulator.SimRenderingServices.SimRenderServer[standard][client]}:1422:1422])(501)>{vt hash: 0}[uuid:190D7905-D3E7-4273-B681-A2C7F89933E8]{definition:com.apple.CoreSimulator.SimRenderingServices.SimMetalHost[standard][client]}:10469, running-NotVisible
+2026-12-29 09:15:50.476 I  gamepolicyd[955:889e] [com.apple.runningboard:monitor] Update skipped for [xpcservice<com.apple.CoreSimulator.SimRenderingServices.SimMetalHost([xpcservice<com.apple.CoreSimulator.SimRenderingServices.SimRenderServer([xpcservice<com.apple.CoreSimulator.CoreSimulatorService(no host)(501)>{vt hash: 0}{definition:com.apple.CoreSimulator.CoreSimulatorService[standard][user]}:1227:1227])(501)>{vt hash: 0}[uuid:66759D6E-C557-4FCB-9912-9CAFCDD24404]{definition:com.apple.CoreSimulator.SimRenderingServices.SimRenderServer[standard][client]}:1422:1422])(501)>{vt hash: 0}[uuid:190D7905-D3E7-4273-B681-A2C7F89933E8]{definition:com.apple.CoreSimulator.SimRenderingServices.SimMetalHost[standard][client]}:10469:10469]
+2026-12-29 09:15:50.477 Df WindowManager[350:889b] [com.apple.windowmanagement:xpcconnection] Connection activated | (10469) SimMetalHost
+2026-12-29 09:15:50.480 Df SimMetalHost[10469:88a4] [com.apple.xpc:connection] [0xbe2ce8600] activating connection: mach=false listener=false peer=true name=com.apple.CoreSimulator.SimRenderingServices.SimMetalHost.bootstrap.peer[1422].0xbe2ce8600
+2026-12-29 09:15:50.481 Df SimMetalHost[10469:88a7] Starting SimMetalHost { udid=2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, identifier=default, registryID=4294967695, path='/System/Library/PrivateFrameworks/MTLSimImplementation.framework/Versions/A/MTLSimImplementation' }
+2026-12-29 09:15:50.481 I  SimMetalHost[10469:88a0] [com.apple.launchservices:cas] Removing cached information for app [ 0x0-0x30030]  "SimMetalHost", as its seed is different from that in shared memory ( 524 vs 527)
+2026-12-29 09:15:50.481 Df SimMetalHost[10469:88a7] [com.apple.xpc:connection] [0xbe3074640] activating connection: mach=false listener=true peer=false name=com.apple.CoreSimulator.SimRenderingServices.SimMetalHost
+2026-12-29 09:15:50.498 I  SimMetalHost[10469:88b1] [com.apple.appintents:Execution] LNAppConnectionListener instantiated
+2026-12-29 09:15:50.505 Df SimMetalHost[10469:88b1] [com.apple.xpc:connection] [0xbe3074c80] Connection returned listener port: 0x6603
+2026-12-29 09:15:50.518 Df linkd[392:88cc] [com.apple.appintents:ApplicationService<LegacyApplicationService>] Accepting [10469]:com.apple.CoreSimulator.SimRenderingServices.SimMetalHost: <NSXPCConnection: 0x8acf4caa0> connection from pid 10469 on mach service named com.apple.linkd.autoShortcut
+2026-12-29 09:15:50.530 Df SimMetalHost[10469:88b1] [com.apple.appintents:Connection] Registered process with identifier 10469-21521
+2026-12-29 09:15:50.624 E  UserEventAgent[88:8289] [com.apple.systemstats:telemetry_plugin] __microstackshot for kernel returned error [22: Invalid argument]}
+2026-12-29 09:15:54.092 I  ReportCrash[501:fbf] osa_update: Pid 1431 'SimMetalHost' CORPSE: Capture Complete
+2026-12-29 09:15:54.092 Df ReportCrash[501:fbf] Formulating fatal 309 report for corpse[1431] SimMetalHost
+2026-12-29 09:15:54.095 Df ReportCrash[501:fbf] Unable to find store record for 'file:///Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/SimRenderingServices.simdeviceio/Contents/XPCServices/SimMetalHost.xpc/': Error Domain=NSOSStatusErrorDomain Code=-10811 "kLSNotAnApplicationErr: Item needs to be an application, but is not" UserInfo={_LSLine=180, _LSFunction=_LSFindBundleWithInfo_NoIOFiltered, _LSFile=LSBundleProxy.m, _LSErrorMessage=kLSNotAnApplicationErr}
+2026-12-29 09:15:54.184 Df osanalyticshelper[296:12f9] (OSAnalytics) creating type 309 as /Users/runner/Library/Logs/DiagnosticReports/.SimMetalHost-2026-12-29-091554.ips
+2026-12-29 09:15:54.185 I  ReportCrash[501:8847] osa_update: Pid 1431 'SimMetalHost' CORPSE: Persisting
+2026-12-29 09:15:54.257 Df SimMetalHost[10469:88b1] [com.apple.CoreAnalytics:client] Received configuration update from daemon (initial)
+2026-12-29 09:15:55.336 Df osanalyticshelper[296:12f9] (OSAnalytics) Saved type '309(<private>)' report (1 of max 25) at /Users/runner/Library/Logs/DiagnosticReports/SimMetalHost-2026-12-29-091554.ips
+2026-12-29 09:15:55.336 Df osanalyticshelper[296:12f9] xpc log creation type 309 result success: /Users/runner/Library/Logs/DiagnosticReports/SimMetalHost-2026-12-29-091554.ips
+2026-12-29 09:15:55.336 Df ReportCrash[501:fbf] (OSAnalytics) client log create type 309 result success: /Users/runner/Library/Logs/DiagnosticReports/SimMetalHost-2026-12-29-091554.ips
+2026-12-29 09:15:55.425 Df ReportCrash[501:fbf] com.apple.CoreSimulator.SimRenderingServices.SimMetalHost is not a MetricKit client
+2026-12-29 09:15:55.931 E  runningboardd[163:8217] [com.apple.runningboard:jetsam] memorystatus_control error: MEMORYSTATUS_CMD_CONVERT_MEMLIMIT_MB(-1) returned -1 22 (Invalid argument)
+2026-12-29 09:15:55.931 E  runningboardd[163:8217] [com.apple.runningboard:jetsam] memorystatus_control error: MEMORYSTATUS_CMD_CONVERT_MEMLIMIT_MB(0) returned -1 22 (Invalid argument)
+2026-12-29 09:15:55.940 Df ReportCrash[501:fbf] recordCrashEvent; isBeta 0, log: '/Users/runner/Library/Logs/DiagnosticReports/SimMetalHost-2026-12-29-091554.ips'
+2026-12-29 09:15:55.963 I  osanalyticshelper[296:8b3d] [com.apple.osanalytics.monitors:stability] Targeted mode for com.apple.CoreSimulator.SimRenderingServices.SimMetalHost is not available: 3
+2026-12-29 09:15:56.774 Df SimMetalHost[10469:88a0] [com.apple.xpc:connection] [0xbe2ce8900] activating connection: mach=false listener=false peer=true name=com.apple.CoreSimulator.SimRenderingServices.SimMetalHost.peer[10467].0xbe2ce8900
+2026-12-29 09:15:56.774 A  SimMetalHost[10469:88a3] (CoreFoundation) Loading Preferences From User CFPrefsD
+2026-12-29 09:15:56.775 A  SimMetalHost[10469:88a3] (CoreFoundation) Loading Preferences From User CFPrefsD
+2026-12-29 09:15:56.788 Df SimMetalHost[10469:88a0] [com.apple.xpc:connection] [0xbe2ce8a80] activating connection: mach=false listener=false peer=true name=com.apple.CoreSimulator.SimRenderingServices.SimMetalHost.peer[10467].0xbe2ce8a80
+2026-12-29 09:15:56.790 Df SimMetalHost[10469:88a0] [com.apple.xpc:connection] [0xbe2ce8c00] activating connection: mach=false listener=false peer=true name=com.apple.CoreSimulator.SimRenderingServices.SimMetalHost.peer[10467].0xbe2ce8c00
+2026-12-29 09:15:57.142 Df SimMetalHost[10469:88a0] [com.apple.xpc:connection] [0xbe2ce8d80] activating connection: mach=false listener=false peer=true name=com.apple.CoreSimulator.SimRenderingServices.SimMetalHost.peer[10471].0xbe2ce8d80
+2026-12-29 09:15:57.144 Df SimMetalHost[10469:88a0] [com.apple.xpc:connection] [0xbe2ce8f00] activating connection: mach=false listener=false peer=true name=com.apple.CoreSimulator.SimRenderingServices.SimMetalHost.peer[10471].0xbe2ce8f00
+2026-12-29 09:15:57.152 Df SimMetalHost[10469:88a0] [com.apple.xpc:connection] [0xbe2ce9080] activating connection: mach=false listener=false peer=true name=com.apple.CoreSimulator.SimRenderingServices.SimMetalHost.peer[10471].0xbe2ce9080
+2026-12-29 09:15:58.253 E  UserEventAgent[88:8289] [com.apple.systemstats:telemetry_plugin] __microstackshot for kernel returned error [22: Invalid argument]}
+2026-12-29 09:15:59.675 E  UserEventAgent[88:8289] [com.apple.systemstats:telemetry_plugin] __microstackshot for kernel returned error [22: Invalid argument]}
+2026-12-29 09:16:01.133 E  UserEventAgent[88:8289] [com.apple.systemstats:telemetry_plugin] __microstackshot for kernel returned error [22: Invalid argument]}
+2026-12-29 09:16:03.922 E  UserEventAgent[88:8289] [com.apple.systemstats:telemetry_plugin] __microstackshot for kernel returned error [22: Invalid argument]}
+2026-12-29 09:16:07.712 I  ContextStoreAgent[429:7bcf] [com.apple.launchservices:cas] Removing cached information for app [ 0x0-0x2f02f]  "SimMetalHost (iPhone 17: default)", as it is no longer in shared memory and so has likely quit.
+2026-12-29 09:16:07.743 E  diagnostics_agent[448:88cf] [com.apple.appstorefoundation:Default] Failed to parse receipt at /Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/SimRenderingServices.simdeviceio/Contents/XPCServices/SimMetalHost.xpc/Contents/_MASReceipt/receipt: Error Domain=NSCocoaErrorDomain Code=260 "The file “receipt” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/SimRenderingServices.simdeviceio/Contents/XPCServices/SimMetalHost.xpc/Contents/_MASReceipt/receipt, NSURL=file:///Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/SimRenderingServices.simdeviceio/Contents/XPCServices/SimMetalHost.xpc/Contents/_MASReceipt/receipt, NSUnderlyingError=0x71902f180 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-29 09:16:11.772 Df log[11437:9190] [com.apple.log:] log run noninteractively, parent: 2170 (bash), args: 'log' 'show' '--start' '2026-12-29 09:15:02' '--predicate' 'process == "SimMetalHost" OR process CONTAINS "MTLSim" OR eventMessage CONTAINS "SimMetalHost" OR eventMessage CONTAINS[c] "argument"' '--info
+===== debug: app console (Metal lines)
+58:I/lx: EGL: OpenGL ES drawn through Metal (ANGLE)
+59:2026-12-29 09:16:26.956 CapybaraAdventure[11645:38352] Metal API Validation Enabled
+60:I/lx: EGL: ANGLE 1.5 on Metal (1.5 (ANGLE 2.1.1 git hash: d39da9a2abc4))
+61:I/lx: EGL: ANGLE gave an OpenGL ES 3.0 context
+62:I/lx: EGL: window surface on Metal, 2250x1146
+88:D/Unity:  GL_AMD_performance_monitor GL_ANGLE_blob_cache GL_ANGLE_client_arrays GL_ANGLE_clip_cull_distance GL_ANGLE_compressed_texture_etc GL_ANGLE_depth_texture GL_ANGLE_framebuffer_blit GL_ANGLE_framebuffer_multisample GL_ANGLE_get_serialized_context_string GL_ANGLE_get_tex_level_parameter GL_ANGLE_instanced_arrays GL_ANGLE_memory_size GL_ANGLE_pack_reverse_row_order GL_ANGLE_polygon_mode GL_ANGLE_program_binary_readiness_query GL_ANGLE_program_cache_control GL_ANGLE_provoking_vertex GL_ANGLE_renderability_validation GL_ANGLE_request_extension GL_ANGLE_robust_client_memory GL_ANGLE_shader_pixel_local_storage GL_ANGLE_shader_pixel_local_storage_coherent GL_ANGLE_stencil_texturing GL_ANGLE_translated_shader_source GL_ANGLE_trim_memory GL_APPLE_clip_distance GL_ARM_rgba8 GL_CHROMIUM_bind_generates_resource GL_CHROMIUM_bind_uniform_location GL_CHROMIUM_copy_texture GL_CHROMIUM_lose_context GL_EXT_blend_func_extended GL_EXT_blend_minmax GL_EXT_clip_control GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT
+119:2026-12-29 09:16:31.663 CapybaraAdventure[11645:38821] End Encoding Validation
+120:unused binding in encoder at Buffer index 16.
+121:unused binding in encoder at Buffer index 17.
+122:2026-12-29 09:16:32.224 CapybaraAdventure[11645:38821] End Encoding Validation
+123:unused binding in encoder at Buffer index 17.
+124:2026-12-29 09:16:32.317 CapybaraAdventure[11645:38821] End Encoding Validation
+125:unused binding in encoder at Buffer index 16.
+126:unused binding in encoder at Buffer index 17.
+127:I/lx: EGL: frame 1 shown on Metal (2250x1146), middle pixel 35,31,32,255
+128:2026-12-29 09:16:32.476 CapybaraAdventure[11645:38821] End Encoding Validation
+129:unused binding in encoder at Buffer index 16.
+130:unused binding in encoder at Buffer index 17.
+131:2026-12-29 09:16:32.484 CapybaraAdventure[11645:38821] End Encoding Validation
+132:unused binding in encoder at Buffer index 16.
+133:unused binding in encoder at Buffer index 17.
+143:2026-12-29 09:16:33.109 CapybaraAdventure[11645:38821] End Encoding Validation
+144:unused binding in encoder at Buffer index 16.
+145:unused binding in encoder at Buffer index 17.
+146:2026-12-29 09:16:33.111 CapybaraAdventure[11645:38821] End Encoding Validation
+147:unused binding in encoder at Buffer index 16.
+148:unused binding in encoder at Buffer index 17.
+153:2026-12-29 09:16:33.832 CapybaraAdventure[11645:38821] Buffer Validation
+155:2026-12-29 09:16:33.852 CapybaraAdventure[11645:38821] Set Vertex Buffer Validation
+156:unused binding in encoder at Buffer index 0.
+157:2026-12-29 09:16:33.852 CapybaraAdventure[11645:38821] Set Vertex Buffer Validation
+158:unused binding in encoder at Buffer index 1.
+159:2026-12-29 09:16:33.853 CapybaraAdventure[11645:38821] Set Depth Stencil State Validation
+161:2026-12-29 09:16:33.853 CapybaraAdventure[11645:38821] Set Render Pipeline State Validation
+163:2026-12-29 09:16:33.854 CapybaraAdventure[11645:38821] Set Vertex Bytes Validation
+164:unused binding in encoder at Buffer index 19.
+165:2026-12-29 09:16:33.854 CapybaraAdventure[11645:38821] Set Fragment Bytes Validation
+166:unused binding in encoder at Buffer index 19.
+167:2026-12-29 09:16:33.854 CapybaraAdventure[11645:38821] Set Fragment Buffers Validation
+168:unused binding in encoder at Texture index 0.
+169:2026-12-29 09:16:33.922 CapybaraAdventure[11645:38821] Set Fragment Sampler State Validation
+170:unused binding in encoder at Sampler index 0.
+171:2026-12-29 09:16:33.923 CapybaraAdventure[11645:38821] End Encoding Validation
+172:unused binding in encoder at Buffer index 16.
+173:unused binding in encoder at Buffer index 17.
+174:2026-12-29 09:16:33.923 CapybaraAdventure[11645:38821] End Encoding Validation
+175:unused binding in encoder at Buffer index 16.
+176:unused binding in encoder at Buffer index 17.
+178:lx: signal 6 outside translated code, address 0x10ec0cb14, with translated code below it on the stack
+184:lx:   from 0x113b26f80 (not translated code: _ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC1B9nqe210106ILi0EEEPKc+0x0 in MTLSimDriver)
+185:lx:   from 0x113b226d4 (not translated code: _Z27sendXPCMessageWithReplySyncPU24objcproto13OS_xpc_object8NSObjectS1_+0xc4 in MTLSimDriver)
+186:lx:   from 0x113b21a78 (not translated code: _Z25dispatchOperationWihReplyPU24objcproto13OS_xpc_object8NSObjectPU27objcproto16OS_dispatch_dataS_yU13block_pointerFvS1_EU13block_pointerFvPKvmE+0x9c in MTLSimDriver)
+187:lx:   from 0x113b21504 (not translated code: -[MTLSimArgumentEncoder setBuffers:offsets:withRange:]+0x9c in MTLSimDriver)
+188:lx:   from 0x113b2145c (not translated code: -[MTLSimArgumentEncoder setBuffer:offset:atIndex:]+0x20 in MTLSimDriver)
+189:lx:   from 0x1c8661d98 (not translated code: -[MTLDebugArgumentEncoder setBuffer:offset:atIndex:]+0x158 in MetalTools)
+190:lx:   from 0x1178b7a40 (not translated code: _ZN2rx20ProgramExecutableMtl38encodeUniformBuffersInfoArgumentBufferEPNS_10ContextMtlEPNS_3mtl20RenderCommandEncoderEN2gl10ShaderTypeE+0x1ec in libLabGL.dylib)
+191:lx:   from 0x1178b6b28 (not translated code: _ZN2rx20ProgramExecutableMtl20updateUniformBuffersEPNS_10ContextMtlEPNS_3mtl20RenderCommandEncoderERKNS3_18RenderPipelineDescE+0x190 in libLabGL.dylib)
+192:lx:   from 0x1178b5e78 (not translated code: _ZN2rx20ProgramExecutableMtl9setupDrawEPKN2gl7ContextEPNS_3mtl20RenderCommandEncoderERKNS5_18RenderPipelineDescEbbb+0x188 in libLabGL.dylib)
+===== debug: system log
+2026-12-29 09:16:55.282 Df SimMetalHost[13218:a3b1] [com.apple.xpc:connection] [0x794ce8d80] activating connection: mach=false listener=false peer=true name=com.apple.CoreSimulator.SimRenderingServices.SimMetalHost.peer[12636].0x794ce8d80
+2026-12-29 09:16:55.284 Df SimMetalHost[13218:a3b1] [com.apple.xpc:connection] [0x794ce8f00] activating connection: mach=false listener=false peer=true name=com.apple.CoreSimulator.SimRenderingServices.SimMetalHost.peer[12636].0x794ce8f00
+2026-12-29 09:16:55.286 I  SimMetalHost[13218:a3b1] [com.apple.launchservices:cas] Removing cached information for app [ 0x0-0x34034]  "SimMetalHost", as its seed is different from that in shared memory ( 524 vs 527)
+2026-12-29 09:16:55.312 Df SimMetalHost[13218:a3b1] [com.apple.xpc:connection] [0x794ce9080] activating connection: mach=false listener=false peer=true name=com.apple.CoreSimulator.SimRenderingServices.SimMetalHost.peer[11761].0x794ce9080
+2026-12-29 09:16:55.314 Df SimMetalHost[13218:a3b1] [com.apple.xpc:connection] [0x794ce9200] activating connection: mach=false listener=false peer=true name=com.apple.CoreSimulator.SimRenderingServices.SimMetalHost.peer[11761].0x794ce9200
+2026-12-29 09:16:55.318 Df SimMetalHost[13218:a3b7] [com.apple.appintents:Connection] Registered process with identifier 13218-26987
+2026-12-29 09:16:55.871 E  diagnostics_agent[448:93fc] [com.apple.appstorefoundation:Default] Failed to parse receipt at /Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/SimRenderingServices.simdeviceio/Contents/XPCServices/SimMetalHost.xpc/Contents/_MASReceipt/receipt: Error Domain=NSCocoaErrorDomain Code=260 "The file “receipt” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/SimRenderingServices.simdeviceio/Contents/XPCServices/SimMetalHost.xpc/Contents/_MASReceipt/receipt, NSURL=file:///Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/SimRenderingServices.simdeviceio/Contents/XPCServices/SimMetalHost.xpc/Contents/_MASReceipt/receipt, NSUnderlyingError=0x71902d260 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-29 09:16:56.515 Df SimMetalHost[13218:a3b6] [com.apple.xpc:connection] [0x794ce8900] invalidated because the client process (pid 11761) either cancelled the connection or exited
+2026-12-29 09:16:56.515 Df SimMetalHost[13218:a3b7] [com.apple.xpc:connection] [0x794ce9080] invalidated because the client process (pid 11761) either cancelled the connection or exited
+2026-12-29 09:16:56.515 Df SimMetalHost[13218:a3b7] [com.apple.xpc:connection] [0x794ce9200] invalidated because the client process (pid 11761) either cancelled the connection or exited
+2026-12-29 09:16:56.593 Df SimMetalHost[13218:a3b6] (libCoreFSCache.dylib) list file already locked (<private>)
+2026-12-29 09:16:56.594 Df SimMetalHost[13218:a3b6] (libCoreFSCache.dylib) list file already locked (<private>)
+2026-12-29 09:16:58.269 Df SimMetalHost[13218:a3b6] [com.apple.xpc:connection] [0x795075400] activating connection: mach=false listener=false peer=false name=com.apple.MTLCompilerService
+2026-12-29 09:16:58.272 Df SimMetalHost[13218:a3b6] [com.apple.xpc:connection] [0x7950757c0] activating connection: mach=false listener=false peer=false name=com.apple.MTLCompilerService
+2026-12-29 09:16:58.272 A  SimMetalHost[13218:a3db] (Metal) Metal Compiling Shader
+2026-12-29 09:16:58.357 Df MTLCompilerService[13225:a44f] (MTLCompiler) Compilation BEGIN (ParentProcessName=SimMetalHost__iPhone_17__defaul_13218) Build request: MTLBuildFunctions - pipeline
+2026-12-29 09:16:58.385 Df MTLCompilerService[13225:a44f] (MTLCompiler) Compilation SUCCESS (ParentProcessName=SimMetalHost__iPhone_17__defaul_13218)<private> (TYPE=MTLBuildFunctions<private>): Time 27.409291 ms
+2026-12-29 09:16:58.427 A  SimMetalHost[13218:a3db] (Metal) Metal Compiling Shader
+2026-12-29 09:16:58.427 Df MTLCompilerService[13225:a44f] (MTLCompiler) Compilation BEGIN (ParentProcessName=SimMetalHost__iPhone_17__defaul_13218) Build request: MTLBuildFunctions - pipeline
+2026-12-29 09:16:58.430 Df MTLCompilerService[13225:a44f] (MTLCompiler) Compilation SUCCESS (ParentProcessName=SimMetalHost__iPhone_17__defaul_13218)<private> (TYPE=MTLBuildFunctions<private>): Time 3.005833 ms
+2026-12-29 09:17:01.069 A  SimMetalHost[1433:a474] (Metal) Metal Compiling Shader
+2026-12-29 09:17:01.070 Df MTLCompilerService[2121:2af5] (MTLCompiler) Compilation BEGIN (ParentProcessName=SimMetalHost__iPhone_17__system_1433) Build request: MTLBuildFunctions - pipeline
+2026-12-29 09:17:01.078 Df MTLCompilerService[2121:2af5] (MTLCompiler) Compilation SUCCESS (ParentProcessName=SimMetalHost__iPhone_17__system_1433)<private> (TYPE=MTLBuildFunctions<private>): Time 8.087875 ms
+2026-12-29 09:17:01.080 A  SimMetalHost[1433:a474] (Metal) Metal Compiling Shader
+2026-12-29 09:17:01.080 Df MTLCompilerService[2121:2af5] (MTLCompiler) Compilation BEGIN (ParentProcessName=SimMetalHost__iPhone_17__system_1433) Build request: MTLBuildFunctions - pipeline
+2026-12-29 09:17:01.105 Df MTLCompilerService[2121:2af5] (MTLCompiler) Compilation SUCCESS (ParentProcessName=SimMetalHost__iPhone_17__system_1433)<private> (TYPE=MTLBuildFunctions<private>): Time 24.573458 ms
+2026-12-29 09:17:01.185 Df SimMetalHost[13218:a3b1] [com.apple.xpc:connection] [0x794ff9f80] activating connection: mach=false listener=false peer=true name=com.apple.CoreSimulator.SimRenderingServices.SimMetalHost.peer[13222].0x794ff9f80
+2026-12-29 09:17:01.188 Df SimMetalHost[13218:a3b1] [com.apple.xpc:connection] [0x794ffb180] activating connection: mach=false listener=false peer=true name=com.apple.CoreSimulator.SimRenderingServices.SimMetalHost.peer[13222].0x794ffb180
+2026-12-29 09:17:01.189 Df SimMetalHost[13218:a3b1] [com.apple.xpc:connection] [0x794ffb300] activating connection: mach=false listener=false peer=true name=com.apple.CoreSimulator.SimRenderingServices.SimMetalHost.peer[13222].0x794ffb300
+2026-12-29 09:17:03.825 A  SimMetalHost[13218:a3b6] (Metal) Metal Compiling Shader
+2026-12-29 09:17:03.826 Df MTLCompilerService[13225:a451] (MTLCompiler) Compilation BEGIN (ParentProcessName=SimMetalHost__iPhone_17__defaul_13218) Build request: MTLBuildFunctions - pipeline
+2026-12-29 09:17:03.831 Df MTLCompilerService[13225:a451] (MTLCompiler) Compilation SUCCESS (ParentProcessName=SimMetalHost__iPhone_17__defaul_13218)<private> (TYPE=MTLBuildFunctions<private>): Time 5.340333 ms
+2026-12-29 09:17:03.832 A  SimMetalHost[13218:a3b7] (Metal) Metal Compiling Shader
+2026-12-29 09:17:03.832 Df MTLCompilerService[13225:a451] (MTLCompiler) Compilation BEGIN (ParentProcessName=SimMetalHost__iPhone_17__defaul_13218) Build request: MTLBuildFunctions - pipeline
+2026-12-29 09:17:03.834 Df MTLCompilerService[13225:a451] (MTLCompiler) Compilation SUCCESS (ParentProcessName=SimMetalHost__iPhone_17__defaul_13218)<private> (TYPE=MTLBuildFunctions<private>): Time 2.623583 ms
+2026-12-29 09:17:05.752 A  SimMetalHost[13218:a3b6] (Metal) Metal Compiling Shader
+2026-12-29 09:17:05.752 Df MTLCompilerService[13225:a451] (MTLCompiler) Compilation BEGIN (ParentProcessName=SimMetalHost__iPhone_17__defaul_13218) Build request: MTLBuildFunctions - pipeline
+2026-12-29 09:17:05.757 Df MTLCompilerService[13225:a451] (MTLCompiler) Compilation SUCCESS (ParentProcessName=SimMetalHost__iPhone_17__defaul_13218)<private> (TYPE=MTLBuildFunctions<private>): Time 4.355000 ms
+2026-12-29 09:17:05.758 A  SimMetalHost[13218:a3b6] (Metal) Metal Compiling Shader
+2026-12-29 09:17:05.758 Df MTLCompilerService[13225:a451] (MTLCompiler) Compilation BEGIN (ParentProcessName=SimMetalHost__iPhone_17__defaul_13218) Build request: MTLBuildFunctions - pipeline
+2026-12-29 09:17:05.761 Df MTLCompilerService[13225:a451] (MTLCompiler) Compilation SUCCESS (ParentProcessName=SimMetalHost__iPhone_17__defaul_13218)<private> (TYPE=MTLBuildFunctions<private>): Time 2.920958 ms
+2026-12-29 09:17:06.641 E  UserEventAgent[88:9537] [com.apple.systemstats:telemetry_plugin] __microstackshot for kernel returned error [22: Invalid argument]}
+2026-12-29 09:17:11.705 A  SimMetalHost[13218:a3d7] (Metal) Metal Compiling Shader
+2026-12-29 09:17:11.705 Df MTLCompilerService[13225:a453] (MTLCompiler) Compilation BEGIN (ParentProcessName=SimMetalHost__iPhone_17__defaul_13218) Build request: MTLBuildFunctions - pipeline
+2026-12-29 09:17:11.710 Df MTLCompilerService[13225:a453] (MTLCompiler) Compilation SUCCESS (ParentProcessName=SimMetalHost__iPhone_17__defaul_13218)<private> (TYPE=MTLBuildFunctions<private>): Time 4.811791 ms
+2026-12-29 09:17:11.711 A  SimMetalHost[13218:a3d7] (Metal) Metal Compiling Shader
+2026-12-29 09:17:11.711 Df MTLCompilerService[13225:a453] (MTLCompiler) Compilation BEGIN (ParentProcessName=SimMetalHost__iPhone_17__defaul_13218) Build request: MTLBuildFunctions - pipeline
+2026-12-29 09:17:11.713 Df MTLCompilerService[13225:a453] (MTLCompiler) Compilation SUCCESS (ParentProcessName=SimMetalHost__iPhone_17__defaul_13218)<private> (TYPE=MTLBuildFunctions<private>): Time 2.064499 ms
+2026-12-29 09:17:21.141 E  UserEventAgent[88:9537] [com.apple.systemstats:telemetry_plugin] __microstackshot for kernel returned error [22: Invalid argument]}
+2026-12-29 09:17:21.395 Df log[13836:aa03] [com.apple.log:] log run noninteractively, parent: 2170 (bash), args: 'log' 'show' '--start' '2026-12-29 09:16:15' '--predicate' 'process == "SimMetalHost" OR process CONTAINS "MTLSim" OR eventMessage CONTAINS "SimMetalHost" OR eventMessage CONTAINS[c] "argument"' '--info
+===== crash reports
+SimMetalHost-2026-12-29-091554.ips
+Retired
+Kernel_2026-12-29-091639-1_iad20-fj921-1ce61351-3990-47b5-9deb-9d66671b86a5-4EA902E21307.gpuRestart
+Kernel_2026-12-29-091639_iad20-fj921-1ce61351-3990-47b5-9deb-9d66671b86a5-4EA902E21307.gpuRestart
+Kernel_2026-12-29-091415_iad20-fj921-1ce61351-3990-47b5-9deb-9d66671b86a5-4EA902E21307.gpuRestart
+mds_stores_2026-12-15-060755_Ankas-Virtual-Machine.diag
+ditto_2026-12-15-060310_Ankas-Virtual-Machine.diag
+curl_2026-12-15-055907_Ankas-Virtual-Machine.diag
+bsdtar_2026-12-15-055657_Ankas-Virtual-Machine.diag
+shutdown_stall_2026-12-15-055616_Ankas-Virtual-Machine.shutdownStall
+--- /Users/runner/Library/Logs/DiagnosticReports/SimMetalHost-2026-12-29-091554.ips
+{'codes': '0x0000000000000000, 0x0000000000000000', 'rawCodes': [0, 0], 'type': 'EXC_CRASH', 'signal': 'SIGABRT'} {'flags': 0, 'code': 6, 'namespace': 'SIGNAL', 'indicator': 'Abort trap: 6', 'byProc': 'SimMetalHost (iPhone 17: default', 'byPid': 1431} None
+libsystem_kernel.dylib __pthread_kill 8
+libsystem_pthread.dylib pthread_kill 296
+libsystem_c.dylib abort 148
+libsystem_c.dylib __assert_rtn 284
+Metal MTLReportFailure.cold.1 48
+Metal MTLReportFailure 576
+AppleParavirtGPUMetalIOGPUFamily None None
+AppleParavirtGPUMetalIOGPUFamily None None
+AppleParavirtGPUMetalIOGPUFamily None None
+MetalSerializer -[_MTLDeserializer argumentEncoderSetValues:serializedDataSize:allocator:] 356
+MTLSimImplementation MTLSimApplicationContext::operationWithReply(NSObject<OS_xpc_object>*, void (MTLSimReplyAllocator*, void const*, unsigned long) block_pointer) 116
+MTLSimImplementation invocation function for block in MTLSimulatorHandleEvent(NSObject<OS_xpc_object>*) 468
+libxpc.dylib _xpc_connection_call_event_handler 112
+libxpc.dylib _xpc_connection_mach_event 1488
+libdispatch.dylib _dispatch_client_callout4 16
+libdispatch.dylib _dispatch_mach_msg_invoke 480
+libdispatch.dylib _dispatch_lane_serial_drain 332
+libdispatch.dylib _dispatch_mach_invoke 472
+libdispatch.dylib _dispatch_lane_serial_drain 332
+libdispatch.dylib _dispatch_lane_invoke 448
+libdispatch.dylib _dispatch_root_queue_drain_deferred_wlh 284
+libdispatch.dylib _dispatch_workloop_worker_thread 720
+libsystem_pthread.dylib _pthread_wqthread 292
+libsystem_pthread.dylib start_wqthread 8
+exit 0
