@@ -1,0 +1,25 @@
+# Open Camera: iPhone's camera and microphone prompts where the app asks, the answers it gets (the Simulator has no
+# camera, so the picture stays dark), then background and back, a restart and an update over the top.
+wait 12
+shot 0-start
+ui 0-start
+trytap Allow
+wait 3
+trytap Allow
+wait 3
+trytap OK
+wait 3
+shot 1-after-prompts
+ui 1-after-prompts
+logexpect prompt answered
+away
+wait 8
+back
+wait 3
+shot 2-back
+relaunch
+wait 10
+shot 3-relaunched
+update
+wait 10
+shot 4-updated
