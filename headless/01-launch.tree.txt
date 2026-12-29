@@ -1,0 +1,50 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fff8fff8
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view FrameLayout [0,0 1170x2289] bg=#ffe5f6e4
+              view ConstraintLayout [0,0 1170x2289] bg=#fff8fff8
+                canvas CoordinatorLayout #activity_file_selection_coordinator_layout [0,0 1170x2009]
+                  view AppBarLayout #app_bar [0,0 1170x413]
+                    view CollapsingToolbarLayout #toolbar_layout [0,0 1170x413] bg=#ffe5f6e4
+                      view LinearLayout #file_selection_title_container [0,0 1170x413]
+                        label MaterialTextView #file_selection_title_part_1 [331,0 378x305] "KeePass"
+                        label MaterialTextView #file_selection_title_part_2 [715,0 123x305] "DX"
+                      view MaterialToolbar #toolbar [0,0 1170x192]
+                        image AppCompatImageButton [0,12 72x168] img=ic_info_white_24dp.png tint=#ff3c423a
+                        canvas ActionMenuView [930,12 240x168]
+                          label ActionMenuItemView #menu_app_settings [0,36 120x96]
+                            image [24,12 72x72] img=ic_settings_white_24dp.png tint=#ff424940
+                          label ActionMenuItemView #menu_about [120,36 120x96]
+                            image [24,12 72x72] img=ic_help_white_24dp.png tint=#ff424940
+                        view View [72,96 858x0]
+                  canvas RecyclerView #file_list [0,413 1170x1817]
+                view ConstraintLayout #file_selection_buttons_container [0,2009 1170x280] bg=#ffe5f6e4
+                  button MaterialButton #create_database_button [24,49 537x183] "CRÉER UN NOUVEAU COFFRE-FORT"
+                    image [48,64 54x54] img=ic_database_plus_white_24dp.png tint=#ff43a047
+                  button MaterialButton #open_database_button [585,24 561x232] "OUVRIR UN COFFRE-FORT EXISTANT"
+                    image [48,89 54x54] img=ic_folder_white_24dp.png tint=#ffffffff
+    canvas TapTargetView [0,0 1170x2289]
+
+# drawn (screen position and size)
+image [0,0 1170x2009]
+text 'KeePass' [331,185 377x96]
+text 'DX' [715,185 123x96]
+image [0,60 72x72]
+image [954,60 72x72]
+image [1074,60 72x72]
+text 'CRÉER UN' [228,2073 195x42]
+text 'NOUVEAU' [229,2122 194x42]
+text 'COFFRE-FORT' [191,2171 270x42]
+image [72,2122 54x54]
+text 'OUVRIR UN' [797,2072 215x42]
+text 'COFFRE-FORT' [770,2121 270x42]
+text 'EXISTANT' [806,2171 198x42]
+image [633,2122 54x54]
+text 'Créer votre fichier de base de' [120,1657 791x60]
+text 'données' [120,1728 230x60]
+text 'Crée votre premier fichier de' [120,1824 681x54]
+text 'gestion de mots de passe.' [120,1889 631x54]
+image [256,2113 72x72]
