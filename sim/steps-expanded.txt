@@ -1,0 +1,25 @@
+# Leak bisect: Life Check's 8-minute churn with three kinds of screen in turn (rows + view timer, text + view timer, rows + Handler timer), so droid-mem shows which kind stays in memory.
+# runtime's count of what is still in memory each minute (droid-mem lines in sim-console.log).
+# norecord
+# env: LAB_LEAKS=1
+# env: LAB_CHURN=bisect
+wait 3
+memory start
+# round 1 of 8
+wait 60
+# round 2 of 8
+wait 60
+# round 3 of 8
+wait 60
+# round 4 of 8
+wait 60
+# round 5 of 8
+wait 60
+# round 6 of 8
+wait 60
+# round 7 of 8
+wait 60
+# round 8 of 8
+wait 60
+memory end
+shot end
