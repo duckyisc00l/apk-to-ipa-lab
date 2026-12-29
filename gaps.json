@@ -1,0 +1,1078 @@
+{
+ "app": {
+  "package": "lab.adscheck",
+  "label": "Ads Check",
+  "version": "1.0",
+  "version_code": "1",
+  "min_sdk": "24",
+  "target_sdk": "36",
+  "name": "AdsCheckMin"
+ },
+ "when": "2026-12-29 09:38 UTC",
+ "run": "https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52492492212",
+ "commit": "52edb62cd1",
+ "route": "droid (Android-lite)",
+ "coverage_percent": 99.1,
+ "called_missing": [],
+ "called_missing_before_ai": null,
+ "ai_filled_called": [],
+ "reached_not_called": [
+  {
+   "member": "android.content.pm.PackageManager.requestChecksums()",
+   "desc": "(Ljava/lang/String;ZILjava/util/List;Landroid/content/pm/PackageManager$OnChecksumsReadyListener;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.lf.A",
+    "com.google.android.gms.internal.ads.lf.D",
+    "com.google.android.gms.internal.ads.lf.o"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackMetrics$Builder.addExperimentId()",
+   "desc": "(J)Landroid/media/metrics/PlaybackMetrics$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.rs1.f",
+    "com.google.android.gms.internal.ads.rs1.x"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.setTrackState()",
+   "desc": "(I)Landroid/media/metrics/TrackChangeEvent$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.rs1.o",
+    "com.google.android.gms.internal.ads.rs1.u"
+   ]
+  },
+  {
+   "member": "android.view.View.getDrawingCache()",
+   "desc": "()Landroid/graphics/Bitmap;",
+   "callers": [
+    "com.google.android.gms.ads.internal.webview.i.t",
+    "com.google.android.gms.internal.ads.nq.e"
+   ]
+  },
+  {
+   "member": "android.webkit.WebViewClient.onRenderProcessGone()",
+   "desc": "(Landroid/webkit/WebView;Landroid/webkit/RenderProcessGoneDetail;)Z",
+   "callers": [
+    "com.google.android.gms.internal.ads.f1.z",
+    "com.google.android.gms.internal.ads.ht0.onRenderProcessGone"
+   ]
+  },
+  {
+   "member": "android.webkit.WebViewClient.onSafeBrowsingHit()",
+   "desc": "(Landroid/webkit/WebView;Landroid/webkit/WebResourceRequest;ILandroid/webkit/SafeBrowsingResponse;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.gt0.e",
+    "com.google.android.gms.internal.ads.ht0.onSafeBrowsingHit"
+   ]
+  },
+  {
+   "member": "android.adservices.measurement.MeasurementManager.getMeasurementApiStatus()",
+   "desc": "(Ljava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.kb.t"
+   ]
+  },
+  {
+   "member": "android.adservices.measurement.MeasurementManager.registerSource()",
+   "desc": "(Landroid/net/Uri;Landroid/view/InputEvent;Ljava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.kb.r"
+   ]
+  },
+  {
+   "member": "android.adservices.measurement.MeasurementManager.registerTrigger()",
+   "desc": "(Landroid/net/Uri;Ljava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.kb.s"
+   ]
+  },
+  {
+   "member": "android.adservices.topics.GetTopicsRequest$Builder.build()",
+   "desc": "()Landroid/adservices/topics/GetTopicsRequest;",
+   "callers": [
+    "com.google.android.gms.internal.ads.kb.i"
+   ]
+  },
+  {
+   "member": "android.adservices.topics.GetTopicsRequest$Builder.setAdsSdkName()",
+   "desc": "(Ljava/lang/String;)Landroid/adservices/topics/GetTopicsRequest$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.kb.g"
+   ]
+  },
+  {
+   "member": "android.adservices.topics.GetTopicsRequest$Builder.setShouldRecordObservation()",
+   "desc": "(Z)Landroid/adservices/topics/GetTopicsRequest$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.kb.h"
+   ]
+  },
+  {
+   "member": "android.adservices.topics.GetTopicsResponse.getTopics()",
+   "desc": "()Ljava/util/List;",
+   "callers": [
+    "com.google.android.gms.internal.ads.kb.p"
+   ]
+  },
+  {
+   "member": "android.adservices.topics.Topic.getModelVersion()",
+   "desc": "()J",
+   "callers": [
+    "com.google.android.gms.internal.ads.kb.y"
+   ]
+  },
+  {
+   "member": "android.adservices.topics.Topic.getTaxonomyVersion()",
+   "desc": "()J",
+   "callers": [
+    "com.google.android.gms.internal.ads.kb.c"
+   ]
+  },
+  {
+   "member": "android.adservices.topics.Topic.getTopicId()",
+   "desc": "()I",
+   "callers": [
+    "com.google.android.gms.internal.ads.kb.a"
+   ]
+  },
+  {
+   "member": "android.adservices.topics.TopicsManager.getTopics()",
+   "desc": "(Landroid/adservices/topics/GetTopicsRequest;Ljava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.kb.u"
+   ]
+  },
+  {
+   "member": "android.app.AppOpsManager.noteProxyOp()",
+   "desc": "(Ljava/lang/String;Ljava/lang/String;)I",
+   "callers": [
+    "i.a.b"
+   ]
+  },
+  {
+   "member": "android.app.ApplicationExitInfo.getReason()",
+   "desc": "()I",
+   "callers": [
+    "t0.e.a"
+   ]
+  },
+  {
+   "member": "android.app.Fragment.dump()",
+   "desc": "(Ljava/lang/String;Ljava/io/FileDescriptor;Ljava/io/PrintWriter;[Ljava/lang/String;)V",
+   "callers": [
+    "f2.w.dump"
+   ]
+  },
+  {
+   "member": "android.app.Notification$Builder.setLocusId()",
+   "desc": "(Landroid/content/LocusId;)Landroid/app/Notification$Builder;",
+   "callers": [
+    "i.u.d"
+   ]
+  },
+  {
+   "member": "android.app.sdksandbox.sdkprovider.SdkSandboxController.getClientPackageName()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "com.google.android.gms.internal.ads.lb.b"
+   ]
+  },
+  {
+   "member": "android.content.ClipData.newIntent()",
+   "desc": "(Ljava/lang/CharSequence;Landroid/content/Intent;)Landroid/content/ClipData;",
+   "callers": [
+    "com.google.android.gms.internal.ads.b11.<clinit>"
+   ]
+  },
+  {
+   "member": "android.content.Context.bindService()",
+   "desc": "(Landroid/content/Intent;ILjava/util/concurrent/Executor;Landroid/content/ServiceConnection;)Z",
+   "callers": [
+    "com.google.android.gms.internal.ads.l60.q"
+   ]
+  },
+  {
+   "member": "android.content.pm.ApkChecksum.getType()",
+   "desc": "()I",
+   "callers": [
+    "com.google.android.gms.internal.ads.lf.a"
+   ]
+  },
+  {
+   "member": "android.content.pm.ApkChecksum.getValue()",
+   "desc": "()[B",
+   "callers": [
+    "com.google.android.gms.internal.ads.lf.z"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.createWithAdaptiveBitmapContentUri()",
+   "desc": "(Landroid/net/Uri;)Landroid/graphics/drawable/Icon;",
+   "callers": [
+    "l.e.a"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.getResPackage()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "l.d.b"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.getUri()",
+   "desc": "()Landroid/net/Uri;",
+   "callers": [
+    "l.d.d"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.setTintMode()",
+   "desc": "(Landroid/graphics/PorterDuff$Mode;)Landroid/graphics/drawable/Icon;",
+   "callers": [
+    "l.b.c"
+   ]
+  },
+  {
+   "member": "android.media.AudioDescriptor.getDescriptor()",
+   "desc": "()[B",
+   "callers": [
+    "com.google.android.gms.internal.ads.ss1.x"
+   ]
+  },
+  {
+   "member": "android.media.AudioDescriptor.getStandard()",
+   "desc": "()I",
+   "callers": [
+    "com.google.android.gms.internal.ads.ss1.a"
+   ]
+  },
+  {
+   "member": "android.media.AudioDeviceInfo.getAudioDescriptors()",
+   "desc": "()Ljava/util/List;",
+   "callers": [
+    "com.google.android.gms.internal.ads.ss1.p"
+   ]
+  },
+  {
+   "member": "android.media.AudioDeviceInfo.getSpeakerLayoutChannelMask()",
+   "desc": "()I",
+   "callers": [
+    "com.google.android.gms.internal.ads.u0.a"
+   ]
+  },
+  {
+   "member": "android.media.AudioManager.getAudioDevicesForAttributes()",
+   "desc": "(Landroid/media/AudioAttributes;)Ljava/util/List;",
+   "callers": [
+    "com.google.android.gms.internal.ads.y1.g"
+   ]
+  },
+  {
+   "member": "android.media.AudioManager.getDirectPlaybackSupport()",
+   "desc": "(Landroid/media/AudioFormat;Landroid/media/AudioAttributes;)I",
+   "callers": [
+    "com.google.android.gms.internal.ads.y1.a"
+   ]
+  },
+  {
+   "member": "android.media.AudioManager.getDirectProfilesForAttributes()",
+   "desc": "(Landroid/media/AudioAttributes;)Ljava/util/List;",
+   "callers": [
+    "com.google.android.gms.internal.ads.y1.l"
+   ]
+  },
+  {
+   "member": "android.media.AudioManager.getPlaybackOffloadSupport()",
+   "desc": "(Landroid/media/AudioFormat;Landroid/media/AudioAttributes;)I",
+   "callers": [
+    "com.google.android.gms.internal.ads.ss1.b"
+   ]
+  },
+  {
+   "member": "android.media.AudioRouting.getRoutedDevice()",
+   "desc": "()Landroid/media/AudioDeviceInfo;",
+   "callers": [
+    "com.google.android.gms.internal.ads.oi0.run"
+   ]
+  },
+  {
+   "member": "android.media.AudioTrack.addOnRoutingChangedListener()",
+   "desc": "(Landroid/media/AudioRouting$OnRoutingChangedListener;Landroid/os/Handler;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.s91.<init>"
+   ]
+  },
+  {
+   "member": "android.media.AudioTrack.isDirectPlaybackSupported()",
+   "desc": "(Landroid/media/AudioFormat;Landroid/media/AudioAttributes;)Z",
+   "callers": [
+    "com.google.android.gms.internal.ads.l60.r"
+   ]
+  },
+  {
+   "member": "android.media.AudioTrack.registerStreamEventCallback()",
+   "desc": "(Ljava/util/concurrent/Executor;Landroid/media/AudioTrack$StreamEventCallback;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.l60.n"
+   ]
+  },
+  {
+   "member": "android.media.AudioTrack.removeOnRoutingChangedListener()",
+   "desc": "(Landroid/media/AudioRouting$OnRoutingChangedListener;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.eu1.m"
+   ]
+  },
+  {
+   "member": "android.media.AudioTrack.setLogSessionId()",
+   "desc": "(Landroid/media/metrics/LogSessionId;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.ss1.r"
+   ]
+  },
+  {
+   "member": "android.media.AudioTrack.unregisterStreamEventCallback()",
+   "desc": "(Landroid/media/AudioTrack$StreamEventCallback;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.l60.o"
+   ]
+  },
+  {
+   "member": "android.media.AudioTrack$Builder.setContext()",
+   "desc": "(Landroid/content/Context;)Landroid/media/AudioTrack$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.kb.x"
+   ]
+  },
+  {
+   "member": "android.media.LoudnessCodecController.addMediaCodec()",
+   "desc": "(Landroid/media/MediaCodec;)Z",
+   "callers": [
+    "com.google.android.gms.internal.ads.lb.f"
+   ]
+  },
+  {
+   "member": "android.media.LoudnessCodecController.create()",
+   "desc": "(ILjava/util/concurrent/Executor;Landroid/media/LoudnessCodecController$OnLoudnessCodecUpdateListener;)Landroid/media/LoudnessCodecController;",
+   "callers": [
+    "com.google.android.gms.internal.ads.lb.a"
+   ]
+  },
+  {
+   "member": "android.media.LoudnessCodecController.removeMediaCodec()",
+   "desc": "(Landroid/media/MediaCodec;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.lb.d"
+   ]
+  },
+  {
+   "member": "android.media.MediaCodec.detachOutputSurface()",
+   "desc": "()V",
+   "callers": [
+    "com.google.android.gms.internal.ads.lb.e"
+   ]
+  },
+  {
+   "member": "android.media.MediaCodec.subscribeToVendorParameters()",
+   "desc": "(Ljava/util/List;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.ss1.s"
+   ]
+  },
+  {
+   "member": "android.media.MediaCodec$CryptoInfo$Pattern.set()",
+   "desc": "(II)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.xw1.c"
+   ]
+  },
+  {
+   "member": "android.media.MediaDrm$MediaDrmStateException.getDiagnosticInfo()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "com.google.android.gms.internal.ads.ts1.h"
+   ]
+  },
+  {
+   "member": "android.media.MediaPlayer.getMetrics()",
+   "desc": "()Landroid/os/PersistableBundle;",
+   "callers": [
+    "com.google.android.gms.internal.ads.f1.o"
+   ]
+  },
+  {
+   "member": "android.media.RouteDiscoveryPreference$Builder.<init>",
+   "desc": "(Ljava/util/List;Z)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.v1.f"
+   ]
+  },
+  {
+   "member": "android.media.RouteDiscoveryPreference$Builder.build()",
+   "desc": "()Landroid/media/RouteDiscoveryPreference;",
+   "callers": [
+    "com.google.android.gms.internal.ads.v1.n"
+   ]
+  },
+  {
+   "member": "android.media.Spatializer.getSpatializedChannelMasks()",
+   "desc": "()Ljava/util/List;",
+   "callers": [
+    "com.google.android.gms.internal.ads.u0.c"
+   ]
+  },
+  {
+   "member": "android.media.metrics.MediaMetricsManager.createPlaybackSession()",
+   "desc": "()Landroid/media/metrics/PlaybackSession;",
+   "callers": [
+    "com.google.android.gms.internal.ads.lf.h"
+   ]
+  },
+  {
+   "member": "android.media.metrics.NetworkEvent$Builder.build()",
+   "desc": "()Landroid/media/metrics/NetworkEvent;",
+   "callers": [
+    "com.google.android.gms.internal.ads.lf.e"
+   ]
+  },
+  {
+   "member": "android.media.metrics.NetworkEvent$Builder.setNetworkType()",
+   "desc": "(I)Landroid/media/metrics/NetworkEvent$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.ss1.i"
+   ]
+  },
+  {
+   "member": "android.media.metrics.NetworkEvent$Builder.setTimeSinceCreatedMillis()",
+   "desc": "(J)Landroid/media/metrics/NetworkEvent$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.ss1.j"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackErrorEvent$Builder.build()",
+   "desc": "()Landroid/media/metrics/PlaybackErrorEvent;",
+   "callers": [
+    "com.google.android.gms.internal.ads.ss1.l"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackErrorEvent$Builder.setErrorCode()",
+   "desc": "(I)Landroid/media/metrics/PlaybackErrorEvent$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.lf.f"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackErrorEvent$Builder.setException()",
+   "desc": "(Ljava/lang/Exception;)Landroid/media/metrics/PlaybackErrorEvent$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.ss1.k"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackErrorEvent$Builder.setSubErrorCode()",
+   "desc": "(I)Landroid/media/metrics/PlaybackErrorEvent$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.rs1.c"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackErrorEvent$Builder.setTimeSinceCreatedMillis()",
+   "desc": "(J)Landroid/media/metrics/PlaybackErrorEvent$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.lf.g"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackMetrics$Builder.build()",
+   "desc": "()Landroid/media/metrics/PlaybackMetrics;",
+   "callers": [
+    "com.google.android.gms.internal.ads.rs1.h"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackMetrics$Builder.setAudioUnderrunCount()",
+   "desc": "(I)Landroid/media/metrics/PlaybackMetrics$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.rs1.j"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackMetrics$Builder.setDrmType()",
+   "desc": "(I)Landroid/media/metrics/PlaybackMetrics$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.ss1.t"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackMetrics$Builder.setMediaDurationMillis()",
+   "desc": "(J)Landroid/media/metrics/PlaybackMetrics$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.lf.q"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackMetrics$Builder.setNetworkBytesRead()",
+   "desc": "(J)Landroid/media/metrics/PlaybackMetrics$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.rs1.t"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackMetrics$Builder.setNetworkTransferDurationMillis()",
+   "desc": "(J)Landroid/media/metrics/PlaybackMetrics$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.rs1.k"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackMetrics$Builder.setPlaybackType()",
+   "desc": "(I)Landroid/media/metrics/PlaybackMetrics$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.lf.B"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackMetrics$Builder.setPlayerName()",
+   "desc": "(Ljava/lang/String;)Landroid/media/metrics/PlaybackMetrics$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.rs1.e"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackMetrics$Builder.setPlayerVersion()",
+   "desc": "(Ljava/lang/String;)Landroid/media/metrics/PlaybackMetrics$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.rs1.r"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackMetrics$Builder.setStreamSource()",
+   "desc": "(I)Landroid/media/metrics/PlaybackMetrics$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.rs1.B"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackMetrics$Builder.setStreamType()",
+   "desc": "(I)Landroid/media/metrics/PlaybackMetrics$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.lf.p"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackMetrics$Builder.setVideoFramesDropped()",
+   "desc": "(I)Landroid/media/metrics/PlaybackMetrics$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.rs1.s"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackMetrics$Builder.setVideoFramesPlayed()",
+   "desc": "(I)Landroid/media/metrics/PlaybackMetrics$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.rs1.y"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackSession.getSessionId()",
+   "desc": "()Landroid/media/metrics/LogSessionId;",
+   "callers": [
+    "com.google.android.gms.internal.ads.rs1.a"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackSession.reportNetworkEvent()",
+   "desc": "(Landroid/media/metrics/NetworkEvent;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.rs1.l"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackSession.reportPlaybackErrorEvent()",
+   "desc": "(Landroid/media/metrics/PlaybackErrorEvent;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.lf.r"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackSession.reportPlaybackMetrics()",
+   "desc": "(Landroid/media/metrics/PlaybackMetrics;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.rs1.m"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackSession.reportPlaybackStateEvent()",
+   "desc": "(Landroid/media/metrics/PlaybackStateEvent;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.lf.s"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackSession.reportTrackChangeEvent()",
+   "desc": "(Landroid/media/metrics/TrackChangeEvent;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.rs1.n"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackStateEvent$Builder.build()",
+   "desc": "()Landroid/media/metrics/PlaybackStateEvent;",
+   "callers": [
+    "com.google.android.gms.internal.ads.lf.k"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackStateEvent$Builder.setState()",
+   "desc": "(I)Landroid/media/metrics/PlaybackStateEvent$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.lf.i"
+   ]
+  },
+  {
+   "member": "android.media.metrics.PlaybackStateEvent$Builder.setTimeSinceCreatedMillis()",
+   "desc": "(J)Landroid/media/metrics/PlaybackStateEvent$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.lf.j"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.<init>",
+   "desc": "(I)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.rs1.i"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.build()",
+   "desc": "()Landroid/media/metrics/TrackChangeEvent;",
+   "callers": [
+    "com.google.android.gms.internal.ads.lf.m"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.setAudioSampleRate()",
+   "desc": "(I)Landroid/media/metrics/TrackChangeEvent$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.lf.u"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.setBitrate()",
+   "desc": "(I)Landroid/media/metrics/TrackChangeEvent$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.rs1.v"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.setChannelCount()",
+   "desc": "(I)Landroid/media/metrics/TrackChangeEvent$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.rs1.D"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.setCodecName()",
+   "desc": "(Ljava/lang/String;)Landroid/media/metrics/TrackChangeEvent$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.rs1.A"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.setContainerMimeType()",
+   "desc": "(Ljava/lang/String;)Landroid/media/metrics/TrackChangeEvent$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.rs1.q"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.setHeight()",
+   "desc": "(I)Landroid/media/metrics/TrackChangeEvent$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.rs1.C"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.setLanguage()",
+   "desc": "(Ljava/lang/String;)Landroid/media/metrics/TrackChangeEvent$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.lf.v"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.setLanguageRegion()",
+   "desc": "(Ljava/lang/String;)Landroid/media/metrics/TrackChangeEvent$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.lf.C"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.setSampleMimeType()",
+   "desc": "(Ljava/lang/String;)Landroid/media/metrics/TrackChangeEvent$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.rs1.w"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.setTimeSinceCreatedMillis()",
+   "desc": "(J)Landroid/media/metrics/TrackChangeEvent$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.lf.l"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.setTrackChangeReason()",
+   "desc": "(I)Landroid/media/metrics/TrackChangeEvent$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.rs1.p"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.setVideoFrameRate()",
+   "desc": "(F)Landroid/media/metrics/TrackChangeEvent$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.lf.t"
+   ]
+  },
+  {
+   "member": "android.media.metrics.TrackChangeEvent$Builder.setWidth()",
+   "desc": "(I)Landroid/media/metrics/TrackChangeEvent$Builder;",
+   "callers": [
+    "com.google.android.gms.internal.ads.rs1.z"
+   ]
+  },
+  {
+   "member": "android.os.ParcelFileDescriptor.createPipe()",
+   "desc": "()[Landroid/os/ParcelFileDescriptor;",
+   "callers": [
+    "com.google.android.gms.internal.ads.f20.o"
+   ]
+  },
+  {
+   "member": "android.renderscript.Allocation.copyTo()",
+   "desc": "(Landroid/graphics/Bitmap;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.my.h"
+   ]
+  },
+  {
+   "member": "android.renderscript.Allocation.createFromBitmap()",
+   "desc": "(Landroid/renderscript/RenderScript;Landroid/graphics/Bitmap;)Landroid/renderscript/Allocation;",
+   "callers": [
+    "com.google.android.gms.internal.ads.my.h"
+   ]
+  },
+  {
+   "member": "android.renderscript.Element.U8_4()",
+   "desc": "(Landroid/renderscript/RenderScript;)Landroid/renderscript/Element;",
+   "callers": [
+    "com.google.android.gms.internal.ads.my.h"
+   ]
+  },
+  {
+   "member": "android.renderscript.RenderScript.create()",
+   "desc": "(Landroid/content/Context;)Landroid/renderscript/RenderScript;",
+   "callers": [
+    "com.google.android.gms.internal.ads.my.h"
+   ]
+  },
+  {
+   "member": "android.renderscript.ScriptIntrinsicBlur.create()",
+   "desc": "(Landroid/renderscript/RenderScript;Landroid/renderscript/Element;)Landroid/renderscript/ScriptIntrinsicBlur;",
+   "callers": [
+    "com.google.android.gms.internal.ads.my.h"
+   ]
+  },
+  {
+   "member": "android.renderscript.ScriptIntrinsicBlur.forEach()",
+   "desc": "(Landroid/renderscript/Allocation;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.my.h"
+   ]
+  },
+  {
+   "member": "android.renderscript.ScriptIntrinsicBlur.setInput()",
+   "desc": "(Landroid/renderscript/Allocation;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.my.h"
+   ]
+  },
+  {
+   "member": "android.renderscript.ScriptIntrinsicBlur.setRadius()",
+   "desc": "(F)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.my.h"
+   ]
+  },
+  {
+   "member": "android.telephony.TelephonyDisplayInfo.getOverrideNetworkType()",
+   "desc": "()I",
+   "callers": [
+    "com.google.android.gms.internal.ads.v1.b"
+   ]
+  },
+  {
+   "member": "android.telephony.TelephonyManager.registerTelephonyCallback()",
+   "desc": "(Ljava/util/concurrent/Executor;Landroid/telephony/TelephonyCallback;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.lf.x"
+   ]
+  },
+  {
+   "member": "android.telephony.TelephonyManager.unregisterTelephonyCallback()",
+   "desc": "(Landroid/telephony/TelephonyCallback;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.lf.w"
+   ]
+  },
+  {
+   "member": "android.util.SparseArray.contentHashCode()",
+   "desc": "()I",
+   "callers": [
+    "com.google.android.gms.internal.ads.ss1.d"
+   ]
+  },
+  {
+   "member": "android.view.Choreographer$FrameData.getFrameTimelines()",
+   "desc": "()[Landroid/view/Choreographer$FrameTimeline;",
+   "callers": [
+    "com.google.android.gms.internal.ads.y1.k"
+   ]
+  },
+  {
+   "member": "android.view.Choreographer$FrameTimeline.getExpectedPresentationTimeNanos()",
+   "desc": "()J",
+   "callers": [
+    "com.google.android.gms.internal.ads.y1.c"
+   ]
+  },
+  {
+   "member": "android.view.Display.getHdrCapabilities()",
+   "desc": "()Landroid/view/Display$HdrCapabilities;",
+   "callers": [
+    "com.google.android.gms.internal.ads.o00.m"
+   ]
+  },
+  {
+   "member": "android.view.Display$HdrCapabilities.getSupportedHdrTypes()",
+   "desc": "()[I",
+   "callers": [
+    "com.google.android.gms.internal.ads.o00.m"
+   ]
+  },
+  {
+   "member": "android.view.DisplayCutout.<init>",
+   "desc": "(Landroid/graphics/Rect;Ljava/util/List;)V",
+   "callers": [
+    "p.a.a"
+   ]
+  },
+  {
+   "member": "android.view.RoundedCorner.getRadius()",
+   "desc": "()I",
+   "callers": [
+    "com.google.android.gms.internal.ads.lf.b"
+   ]
+  },
+  {
+   "member": "android.view.View.isScrollContainer()",
+   "desc": "()Z",
+   "callers": [
+    "com.google.android.gms.internal.ads.si.d"
+   ]
+  },
+  {
+   "member": "android.view.Window.setBackgroundBlurRadius()",
+   "desc": "(I)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.ss1.u"
+   ]
+  },
+  {
+   "member": "android.view.WindowInsets.getRoundedCorner()",
+   "desc": "(I)Landroid/view/RoundedCorner;",
+   "callers": [
+    "com.google.android.gms.internal.ads.lf.n"
+   ]
+  },
+  {
+   "member": "android.webkit.RenderProcessGoneDetail.didCrash()",
+   "desc": "()Z",
+   "callers": [
+    "i1.l0.f"
+   ]
+  },
+  {
+   "member": "android.webkit.RenderProcessGoneDetail.rendererPriorityAtExit()",
+   "desc": "()I",
+   "callers": [
+    "i1.l0.a"
+   ]
+  },
+  {
+   "member": "android.webkit.WebStorage$QuotaUpdater.updateQuota()",
+   "desc": "(J)V",
+   "callers": [
+    "com.google.android.gms.ads.internal.webview.j.onExceededDatabaseQuota"
+   ]
+  },
+  {
+   "member": "android.webkit.WebView.onGenericMotionEvent()",
+   "desc": "(Landroid/view/MotionEvent;)Z",
+   "callers": [
+    "com.google.android.gms.ads.internal.webview.AdWebViewImpl.onGenericMotionEvent"
+   ]
+  },
+  {
+   "member": "android.webkit.WebView.setTextClassifier()",
+   "desc": "(Landroid/view/textclassifier/TextClassifier;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.gt0.d"
+   ]
+  },
+  {
+   "member": "android.webkit.WebViewClient.onFormResubmission()",
+   "desc": "(Landroid/webkit/WebView;Landroid/os/Message;Landroid/os/Message;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.ht0.onFormResubmission"
+   ]
+  },
+  {
+   "member": "android.webkit.WebViewClient.onReceivedClientCertRequest()",
+   "desc": "(Landroid/webkit/WebView;Landroid/webkit/ClientCertRequest;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.ht0.onReceivedClientCertRequest"
+   ]
+  },
+  {
+   "member": "android.webkit.WebViewClient.onReceivedHttpAuthRequest()",
+   "desc": "(Landroid/webkit/WebView;Landroid/webkit/HttpAuthHandler;Ljava/lang/String;Ljava/lang/String;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.ht0.onReceivedHttpAuthRequest"
+   ]
+  },
+  {
+   "member": "android.webkit.WebViewClient.onReceivedLoginRequest()",
+   "desc": "(Landroid/webkit/WebView;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.ht0.onReceivedLoginRequest"
+   ]
+  },
+  {
+   "member": "android.webkit.WebViewClient.onReceivedSslError()",
+   "desc": "(Landroid/webkit/WebView;Landroid/webkit/SslErrorHandler;Landroid/net/http/SslError;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.ht0.onReceivedSslError"
+   ]
+  },
+  {
+   "member": "android.webkit.WebViewClient.onUnhandledKeyEvent()",
+   "desc": "(Landroid/webkit/WebView;Landroid/view/KeyEvent;)V",
+   "callers": [
+    "com.google.android.gms.internal.ads.ht0.onUnhandledKeyEvent"
+   ]
+  },
+  {
+   "member": "android.webkit.WebViewClient.shouldOverrideKeyEvent()",
+   "desc": "(Landroid/webkit/WebView;Landroid/view/KeyEvent;)Z",
+   "callers": [
+    "com.google.android.gms.internal.ads.ht0.shouldOverrideKeyEvent"
+   ]
+  },
+  {
+   "member": "android.widget.Toolbar.setTitleMarginStart()",
+   "desc": "(I)V",
+   "callers": [
+    "h1.d.V3"
+   ]
+  }
+ ],
+ "missing_classes": [
+  "android.media.metrics.TrackChangeEvent$Builder (17)",
+  "android.media.metrics.PlaybackMetrics$Builder (16)",
+  "android.media.metrics.PlaybackErrorEvent$Builder (6)",
+  "android.media.metrics.PlaybackSession (6)",
+  "android.adservices.topics.GetTopicsRequest$Builder (4)",
+  "android.media.LoudnessCodecController (4)",
+  "android.media.metrics.NetworkEvent$Builder (4)",
+  "android.media.metrics.PlaybackStateEvent$Builder (4)",
+  "android.renderscript.ScriptIntrinsicBlur (4)",
+  "android.adservices.measurement.MeasurementManager (3)",
+  "android.adservices.topics.Topic (3)",
+  "android.renderscript.Allocation (3)",
+  "android.content.pm.ApkChecksum (2)",
+  "android.media.AudioDescriptor (2)",
+  "android.media.RouteDiscoveryPreference$Builder (2)",
+  "android.webkit.RenderProcessGoneDetail (2)",
+  "android.webkit.WebStorage$QuotaUpdater (2)",
+  "android.adservices.measurement.DeletionRequest$Builder (1)",
+  "android.adservices.topics.GetTopicsResponse (1)",
+  "android.adservices.topics.TopicsManager (1)",
+  "android.app.ApplicationExitInfo (1)",
+  "android.app.sdksandbox.sdkprovider.SdkSandboxController (1)",
+  "android.media.AudioRouting (1)",
+  "android.media.MediaDrm$MediaDrmStateException (1)",
+  "android.media.metrics.MediaMetricsManager (1)",
+  "android.renderscript.Element (1)",
+  "android.renderscript.RenderScript (1)",
+  "android.telephony.TelephonyDisplayInfo (1)",
+  "android.view.Choreographer$FrameTimeline (1)",
+  "android.view.Display$HdrCapabilities (1)",
+  "android.view.RoundedCorner (1)",
+  "android.view.textclassifier.TextClassifier (1)",
+  "dalvik.system.DelegateLastClassLoader (1)"
+ ],
+ "java_gaps": [
+  "class not in rt  javax/microedition/khronos/egl/EGL10  x12",
+  "class not in rt  javax/microedition/khronos/egl/EGLContext  x1"
+ ],
+ "java_used_at_run_time": [],
+ "play_services": [
+  "| Google Sign-In | works as Sign in with Apple: the account's ID token is Apple's | Sign in with Apple capability; your server checks the token with Apple (audience = bundle id), not Google |",
+  "| Google Mobile Ads | not swapped: the app was shrunk (R8) and most of Google's ads classes were renamed, so its ads don't show | convert a build that keeps them: -keep class com.google.android.gms.ads.** { *; } in the app's ProGuard rules |"
+ ],
+ "native_libraries": [],
+ "native_translation": [],
+ "native_methods_hit": [],
+ "errors_caught": [],
+ "first_error": "",
+ "hung": [],
+ "bytecode_problems": [],
+ "ai": {
+  "enabled": false,
+  "status": "off"
+ },
+ "ai_classes": [],
+ "ios": {
+  "ipa_built": true,
+  "simulator_build_errors": [],
+  "ipa_build_errors": [],
+  "simulator_summary": [
+   "SUMMARY: PASS. launched, still running, crash reports 0, steps 5 ok / 0 failed, expects 5 passed / 0 failed",
+   "app: com.duckyisc00l.adscheckmin (AdsCheckMin)",
+   "simulator: iPhone SE E72ADCE3-924A-4B15-95BB-653A8DB412F5",
+   "Mach-O 64-bit executable x86_64",
+   "com.duckyisc00l.adscheckmin: 24496",
+   "launched (try 1)",
+   "## input steps",
+   "input tool: axe v2.4.1-dirty",
+   "screen: 375x667 points (steps may give X and Y in points or as 50%)",
+   "shot start",
+   "ui start: (no text in the accessibility tree: a game view, or not loaded yet)",
+   "expect \"Banner loaded\": PASS",
+   "tapon \"Interstitial\" (at 77 107)",
+   "shot interstitial",
+   "ui interstitial: Ads Check | Vertical scroll bar, 1 page | 0% | Horizontal scroll bar, 1 page | Test mode | Close Advertisement"
+  ],
+  "called_missing_on_simulator": []
+ },
+ "became_iphone_parts": [],
+ "iphone_keeps_to_apple": [],
+ "summary": "0 Android parts called but not translated; 99.1% of Android uses covered; IPA built",
+ "verdict": "Stopped by: nothing; it ran with no errors and no missing parts on the test run.",
+ "feedback": "APK2IPA missing-parts feedback v1\napp: Ads Check | package lab.adscheck | version 1.0 | sdk 24-36\nconverter: 52edb62cd1 | 2026-12-29 09:38 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52492492212\nsummary: 0 Android parts called but not translated; 99.1% of Android uses covered; IPA built\nverdict: Stopped by: nothing; it ran with no errors and no missing parts on the test run.\nreached-not-called:\n  android.content.pm.PackageManager.requestChecksums()\n  android.media.metrics.PlaybackMetrics$Builder.addExperimentId()\n  android.media.metrics.TrackChangeEvent$Builder.setTrackState()\n  android.view.View.getDrawingCache()\n  android.webkit.WebViewClient.onRenderProcessGone()\n  android.webkit.WebViewClient.onSafeBrowsingHit()\n  android.adservices.measurement.MeasurementManager.getMeasurementApiStatus()\n  android.adservices.measurement.MeasurementManager.registerSource()\n  android.adservices.measurement.MeasurementManager.registerTrigger()\n  android.adservices.topics.GetTopicsRequest$Builder.build()\n  android.adservices.topics.GetTopicsRequest$Builder.setAdsSdkName()\n  android.adservices.topics.GetTopicsRequest$Builder.setShouldRecordObservation()\n  android.adservices.topics.GetTopicsResponse.getTopics()\n  android.adservices.topics.Topic.getModelVersion()\n  android.adservices.topics.Topic.getTaxonomyVersion()\n  android.adservices.topics.Topic.getTopicId()\n  android.adservices.topics.TopicsManager.getTopics()\n  android.app.AppOpsManager.noteProxyOp()\n  android.app.ApplicationExitInfo.getReason()\n  android.app.Fragment.dump()\n  android.app.Notification$Builder.setLocusId()\n  android.app.sdksandbox.sdkprovider.SdkSandboxController.getClientPackageName()\n  android.content.ClipData.newIntent()\n  android.content.Context.bindService()\n  android.content.pm.ApkChecksum.getType()\n  android.content.pm.ApkChecksum.getValue()\n  android.graphics.drawable.Icon.createWithAdaptiveBitmapContentUri()\n  android.graphics.drawable.Icon.getResPackage()\n  android.graphics.drawable.Icon.getUri()\n  android.graphics.drawable.Icon.setTintMode()\n  android.media.AudioDescriptor.getDescriptor()\n  android.media.AudioDescriptor.getStandard()\n  android.media.AudioDeviceInfo.getAudioDescriptors()\n  android.media.AudioDeviceInfo.getSpeakerLayoutChannelMask()\n  android.media.AudioManager.getAudioDevicesForAttributes()\n  android.media.AudioManager.getDirectPlaybackSupport()\n  android.media.AudioManager.getDirectProfilesForAttributes()\n  android.media.AudioManager.getPlaybackOffloadSupport()\n  android.media.AudioRouting.getRoutedDevice()\n  android.media.AudioTrack.addOnRoutingChangedListener()\n  ... and 98 more\nmissing-classes:\n  android.media.metrics.TrackChangeEvent$Builder (17)\n  android.media.metrics.PlaybackMetrics$Builder (16)\n  android.media.metrics.PlaybackErrorEvent$Builder (6)\n  android.media.metrics.PlaybackSession (6)\n  android.adservices.topics.GetTopicsRequest$Builder (4)\n  android.media.LoudnessCodecController (4)\n  android.media.metrics.NetworkEvent$Builder (4)\n  android.media.metrics.PlaybackStateEvent$Builder (4)\n  android.renderscript.ScriptIntrinsicBlur (4)\n  android.adservices.measurement.MeasurementManager (3)\n  android.adservices.topics.Topic (3)\n  android.renderscript.Allocation (3)\n  android.content.pm.ApkChecksum (2)\n  android.media.AudioDescriptor (2)\n  android.media.RouteDiscoveryPreference$Builder (2)\n  android.webkit.RenderProcessGoneDetail (2)\n  android.webkit.WebStorage$QuotaUpdater (2)\n  android.adservices.measurement.DeletionRequest$Builder (1)\n  android.adservices.topics.GetTopicsResponse (1)\n  android.adservices.topics.TopicsManager (1)\n  android.app.ApplicationExitInfo (1)\n  android.app.sdksandbox.sdkprovider.SdkSandboxController (1)\n  android.media.AudioRouting (1)\n  android.media.MediaDrm$MediaDrmStateException (1)\n  android.media.metrics.MediaMetricsManager (1)\n  android.renderscript.Element (1)\n  android.renderscript.RenderScript (1)\n  android.telephony.TelephonyDisplayInfo (1)\n  android.view.Choreographer$FrameTimeline (1)\n  android.view.Display$HdrCapabilities (1)\n  ... and 3 more\njava:\n  class not in rt  javax/microedition/khronos/egl/EGL10  x12\n  class not in rt  javax/microedition/khronos/egl/EGLContext  x1\nend"
+}

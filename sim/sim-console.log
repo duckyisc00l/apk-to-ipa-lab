@@ -1,0 +1,513 @@
+2026-12-29 10:03:53.689 AdsCheckMin[24496:69908] perf: probe on
+2026-12-29 10:03:53.739 AdsCheckMin[24496:70033] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-29 10:03:53.739 AdsCheckMin[24496:70033] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-29 10:03:53.741 AdsCheckMin[24496:70033] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@106d8540)
+2026-12-29 10:03:53.742 AdsCheckMin[24496:70033] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@106d8120)
+2026-12-29 10:03:53.812 AdsCheckMin[24496:70033] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-29 10:03:53.812 AdsCheckMin[24496:70033] netcheck: KeyStore BKS ok (0 entries)
+2026-12-29 10:03:53.894 AdsCheckMin[24496:69908] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-29 10:03:54.084 AdsCheckMin[24496:69908] droid: data in this app's own folder
+2026-12-29 10:03:54.106 AdsCheckMin[24496:69908] droid: start lab.adscheck density 2.0 screen 750x1294
+2026-12-29 10:03:54.109 AdsCheckMin[24496:69908] droid: provider com.google.android.gms.ads.MobileAdsInitProvider not created: java.lang.ClassNotFoundException: com.google.android.gms.ads.MobileAdsInitProvider
+2026-12-29 10:03:54.112 AdsCheckMin[24496:69908] D/WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+2026-12-29 10:03:54.172 AdsCheckMin[24496:69908] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-29 10:03:54.196 AdsCheckMin[24496:69908] droid-check: Locale methods: toLanguageTag | of 21 | toLanguageTag() = en-US
+2026-12-29 10:03:54.199 AdsCheckMin[24496:69908] droid: content frame 0,20 375x647 of 375x667 points
+2026-12-29 10:03:54.416 AdsCheckMin[24496:69908] droid: resume lab.adscheck.MainActivity
+2026-12-29 10:03:54.423 AdsCheckMin[24496:69908] perf: first text measure on the main thread 0 ms
+2026-12-29 10:03:54.425 AdsCheckMin[24496:70063] I/UserMessagingPlatform: Use new ConsentDebugSettings.Builder().addTestDeviceHashedId("3DA07144E422030AD125BEAB93DFA646") to set this as a debug device.
+2026-12-29 10:03:54.426 AdsCheckMin[24496:70063] D/UserMessagingPlatform: Stored info not exists: IABTCF_TCString
+2026-12-29 10:03:54.427 AdsCheckMin[24496:70063] D/UserMessagingPlatform: Stored info not exists: IABGPP_HDR_GppString
+2026-12-29 10:03:54.427 AdsCheckMin[24496:70063] D/UserMessagingPlatform: Stored info not exists: IABGPP_GppSID
+2026-12-29 10:03:54.427 AdsCheckMin[24496:70063] D/UserMessagingPlatform: Stored info not exists: IABUSPrivacy_String
+2026-12-29 10:03:54.481 AdsCheckMin[24496:70042] perf: warmed the main font in 77 ms (background, from main())
+2026-12-29 10:03:54.726 AdsCheckMin[24496:69908] perf: flat views 8, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-29 10:03:54.726 AdsCheckMin[24496:69908] perf: first frame 7929 ms after launch, 1038 ms after main()
+2026-12-29 10:03:54.726 AdsCheckMin[24496:69908] perf: startup (ms after main): app delegate 182, didFinishLaunching 207, native libraries 242, droid start 419, Application made 420, providers 451, Application.onCreate 491, window 664, MainActivity resumed 728, MainActivity.onCreate 734, first frame 1038
+2026-12-29 10:03:54.727 AdsCheckMin[24496:69908] perf: stall 321 ms = app code (taps, posts) 20 ms (inflating 6 ms, 1 layouts), frame pass 0 ms (measure+layout 3 ms), drawing 18 ms (9 views), other 282 ms
+2026-12-29 10:03:54.727 AdsCheckMin[24496:69908] frames: display link silent, using timers at 60 Hz
+2026-12-29 10:03:54.742 AdsCheckMin[24496:70033] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-29 10:03:54.977 AdsCheckMin[24496:70063] D/UserMessagingPlatform: Action[clear]: {"keys":["UMP_eids"]}
+2026-12-29 10:03:54.978 AdsCheckMin[24496:70063] D/UserMessagingPlatform: Action[write]: {"IABTCF_CmpSdkID":300,"UMP_consentModeValues":"4444","IABTCF_gdprApplies":0}
+2026-12-29 10:03:54.978 AdsCheckMin[24496:70063] D/UserMessagingPlatform: Writing to storage: [IABTCF_CmpSdkID] 300
+2026-12-29 10:03:54.979 AdsCheckMin[24496:70063] D/UserMessagingPlatform: Writing to storage: [UMP_consentModeValues] 4444
+2026-12-29 10:03:54.979 AdsCheckMin[24496:70063] D/UserMessagingPlatform: Writing to storage: [IABTCF_gdprApplies] 0
+2026-12-29 10:03:54.981 AdsCheckMin[24496:70063] D/UserMessagingPlatform: Action[write]: {"IABGPP_GppSID":"7"}
+2026-12-29 10:03:54.981 AdsCheckMin[24496:70063] D/UserMessagingPlatform: Writing to storage: [IABGPP_GppSID] 7
+2026-12-29 10:03:54.984 AdsCheckMin[24496:70063] D/UserMessagingPlatform: Action[write]: {"GppMetadata":"[[[7,[1798538634,969760000]]]]","IABGPP_HDR_GppString":"DBABL~BAAAAAAAAg"}
+2026-12-29 10:03:54.984 AdsCheckMin[24496:70063] D/UserMessagingPlatform: Writing to storage: [GppMetadata] [[[7,[1798538634,969760000]]]]
+2026-12-29 10:03:54.985 AdsCheckMin[24496:70063] D/UserMessagingPlatform: Writing to storage: [IABGPP_HDR_GppString] DBABL~BAAAAAAAAg
+2026-12-29 10:03:54.987 AdsCheckMin[24496:70063] D/UserMessagingPlatform: Action[write]: {"UMP_cdd":"ChQtNzg0NzY0Nzc0NDQzODIyMjY0MRIMCIqLztkGEIC6tc4D"}
+2026-12-29 10:03:54.987 AdsCheckMin[24496:70063] D/UserMessagingPlatform: Writing to storage: [UMP_cdd] ChQtNzg0NzY0Nzc0NDQzODIyMjY0MRIMCIqLztkGEIC6tc4D
+2026-12-29 10:03:55.060 AdsCheckMin[24496:69908] I/adscheck: consent status 1, can request ads true
+2026-12-29 10:03:55.062 AdsCheckMin[24496:69908] droid-gms: client-side Play services check answered by the stand-in (GoogleApiAvailability reports SUCCESS)
+2026-12-29 10:03:55.064 AdsCheckMin[24496:69908] E/DynamiteModule: Invalid GmsCore APK, remote loading disabled.
+2026-12-29 10:03:55.071 AdsCheckMin[24496:69908] droid-gms: ads: no iPhone ad codes were given to the converter, so Google's test ads show (they earn nothing)
+2026-12-29 10:03:55.071 AdsCheckMin[24496:69908] droid-ads: starting Google's iPhone ads kit (app ca-app-pub-3940256099942544~1458002511)
+2026-12-29 10:03:55.078 AdsCheckMin[24496:69908] E/DynamiteModule: Invalid GmsCore APK, remote loading disabled.
+2026-12-29 10:03:55.079 AdsCheckMin[24496:69908] droid-ads: engine: ClientApi call 18 (an ad format the iPhone kit doesn't have here) answered with nothing
+2026-12-29 10:03:55.080 AdsCheckMin[24496:69908] W/Ads: Could not get remote AdPreloaderCreator.
+m2.c: Could not load creator class.
+	at com.google.android.gms.internal.ads.dj.b(Unknown Source)
+	at e1.k.b(Unknown Source)
+	at e1.o.d(Unknown Source)
+	at com.google.android.gms.internal.ads.dj.<init>(Unknown Source)
+	at lab.adscheck.MainActivity.b(Unknown Source)
+	at com.google.android.gms.internal.consent_sdk.j.run(Unknown Source)
+	at android.os.Handler$Task.run(Handler.java:38)
+	at lab.droid.ios.IosBackend.guard(IosBackend.java:139)
+	at lab.droid.ios.IosBackend$3.run(IosBackend.java:64)
+	at org.robovm.objc.RunnableAsObjCBlockMarshaler.invoked(RunnableAsObjCBlockMarshaler.java:136)
+	at org.robovm.apple.uikit.UIApplication.main(Native Method)
+	at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:442)
+	at lab.droid.ios.Main.main(Main.java:118)
+Caused by: java.lang.ClassNotFoundException: com.google.android.gms.ads.AdPreloaderRemoteCreatorImpl
+	at java.lang.ClassLoader.findClass(ClassLoader.java:350)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:515)
+	at dalvik.system.BaseDexClassLoader.loadClass(BaseDexClassLoader.java:15)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:475)
+	... 13 more
+2026-12-29 10:03:55.081 AdsCheckMin[24496:69908] E/DynamiteModule: Invalid GmsCore APK, remote loading disabled.
+2026-12-29 10:03:55.082 AdsCheckMin[24496:69908] W/Ads: Could not get remote AdPreloaderCreator.
+m2.c: Could not load creator class.
+	at com.google.android.gms.internal.ads.dj.b(Unknown Source)
+	at e1.k.b(Unknown Source)
+	at e1.o.d(Unknown Source)
+	at com.google.android.gms.internal.ads.dj.<init>(Unknown Source)
+	at lab.adscheck.MainActivity.b(Unknown Source)
+	at com.google.android.gms.internal.consent_sdk.j.run(Unknown Source)
+	at android.os.Handler$Task.run(Handler.java:38)
+	at lab.droid.ios.IosBackend.guard(IosBackend.java:139)
+	at lab.droid.ios.IosBackend$3.run(IosBackend.java:64)
+	at org.robovm.objc.RunnableAsObjCBlockMarshaler.invoked(RunnableAsObjCBlockMarshaler.java:136)
+	at org.robovm.apple.uikit.UIApplication.main(Native Method)
+	at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:442)
+	at lab.droid.ios.Main.main(Main.java:118)
+Caused by: java.lang.ClassNotFoundException: com.google.android.gms.ads.AdPreloaderRemoteCreatorImpl
+	at java.lang.ClassLoader.findClass(ClassLoader.java:350)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:515)
+	at dalvik.system.BaseDexClassLoader.loadClass(BaseDexClassLoader.java:15)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:475)
+	... 13 more
+2026-12-29 10:03:55.084 AdsCheckMin[24496:69908] E/DynamiteModule: Invalid GmsCore APK, remote loading disabled.
+2026-12-29 10:03:55.084 AdsCheckMin[24496:69908] W/Ads: Could not get remote AdPreloaderCreator.
+m2.c: Could not load creator class.
+	at com.google.android.gms.internal.ads.dj.b(Unknown Source)
+	at e1.k.b(Unknown Source)
+	at e1.o.d(Unknown Source)
+	at com.google.android.gms.internal.ads.dj.<init>(Unknown Source)
+	at lab.adscheck.MainActivity.b(Unknown Source)
+	at com.google.android.gms.internal.consent_sdk.j.run(Unknown Source)
+	at android.os.Handler$Task.run(Handler.java:38)
+	at lab.droid.ios.IosBackend.guard(IosBackend.java:139)
+	at lab.droid.ios.IosBackend$3.run(IosBackend.java:64)
+	at org.robovm.objc.RunnableAsObjCBlockMarshaler.invoked(RunnableAsObjCBlockMarshaler.java:136)
+	at org.robovm.apple.uikit.UIApplication.main(Native Method)
+	at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:442)
+	at lab.droid.ios.Main.main(Main.java:118)
+Caused by: java.lang.ClassNotFoundException: com.google.android.gms.ads.AdPreloaderRemoteCreatorImpl
+	at java.lang.ClassLoader.findClass(ClassLoader.java:350)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:515)
+	at dalvik.system.BaseDexClassLoader.loadClass(BaseDexClassLoader.java:15)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:475)
+	... 13 more
+2026-12-29 10:03:55.089 AdsCheckMin[24496:70134] E/DynamiteModule: Invalid GmsCore APK, remote loading disabled.
+2026-12-29 10:03:55.092 AdsCheckMin[24496:70134] E/DynamiteModule: Invalid GmsCore APK, remote loading disabled.
+2026-12-29 10:03:55.093 AdsCheckMin[24496:70134] E/DynamiteModule: Invalid GmsCore APK, remote loading disabled.
+2026-12-29 10:03:55.411 AdsCheckMin[24496:69908] perf: stall 354 ms = app code (taps, posts) 350 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 3 ms
+2026-12-29 10:03:55.411 AdsCheckMin[24496:69908] perf: 21 frames, main thread stalls 2 over 16.7 ms, 2 over 50 ms, longest 354.1 ms, runtime work 88 us avg, 243 us max | so far 1 s drawing, 2 stalls, 2 over 50 ms, longest 354.1 ms, work max 243 us
+2026-12-29 10:03:55.412 AdsCheckMin[24496:69908] droid: window focus -> android.app.Activity$1 (held 996 ms for its threads)
+2026-12-29 10:03:55.469 AdsCheckMin[24496:69908] perf: stall 57 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 56 ms
+2026-12-29 10:03:55.556 AdsCheckMin[24496:69908] perf: stall 87 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 2 ms (2 views), other 84 ms
+2026-12-29 10:03:56.412 AdsCheckMin[24496:69908] perf: 2 frames, main thread stalls 2 over 16.7 ms, 2 over 50 ms, longest 87.0 ms, runtime work 238 us avg, 249 us max | so far 2 s drawing, 4 stalls, 4 over 50 ms, longest 354.1 ms, work max 249 us
+2026-12-29 10:03:56.693 AdsCheckMin[24496:69908] ax: check ok, 1 views hold painted text, 7 elements
+2026-12-29 10:03:57.388 AdsCheckMin[24496:70062] perf: warmed 18 view classes in 312 ms (background)
+2026-12-29 10:03:58.574 AdsCheckMin[24496:70051] perf: main thread busy 772 ms, at: IWeb$2$$BlockMarshaler0.invoke < IWeb$2$$BlockMarshaler0.invoke < IWeb$2.decidePolicyForNavigationAction:51 < IWeb$2.$cb$webView$decidePolicyForNavigationAction$decisionHandler$ < UIApplication.main < UIApplication.main:442 < Main.main:118
+2026-12-29 10:03:59.278 AdsCheckMin[24496:70051] perf: main thread busy 1477 ms, at: IWeb$2$$BlockMarshaler0.invoke < IWeb$2$$BlockMarshaler0.invoke < IWeb$2.decidePolicyForNavigationAction:51 < IWeb$2.$cb$webView$decidePolicyForNavigationAction$decisionHandler$ < UIApplication.main < UIApplication.main:442 < Main.main:118
+2026-12-29 10:03:59.546 AdsCheckMin[24496:70042] perf: warmed fallback fonts in 2064 ms (background), each ms: 1228 206 35 24 4 49 0 2 0 44 5 5 63 2 13 0 1 0
+2026-12-29 10:03:59.991 AdsCheckMin[24496:70051] perf: main thread busy 2189 ms, at: IWeb$2$$BlockMarshaler0.invoke < IWeb$2$$BlockMarshaler0.invoke < IWeb$2.decidePolicyForNavigationAction:51 < IWeb$2.$cb$webView$decidePolicyForNavigationAction$decisionHandler$ < UIApplication.main < UIApplication.main:442 < Main.main:118
+2026-12-29 10:04:00.705 AdsCheckMin[24496:70051] perf: main thread busy 2903 ms, at: IWeb$2$$BlockMarshaler0.invoke < IWeb$2$$BlockMarshaler0.invoke < IWeb$2.decidePolicyForNavigationAction:51 < IWeb$2.$cb$webView$decidePolicyForNavigationAction$decisionHandler$ < UIApplication.main < UIApplication.main:442 < Main.main:118
+2026-12-29 10:04:01.410 AdsCheckMin[24496:70051] perf: main thread busy 3609 ms, at: IWeb$2$$BlockMarshaler0.invoke < IWeb$2$$BlockMarshaler0.invoke < IWeb$2.decidePolicyForNavigationAction:51 < IWeb$2.$cb$webView$decidePolicyForNavigationAction$decisionHandler$ < UIApplication.main < UIApplication.main:442 < Main.main:118
+2026-12-29 10:04:02.116 AdsCheckMin[24496:70051] perf: main thread busy 4315 ms, at: IWeb$2$$BlockMarshaler0.invoke < IWeb$2$$BlockMarshaler0.invoke < IWeb$2.decidePolicyForNavigationAction:51 < IWeb$2.$cb$webView$decidePolicyForNavigationAction$decisionHandler$ < UIApplication.main < UIApplication.main:442 < Main.main:118
+2026-12-29 10:04:14.199 AdsCheckMin[24496:70059] droid-thread: WM.task-1 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1037)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1097)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 10:04:14.200 AdsCheckMin[24496:70059] droid-thread: Google consent worker #1 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:197)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:2056)
+    at java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:435)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1036)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1097)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 10:04:14.200 AdsCheckMin[24496:70059] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:574)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:87)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 10:04:14.200 AdsCheckMin[24496:70059] droid-thread: OkHttp ConnectionPool TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:197)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:2056)
+    at java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:435)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1036)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1097)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 10:04:14.201 AdsCheckMin[24496:70059] droid-thread: AdWorker(ClientDefault) #1 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:427)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:331)
+    at java.util.concurrent.SynchronousQueue.take(SynchronousQueue.java:893)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1037)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1097)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 10:04:14.201 AdsCheckMin[24496:70059] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:364)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:231)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:208)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 10:04:14.201 AdsCheckMin[24496:70059] droid-thread: main RUNNABLE
+    at lab.droid.ios.IWeb$2$$BlockMarshaler0.invoke(Native Method)
+    at lab.droid.ios.IWeb$2$$BlockMarshaler0.invoke(Unknown Source)
+    at lab.droid.ios.IWeb$2.decidePolicyForNavigationAction(IWeb.java:51)
+    at lab.droid.ios.IWeb$2.$cb$webView$decidePolicyForNavigationAction$decisionHandler$(IWeb.java)
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:442)
+    at lab.droid.ios.Main.main(Main.java:118)
+2026-12-29 10:04:14.202 AdsCheckMin[24496:70059] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:401)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:102)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 10:04:14.202 AdsCheckMin[24496:70059] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:364)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:131)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 10:04:14.202 AdsCheckMin[24496:70059] droid-thread: WM.task-2 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1037)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1097)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 10:04:14.202 AdsCheckMin[24496:70059] droid-thread: AdWorker(ClientSingle) #1 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1037)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1097)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 10:04:14.203 AdsCheckMin[24496:70059] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:991)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:44)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:18)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 10:04:39.805 AdsCheckMin[24496:69908] perf: startup at 15 s (ms after main): app delegate 182, didFinishLaunching 207, native libraries 242, droid start 419, Application made 420, providers 451, Application.onCreate 491, window 664, MainActivity resumed 728, MainActivity.onCreate 734
+2026-12-29 10:04:39.806 AdsCheckMin[24496:69908] perf: stall 42004 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 42004 ms
+2026-12-29 10:04:39.822 AdsCheckMin[24496:69908] perf: text input warmed in 15 ms
+2026-12-29 10:04:39.826 AdsCheckMin[24496:69908] W/UserMessagingPlatform: Web view timed out.
+2026-12-29 10:04:39.826 AdsCheckMin[24496:69908] E/UserMessagingPlatform: Failed to load and cache a form, error=Web view timed out.
+2026-12-29 10:04:39.826 AdsCheckMin[24496:69908] droid-ads: iPhone ads kit started
+2026-12-29 10:04:39.827 AdsCheckMin[24496:69908] I/adscheck: ads ready: [com.google.android.gms.ads.MobileAds]
+2026-12-29 10:04:39.828 AdsCheckMin[24496:69908] droid-ads: engine banner ca-app-pub-3940256099942544/6300978111 -> ca-app-pub-3940256099942544/2934735716 (375.0x50.0, kind 0)
+2026-12-29 10:04:39.831 AdsCheckMin[24496:69908] droid-ads: engine interstitial ca-app-pub-3940256099942544/1033173712 -> ca-app-pub-3940256099942544/4411468910
+2026-12-29 10:04:39.831 AdsCheckMin[24496:69908] droid-ads: engine rewarded ca-app-pub-3940256099942544/5224354917 -> ca-app-pub-3940256099942544/1712485313
+2026-12-29 10:04:39.861 AdsCheckMin[24496:69908] perf: stall 55 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (2 views), other 55 ms
+2026-12-29 10:04:39.922 AdsCheckMin[24496:69908] perf: stall 60 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 60 ms
+2026-12-29 10:04:40.387 AdsCheckMin[24496:69908] D/UserMessagingPlatform: Receive consent action: consent://consent/?action=configure_app_assets
+2026-12-29 10:04:40.388 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Action[configure_app_assets]: {}
+2026-12-29 10:04:40.389 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: UMP_CoMoAnalyticsStoragePurposeConsentStatus
+2026-12-29 10:04:40.389 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: UMP_CoMoAdPersonalizationPurposeConsentStatus
+2026-12-29 10:04:40.389 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: IDFA_freqCapNumViews
+2026-12-29 10:04:40.390 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: UMP_CoMoAdUserDataPurposeConsentStatus
+2026-12-29 10:04:40.390 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: IABTCF_idfaFlowControl
+2026-12-29 10:04:40.390 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: UMP_CoMoAdStoragePurposeConsentStatus
+2026-12-29 10:04:40.391 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: IABTCF_AddtlConsent
+2026-12-29 10:04:40.391 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: IABTCF_TCString
+2026-12-29 10:04:40.391 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: UMP_aaos
+2026-12-29 10:04:40.392 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: UMP_CoMoAnalyticsStoragePurposeConsentStatus
+2026-12-29 10:04:40.392 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: UMP_CoMoAdPersonalizationPurposeConsentStatus
+2026-12-29 10:04:40.392 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: IDFA_freqCapNumViews
+2026-12-29 10:04:40.392 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: UMP_CoMoAdUserDataPurposeConsentStatus
+2026-12-29 10:04:40.393 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: IABTCF_idfaFlowControl
+2026-12-29 10:04:40.393 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: UMP_CoMoAdStoragePurposeConsentStatus
+2026-12-29 10:04:40.393 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: IABTCF_AddtlConsent
+2026-12-29 10:04:40.394 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: IABTCF_TCString
+2026-12-29 10:04:40.394 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: UMP_aaos
+2026-12-29 10:04:40.394 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: UMP_CoMoAnalyticsStoragePurposeConsentStatus
+2026-12-29 10:04:40.395 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: UMP_CoMoAdPersonalizationPurposeConsentStatus
+2026-12-29 10:04:40.395 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: IDFA_freqCapNumViews
+2026-12-29 10:04:40.395 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: UMP_CoMoAdUserDataPurposeConsentStatus
+2026-12-29 10:04:40.395 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: IABTCF_idfaFlowControl
+2026-12-29 10:04:40.396 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: UMP_CoMoAdStoragePurposeConsentStatus
+2026-12-29 10:04:40.396 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: IABTCF_AddtlConsent
+2026-12-29 10:04:40.397 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: IABTCF_TCString
+2026-12-29 10:04:40.398 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: UMP_aaos
+2026-12-29 10:04:40.398 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: UMP_CoMoAnalyticsStoragePurposeConsentStatus
+2026-12-29 10:04:40.399 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: UMP_CoMoAdPersonalizationPurposeConsentStatus
+2026-12-29 10:04:40.399 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: IDFA_freqCapNumViews
+2026-12-29 10:04:40.399 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: UMP_CoMoAdUserDataPurposeConsentStatus
+2026-12-29 10:04:40.400 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: IABTCF_idfaFlowControl
+2026-12-29 10:04:40.400 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: UMP_CoMoAdStoragePurposeConsentStatus
+2026-12-29 10:04:40.400 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: IABTCF_AddtlConsent
+2026-12-29 10:04:40.401 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: IABTCF_TCString
+2026-12-29 10:04:40.401 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: UMP_aaos
+2026-12-29 10:04:40.401 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: UMP_CoMoAnalyticsStoragePurposeConsentStatus
+2026-12-29 10:04:40.402 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: UMP_CoMoAdPersonalizationPurposeConsentStatus
+2026-12-29 10:04:40.402 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: IDFA_freqCapNumViews
+2026-12-29 10:04:40.402 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: UMP_CoMoAdUserDataPurposeConsentStatus
+2026-12-29 10:04:40.402 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: IABTCF_idfaFlowControl
+2026-12-29 10:04:40.403 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: UMP_CoMoAdStoragePurposeConsentStatus
+2026-12-29 10:04:40.403 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: IABTCF_AddtlConsent
+2026-12-29 10:04:40.403 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: IABTCF_TCString
+2026-12-29 10:04:40.404 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Stored info not exists: UMP_aaos
+2026-12-29 10:04:40.452 AdsCheckMin[24496:69908] D/UserMessagingPlatform: Receive consent action: consent://consent/?action=load_complete&args=%7B%22status%22%3A%22ok%22%7D
+2026-12-29 10:04:40.454 AdsCheckMin[24496:74252] D/UserMessagingPlatform: Action[load_complete]: {"status":"ok"}
+2026-12-29 10:04:40.764 AdsCheckMin[24496:69908] D/UserMessagingPlatform: Wall html loaded.
+2026-12-29 10:04:44.220 AdsCheckMin[24496:70059] droid-thread: WM.task-1 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1037)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1097)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 10:04:44.220 AdsCheckMin[24496:70059] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:574)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:87)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 10:04:44.220 AdsCheckMin[24496:70059] droid-thread: OkHttp ConnectionPool TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:197)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:2056)
+    at java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:435)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1036)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1097)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 10:04:44.221 AdsCheckMin[24496:70059] droid-thread: AdWorker(ClientDefault) #1 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java:427)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:331)
+    at java.util.concurrent.SynchronousQueue.take(SynchronousQueue.java:893)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1037)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1097)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 10:04:44.221 AdsCheckMin[24496:70059] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:364)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:231)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:208)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 10:04:44.221 AdsCheckMin[24496:70059] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:442)
+    at lab.droid.ios.Main.main(Main.java:118)
+2026-12-29 10:04:44.231 AdsCheckMin[24496:70059] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:401)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:102)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 10:04:44.232 AdsCheckMin[24496:70059] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:364)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:131)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 10:04:44.233 AdsCheckMin[24496:70059] droid-thread: WM.task-2 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1037)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1097)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 10:04:44.235 AdsCheckMin[24496:70059] droid-thread: AdWorker(ClientSingle) #1 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:410)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1037)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1097)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 10:04:44.244 AdsCheckMin[24496:70059] droid-thread: Google consent worker #2 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1201)
+    at sun.misc.Unsafe.park(Unsafe.java:397)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:197)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:2056)
+    at java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:435)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1036)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1097)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 10:04:44.244 AdsCheckMin[24496:70059] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:991)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:44)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:18)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-29 10:04:44.832 AdsCheckMin[24496:69908] perf: stall 279 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 279 ms
+2026-12-29 10:04:46.356 AdsCheckMin[24496:69908] perf: stall 1740 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 1740 ms
+2026-12-29 10:04:45.823 AdsCheckMin[24496:70051] perf: main thread busy 773 ms, at: Foundation.log < IosBackend.log:146 < Droid.log:52 < IosPerf.check:121 < IosPerf.beat:95 < IosPerf.access$000:18 < IosPerf$1.run:28 < RunnableAsObjCBlockMarshaler.invoked:136 < UIApplication.main < UIApplication.main:442 < Main.main:118
+2026-12-29 10:04:46.510 AdsCheckMin[24496:69908] perf: stall 154 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 154 ms
+2026-12-29 10:04:48.319 AdsCheckMin[24496:69908] I/adscheck: interstitial loaded
+2026-12-29 10:04:48.342 AdsCheckMin[24496:69908] I/adscheck: Banner loaded
+2026-12-29 10:04:48.353 AdsCheckMin[24496:69908] perf: flat views 9, turned real: children 2, touches 0, fade or turn 0, moving 0, overlap 0, used directly 1
+2026-12-29 10:04:48.384 AdsCheckMin[24496:69908] perf: 1 frames, main thread stalls 4 over 16.7 ms, 0 over 50 ms, longest 37.3 ms, runtime work 998 us avg, 998 us max | so far 3 s drawing, 20 stalls, 10 over 50 ms, longest 354.1 ms, work max 998 us
+2026-12-29 10:04:48.389 AdsCheckMin[24496:69908] I/adscheck: banner impression
+2026-12-29 10:04:48.544 AdsCheckMin[24496:69908] perf: stall 127 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 127 ms
+2026-12-29 10:04:49.142 AdsCheckMin[24496:69908] perf: stall 87 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 87 ms
+2026-12-29 10:04:49.398 AdsCheckMin[24496:69908] perf: stall 82 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 82 ms
+2026-12-29 10:04:50.379 AdsCheckMin[24496:69908] I/adscheck: rewarded loaded
+2026-12-29 10:05:01.486 AdsCheckMin[24496:69908] perf: stall 123 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 123 ms
+2026-12-29 10:05:05.574 AdsCheckMin[24496:69908] perf: stall 51 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 51 ms
+2026-12-29 10:05:23.737 AdsCheckMin[24496:70051] perf: main thread busy 755 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:118
+2026-12-29 10:05:24.017 AdsCheckMin[24496:69908] perf: stall 1335 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 1335 ms
+2026-12-29 10:05:24.631 AdsCheckMin[24496:69908] perf: stall 614 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 614 ms
+2026-12-29 10:05:24.874 AdsCheckMin[24496:69908] perf: stall 162 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 162 ms
+2026-12-29 10:05:26.690 AdsCheckMin[24496:69908] perf: stall 256 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 256 ms
+2026-12-29 10:05:40.122 AdsCheckMin[24496:69908] perf: stall 70 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 70 ms
+2026-12-29 10:05:56.024 AdsCheckMin[24496:69908] perf: stall 55 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 55 ms
+2026-12-29 10:06:18.083 AdsCheckMin[24496:69908] perf: stall 50 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 50 ms
+2026-12-29 10:06:18.133 AdsCheckMin[24496:69908] perf: stall 60 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 60 ms
+2026-12-29 10:06:18.581 AdsCheckMin[24496:69908] perf: stall 63 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 63 ms
+2026-12-29 10:06:18.904 AdsCheckMin[24496:69908] I/adscheck: banner refreshed
+2026-12-29 10:06:18.914 AdsCheckMin[24496:69908] perf: stall 221 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 221 ms
+2026-12-29 10:06:18.925 AdsCheckMin[24496:69908] I/adscheck: banner impression
+2026-12-29 10:06:19.186 AdsCheckMin[24496:69908] perf: 1 frames, main thread stalls 7 over 16.7 ms, 2 over 50 ms, longest 221.7 ms, runtime work 464 us avg, 464 us max | so far 4 s drawing, 88 stalls, 25 over 50 ms, longest 354.1 ms, work max 998 us
+2026-12-29 10:06:22.865 AdsCheckMin[24496:69908] perf: stall 94 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 94 ms
+2026-12-29 10:06:42.439 AdsCheckMin[24496:70051] perf: main thread busy 737 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:118
+2026-12-29 10:06:43.543 AdsCheckMin[24496:70051] perf: main thread busy 5076 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:118
+2026-12-29 10:06:43.545 AdsCheckMin[24496:69908] perf: stall 6080 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 6080 ms
+2026-12-29 10:06:46.854 AdsCheckMin[24496:69908] perf: stall 50 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 50 ms
+2026-12-29 10:06:47.171 AdsCheckMin[24496:69908] perf: stall 108 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 108 ms
+2026-12-29 10:06:51.840 AdsCheckMin[24496:69908] perf: stall 64 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 64 ms
+2026-12-29 10:07:00.440 AdsCheckMin[24496:69908] perf: stall 68 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 68 ms
+2026-12-29 10:07:03.404 AdsCheckMin[24496:69908] ax: first ask from accessibility, 7 elements
+2026-12-29 10:07:04.422 AdsCheckMin[24496:70051] perf: main thread busy 752 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:118
+2026-12-29 10:07:04.978 AdsCheckMin[24496:69908] perf: stall 1348 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 1348 ms
+2026-12-29 10:07:19.147 AdsCheckMin[24496:70051] perf: main thread busy 794 ms, at: Posix.access < LabBlockGuardOs.access:57 < BlockGuardOs.access < File.doAccess:283 < File.exists:363 < Runtime.getHandle:267 < Runtime.loadLibrary:195 < Bro.bind:60 < Health.<clinit>:27 < INode.began:479 < INode.began:457 < INode$Paint.touchesBegan:642 < INode$Paint.$cb$touchesBegan$withEvent$ < UIApplication.main < UIApplication.main:442 < Main.main:118
+2026-12-29 10:07:19.152 AdsCheckMin[24496:69908] perf: touch on android.widget.Button, which has no touch handler
+2026-12-29 10:07:19.156 AdsCheckMin[24496:69908] I/adscheck: interstitial showing
+2026-12-29 10:07:19.170 AdsCheckMin[24496:69908] droid: content frame 0,0 375x667 of 375x667 points
+2026-12-29 10:07:19.272 AdsCheckMin[24496:69908] perf: stall 1320 ms = app code (taps, posts) 10 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 1 ms), drawing 1 ms (6 views), other 1308 ms
+2026-12-29 10:07:19.454 AdsCheckMin[24496:69908] perf: tap redrew nothing in the runtime within 300 ms (Interstitial: a native control, or nothing to change)
+2026-12-29 10:07:40.674 AdsCheckMin[24496:69908] perf: stall 61 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 61 ms
+2026-12-29 10:07:58.084 AdsCheckMin[24496:70051] perf: main thread busy 789 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:118
+2026-12-29 10:07:58.757 AdsCheckMin[24496:70051] perf: main thread busy 3976 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:118
+2026-12-29 10:08:00.789 AdsCheckMin[24496:70051] perf: main thread busy 4748 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:118
+2026-12-29 10:08:01.119 AdsCheckMin[24496:70051] perf: main thread busy 6679 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:118
+2026-12-29 10:08:01.756 AdsCheckMin[24496:70051] perf: main thread busy 7412 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:118
+2026-12-29 10:08:02.360 AdsCheckMin[24496:70051] perf: main thread busy 8150 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:118
+2026-12-29 10:08:09.876 AdsCheckMin[24496:69908] perf: stall 15666 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 15666 ms
+2026-12-29 10:08:09.979 AdsCheckMin[24496:69908] droid: content frame 0,20 375x647 of 375x667 points
+2026-12-29 10:08:10.006 AdsCheckMin[24496:69908] perf: stall 68 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 1 ms (5 views), other 66 ms
+2026-12-29 10:08:10.521 AdsCheckMin[24496:69908] I/adscheck: Interstitial closed
+2026-12-29 10:08:10.523 AdsCheckMin[24496:70134] E/DynamiteModule: Invalid GmsCore APK, remote loading disabled.
+2026-12-29 10:08:11.006 AdsCheckMin[24496:69908] perf: stall 494 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (1 views), other 494 ms
+2026-12-29 10:08:11.007 AdsCheckMin[24496:69908] droid-ads: engine interstitial ca-app-pub-3940256099942544/1033173712 -> ca-app-pub-3940256099942544/4411468910
+2026-12-29 10:08:12.010 AdsCheckMin[24496:69908] perf: 1 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 43.7 ms, runtime work 61 us avg, 61 us max | so far 5 s drawing, 136 stalls, 37 over 50 ms, longest 354.1 ms, work max 998 us
+2026-12-29 10:08:12.521 AdsCheckMin[24496:69908] I/adscheck: interstitial loaded
+2026-12-29 10:08:33.540 AdsCheckMin[24496:69908] perf: touch on android.widget.Button, which has no touch handler
+2026-12-29 10:08:33.670 AdsCheckMin[24496:69908] droid: content frame 0,0 375x667 of 375x667 points
+2026-12-29 10:08:33.967 AdsCheckMin[24496:69908] perf: tap redrew nothing in the runtime within 300 ms (Rewarded: a native control, or nothing to change)
+2026-12-29 10:08:41.691 AdsCheckMin[24496:69908] I/adscheck: reward 10 coins
+2026-12-29 10:08:42.087 AdsCheckMin[24496:69908] perf: 1 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.6 ms, runtime work 232 us avg, 232 us max | so far 6 s drawing, 140 stalls, 37 over 50 ms, longest 354.1 ms, work max 998 us
+2026-12-29 10:08:51.590 AdsCheckMin[24496:69908] I/adscheck: banner refreshed
+2026-12-29 10:08:52.117 AdsCheckMin[24496:69908] perf: 1 frames, main thread stalls 2 over 16.7 ms, 0 over 50 ms, longest 19.6 ms, runtime work 90 us avg, 90 us max | so far 7 s drawing, 143 stalls, 37 over 50 ms, longest 354.1 ms, work max 998 us
+2026-12-29 10:09:31.236 AdsCheckMin[24496:69908] droid: content frame 0,20 375x647 of 375x667 points
+2026-12-29 10:09:31.271 AdsCheckMin[24496:69908] perf: stall 74 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 21 ms), drawing 12 ms (5 views), other 61 ms
+2026-12-29 10:09:31.302 AdsCheckMin[24496:69908] I/adscheck: banner impression
+2026-12-29 10:09:31.409 AdsCheckMin[24496:69908] perf: stall 56 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 56 ms
+2026-12-29 10:09:31.777 AdsCheckMin[24496:69908] I/adscheck: Rewarded closed
+2026-12-29 10:09:31.803 AdsCheckMin[24496:70134] E/DynamiteModule: Invalid GmsCore APK, remote loading disabled.
+2026-12-29 10:09:32.557 AdsCheckMin[24496:70051] perf: main thread busy 708 ms, at: UIApplication.main < UIApplication.main:442 < Main.main:118
+2026-12-29 10:09:32.562 AdsCheckMin[24496:69908] perf: stall 762 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 762 ms
+2026-12-29 10:09:32.562 AdsCheckMin[24496:69908] perf: 1 frames, main thread stalls 5 over 16.7 ms, 2 over 50 ms, longest 762.3 ms, runtime work 158 us avg, 158 us max | so far 8 s drawing, 152 stalls, 40 over 50 ms, longest 762.3 ms, work max 998 us
+2026-12-29 10:09:32.562 AdsCheckMin[24496:69908] droid-ads: engine rewarded ca-app-pub-3940256099942544/5224354917 -> ca-app-pub-3940256099942544/1712485313
+2026-12-29 10:09:36.404 AdsCheckMin[24496:69908] I/adscheck: rewarded loaded
+2026-12-29 10:10:02.765 AdsCheckMin[24496:69908] perf: touch on android.widget.Button, which has no touch handler
+2026-12-29 10:10:02.848 AdsCheckMin[24496:69908] I/adscheck: Native loading
+2026-12-29 10:10:02.851 AdsCheckMin[24496:69908] E/DynamiteModule: Invalid GmsCore APK, remote loading disabled.
+2026-12-29 10:10:02.937 AdsCheckMin[24496:69908] perf: tap to frame 88.6 ms (Native)
+2026-12-29 10:10:02.937 AdsCheckMin[24496:69908] perf: stall 90 ms = app code (taps, posts) 80 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (2 views), other 9 ms
+2026-12-29 10:10:02.937 AdsCheckMin[24496:69908] droid-ads: engine native ca-app-pub-3940256099942544/2247696110 -> ca-app-pub-3940256099942544/3986624511 (1)
+2026-12-29 10:10:03.003 AdsCheckMin[24496:69908] perf: stall 56 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 56 ms
+2026-12-29 10:10:03.655 AdsCheckMin[24496:69908] perf: 1 frames, main thread stalls 3 over 16.7 ms, 2 over 50 ms, longest 90.9 ms, runtime work 249 us avg, 249 us max | so far 9 s drawing, 162 stalls, 42 over 50 ms, longest 762.3 ms, work max 998 us
+2026-12-29 10:10:05.023 AdsCheckMin[24496:69908] droid-ads: native ad loaded: Test mode: Google Ads
+2026-12-29 10:10:05.082 AdsCheckMin[24496:69908] E/DynamiteModule: Invalid GmsCore APK, remote loading disabled.
+2026-12-29 10:10:05.088 AdsCheckMin[24496:69908] perf: image ImageView#7f060029 -> b1-1987166301198
+2026-12-29 10:10:05.095 AdsCheckMin[24496:69908] I/adscheck: Native: Test mode: Google Ads
+2026-12-29 10:10:05.107 AdsCheckMin[24496:69908] perf: stall 90 ms = app code (taps, posts) 0 ms (inflating 7 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 1 ms (5 views), other 88 ms
+2026-12-29 10:10:05.109 AdsCheckMin[24496:69908] perf: flat views 15, turned real: children 3, touches 0, fade or turn 0, moving 0, overlap 0, used directly 2
+2026-12-29 10:10:05.361 AdsCheckMin[24496:69908] perf: stall 189 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 189 ms
+2026-12-29 10:10:05.573 AdsCheckMin[24496:69908] perf: stall 211 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 211 ms
+2026-12-29 10:10:05.575 AdsCheckMin[24496:69908] I/adscheck: native impression
+2026-12-29 10:10:05.659 AdsCheckMin[24496:69908] perf: 2 frames, main thread stalls 5 over 16.7 ms, 3 over 50 ms, longest 211.5 ms, runtime work 3225 us avg, 6167 us max | so far 10 s drawing, 171 stalls, 45 over 50 ms, longest 762.3 ms, work max 6167 us
+2026-12-29 10:10:06.472 AdsCheckMin[24496:69908] perf: stall 130 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 130 ms
+2026-12-29 10:10:23.955 AdsCheckMin[24496:69908] perf: stall 61 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 61 ms
+2026-12-29 10:10:23.988 AdsCheckMin[24496:69908] perf: stall 51 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 51 ms
+2026-12-29 10:10:24.423 AdsCheckMin[24496:69908] perf: stall 62 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 62 ms
+2026-12-29 10:10:25.316 AdsCheckMin[24496:69908] perf: stall 52 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 52 ms
+2026-12-29 10:10:29.958 AdsCheckMin[24496:69908] perf: stall 62 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 62 ms
+2026-12-29 10:10:34.608 AdsCheckMin[24496:69908] perf: stall 50 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 50 ms
+2026-12-29 10:10:43.508 AdsCheckMin[24496:69908] I/adscheck: banner refreshed
+2026-12-29 10:10:43.512 AdsCheckMin[24496:69908] perf: stall 117 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 117 ms
+2026-12-29 10:10:43.644 AdsCheckMin[24496:69908] perf: stall 131 ms = app code (taps, posts) 4 ms (inflating 0 ms, 0 layouts), frame pass 4 ms (measure+layout 4 ms), drawing 0 ms (0 views), other 122 ms
+2026-12-29 10:10:43.654 AdsCheckMin[24496:69908] I/adscheck: banner impression
+2026-12-29 10:10:43.748 AdsCheckMin[24496:69908] perf: 1 frames, main thread stalls 10 over 16.7 ms, 2 over 50 ms, longest 131.8 ms, runtime work 4537 us avg, 4537 us max | so far 11 s drawing, 229 stalls, 54 over 50 ms, longest 762.3 ms, work max 6167 us
