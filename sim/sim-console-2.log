@@ -1,0 +1,165 @@
+2026-12-29 10:03:03.505 BinaryEyeLife[97821:950240] perf: probe on
+2026-12-29 10:03:03.679 BinaryEyeLife[97821:950471] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-29 10:03:03.680 BinaryEyeLife[97821:950471] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-29 10:03:03.733 BinaryEyeLife[97821:950471] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@f468540)
+2026-12-29 10:03:03.735 BinaryEyeLife[97821:950471] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@f468120)
+2026-12-29 10:03:03.865 BinaryEyeLife[97821:950240] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-29 10:03:03.880 BinaryEyeLife[97821:950471] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-29 10:03:03.882 BinaryEyeLife[97821:950471] netcheck: KeyStore BKS ok (0 entries)
+lx: 3 translated libraries started
+lx: libimage_processing_util_jni.so code at 0x106e50000, data at 0x1082d8000
+lx: libsurface_util_jni.so code at 0x106e58000, data at 0x1082e0000
+lx: libzxingcpp_android.so code at 0x106e5c000, data at 0x1082e4000
+2026-12-29 10:03:04.017 BinaryEyeLife[97821:950471] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-29 10:03:04.039 BinaryEyeLife[97821:950240] droid: data in the app group group.com.duckyisc00l.binaryeyelife
+2026-12-29 10:03:04.092 BinaryEyeLife[97821:950240] droid: start de.markusfisch.android.binaryeye density 3.0 screen 1206x2334
+2026-12-29 10:03:04.123 BinaryEyeLife[97821:950240] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-29 10:03:04.147 BinaryEyeLife[97821:950240] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-29 10:03:04.149 BinaryEyeLife[97821:950240] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-29 10:03:04.491 BinaryEyeLife[97821:950240] frames: display link silent, using timers at 60 Hz
+2026-12-29 10:03:04.501 BinaryEyeLife[97821:950240] droid: app resume (de.markusfisch.android.binaryeye.activity.SplashActivity)
+2026-12-29 10:03:04.519 BinaryEyeLife[97821:950240] D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+2026-12-29 10:03:04.573 BinaryEyeLife[97821:950240] D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+2026-12-29 10:03:04.586 BinaryEyeLife[97821:950240] I/FloatingActionButton: Setting a custom background is not supported.
+2026-12-29 10:03:04.591 BinaryEyeLife[97821:950240] perf: image FloatingActionButton#7f0900f0 -> ic_action_flash.png
+2026-12-29 10:03:04.591 BinaryEyeLife[97821:950240] I/FloatingActionButton: Setting a custom background is not supported.
+2026-12-29 10:03:04.592 BinaryEyeLife[97821:950240] perf: image FloatingActionButton#7f090074 -> ic_action_remove.png
+2026-12-29 10:03:04.608 BinaryEyeLife[97821:950240] droid: resume de.markusfisch.android.binaryeye.activity.CameraActivity
+2026-12-29 10:03:04.674 BinaryEyeLife[97821:950240] D/QuirkSettingsLoader: QuirkSettings$MetadataHolderService is not found.
+2026-12-29 10:03:04.674 BinaryEyeLife[97821:950240] D/CameraX: QuirkSettings from app metadata: null
+2026-12-29 10:03:04.675 BinaryEyeLife[97821:950240] D/CameraX: QuirkSettings by default: QuirkSettings{enabledWhenDeviceHasQuirk=true, forceEnabledQuirks=[], forceDisabledQuirks=[]}
+2026-12-29 10:03:04.681 BinaryEyeLife[97821:950604] D/DeviceQuirks: camera2 DeviceQuirks = 
+2026-12-29 10:03:04.685 BinaryEyeLife[97821:950240] perf: first text measure on the main thread 0 ms
+2026-12-29 10:03:04.686 BinaryEyeLife[97821:950240] perf: image image -> ic_action_history.png
+2026-12-29 10:03:04.686 BinaryEyeLife[97821:950240] perf: image image -> ic_action_create.png
+2026-12-29 10:03:04.686 BinaryEyeLife[97821:950240] perf: first frame 146637 ms after launch, 1183 ms after main()
+2026-12-29 10:03:04.686 BinaryEyeLife[97821:950240] perf: startup (ms after main): app delegate 112, didFinishLaunching 364, native libraries 384, droid start 590, Application made 590, providers 616, Application.onCreate 642, window 672, SplashActivity.onCreate 990, CameraActivity resumed 1176, CameraActivity.onCreate 1176, first frame 1183
+2026-12-29 10:03:04.687 BinaryEyeLife[97821:950240] perf: stall 196 ms = app code (taps, posts) 182 ms (inflating 57 ms, 6 layouts), frame pass 0 ms (measure+layout 1 ms), drawing 79 ms (1 views), other 0 ms
+2026-12-29 10:03:04.687 BinaryEyeLife[97821:950240] perf:   by view class (own ms x calls): ContentFrameLayout 35 ms (measure 0.0 x2, layout 0.0 x1, create 35.6 x1, attach 0.1 x1); FloatingActionButton 6 ms (measure 0.0 x2, layout 0.0 x1, create 5.2 x2, attach 1.1 x2); DetectorView 5 ms (measure 0.0 x2, layout 0.0 x1, create 4.9 x1, attach 0.3 x1); Toolbar 3 ms (measure 0.0 x2, layout 0.0 x1, create 3.1 x1, attach 0.5 x1); PreviewView 1 ms (measure 0.0 x2, layout 0.0 x1, create 0.8 x1, attach 0.2 x1); s7 1 ms (measure 0.0 x2, layout 0.0 x1, create 0.6 x1, attach 0.3 x1)
+2026-12-29 10:03:04.733 BinaryEyeLife[97821:950510] perf: warmed the main font in 98 ms (background, from main())
+2026-12-29 10:03:04.800 BinaryEyeLife[97821:950240] perf: flat views 8, turned real: children 2, touches 1, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-29 10:03:04.820 BinaryEyeLife[97821:950240] perf: stall 133 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 92 ms (16 views), other 40 ms
+2026-12-29 10:03:04.899 BinaryEyeLife[97821:950604] D/CameraRepository: Added camera: 0
+2026-12-29 10:03:04.900 BinaryEyeLife[97821:950604] D/CameraQuirks: camera2 CameraQuirks = 
+2026-12-29 10:03:04.901 BinaryEyeLife[97821:950604] I/Camera2CameraInfo: Device Level: INFO_SUPPORTED_HARDWARE_LEVEL_LIMITED
+2026-12-29 10:03:04.902 BinaryEyeLife[97821:950604] D/CameraRepository: Added camera: 1
+2026-12-29 10:03:04.902 BinaryEyeLife[97821:950604] D/CameraQuirks: camera2 CameraQuirks = 
+2026-12-29 10:03:04.902 BinaryEyeLife[97821:950604] I/Camera2CameraInfo: Device Level: INFO_SUPPORTED_HARDWARE_LEVEL_LIMITED
+2026-12-29 10:03:04.903 BinaryEyeLife[97821:950604] D/CameraValidator: Verifying camera lens facing on iphone, lensFacingInteger: null
+2026-12-29 10:03:04.972 BinaryEyeLife[97821:950240] droid: window focus -> android.app.Activity$1 (held 292 ms for its threads)
+2026-12-29 10:03:04.972 BinaryEyeLife[97821:950240] perf: stall 152 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 151 ms
+2026-12-29 10:03:04.996 BinaryEyeLife[97821:950240] D/DynamicRangeResolver: Resolved dynamic range for use case x31-3f08298d-6fba-4db4-8c93-401acc673f27 to no compatible HDR dynamic ranges.
+DynamicRange@132488a0{encoding=UNSPECIFIED, bitDepth=0}
+->
+DynamicRange@13248880{encoding=SDR, bitDepth=8}
+2026-12-29 10:03:04.996 BinaryEyeLife[97821:950240] D/CameraQuirks: camera2 CameraQuirks = 
+2026-12-29 10:03:04.996 BinaryEyeLife[97821:950240] D/CameraQuirks: camera2 CameraQuirks = 
+2026-12-29 10:03:04.997 BinaryEyeLife[97821:950240] D/DeferrableSurface: Surface created[total_surfaces=1, used_surfaces=0](bl1@12cd6980}
+2026-12-29 10:03:04.997 BinaryEyeLife[97821:950240] D/DeferrableSurface: Surface created[total_surfaces=2, used_surfaces=0](oj0@12ce7a10}
+2026-12-29 10:03:04.998 BinaryEyeLife[97821:950240] D/DeferrableSurface: New surface in use[total_surfaces=2, used_surfaces=1](oj0@12ce7a10}
+2026-12-29 10:03:04.998 BinaryEyeLife[97821:950240] D/DeferrableSurface: use count+1, useCount=1 oj0@12ce7a10
+2026-12-29 10:03:05.001 BinaryEyeLife[97821:950240] D/DeferrableSurface: Surface created[total_surfaces=3, used_surfaces=1](oj0@12d0c1c0}
+2026-12-29 10:03:05.001 BinaryEyeLife[97821:950240] D/DeferrableSurface: surface closed,  useCount=1 closed=true oj0@12ce7a10
+2026-12-29 10:03:05.001 BinaryEyeLife[97821:950240] D/DeferrableSurface: surface closed,  useCount=0 closed=true bl1@12cd6980
+2026-12-29 10:03:05.001 BinaryEyeLife[97821:950240] D/DeferrableSurface: Surface terminated[total_surfaces=2, used_surfaces=1](bl1@12cd6980}
+2026-12-29 10:03:05.002 BinaryEyeLife[97821:950240] D/DeferrableSurface: use count-1,  useCount=0 closed=true oj0@12ce7a10
+2026-12-29 10:03:05.002 BinaryEyeLife[97821:950240] D/DeferrableSurface: Surface no longer in use[total_surfaces=2, used_surfaces=0](oj0@12ce7a10}
+2026-12-29 10:03:05.002 BinaryEyeLife[97821:950240] D/DeferrableSurface: Surface terminated[total_surfaces=1, used_surfaces=0](oj0@12ce7a10}
+2026-12-29 10:03:05.002 BinaryEyeLife[97821:950240] D/DeferrableSurface: Surface created[total_surfaces=2, used_surfaces=0](bl1@12d2cd00}
+2026-12-29 10:03:05.003 BinaryEyeLife[97821:950240] D/DeferrableSurface: Surface created[total_surfaces=3, used_surfaces=0](oj0@12d25310}
+2026-12-29 10:03:05.003 BinaryEyeLife[97821:950240] D/DeferrableSurface: New surface in use[total_surfaces=3, used_surfaces=1](oj0@12d25310}
+2026-12-29 10:03:05.003 BinaryEyeLife[97821:950240] D/DeferrableSurface: use count+1, useCount=1 oj0@12d25310
+2026-12-29 10:03:05.004 BinaryEyeLife[97821:950240] perf: image FloatingActionButton#7f0900f0 -> ic_action_create.png
+2026-12-29 10:03:05.009 BinaryEyeLife[97821:950643] D/Camera2CameraImpl: {Camera@f449700[id=0]} Use case x31-3f08298d-6fba-4db4-8c93-401acc673f27319411136 INACTIVE
+2026-12-29 10:03:05.009 BinaryEyeLife[97821:950643] D/DeviceQuirks: core DeviceQuirks = SurfaceOrderQuirk
+2026-12-29 10:03:05.021 BinaryEyeLife[97821:950240] D/PreviewView: Surface requested by Preview.
+2026-12-29 10:03:05.022 BinaryEyeLife[97821:950240] D/DeviceQuirks: view DeviceQuirks = 
+2026-12-29 10:03:05.024 BinaryEyeLife[97821:950240] droid: SurfaceView 0x0 attached, 0 callbacks: surface not yet
+2026-12-29 10:03:05.025 BinaryEyeLife[97821:950240] droid: SurfaceView 1920x1080 attached, 1 callbacks: surface created
+2026-12-29 10:03:05.036 BinaryEyeLife[97821:950643] D/UseCaseAttachState: Active and attached use case: [] for camera: 0
+2026-12-29 10:03:05.041 BinaryEyeLife[97821:950240] D/PreviewView: Preview transformation info updated. TransformationInfo{getCropRect=Rect(0, 0 - 1920, 1080), getRotationDegrees=90, getTargetRotation=-1, hasCameraTransform=true, getSensorToBufferTransform=Matrix[0.47619054, -0.0, -5.8128728E-5, -0.0, 0.47619054, -180.00003, 0.0, 0.0, 1.0], isMirroring=false}
+2026-12-29 10:03:05.041 BinaryEyeLife[97821:950240] D/PreviewTransform: Transformation info set: TransformationInfo{getCropRect=Rect(0, 0 - 1920, 1080), getRotationDegrees=90, getTargetRotation=-1, hasCameraTransform=true, getSensorToBufferTransform=Matrix[0.47619054, -0.0, -5.8128728E-5, -0.0, 0.47619054, -180.00003, 0.0, 0.0, 1.0], isMirroring=false} 1920x1080 false
+2026-12-29 10:03:05.042 BinaryEyeLife[97821:950240] D/SurfaceViewImpl: Wait for new Surface creation.
+2026-12-29 10:03:05.065 BinaryEyeLife[97821:950643] D/Camera2CameraImpl: {Camera@f449700[id=0]} Use case ni0-554c7693-ce5c-412a-8851-b3c7ee50a568319410752 ACTIVE
+2026-12-29 10:03:05.066 BinaryEyeLife[97821:950643] D/UseCaseAttachState: Active and attached use case: [] for camera: 0
+2026-12-29 10:03:05.066 BinaryEyeLife[97821:950643] D/Camera2CameraImpl: {Camera@f449700[id=0]} Use cases [x31-3f08298d-6fba-4db4-8c93-401acc673f27319411136, ni0-554c7693-ce5c-412a-8851-b3c7ee50a568319410752] now ATTACHED
+2026-12-29 10:03:05.066 BinaryEyeLife[97821:950643] D/Camera2CameraControlImp: setActive: isActive = true
+2026-12-29 10:03:05.066 BinaryEyeLife[97821:950643] D/UseCaseAttachState: All use case: [ni0-554c7693-ce5c-412a-8851-b3c7ee50a568319410752, x31-3f08298d-6fba-4db4-8c93-401acc673f27319411136] for camera: 0
+2026-12-29 10:03:05.067 BinaryEyeLife[97821:950643] D/UseCaseAttachState: Active and attached use case: [ni0-554c7693-ce5c-412a-8851-b3c7ee50a568319410752] for camera: 0
+2026-12-29 10:03:05.067 BinaryEyeLife[97821:950643] D/Camera2CameraImpl: {Camera@f449700[id=0]} Resetting Capture Session
+2026-12-29 10:03:05.067 BinaryEyeLife[97821:950643] D/Camera2CameraImpl: {Camera@f449700[id=0]} Skipping Capture Session state check due to current camera state: INITIALIZED and previous session status: false
+2026-12-29 10:03:05.067 BinaryEyeLife[97821:950643] D/Camera2CameraImpl: {Camera@f449700[id=0]} Releasing session in state INITIALIZED
+2026-12-29 10:03:05.068 BinaryEyeLife[97821:950643] D/Camera2CameraImpl: {Camera@f449700[id=0]} Attempting to force open the camera.
+2026-12-29 10:03:05.068 BinaryEyeLife[97821:950643] D/CameraStateRegistry: tryOpenCamera(Camera@f449700[id=0]) [Available Cameras: 1, Already Open: false (Previous state: null)] --> SUCCESS
+2026-12-29 10:03:05.068 BinaryEyeLife[97821:950643] D/CameraStateRegistry: Recalculating open cameras:
+Camera                                       State                 
+-------------------------------------------------------------------
+Camera@f449700[id=0]                         OPENING               
+Camera@12c67f00[id=1]                        UNKNOWN               
+-------------------------------------------------------------------
+Open count: 1 (Max allowed: 1)
+2026-12-29 10:03:05.068 BinaryEyeLife[97821:950643] D/Camera2CameraImpl: {Camera@f449700[id=0]} Opening camera.
+2026-12-29 10:03:05.068 BinaryEyeLife[97821:950643] D/Camera2CameraImpl: {Camera@f449700[id=0]} Transitioning camera internal state: INITIALIZED --> OPENING
+2026-12-29 10:03:05.069 BinaryEyeLife[97821:950643] D/CameraStateMachine: New public camera state CameraState{type=OPENING, error=null} from OPENING and null
+2026-12-29 10:03:05.069 BinaryEyeLife[97821:950643] D/CameraStateMachine: Publishing new public camera state CameraState{type=OPENING, error=null}
+2026-12-29 10:03:05.069 BinaryEyeLife[97821:950643] D/UseCaseAttachState: All use case: [ni0-554c7693-ce5c-412a-8851-b3c7ee50a568319410752, x31-3f08298d-6fba-4db4-8c93-401acc673f27319411136] for camera: 0
+2026-12-29 10:03:05.069 BinaryEyeLife[97821:950643] av: camera 0 opened (test pattern, no camera here)
+2026-12-29 10:03:05.070 BinaryEyeLife[97821:950643] D/Camera2CameraImpl: {Camera@f449700[id=0]} Use case x31-3f08298d-6fba-4db4-8c93-401acc673f27319411136 INACTIVE
+2026-12-29 10:03:05.070 BinaryEyeLife[97821:950643] D/UseCaseAttachState: Active and attached use case: [ni0-554c7693-ce5c-412a-8851-b3c7ee50a568319410752] for camera: 0
+2026-12-29 10:03:05.071 BinaryEyeLife[97821:950643] D/Camera2CameraImpl: {Camera@f449700[id=0]} Use case ni0-554c7693-ce5c-412a-8851-b3c7ee50a568319410752 ACTIVE
+2026-12-29 10:03:05.071 BinaryEyeLife[97821:950643] D/UseCaseAttachState: Active and attached use case: [ni0-554c7693-ce5c-412a-8851-b3c7ee50a568319410752] for camera: 0
+2026-12-29 10:03:05.071 BinaryEyeLife[97821:950643] D/Camera2CameraImpl: {Camera@f449700[id=0]} Use case x31-3f08298d-6fba-4db4-8c93-401acc673f27319411136 RESET
+2026-12-29 10:03:05.072 BinaryEyeLife[97821:950643] D/UseCaseAttachState: All use case: [ni0-554c7693-ce5c-412a-8851-b3c7ee50a568319410752, x31-3f08298d-6fba-4db4-8c93-401acc673f27319411136] for camera: 0
+2026-12-29 10:03:05.072 BinaryEyeLife[97821:950643] D/Camera2CameraImpl: {Camera@f449700[id=0]} Resetting Capture Session
+2026-12-29 10:03:05.072 BinaryEyeLife[97821:950643] D/Camera2CameraImpl: {Camera@f449700[id=0]} Skipping Capture Session state check due to current camera state: OPENING and previous session status: false
+2026-12-29 10:03:05.072 BinaryEyeLife[97821:950643] D/Camera2CameraImpl: {Camera@f449700[id=0]} Releasing session in state OPENING
+2026-12-29 10:03:05.073 BinaryEyeLife[97821:950643] D/UseCaseAttachState: Active and attached use case: [ni0-554c7693-ce5c-412a-8851-b3c7ee50a568319410752] for camera: 0
+2026-12-29 10:03:05.073 BinaryEyeLife[97821:950643] D/Camera2CameraImpl: {Camera@f449700[id=0]} Use case x31-3f08298d-6fba-4db4-8c93-401acc673f27319411136 ACTIVE
+2026-12-29 10:03:05.074 BinaryEyeLife[97821:950643] D/UseCaseAttachState: Active and attached use case: [ni0-554c7693-ce5c-412a-8851-b3c7ee50a568319410752, x31-3f08298d-6fba-4db4-8c93-401acc673f27319411136] for camera: 0
+2026-12-29 10:03:05.074 BinaryEyeLife[97821:950643] D/UseCaseAttachState: Active and attached use case: [ni0-554c7693-ce5c-412a-8851-b3c7ee50a568319410752, x31-3f08298d-6fba-4db4-8c93-401acc673f27319411136] for camera: 0
+2026-12-29 10:03:05.076 BinaryEyeLife[97821:950643] D/UseCaseAttachState: Active and attached use case: [ni0-554c7693-ce5c-412a-8851-b3c7ee50a568319410752, x31-3f08298d-6fba-4db4-8c93-401acc673f27319411136] for camera: 0
+2026-12-29 10:03:05.077 BinaryEyeLife[97821:950240] camera2: camera 0 (test pattern) opened
+2026-12-29 10:03:05.078 BinaryEyeLife[97821:950604] D/Camera2CameraImpl: {Camera@f449700[id=0]} CameraDevice.onOpened()
+2026-12-29 10:03:05.078 BinaryEyeLife[97821:950604] D/Camera2CameraImpl: {Camera@f449700[id=0]} Transitioning camera internal state: OPENING --> OPENED
+2026-12-29 10:03:05.079 BinaryEyeLife[97821:950604] D/CameraStateRegistry: Recalculating open cameras:
+Camera                                       State                 
+-------------------------------------------------------------------
+Camera@f449700[id=0]                         OPEN                  
+Camera@12c67f00[id=1]                        UNKNOWN               
+-------------------------------------------------------------------
+Open count: 1 (Max allowed: 1)
+2026-12-29 10:03:05.079 BinaryEyeLife[97821:950604] D/CameraStateMachine: New public camera state CameraState{type=OPEN, error=null} from OPEN and null
+2026-12-29 10:03:05.079 BinaryEyeLife[97821:950604] D/CameraStateMachine: Publishing new public camera state CameraState{type=OPEN, error=null}
+2026-12-29 10:03:05.080 BinaryEyeLife[97821:950604] D/UseCaseAttachState: All use case: [ni0-554c7693-ce5c-412a-8851-b3c7ee50a568319410752, x31-3f08298d-6fba-4db4-8c93-401acc673f27319411136] for camera: 0
+2026-12-29 10:03:05.177 BinaryEyeLife[97821:950240] droid: SurfaceView 1920x1080 attached, 1 callbacks: surface created
+2026-12-29 10:03:05.177 BinaryEyeLife[97821:950240] D/SurfaceViewImpl: Surface created.
+2026-12-29 10:03:05.178 BinaryEyeLife[97821:950240] D/SurfaceViewImpl: Surface changed. Size: 1920x1080
+2026-12-29 10:03:05.178 BinaryEyeLife[97821:950240] D/SurfaceViewImpl: Surface set on Preview.
+2026-12-29 10:03:05.180 BinaryEyeLife[97821:950643] D/SyncCaptureSessionBase: [ul1@12c643c0] getSurface done with results: [Surface(SurfaceView), Surface(ImageReader)]
+2026-12-29 10:03:05.180 BinaryEyeLife[97821:950643] D/CaptureSession: Opening capture session.
+2026-12-29 10:03:05.181 BinaryEyeLife[97821:950643] D/Camera2CaptureRequestBuilder: template type = 1
+2026-12-29 10:03:05.182 BinaryEyeLife[97821:950643] D/SyncCaptureSessionImpl: [ul1@12c643c0] start openCaptureSession
+2026-12-29 10:03:05.183 BinaryEyeLife[97821:950643] D/DeferrableSurface: use count+1, useCount=2 oj0@12d25310
+2026-12-29 10:03:05.183 BinaryEyeLife[97821:950643] D/DeferrableSurface: New surface in use[total_surfaces=3, used_surfaces=2](oj0@12d0c1c0}
+2026-12-29 10:03:05.183 BinaryEyeLife[97821:950643] D/DeferrableSurface: use count+1, useCount=1 oj0@12d0c1c0
+2026-12-29 10:03:05.183 BinaryEyeLife[97821:950643] camera2: session with preview, reader 1920x1080 format 0x23
+2026-12-29 10:03:05.184 BinaryEyeLife[97821:950643] D/SyncCaptureSessionImpl: [ul1@12c643c0] Session onConfigured()
+2026-12-29 10:03:05.184 BinaryEyeLife[97821:950643] D/CaptureSession: Attempting to send capture request onConfigured
+2026-12-29 10:03:05.184 BinaryEyeLife[97821:950643] D/CaptureSession: Issuing request for session.
+2026-12-29 10:03:05.184 BinaryEyeLife[97821:950643] D/Camera2CaptureRequestBuilder: createCaptureRequest
+2026-12-29 10:03:05.185 BinaryEyeLife[97821:950643] camera2: camera 0 streaming 1920x1080 to 1 preview(s)
+2026-12-29 10:03:05.186 BinaryEyeLife[97821:950643] D/CaptureSession: CameraCaptureSession.onConfigured() mState=OPENED
+2026-12-29 10:03:05.188 BinaryEyeLife[97821:950643] D/CaptureSession: CameraCaptureSession.onReady() OPENED
+I/lx-jni: native first called: Java_de_markusfisch_android_zxingcpp_ZxingCpp_readYBuffer
+2026-12-29 10:03:05.244 BinaryEyeLife[97821:950604] D/StreamStateObserver: Update Preview stream state to STREAMING
+2026-12-29 10:03:05.270 BinaryEyeLife[97821:950240] av: surface showed 1 frames
+objc[97821]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x113b60310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x113b94398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-29 10:03:05.492 BinaryEyeLife[97821:950240] perf: 19 frames, main thread stalls 10 over 16.7 ms, 3 over 50 ms, longest 196.2 ms, runtime work 178 us avg, 1076 us max | so far 1 s drawing, 10 stalls, 3 over 50 ms, longest 196.2 ms, work max 1076 us
+2026-12-29 10:03:06.041 BinaryEyeLife[97821:950593] perf: warmed 56 view classes in 3 ms (background)
+2026-12-29 10:03:06.636 BinaryEyeLife[97821:950240] ax: check ok, 1 views hold painted text, 2 elements
+2026-12-29 10:03:08.191 BinaryEyeLife[97821:950510] perf: warmed fallback fonts in 455 ms (background), each ms: 13 9 1 4 3 2 0 3 4 4 1 0 1 0 1 1 0 0
+2026-12-29 10:03:09.214 BinaryEyeLife[97821:950240] perf: text input warmed in 25 ms
+2026-12-29 10:03:10.104 BinaryEyeLife[97821:950893] D/ProfileInstaller: Installing profile for de.markusfisch.android.binaryeye
+2026-12-29 10:03:14.279 BinaryEyeLife[97821:950240] ax: first ask from accessibility, 2 elements
+2026-12-29 10:03:15.168 BinaryEyeLife[97821:950240] av: surface showed 300 frames
+2026-12-29 10:03:18.508 BinaryEyeLife[97821:950240] perf: startup at 15 s (ms after main): app delegate 112, didFinishLaunching 364, native libraries 384, droid start 590, Application made 590, providers 616, Application.onCreate 642, window 672, SplashActivity.onCreate 990, CameraActivity resumed 1176, CameraActivity.onCreate 1176, text input warmed 5711

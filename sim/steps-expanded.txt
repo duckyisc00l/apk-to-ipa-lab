@@ -1,0 +1,28 @@
+# BinaryEye (barcode scanner): iPhone's camera prompt where the app asks for the camera, the answer the app gets,
+# then background and back, a restart and an update over the top (its first-run choice must be remembered).
+wait 10
+shot 0-first-run
+ui 0-first-run
+trytap Advanced
+wait 4
+trytap OK
+wait 3
+shot 1-camera-prompt
+ui 1-camera-prompt
+trytap Allow
+wait 3
+shot 2-after-prompt
+logexpect camera prompt answered
+away
+wait 8
+back
+wait 3
+shot 3-back
+relaunch
+wait 10
+shot 4-relaunched
+ui 4-relaunched
+update
+wait 10
+shot 5-updated
+ui 5-updated
