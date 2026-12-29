@@ -1,0 +1,125 @@
+# Android-lite: HexagonShooter
+
+android.jar: /usr/local/lib/android/sdk/platforms/android-38.0-beta1/android.jar
+assets: 75 files in the APK, 21 under names that start with a dot (e.g. assets/.godot/imported/android_icon_192.png-58f39213ee96ca3067c9cdba1c08cbb6.ctex)
+  game data files: assets/.godot/exported/133200997/export-61a238545975b5699a22eb17a5e5e73e-face.scn, assets/.godot/exported/133200997/export-33b7746b2a08c10b619ed3b0e0eaad56-hexagon.scn, assets/.godot/exported/133200997/export-21a49e14a0c58d7941d04142a5bf9ddc-main_scene.scn
+own APK kept for native code: 1.6M
+dex2jar: patched NewTransformer.java into dex-ir-2.4.39.jar
+dex2jar: 1 dex files -> 3894 classes
+ctorfix: 1 interface-method calls fixed in 1 classes
+ctorfix: static initialiser taken out of 2 annotation types (0 reads of their fields redirected)
+ctorfix: 572 shared return tails copied onto their paths in 421 methods
+ctorfix: 0 methods with mixed-up value kinds repaired, 146 with too small a max stack, 64 new arrays given a slot of their own
+ctorfix: 0 constructors put back in 0 classes
+java library: 16 newer members added to java/util/Locale, libcore/io/BlockGuardOs
+MobiVM boxing fix: ios/arm64/librobovm-core.a: 6 instructions changed (numbers near Integer.MAX_VALUE box without a crash)
+MobiVM boxing fix: ios/arm64-simulator/librobovm-core.a: 6 instructions changed (numbers near Integer.MAX_VALUE box without a crash)
+MobiVM boxing fix: ios/x86_64-simulator/librobovm-core.a: 2 instructions changed
+app classes: 3894 (dropped 0 that the runtime provides)
+native methods given Java bodies: 0; library loads routed: 2; native methods with no stand-in: 77
+compat: 17 missing methods rewritten, 0 without helper, 3 classes absent from the rt
+java resources: 10 files from the APK added to app.jar
+coverage: 98.4% (13101 of 13308 framework uses), 25 missing classes, 89 missing members
+type limit: big methods are typed with Soot's older type assigner when it can
+sootcheck: 4538 classes, 30812 methods read, 0 MobiVM can't read
+## Not covered yet: Android classes in the app's code (uses; some may sit on paths it never takes)
+- android.location.GnssStatus (15)
+- android.view.WindowInsetsAnimationController (11)
+- android.app.RemoteAction (9)
+- android.view.FrameMetrics (9)
+- android.location.GpsSatellite (8)
+- android.app.AppComponentFactory (7)
+- android.graphics.RegionIterator (5)
+- android.view.SurfaceControlViewHost (5)
+- android.location.GpsStatus (4)
+- android.telephony.mbms.ServiceInfo (3)
+- android.accessibilityservice.AccessibilityServiceInfo (2)
+- android.location.GnssStatus$Callback (2)
+- android.text.method.SingleLineTransformationMethod (2)
+- android.app.SharedElementCallback (1)
+- android.app.SharedElementCallback$OnSharedElementsReadyListener (1)
+- android.content.Intent$ShortcutIconResource (1)
+- android.graphics.drawable.DrawableContainer$DrawableContainerState (1)
+- android.hardware.HardwareBuffer (1)
+- android.media.MediaDrm (1)
+- android.opengl.GLDebugHelper (1)
+- android.opengl.GLException (1)
+- android.os.NetworkOnMainThreadException (1)
+verify: 0 of 30812 app methods have code the JVM cannot map
+lx: translated and assembled on Linux (74M for both iPhone and Simulator)
+autostub: 36 classes generated (18 overrides inherited from the runtime), 90 members added, 0 filled in
+JDK classes used at run time that the iPhone runtime lacks: 0
+
+## Linux test run (headless Android-lite)
+exit 0
+SUMMARY: FAIL (app errors logged)
+
+## Steps
+- `wait 3000` -> ok
+- `shot 01-launch` -> saved 01-launch.png
+- `dump 01-launch` -> saved 01-launch.tree.txt
+- `wait 3000` -> ok
+- `shot 02-later` -> saved 02-later.png
+
+## Missing Android features hit
+
+## App errors (first line of each)
+- droid-crash: start com.godot.game.GodotApp: java.lang.UnsatisfiedLinkError: no godot_android in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.1 ms, 6 views measured
+- one-view relayout: 0.03 ms, 3 views measured
+
+## Notes (system actions)
+
+## Log (last 200 lines)
+```
+droid: start eu.nekrodomos.hexagonshooter density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+D/GodotActivity: Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+D/GodotActivity: Launch intent Intent { act=android.intent.action.MAIN cmp=eu.nekrodomos.hexagonshooter/com.godot.game.GodotApp } with parameters []
+V/GodotActivity: Creating new Godot fragment instance.
+V/Godot: Initializing Godot plugin registry
+I/GodotPluginRegistry: Registering runtime plugin AndroidRuntime
+V/Godot: InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+droid-crash: start com.godot.game.GodotApp: java.lang.UnsatisfiedLinkError: no godot_android in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib
+	at java.base/java.lang.ClassLoader.loadLibrary(ClassLoader.java:2434)
+	at java.base/java.lang.Runtime.loadLibrary0(Runtime.java:818)
+	at java.base/java.lang.System.loadLibrary(System.java:2006)
+	at lab.natives.Natives.loadLibrary(Natives.java:33)
+	at org.godotengine.godot.GodotLib.<clinit>(Unknown Source)
+	at org.godotengine.godot.Godot.initEngine(Unknown Source)
+	at org.godotengine.godot.GodotFragment.performEngineInitialization(Unknown Source)
+	at org.godotengine.godot.GodotFragment.onCreate(Unknown Source)
+	at androidx.fragment.app.Fragment.performCreate(Unknown Source)
+	at androidx.fragment.app.FragmentStateManager.create(Unknown Source)
+	at androidx.fragment.app.FragmentStateManager.moveToExpectedState(Unknown Source)
+	at androidx.fragment.app.FragmentManager.executeOpsTogether(Unknown Source)
+	at androidx.fragment.app.FragmentManager.removeRedundantOperationsAndExecute(Unknown Source)
+	at androidx.fragment.app.FragmentManager.execSingleAction(Unknown Source)
+	at androidx.fragment.app.BackStackRecord.commitNowAllowingStateLoss(Unknown Source)
+	at org.godotengine.godot.GodotActivity.onCreate(Unknown Source)
+	at com.godot.game.GodotApp.onCreate(Unknown Source)
+	at android.app.Activity.performCreate(Activity.java:104)
+	at lab.droid.Droid$11.run(Droid.java:236)
+	at lab.droid.Droid.guard(Droid.java:391)
+	at lab.droid.Droid.create(Droid.java:220)
+	at lab.droid.Droid$10.run(Droid.java:214)
+	at lab.droid.headless.HeadlessBackend.run0(HeadlessBackend.java:140)
+	at lab.droid.headless.HeadlessBackend.run(HeadlessBackend.java:127)
+	at lab.droid.headless.Main.main(Main.java:70)
+
+D/ProfileInstaller: Installing profile for eu.nekrodomos.hexagonshooter
+
+## Not covered yet: Android parts the app called while running (calls)
+- none: everything it called on the test run is covered
+
+## Errors the runtime caught (the app kept going)
+- start com.godot.game.GodotApp: java.lang.UnsatisfiedLinkError: no godot_android in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib (3)
+native code folders in the APK: arm64-v8a (2 files)
+download sha1 0473a74fed974b82417624cae81a6a4a9e4bf79f, sha256 0b18283885efdd0fc9e7fb0937e70fe14b3de16e162a8c396b5855933fbcd013
+signer Owner: CN=Hexagon Shooter, O=nekrodomos.eu, C=FI
+signer SHA1: 54:1C:AB:23:57:9D:B5:88:55:9E:F7:8E:9B:FA:EF:B2:60:25:DB:AE
+signer SHA256: D2:3E:54:42:02:4C:6E:B3:DA:9E:35:51:E1:4C:2E:42:78:07:D1:A6:45:07:7D:AA:64:BE:71:54:36:BC:3C:DB
