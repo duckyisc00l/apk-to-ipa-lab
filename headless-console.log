@@ -1,0 +1,658 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 11 of the app's libraries in memory
+bench: 1 Android functions they import aren't there: __libc_init
+bench: 11 native libraries; 46 native methods bound by name, 15 without a Java side here
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libwg-go.so+0x20b810 (x_cgo_mmap+0x4c); 0.56 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libwg-go.so+0x20b810 (x_cgo_mmap+0x4c); 1.06 GB in all
+lx-jni: field mNativePath J: not found
+lx: JNI_OnLoad libandroidx.graphics.path.so -> 0xffffffff
+lx: JNI_OnLoad libandroidx.graphics.path.so left an exception (cleared; that library's Java side may fail when used):
+Exception in thread "main" java.lang.NoSuchFieldError: android.graphics.Path.mNativePath J
+	at lab.natives.Lx.start0(Native Method)
+	at lab.natives.Lx.start(Lx.java:39)
+	at lab.droid.headless.NativeBench.start(NativeBench.java:61)
+	at lab.droid.headless.Main.main(Main.java:61)
+W/NetGuard.JNI: raised file limit from 65536 to 65536
+lx: JNI_OnLoad libnetguard.so -> 0x10006
+lx: JNI_OnLoad libsqlcipher.so -> 0x10004
+lx: 11 translated libraries started
+lx: libandroidx.graphics.path.so code at 0xff31a0006000, data at 0xff31a000b000
+lx: libcrashkit.so code at 0xff315598e000, data at 0xff3155a79000
+lx: libcrashpad_handler.so code at 0xff315588e000, data at 0xff315597e000
+lx: libdatastore_shared_counter.so code at 0xff31804ec000, data at 0xff31804f1000
+lx: libddgcrypto.so code at 0xff3155aee000, data at 0xff3155b31000
+lx: libhttps-bloom-lib.so code at 0xff3155330000, data at 0xff31553e4000
+lx: libnetguard.so code at 0xff3155b47000, data at 0xff3155b62000
+lx: libsqlcipher.so code at 0xff3154660000, data at 0xff3154b89000
+lx: libtranslate-kit.so code at 0xff3116c60000, data at 0xff31175ad000
+lx: liburl_predictor.so code at 0xff3155583000, data at 0xff31556e2000
+lx: libwg-go.so code at 0xff31147d0000, data at 0xff3114b6e000
+bench: 3 libraries had a JNI_OnLoad
+droid: start com.duckduckgo.mobile.android density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+W/ROOM: Overriding migration com.duckduckgo.app.anrs.store.CrashDatabase$Companion$MIGRATION_1_TO_2$1@6684f7f2 with com.duckduckgo.app.anrs.store.CrashDatabase$Companion$MIGRATION_2_TO_3$1@1682e6a
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+D/WM-PackageManagerHelper: androidx.work.impl.background.systemjob.SystemJobService enabled
+D/WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+D/WM-ForceStopRunnable: The default process name was not specified.
+D/WM-ForceStopRunnable: Performing cleanup operations.
+D/WM-PackageManagerHelper: Skipping component enablement for androidx.work.impl.background.systemalarm.RescheduleReceiver
+droid-missing: android.speech.SpeechRecognizer.isOnDeviceRecognitionAvailable()
+W/ROOM: Overriding migration com.duckduckgo.app.anrs.store.AnrsDatabase$Companion$MIGRATION_1_TO_2$1@2eb6a77f with com.duckduckgo.app.anrs.store.AnrsDatabase$Companion$MIGRATION_2_TO_3$1@1b1d2d7b
+I/lx-jni: native first called: initializeCrashpad(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZ[Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Z
+lx: /proc/cpuinfo written for a 64-bit app
+[4169:4170:20261229,071326.292014:ERROR spawn_subprocess.cc:136] fork: Function not implemented (38)
+E/chromium: [4169:4170:20261229,071326.292014:ERROR spawn_subprocess.cc:136] fork: Function not implemented (38)
+
+D/WM-SystemJobScheduler: Scheduling work ID c64351a1-f8c1-4228-bf03-632a70c09e1dJob ID 0
+D/WM-GreedyScheduler: Starting work for c64351a1-f8c1-4228-bf03-632a70c09e1d
+D/WM-SystemJobScheduler: Scheduling work ID ab35cbd8-71b4-4d17-b225-1b0ae3fe41e2Job ID 1
+D/WM-GreedyScheduler: Starting work for ab35cbd8-71b4-4d17-b225-1b0ae3fe41e2
+D/WM-SystemJobScheduler: Scheduling work ID 77be7465-59da-4bd6-bd79-38451810f36dJob ID 2
+D/WM-GreedyScheduler: Starting work for 77be7465-59da-4bd6-bd79-38451810f36d
+D/WM-SystemJobScheduler: Scheduling work ID 9e382185-cf4d-4b32-a5b6-250a42745d49Job ID 3
+D/WM-GreedyScheduler: Starting work for 9e382185-cf4d-4b32-a5b6-250a42745d49
+D/WM-Processor: Processor: processing WorkGenerationalId(workSpecId=c64351a1-f8c1-4228-bf03-632a70c09e1d, generation=0)
+D/WM-Processor: Processor: processing WorkGenerationalId(workSpecId=ab35cbd8-71b4-4d17-b225-1b0ae3fe41e2, generation=0)
+D/WM-Processor: Processor: processing WorkGenerationalId(workSpecId=77be7465-59da-4bd6-bd79-38451810f36d, generation=0)
+D/WM-SystemJobScheduler: Scheduling work ID 2859958c-575c-4ee9-acc1-b519808c3a7cJob ID 4
+D/WM-GreedyScheduler: Starting work for 2859958c-575c-4ee9-acc1-b519808c3a7c
+D/WM-Processor: Processor: processing WorkGenerationalId(workSpecId=9e382185-cf4d-4b32-a5b6-250a42745d49, generation=0)
+I/HarmonyKeysetManager: keyset not found, will generate a new one. can't read keyset; file lock failed
+I/HarmonyKeysetManager: keyset not found, will generate a new one. can't read keyset; file lock failed
+droid-missing: android.speech.SpeechRecognizer.createOnDeviceSpeechRecognizer()
+D/WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=c64351a1-f8c1-4228-bf03-632a70c09e1d, generation=0)
+D/WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=ab35cbd8-71b4-4d17-b225-1b0ae3fe41e2, generation=0)
+D/WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=77be7465-59da-4bd6-bd79-38451810f36d, generation=0)
+D/WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=9e382185-cf4d-4b32-a5b6-250a42745d49, generation=0)
+D/WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=2859958c-575c-4ee9-acc1-b519808c3a7c, generation=0)
+I/lx-jni: native first called: nativeOpen(Ljava/lang/String;ILjava/lang/String;ZZ)J
+I/lx-jni: native first called: nativeKey(J[B)I
+I/SQLiteConnection: Database keying operation returned:0
+I/lx-jni: native first called: nativePrepareStatement(JLjava/lang/String;)J
+I/lx-jni: native first called: nativeGetParameterCount(JJ)I
+D/WM-SystemJobScheduler: Scheduling work ID 578bd24d-e577-4d20-8d54-adf8c3971720Job ID 5
+I/lx-jni: native first called: nativeIsReadOnly(JJ)Z
+I/lx-jni: native first called: nativeExecuteForLong(JJ)J
+I/lx-jni: native first called: nativeResetStatementAndClearBindings(JJ)V
+I/lx-jni: native first called: nativeHasCodec()Z
+I/lx-jni: native first called: nativeFinalizeStatement(JJ)V
+I/lx-jni: native first called: nativeExecuteForString(JJ)Ljava/lang/String;
+D/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+D/WM-GreedyScheduler: Starting work for 578bd24d-e577-4d20-8d54-adf8c3971720
+D/WM-SystemJobScheduler: Scheduling work ID 5d2697b4-69e9-4314-8a5b-aa774df01c80Job ID 6
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+I/lx-jni: native first called: nativeExecute(JJ)V
+I/lx-jni: native first called: nativeGetColumnCount(JJ)I
+I/lx-jni: native first called: nativeGetColumnName(JJI)Ljava/lang/String;
+I/SQLiteConnection: Database keying operation returned:0
+D/WM-SystemJobScheduler: Scheduling work ID 725e9a10-99fd-421c-a269-8a4a3141b150Job ID 7
+D/WM-GreedyScheduler: Starting work for 725e9a10-99fd-421c-a269-8a4a3141b150
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+droid-missing: android.database.AbstractWindowedCursor.<init>
+droid-missing: android.database.AbstractWindowedCursor.setWindow()
+I/lx-jni: native first called: nativeClose(J)V
+D/WM-SystemJobScheduler: Scheduling work ID 55492c22-f497-4ee8-a761-b2345a4c8226Job ID 8
+D/WM-GreedyScheduler: Starting work for 55492c22-f497-4ee8-a761-b2345a4c8226
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-SystemJobScheduler: Scheduling work ID 61da2fd1-534b-40a6-bfb6-600f71618fb0Job ID 9
+D/WM-GreedyScheduler: Starting work for 61da2fd1-534b-40a6-bfb6-600f71618fb0
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-Processor: Processor: processing WorkGenerationalId(workSpecId=2859958c-575c-4ee9-acc1-b519808c3a7c, generation=0)
+D/WM-SystemJobScheduler: Scheduling work ID 629a216e-e43c-4a7a-948a-155cc5e272faJob ID 10
+D/WM-GreedyScheduler: Starting work for 629a216e-e43c-4a7a-948a-155cc5e272fa
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-SystemJobScheduler: Scheduling work ID 729afb25-0c72-41bb-aef4-cc9227b8e271Job ID 11
+D/WM-GreedyScheduler: Starting work for 729afb25-0c72-41bb-aef4-cc9227b8e271
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-SystemJobScheduler: Scheduling work ID dad6df91-0cd3-4bc2-905e-96b3422b0eb3Job ID 12
+D/WM-GreedyScheduler: Starting work for dad6df91-0cd3-4bc2-905e-96b3422b0eb3
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-SystemJobScheduler: Scheduling work ID 45c442c1-a980-4df2-845e-0790166287e9Job ID 13
+D/WM-GreedyScheduler: Starting work for 45c442c1-a980-4df2-845e-0790166287e9
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-SystemJobScheduler: Scheduling work ID bd24cf19-091d-4a00-bd2a-0afba0da12c7Job ID 14
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-SystemJobScheduler: Scheduling work ID 33049541-4a07-4d36-a005-c170fa3b8bfcJob ID 15
+D/WM-GreedyScheduler: Starting work for 33049541-4a07-4d36-a005-c170fa3b8bfc
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-Processor: Work WorkGenerationalId(workSpecId=c64351a1-f8c1-4228-bf03-632a70c09e1d, generation=0) is already enqueued for processing
+D/WM-Processor: Work WorkGenerationalId(workSpecId=ab35cbd8-71b4-4d17-b225-1b0ae3fe41e2, generation=0) is already enqueued for processing
+D/WM-Processor: Work WorkGenerationalId(workSpecId=77be7465-59da-4bd6-bd79-38451810f36d, generation=0) is already enqueued for processing
+D/WM-Processor: Work WorkGenerationalId(workSpecId=9e382185-cf4d-4b32-a5b6-250a42745d49, generation=0) is already enqueued for processing
+D/WM-Processor: Work WorkGenerationalId(workSpecId=2859958c-575c-4ee9-acc1-b519808c3a7c, generation=0) is already enqueued for processing
+D/WM-Processor: Processor: processing WorkGenerationalId(workSpecId=578bd24d-e577-4d20-8d54-adf8c3971720, generation=0)
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-PackageManagerHelper: androidx.work.impl.background.systemalarm.RescheduleReceiver enabled
+D/WM-Processor: Processor: processing WorkGenerationalId(workSpecId=725e9a10-99fd-421c-a269-8a4a3141b150, generation=0)
+D/WM-Processor: Processor: processing WorkGenerationalId(workSpecId=55492c22-f497-4ee8-a761-b2345a4c8226, generation=0)
+D/WM-Processor: Processor: processing WorkGenerationalId(workSpecId=61da2fd1-534b-40a6-bfb6-600f71618fb0, generation=0)
+D/WM-Processor: Processor: processing WorkGenerationalId(workSpecId=629a216e-e43c-4a7a-948a-155cc5e272fa, generation=0)
+D/WM-Processor: Processor: processing WorkGenerationalId(workSpecId=729afb25-0c72-41bb-aef4-cc9227b8e271, generation=0)
+D/WM-Processor: Processor: processing WorkGenerationalId(workSpecId=dad6df91-0cd3-4bc2-905e-96b3422b0eb3, generation=0)
+D/WM-Processor: Processor: processing WorkGenerationalId(workSpecId=45c442c1-a980-4df2-845e-0790166287e9, generation=0)
+D/WM-Processor: Processor: processing WorkGenerationalId(workSpecId=33049541-4a07-4d36-a005-c170fa3b8bfc, generation=0)
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-WorkConstraintsTrack: NetworkRequestConstraintController register shared callback
+D/WM-SystemJobScheduler: Scheduling work ID 562c54f2-48b1-4d26-8dd5-0fb6f9a336a3Job ID 16
+D/WM-GreedyScheduler: Starting work for 562c54f2-48b1-4d26-8dd5-0fb6f9a336a3
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-SystemJobScheduler: Scheduling work ID c531a795-999f-481f-8bfb-e1a1ef0d1e95Job ID 17
+D/WM-GreedyScheduler: Starting work for c531a795-999f-481f-8bfb-e1a1ef0d1e95
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=578bd24d-e577-4d20-8d54-adf8c3971720, generation=0)
+D/WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=5d2697b4-69e9-4314-8a5b-aa774df01c80, generation=0)
+D/WM-WorkerWrapper: Starting work for com.duckduckgo.adclick.impl.DataRemovalAdClickWorker
+D/WM-WorkerWrapper: Starting work for com.duckduckgo.adclick.impl.pixels.AdClickDailyReportingWorker
+D/WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=725e9a10-99fd-421c-a269-8a4a3141b150, generation=0)
+D/WM-WorkerWrapper: Starting work for com.duckduckgo.app.browser.defaultbrowsing.DefaultBrowserChangedSurveyWorker
+D/WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=55492c22-f497-4ee8-a761-b2345a4c8226, generation=0)
+D/WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=61da2fd1-534b-40a6-bfb6-600f71618fb0, generation=0)
+D/WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=629a216e-e43c-4a7a-948a-155cc5e272fa, generation=0)
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=729afb25-0c72-41bb-aef4-cc9227b8e271, generation=0)
+D/WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=dad6df91-0cd3-4bc2-905e-96b3422b0eb3, generation=0)
+D/WM-WorkerWrapper: Starting work for com.duckduckgo.app.browser.httperrors.HttpErrorDailyReportingWorker
+D/WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=45c442c1-a980-4df2-845e-0790166287e9, generation=0)
+D/WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=33049541-4a07-4d36-a005-c170fa3b8bfc, generation=0)
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-WorkerWrapper: Starting work for com.duckduckgo.app.pixels.RealEnqueuedPixelWorker
+D/WM-WorkerWrapper: Starting work for com.duckduckgo.app.privacy.cleanup.TrackersDbCleanerWorker
+D/WM-WorkerWrapper: Starting work for com.duckduckgo.brokensite.impl.CleanupBrokenSiteLastSentReportWorker
+D/WM-WorkerWrapper: Starting work for com.duckduckgo.history.impl.scheduleddeletion.RealHistoryDeletionWorker
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-WorkerWrapper: Starting work for com.duckduckgo.mobile.android.vpn.blocklist.AppTrackerListUpdateWorker
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-WorkerWrapper: Starting work for com.duckduckgo.mobile.android.vpn.heartbeat.VpnServiceHeartbeatMonitorWorker
+D/WM-WorkerWrapper: Starting work for com.duckduckgo.mobile.android.vpn.pixels.DeviceShieldStatusReportingWorker
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-WorkerWrapper: Starting work for com.duckduckgo.networkprotection.impl.pixels.NetworkProtectionStatusReportingWorker
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-WorkerWrapper: Starting work for com.duckduckgo.privacy.config.impl.workers.PrivacyConfigDownloadWorker
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-Processor: Processor: processing WorkGenerationalId(workSpecId=562c54f2-48b1-4d26-8dd5-0fb6f9a336a3, generation=0)
+D/WM-WorkerWrapper: Starting work for com.duckduckgo.sync.impl.pixels.SyncDailyReportingWorker
+D/WM-WorkConstraintsTrack: NetworkRequestConstraintController onCapabilitiesChanged callback
+D/WM-WorkConstraintsTrack: Not dispatching constraint state yet: isBlocked=null, capabilitiesInitialized=true
+D/WM-WorkConstraintsTrack: NetworkRequestConstraintController onBlockedStatusChanged callback false
+D/WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=562c54f2-48b1-4d26-8dd5-0fb6f9a336a3, generation=0)
+D/WM-SystemJobScheduler: Scheduling work ID 249bf8b0-3708-4a2a-985d-649087a6968fJob ID 18
+D/WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=c531a795-999f-481f-8bfb-e1a1ef0d1e95, generation=0)
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-Processor: Processor: processing WorkGenerationalId(workSpecId=c531a795-999f-481f-8bfb-e1a1ef0d1e95, generation=0)
+D/WM-Processor: Work WorkGenerationalId(workSpecId=578bd24d-e577-4d20-8d54-adf8c3971720, generation=0) is already enqueued for processing
+D/WM-Processor: Processor: processing WorkGenerationalId(workSpecId=5d2697b4-69e9-4314-8a5b-aa774df01c80, generation=0)
+D/WM-Processor: Work WorkGenerationalId(workSpecId=725e9a10-99fd-421c-a269-8a4a3141b150, generation=0) is already enqueued for processing
+D/WM-Processor: Work WorkGenerationalId(workSpecId=55492c22-f497-4ee8-a761-b2345a4c8226, generation=0) is already enqueued for processing
+D/WM-Processor: Work WorkGenerationalId(workSpecId=61da2fd1-534b-40a6-bfb6-600f71618fb0, generation=0) is already enqueued for processing
+D/WM-Processor: Work WorkGenerationalId(workSpecId=629a216e-e43c-4a7a-948a-155cc5e272fa, generation=0) is already enqueued for processing
+droid-gms: client-side Play services check answered by the stand-in (GoogleApiAvailability reports SUCCESS)
+D/WM-SystemJobScheduler: Scheduling work ID 8af99a94-c56f-4002-aa87-cff8f7a2b4dcJob ID 19
+D/WM-GreedyScheduler: Starting tracking for 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-Processor: Work WorkGenerationalId(workSpecId=729afb25-0c72-41bb-aef4-cc9227b8e271, generation=0) is already enqueued for processing
+D/WM-Processor: Work WorkGenerationalId(workSpecId=dad6df91-0cd3-4bc2-905e-96b3422b0eb3, generation=0) is already enqueued for processing
+D/WM-Processor: Work WorkGenerationalId(workSpecId=45c442c1-a980-4df2-845e-0790166287e9, generation=0) is already enqueued for processing
+D/WM-Processor: Work WorkGenerationalId(workSpecId=33049541-4a07-4d36-a005-c170fa3b8bfc, generation=0) is already enqueued for processing
+D/WM-WorkerWrapper: Starting work for com.duckduckgo.cookies.impl.features.firstparty.FirstPartyCookiesModifierWorker
+D/WM-Processor: Work WorkGenerationalId(workSpecId=562c54f2-48b1-4d26-8dd5-0fb6f9a336a3, generation=0) is already enqueued for processing
+D/WM-Processor: Work WorkGenerationalId(workSpecId=c531a795-999f-481f-8bfb-e1a1ef0d1e95, generation=0) is already enqueued for processing
+I/WM-WorkerWrapper: Worker result SUCCESS for Work [ id=77be7465-59da-4bd6-bd79-38451810f36d, tags={ com.duckduckgo.app.browser.defaultbrowsing.DefaultBrowserChangedSurveyWorker,DEFAULT_BROWSER_CHANGED_SURVEY_WORKER_TAG } ]
+I/WM-WorkerWrapper: Worker result SUCCESS for Work [ id=ab35cbd8-71b4-4d17-b225-1b0ae3fe41e2, tags={ com.duckduckgo.adclick.impl.pixels.AdClickDailyReportingWorker,DAILY_REPORTING_AD_CLICK_WORKER_TAG } ]
+I/WM-WorkerWrapper: Worker result SUCCESS for Work [ id=c64351a1-f8c1-4228-bf03-632a70c09e1d, tags={ com.duckduckgo.adclick.impl.DataRemovalAdClickWorker,DATA_REMOVAL_AD_CLICK_WORKER_TAG } ]
+I/WM-WorkerWrapper: Worker result SUCCESS for Work [ id=9e382185-cf4d-4b32-a5b6-250a42745d49, tags={ com.duckduckgo.app.browser.httperrors.HttpErrorDailyReportingWorker,DAILY_REPORTING_HTTP_ERROR_WORKER_TAG } ]
+I/WM-WorkerWrapper: Worker result SUCCESS for Work [ id=55492c22-f497-4ee8-a761-b2345a4c8226, tags={ com.duckduckgo.history.impl.scheduleddeletion.RealHistoryDeletionWorker,com.duckduckgo.history.delete.worker } ]
+D/WM-SystemJobScheduler: Scheduling work ID 77be7465-59da-4bd6-bd79-38451810f36dJob ID 2
+D/WM-SystemJobScheduler: Scheduling work ID ab35cbd8-71b4-4d17-b225-1b0ae3fe41e2Job ID 1
+D/WM-SystemJobScheduler: Scheduling work ID c64351a1-f8c1-4228-bf03-632a70c09e1dJob ID 0
+D/WM-SystemJobScheduler: Scheduling work ID 9e382185-cf4d-4b32-a5b6-250a42745d49Job ID 3
+D/WM-SystemJobScheduler: Scheduling work ID 55492c22-f497-4ee8-a761-b2345a4c8226Job ID 8
+I/WM-WorkerWrapper: Worker result SUCCESS for Work [ id=2859958c-575c-4ee9-acc1-b519808c3a7c, tags={ com.duckduckgo.app.pixels.RealEnqueuedPixelWorker,com.duckduckgo.pixels.enqueued.worker } ]
+I/WM-WorkerWrapper: Worker result SUCCESS for Work [ id=629a216e-e43c-4a7a-948a-155cc5e272fa, tags={ com.duckduckgo.mobile.android.vpn.heartbeat.VpnServiceHeartbeatMonitorWorker,VpnServiceHeartbeatMonitorWorker } ]
+I/WM-WorkerWrapper: Worker result SUCCESS for Work [ id=725e9a10-99fd-421c-a269-8a4a3141b150, tags={ com.duckduckgo.brokensite.impl.CleanupBrokenSiteLastSentReportWorker,CLEANUP_BROKEN_SITE_REPORT_WORKER_TAG } ]
+I/WM-WorkerWrapper: Worker result SUCCESS for Work [ id=33049541-4a07-4d36-a005-c170fa3b8bfc, tags={ com.duckduckgo.sync.impl.pixels.SyncDailyReportingWorker,DAILY_REPORTING_SYNC_WORKER_TAG } ]
+I/WM-WorkerWrapper: Worker result SUCCESS for Work [ id=dad6df91-0cd3-4bc2-905e-96b3422b0eb3, tags={ com.duckduckgo.networkprotection.impl.pixels.NetworkProtectionStatusReportingWorker,WORKER_STATUS_REPORTING_TAG_V2 } ]
+I/WM-WorkerWrapper: Worker result SUCCESS for Work [ id=729afb25-0c72-41bb-aef4-cc9227b8e271, tags={ com.duckduckgo.mobile.android.vpn.pixels.DeviceShieldStatusReportingWorker,WORKER_STATUS_REPORTING_TAG } ]
+D/WM-GreedyScheduler: Constraints met: Scheduling work ID WorkGenerationalId(workSpecId=5d2697b4-69e9-4314-8a5b-aa774df01c80, generation=0)
+I/WM-WorkerWrapper: Worker result SUCCESS for Work [ id=562c54f2-48b1-4d26-8dd5-0fb6f9a336a3, tags={ com.duckduckgo.cookies.impl.features.firstparty.FirstPartyCookiesModifierWorker,FIRST_PARTY_COOKIES_EXPIRE_WORKER_TAG } ]
+D/WM-Processor: Work WorkGenerationalId(workSpecId=5d2697b4-69e9-4314-8a5b-aa774df01c80, generation=0) is already enqueued for processing
+D/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+D/Trackers: isLightModeEnabled for SYSTEM_DEFAULT true
+droid-missing: drawable ?onboardingSurfaceBackdrop (a theme attribute the theme doesn't set)
+E/ResourcesCompat: Failed to find font-family tag
+W/LOTTIE: Convert your Illustrator layers to shape layers.
+W/LOTTIE: Animation contains merge paths. Merge paths are only supported on KitKat+ and must be manually enabled by calling enableMergePathsForKitKatAndAbove().
+W/LOTTIE: Lottie doesn't support layer effects. If you are using them for  fills, strokes, trim paths etc. then try adding them directly as contents  in your shape. Found: [Void]
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ConstraintLayout: layout_constraintWidth_default="wrap" is deprecated.
+Use layout_width="WRAP_CONTENT" and layout_constrainedWidth="true" instead.
+droid-missing: drawable ?onboardingAccentPrimary (a theme attribute the theme doesn't set)
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+D/Trackers: isLightModeEnabled for SYSTEM_DEFAULT true
+D/WM-Processor: Processor 77be7465-59da-4bd6-bd79-38451810f36d executed; reschedule = false
+D/WM-SystemJobService: 77be7465-59da-4bd6-bd79-38451810f36d executed on JobScheduler
+D/WM-Processor: Processor ab35cbd8-71b4-4d17-b225-1b0ae3fe41e2 executed; reschedule = false
+D/WM-SystemJobService: ab35cbd8-71b4-4d17-b225-1b0ae3fe41e2 executed on JobScheduler
+D/WM-Processor: Processor c64351a1-f8c1-4228-bf03-632a70c09e1d executed; reschedule = false
+D/WM-SystemJobService: c64351a1-f8c1-4228-bf03-632a70c09e1d executed on JobScheduler
+D/WM-Processor: Processor 9e382185-cf4d-4b32-a5b6-250a42745d49 executed; reschedule = false
+D/WM-SystemJobService: 9e382185-cf4d-4b32-a5b6-250a42745d49 executed on JobScheduler
+D/WM-Processor: Processor 55492c22-f497-4ee8-a761-b2345a4c8226 executed; reschedule = false
+D/WM-SystemJobService: 55492c22-f497-4ee8-a761-b2345a4c8226 executed on JobScheduler
+D/WM-WorkerWrapper: Starting work for com.duckduckgo.fingerprintprotection.impl.FingerprintProtectionSeedWorker
+D/WM-WorkerWrapper: Starting work for com.duckduckgo.app.statistics.api.OfflinePixelWorker
+D/WM-Processor: Processor 2859958c-575c-4ee9-acc1-b519808c3a7c executed; reschedule = false
+D/WM-SystemJobService: 2859958c-575c-4ee9-acc1-b519808c3a7c executed on JobScheduler
+D/WM-Processor: Processor 629a216e-e43c-4a7a-948a-155cc5e272fa executed; reschedule = false
+D/WM-SystemJobService: 629a216e-e43c-4a7a-948a-155cc5e272fa executed on JobScheduler
+D/WM-Processor: Processor 725e9a10-99fd-421c-a269-8a4a3141b150 executed; reschedule = false
+D/WM-SystemJobService: 725e9a10-99fd-421c-a269-8a4a3141b150 executed on JobScheduler
+D/WM-Processor: Processor 33049541-4a07-4d36-a005-c170fa3b8bfc executed; reschedule = false
+D/WM-SystemJobService: 33049541-4a07-4d36-a005-c170fa3b8bfc executed on JobScheduler
+D/WM-Processor: Processor dad6df91-0cd3-4bc2-905e-96b3422b0eb3 executed; reschedule = false
+D/WM-SystemJobService: dad6df91-0cd3-4bc2-905e-96b3422b0eb3 executed on JobScheduler
+D/WM-Processor: Processor 729afb25-0c72-41bb-aef4-cc9227b8e271 executed; reschedule = false
+D/WM-SystemJobService: 729afb25-0c72-41bb-aef4-cc9227b8e271 executed on JobScheduler
+D/WM-Processor: Processor 562c54f2-48b1-4d26-8dd5-0fb6f9a336a3 executed; reschedule = false
+D/WM-SystemJobService: 562c54f2-48b1-4d26-8dd5-0fb6f9a336a3 executed on JobScheduler
+W/LOTTIE: Animation contains merge paths but they are disabled.
+D/WM-GreedyScheduler: Cancelling work ID 77be7465-59da-4bd6-bd79-38451810f36d
+D/WM-SystemJobScheduler: Scheduling work ID 2859958c-575c-4ee9-acc1-b519808c3a7cJob ID 4
+D/WM-SystemJobScheduler: Scheduling work ID 629a216e-e43c-4a7a-948a-155cc5e272faJob ID 10
+D/WM-SystemJobScheduler: Scheduling work ID 725e9a10-99fd-421c-a269-8a4a3141b150Job ID 7
+D/WM-SystemJobScheduler: Scheduling work ID 33049541-4a07-4d36-a005-c170fa3b8bfcJob ID 15
+D/WM-SystemJobScheduler: Scheduling work ID dad6df91-0cd3-4bc2-905e-96b3422b0eb3Job ID 12
+D/WM-SystemJobScheduler: Scheduling work ID 729afb25-0c72-41bb-aef4-cc9227b8e271Job ID 11
+D/WM-SystemJobScheduler: Scheduling work ID 562c54f2-48b1-4d26-8dd5-0fb6f9a336a3Job ID 16
+D/WM-GreedyScheduler: Cancelling work ID ab35cbd8-71b4-4d17-b225-1b0ae3fe41e2
+D/WM-GreedyScheduler: Cancelling work ID c64351a1-f8c1-4228-bf03-632a70c09e1d
+D/WM-GreedyScheduler: Cancelling work ID 9e382185-cf4d-4b32-a5b6-250a42745d49
+D/WM-GreedyScheduler: Cancelling work ID 55492c22-f497-4ee8-a761-b2345a4c8226
+D/WM-GreedyScheduler: Cancelling work ID 2859958c-575c-4ee9-acc1-b519808c3a7c
+D/WM-GreedyScheduler: Cancelling work ID 629a216e-e43c-4a7a-948a-155cc5e272fa
+D/WM-GreedyScheduler: Cancelling work ID 725e9a10-99fd-421c-a269-8a4a3141b150
+D/WM-GreedyScheduler: Cancelling work ID 33049541-4a07-4d36-a005-c170fa3b8bfc
+D/WM-GreedyScheduler: Cancelling work ID dad6df91-0cd3-4bc2-905e-96b3422b0eb3
+D/WM-GreedyScheduler: Cancelling work ID 729afb25-0c72-41bb-aef4-cc9227b8e271
+D/WM-GreedyScheduler: Cancelling work ID 562c54f2-48b1-4d26-8dd5-0fb6f9a336a3
+I/WM-WorkerWrapper: Worker result SUCCESS for Work [ id=578bd24d-e577-4d20-8d54-adf8c3971720, tags={ com.duckduckgo.app.privacy.cleanup.TrackersDbCleanerWorker,TrackersBlockedDbCleanerTag } ]
+I/WM-WorkerWrapper: Worker result SUCCESS for Work [ id=61da2fd1-534b-40a6-bfb6-600f71618fb0, tags={ com.duckduckgo.mobile.android.vpn.blocklist.AppTrackerListUpdateWorker,APP_TRACKER_LIST_UPDATE_WORKER_TAG } ]
+droid: widget com_duckduckgo_duckchat_impl_widget_DuckAiWidgetProvider-small drawn 510x510 px, 0 place(s) to tap, in 258 ms
+droid: 5 widget provider(s) drawing their iPhone widgets
+D/WM-Processor: Processor 578bd24d-e577-4d20-8d54-adf8c3971720 executed; reschedule = false
+D/WM-SystemJobService: 578bd24d-e577-4d20-8d54-adf8c3971720 executed on JobScheduler
+D/WM-Processor: Processor 61da2fd1-534b-40a6-bfb6-600f71618fb0 executed; reschedule = false
+D/WM-SystemJobService: 61da2fd1-534b-40a6-bfb6-600f71618fb0 executed on JobScheduler
+D/WM-SystemJobScheduler: Scheduling work ID 578bd24d-e577-4d20-8d54-adf8c3971720Job ID 5
+D/WM-SystemJobScheduler: Scheduling work ID 61da2fd1-534b-40a6-bfb6-600f71618fb0Job ID 9
+I/WM-WorkerWrapper: Worker result SUCCESS for Work [ id=c531a795-999f-481f-8bfb-e1a1ef0d1e95, tags={ com.duckduckgo.fingerprintprotection.impl.FingerprintProtectionSeedWorker,FINGERPRINT_PROTECTION_SEED_WORKER_TAG } ]
+I/WM-WorkerWrapper: Worker result SUCCESS for Work [ id=5d2697b4-69e9-4314-8a5b-aa774df01c80, tags={ com.duckduckgo.app.statistics.api.OfflinePixelWorker,com.duckduckgo.statistics.offlinepixels.schedule } ]
+D/WM-GreedyScheduler: Cancelling work ID 578bd24d-e577-4d20-8d54-adf8c3971720
+D/WM-SystemJobScheduler: Scheduling work ID c531a795-999f-481f-8bfb-e1a1ef0d1e95Job ID 17
+D/WM-SystemJobScheduler: Scheduling work ID 5d2697b4-69e9-4314-8a5b-aa774df01c80Job ID 6
+D/WM-GreedyScheduler: Cancelling work ID 61da2fd1-534b-40a6-bfb6-600f71618fb0
+droid: widget com_duckduckgo_duckchat_impl_widget_DuckAiWidgetProvider-medium drawn 1092x510 px, 0 place(s) to tap, in 69 ms
+D/WM-Processor: Processor c531a795-999f-481f-8bfb-e1a1ef0d1e95 executed; reschedule = false
+D/WM-SystemJobService: c531a795-999f-481f-8bfb-e1a1ef0d1e95 executed on JobScheduler
+D/WM-Processor: Processor 5d2697b4-69e9-4314-8a5b-aa774df01c80 executed; reschedule = false
+D/WM-GreedyScheduler: Stopping tracking for WorkGenerationalId(workSpecId=5d2697b4-69e9-4314-8a5b-aa774df01c80, generation=0)
+D/WM-SystemJobService: 5d2697b4-69e9-4314-8a5b-aa774df01c80 executed on JobScheduler
+D/WM-GreedyScheduler: Cancelling work ID c531a795-999f-481f-8bfb-e1a1ef0d1e95
+D/WM-GreedyScheduler: Cancelling work ID 5d2697b4-69e9-4314-8a5b-aa774df01c80
+D/WM-WorkConstraintsTrack: NetworkRequestConstraintController unregister shared callback
+droid: widget com_duckduckgo_duckchat_impl_widget_DuckAiWidgetProvider-large drawn 1092x1146 px, 0 place(s) to tap, in 69 ms
+droid: widget com_duckduckgo_widget_SearchAndFavoritesWidget-small drawn 510x510 px, 1 place(s) to tap, in 30 ms
+droid: widget com_duckduckgo_widget_SearchAndFavoritesWidget-medium drawn 1092x510 px, 1 place(s) to tap, in 29 ms
+droid: widget com_duckduckgo_widget_SearchWidget-small drawn 510x510 px, 1 place(s) to tap, in 22 ms
+I/lx-jni: native first called: createBloomFilterFromFile(Ljava/lang/String;II)J
+droid: widget com_duckduckgo_widget_SearchWidget-medium drawn 1092x510 px, 1 place(s) to tap, in 24 ms
+droid: widget com_duckduckgo_widget_SearchWidget-large drawn 1092x1146 px, 1 place(s) to tap, in 45 ms
+droid: widget com_duckduckgo_widget_SearchWidgetLight-small drawn 510x510 px, 1 place(s) to tap, in 12 ms
+droid: widget com_duckduckgo_widget_SearchWidgetLight-large drawn 1092x1146 px, 1 place(s) to tap, in 46 ms
+D/WM-GreedyScheduler: Starting tracking for 03051784-19ea-442f-92a9-3fe667b09c13
+D/WM-WorkConstraintsTrack: NetworkRequestConstraintController register shared callback
+droid: widget com_duckduckgo_widget_SearchWidgetLight-medium drawn 1092x510 px, 1 place(s) to tap, in 22 ms
+D/WM-WorkConstraintsTrack: NetworkRequestConstraintController onCapabilitiesChanged callback
+D/WM-WorkConstraintsTrack: Not dispatching constraint state yet: isBlocked=null, capabilitiesInitialized=true
+D/WM-WorkConstraintsTrack: NetworkRequestConstraintController onBlockedStatusChanged callback false
+D/WM-GreedyScheduler: Constraints met: Scheduling work ID WorkGenerationalId(workSpecId=03051784-19ea-442f-92a9-3fe667b09c13, generation=0)
+D/WM-Processor: Processor: processing WorkGenerationalId(workSpecId=03051784-19ea-442f-92a9-3fe667b09c13, generation=0)
+droid: widget com_duckduckgo_widget_SearchAndFavoritesWidget-large drawn 1092x1146 px, 1 place(s) to tap, in 49 ms
+D/WM-WorkerWrapper: Starting work for com.duckduckgo.app.global.job.AppConfigurationWorker
+D/WM-Processor: Processor cancelling bd24cf19-091d-4a00-bd2a-0afba0da12c7
+D/WM-Processor: WorkerWrapper could not be found for bd24cf19-091d-4a00-bd2a-0afba0da12c7
+D/WM-GreedyScheduler: Cancelling work ID bd24cf19-091d-4a00-bd2a-0afba0da12c7
+D/WM-SystemJobScheduler: Scheduling work ID 9844285a-7cbf-4c84-bce4-159f8c526d7eJob ID 20
+D/WM-GreedyScheduler: Starting work for 9844285a-7cbf-4c84-bce4-159f8c526d7e
+D/WM-Processor: Processor: processing WorkGenerationalId(workSpecId=9844285a-7cbf-4c84-bce4-159f8c526d7e, generation=0)
+droid: widget com_duckduckgo_widget_SearchOnlyWidget-large drawn 1092x1146 px, 1 place(s) to tap, in 76 ms
+D/WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=9844285a-7cbf-4c84-bce4-159f8c526d7e, generation=0)
+droid: widget com_duckduckgo_widget_SearchOnlyWidget-medium drawn 1092x510 px, 1 place(s) to tap, in 21 ms
+droid: widget com_duckduckgo_widget_SearchOnlyWidget-small drawn 510x510 px, 1 place(s) to tap, in 14 ms
+droid: widget com_duckduckgo_widget_SearchAndFavoritesWidget-small drawn 510x510 px, 1 place(s) to tap, in 14 ms
+D/WM-GreedyScheduler: Starting tracking for dbfd7175-9fb4-48af-811e-c39d9e0c85b4
+I/WM-WorkerWrapper: Worker result SUCCESS for Work [ id=45c442c1-a980-4df2-845e-0790166287e9, tags={ com.duckduckgo.privacy.config.impl.workers.PrivacyConfigDownloadWorker,PRIVACY_CONFIG_DOWNLOADER_WORKER_TAG } ]
+D/WM-Processor: Work WorkGenerationalId(workSpecId=9844285a-7cbf-4c84-bce4-159f8c526d7e, generation=0) is already enqueued for processing
+D/WM-WorkConstraintsTrack: NetworkRequestConstraintController send initial capabilities
+D/WM-GreedyScheduler: Constraints met: Scheduling work ID WorkGenerationalId(workSpecId=dbfd7175-9fb4-48af-811e-c39d9e0c85b4, generation=0)
+D/WM-Processor: Processor: processing WorkGenerationalId(workSpecId=dbfd7175-9fb4-48af-811e-c39d9e0c85b4, generation=0)
+droid: widget com_duckduckgo_duckchat_impl_widget_DuckAiWidgetProvider-small drawn 510x510 px, 4 place(s) to tap, in 15 ms
+D/WM-WorkerWrapper: Starting work for com.duckduckgo.remote.messaging.impl.RemoteMessagingConfigDownloadWorker
+D/WM-Processor: Processor 45c442c1-a980-4df2-845e-0790166287e9 executed; reschedule = false
+D/WM-SystemJobService: 45c442c1-a980-4df2-845e-0790166287e9 executed on JobScheduler
+D/WM-GreedyScheduler: Cancelling work ID 45c442c1-a980-4df2-845e-0790166287e9
+droid: widget com_duckduckgo_widget_SearchAndFavoritesWidget-medium drawn 1092x510 px, 1 place(s) to tap, in 30 ms
+D/WM-WorkerWrapper: Starting work for com.duckduckgo.adblocking.impl.ScriptletDownloadWorker
+D/WM-SystemJobScheduler: Scheduling work ID 45c442c1-a980-4df2-845e-0790166287e9Job ID 13
+droid: widget com_duckduckgo_duckchat_impl_widget_DuckAiWidgetProvider-medium drawn 1092x510 px, 4 place(s) to tap, in 30 ms
+droid: widget com_duckduckgo_duckchat_impl_widget_DuckAiWidgetProvider-large drawn 1092x1146 px, 4 place(s) to tap, in 54 ms
+droid: widget com_duckduckgo_widget_SearchWidget-small drawn 510x510 px, 1 place(s) to tap, in 15 ms
+I/WM-WorkerWrapper: Worker result SUCCESS for Work [ id=03051784-19ea-442f-92a9-3fe667b09c13, tags={ com.duckduckgo.app.global.job.AppConfigurationWorker,AppConfigurationWorker } ]
+droid: widget com_duckduckgo_widget_SearchWidget-medium drawn 1092x510 px, 1 place(s) to tap, in 31 ms
+D/WM-Processor: Processor 03051784-19ea-442f-92a9-3fe667b09c13 executed; reschedule = false
+D/WM-GreedyScheduler: Cancelling work ID 03051784-19ea-442f-92a9-3fe667b09c13
+D/WM-GreedyScheduler: Stopping tracking for WorkGenerationalId(workSpecId=03051784-19ea-442f-92a9-3fe667b09c13, generation=0)
+D/WM-SystemJobService: 03051784-19ea-442f-92a9-3fe667b09c13 executed on JobScheduler
+D/WM-StopWorkRunnable: StopWorkRunnable for 03051784-19ea-442f-92a9-3fe667b09c13; Processor.stopWork = false
+droid: widget com_duckduckgo_widget_SearchWidget-large drawn 1092x1146 px, 1 place(s) to tap, in 45 ms
+droid: widget com_duckduckgo_widget_SearchWidgetLight-medium drawn 1092x510 px, 1 place(s) to tap, in 25 ms
+droid: widget com_duckduckgo_widget_SearchWidgetLight-large drawn 1092x1146 px, 1 place(s) to tap, in 65 ms
+I/WM-WorkerWrapper: Worker result SUCCESS for Work [ id=dbfd7175-9fb4-48af-811e-c39d9e0c85b4, tags={ com.duckduckgo.adblocking.impl.ScriptletDownloadWorker } ]
+droid: widget com_duckduckgo_widget_SearchWidgetLight-small drawn 510x510 px, 1 place(s) to tap, in 11 ms
+D/WM-Processor: Processor dbfd7175-9fb4-48af-811e-c39d9e0c85b4 executed; reschedule = false
+D/WM-GreedyScheduler: Stopping tracking for WorkGenerationalId(workSpecId=dbfd7175-9fb4-48af-811e-c39d9e0c85b4, generation=0)
+D/WM-SystemJobService: dbfd7175-9fb4-48af-811e-c39d9e0c85b4 executed on JobScheduler
+D/WM-GreedyScheduler: Cancelling work ID dbfd7175-9fb4-48af-811e-c39d9e0c85b4
+D/WM-WorkConstraintsTrack: NetworkRequestConstraintController unregister shared callback
+droid: widget com_duckduckgo_widget_SearchOnlyWidget-medium drawn 1092x510 px, 1 place(s) to tap, in 21 ms
+I/WM-WorkerWrapper: Worker result SUCCESS for Work [ id=9844285a-7cbf-4c84-bce4-159f8c526d7e, tags={ com.duckduckgo.remote.messaging.impl.RemoteMessagingConfigDownloadWorker,REMOTE_MESSAGING_DOWNLOADER_WORKER_TAG } ]
+droid: widget com_duckduckgo_widget_SearchOnlyWidget-large drawn 1092x1146 px, 1 place(s) to tap, in 43 ms
+D/WM-Processor: Processor 9844285a-7cbf-4c84-bce4-159f8c526d7e executed; reschedule = false
+D/WM-SystemJobService: 9844285a-7cbf-4c84-bce4-159f8c526d7e executed on JobScheduler
+D/WM-GreedyScheduler: Cancelling work ID 9844285a-7cbf-4c84-bce4-159f8c526d7e
+D/WM-SystemJobScheduler: Scheduling work ID 03051784-19ea-442f-92a9-3fe667b09c13Job ID 21
+droid: widget com_duckduckgo_widget_SearchAndFavoritesWidget-large drawn 1092x1146 px, 1 place(s) to tap, in 46 ms
+D/ProfileInstaller: Installing profile for com.duckduckgo.mobile.android
+lx: no new frame since the last screenshot (0 so far); the threads inside the app's libraries:
+lx: thread 4198 "java" is at libwg-go.so+0xfd21c (_cgo_topofstack+0x10ec)
+lx:   from libwg-go.so+0x92918
+lx:   from libwg-go.so+0xc7018
+lx:   from libwg-go.so+0xc7050
+lx:   from libwg-go.so+0xc85c8
+lx:   from libwg-go.so+0xc7024
+lx:   from libwg-go.so+0xc8d6c
+lx:   from libwg-go.so+0xc8610
+lx:   from libwg-go.so+0xca08c
+lx:   from libwg-go.so+0x97eac
+lx:   from libwg-go.so+0xc7e08
+lx:   from libwg-go.so+0xca08c
+lx:   from libwg-go.so+0x94c88
+lx:   from libwg-go.so+0xf3158
+lx:   from libwg-go.so+0x94d14
+lx:   from libwg-go.so+0x92918
+lx:   from libwg-go.so+0xced7c
+lx:   from libwg-go.so+0xc7050
+lx:   from libwg-go.so+0xc706c
+lx:   from libwg-go.so+0xc7024
+lx:   from libwg-go.so+0xc7a28
+lx:   from libwg-go.so+0xca054
+lx:   from libwg-go.so+0x8d44c
+lx:   from libwg-go.so+0xca510
+lx:   from libwg-go.so+0xf9fc0
+lx:   from libwg-go.so+0xfa054
+lx:   from libwg-go.so+0x1d2f04
+lx:   from libwg-go.so+0xf9f50
+lx:   from libwg-go.so+0xf9ef8
+lx:   from libwg-go.so+0xf9f00
+lx: thread 4199 "java" is at libwg-go.so+0xfd220 (_cgo_topofstack+0x10f0)
+lx:   from libwg-go.so+0x92a30
+lx:   from libwg-go.so+0x92b30
+lx:   from libwg-go.so+0xcf824
+lx:   from libwg-go.so+0xc5514
+lx:   from libwg-go.so+0xd9a2c
+lx:   from libwg-go.so+0xbcac8
+lx:   from libwg-go.so+0xc5450
+lx:   from libwg-go.so+0xf9f50
+lx:   from libwg-go.so+0x20abf0 (crosscall1+0x2c)
+lx:   from libwg-go.so+0x20b6e0 (_cgo_sys_thread_start+0x16c)
+lx: thread 4200 "java" is at libwg-go.so+0xfd21c (_cgo_topofstack+0x10ec)
+lx:   from libwg-go.so+0x92ac8
+lx:   from libwg-go.so+0x92bac
+lx:   from libwg-go.so+0xf6fc0
+lx:   from libwg-go.so+0x162008
+lx:   from libwg-go.so+0xb0478
+lx:   from libwg-go.so+0x98ab0
+lx:   from libwg-go.so+0x98abc
+lx:   from libwg-go.so+0x98930
+lx:   from libwg-go.so+0x97e54
+lx:   from libwg-go.so+0x97eac
+lx:   from libwg-go.so+0x943d0
+lx:   from libwg-go.so+0xa9bac
+lx:   from libwg-go.so+0x8cdb4
+lx:   from libwg-go.so+0x8cc50
+lx:   from libwg-go.so+0x94ad8
+lx:   from libwg-go.so+0x8cf7c
+lx:   from libwg-go.so+0xf3180
+lx:   from libwg-go.so+0x8cad0
+lx:   from libwg-go.so+0x1d2f98
+lx: thread 4201 "java" is at libwg-go.so+0xfd21c (_cgo_topofstack+0x10ec)
+lx:   from libwg-go.so+0x92918
+lx:   from libwg-go.so+0xc7018
+lx:   from libwg-go.so+0xc7050
+lx:   from libwg-go.so+0xc7024
+lx:   from libwg-go.so+0xc7a28
+lx:   from libwg-go.so+0xc7a08
+lx:   from libwg-go.so+0xca054
+lx:   from libwg-go.so+0xca2a4
+lx:   from libwg-go.so+0xca510
+lx:   from libwg-go.so+0xf9fc0
+lx:   from libwg-go.so+0xf9f50
+lx:   from libwg-go.so+0x20abf0 (crosscall1+0x2c)
+lx:   from libwg-go.so+0x20b6e0 (_cgo_sys_thread_start+0x16c)
+lx: thread 4203 "java" is at libwg-go.so+0xfd21c (_cgo_topofstack+0x10ec)
+lx:   from libwg-go.so+0x92918
+lx:   from libwg-go.so+0xc6f50
+lx:   from libwg-go.so+0xd9a2c
+lx:   from libwg-go.so+0xc6f40
+lx:   from libwg-go.so+0xc5514
+lx:   from libwg-go.so+0xc5450
+lx:   from libwg-go.so+0xf9f50
+lx:   from libwg-go.so+0x20abf0 (crosscall1+0x2c)
+lx:   from libwg-go.so+0x20b6e0 (_cgo_sys_thread_start+0x16c)
+lx: thread 4204 "java" is at libwg-go.so+0xfd21c (_cgo_topofstack+0x10ec)
+lx:   from libwg-go.so+0x92918
+lx:   from libwg-go.so+0xc7018
+lx:   from libwg-go.so+0xc7050
+lx:   from libwg-go.so+0xc85c8
+lx:   from libwg-go.so+0xc7024
+lx:   from libwg-go.so+0xc8d6c
+lx:   from libwg-go.so+0xc8610
+lx:   from libwg-go.so+0xca08c
+lx:   from libwg-go.so+0xced7c
+lx:   from libwg-go.so+0xc5544
+lx:   from libwg-go.so+0xc5534
+lx:   from libwg-go.so+0xc5450
+lx:   from libwg-go.so+0xf9f50
+lx:   from libwg-go.so+0x20abf0 (crosscall1+0x2c)
+lx:   from libwg-go.so+0x20b6e0 (_cgo_sys_thread_start+0x16c)
+== bench: exploring past the first screen ==
+native frames: none (no window was asked for)
+SUMMARY: PASS
+
+## Steps
+- `wait 3000` -> ok
+- `shot 01-launch` -> saved 01-launch.png
+- `dump 01-launch` -> saved 01-launch.tree.txt
+- `wait 3000` -> ok
+- `shot 02-later` -> saved 02-later.png
+- `explore 8` -> 6 taps, 0 opened a screen, dialog or menu, 0 with an error
+
+## The app's native code
+native frames: none (no window was asked for)
+
+## Missing Android features hit
+- android.speech.SpeechRecognizer.isOnDeviceRecognitionAvailable()
+- android.speech.SpeechRecognizer.createOnDeviceSpeechRecognizer()
+- android.database.AbstractWindowedCursor.<init>
+- android.database.AbstractWindowedCursor.setWindow()
+- drawable ?onboardingSurfaceBackdrop (a theme attribute the theme doesn't set)
+- drawable ?onboardingAccentPrimary (a theme attribute the theme doesn't set)
+
+## Exploring (taps on the app's screens)
+- tap 'Welcome to DuckDuckGo!' -> nothing changed
+- tap 'Hi there.' -> nothing changed
+- tap 'Ready for a faster browser tha' -> nothing changed
+- tap 'you in control?' -> nothing changed
+- tap 'AI is always optional, and pri' -> nothing changed
+- tap 'protection is always on.' -> nothing changed
+- errors after taps: 0
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.4 ms, 46 views measured
+- one-view relayout: 0.36 ms, 38 views measured
+
+## Speed on the bench (taps)
+- tap response: median 59.8 ms, worst 61.9 ms over 6 taps
+- frame rate after taps: 60.0 fps (0 of 540 frames dropped)
+
+## Notes (system actions)
+
+## Log (last 200 lines)
+```
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ConstraintLayout: layout_constraintWidth_default="wrap" is deprecated.
+Use layout_width="WRAP_CONTENT" and layout_constrainedWidth="true" instead.
+droid-missing: drawable ?onboardingAccentPrimary (a theme attribute the theme doesn't set)
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Failed to find font-family tag
+E/ResourcesCompat: Fai
