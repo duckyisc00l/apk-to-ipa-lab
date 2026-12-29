@@ -1,0 +1,183 @@
+2026-12-29 12:02:32.043 CapybaraAdventure[4830:20044] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+I/IL2CPP: JNI_OnLoad
+lx: JNI_OnLoad libil2cpp.so -> 0x10006
+lx: JNI_OnLoad libmain.so -> 0x10006
+lx: JNI_OnLoad libunity.so -> 0x10006
+lx: 4 translated libraries started
+lx: lib_burst_generated.so code at 0x101ab4000, data at 0x10797c000
+lx: libil2cpp.so code at 0x101ad0000, data at 0x107980000
+lx: libmain.so code at 0x105638000, data at 0x108068000
+lx: libunity.so code at 0x10563c000, data at 0x10806c000
+2026-12-29 12:02:32.633 CapybaraAdventure[4830:20044] droid: data in this app's own folder
+2026-12-29 12:02:32.687 CapybaraAdventure[4830:20044] droid: start com.Revenko.org.CapybaraAdventure density 3.0 screen 2250x1146
+2026-12-29 12:02:32.696 CapybaraAdventure[4830:20044] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-29 12:02:32.705 CapybaraAdventure[4830:20044] droid: content frame 62,0 750x382 of 874x402 points
+2026-12-29 12:02:32.829 CapybaraAdventure[4830:20044] health: phone check on (take a screenshot to see the report)
+I/lx-jni: native first called: load(Ljava/lang/String;)Z
+I/IL2CPP: JNI_OnLoad
+I/lx-jni: native first called: initJni(Landroid/content/Context;)V
+I/lx-jni: native first called: initCamera2Jni()V
+I/lx-jni: native first called: initHFPStatusJni()V
+I/lx-jni: native first called: nativeRestartActivityIndicator()V
+I/lx-jni: native first called: nativeUpdateOrientationLockState(I)V
+2026-12-29 12:02:32.848 CapybaraAdventure[4830:20044] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+2026-12-29 12:02:32.849 CapybaraAdventure[4830:20044] droid: SurfaceView 2250x1146 attached, 1 callbacks: surface created
+2026-12-29 12:02:33.023 CapybaraAdventure[4830:20044] droid: SurfaceView 2250x1146 attached, 1 callbacks: surface created
+I/lx-jni: native first called: nativeRecreateGfxState(ILandroid/view/Surface;)V
+I/lx: ANativeWindow from a Surface: 2250x1146
+I/lx-jni: native first called: nativeFocusChanged(Z)V
+I/lx-jni: native first called: nativeSendSurfaceChangedEvent()V
+I/lx-jni: native first called: nativeResume()V
+I/lx-jni: native first called: nativeRender()Z
+lx: /proc/cpuinfo written for a 64-bit app
+I/Unity: MemoryManager: Using 'Dynamic Heap' Allocator.
+2026-12-29 12:02:33.163 CapybaraAdventure[4830:20044] frames: display link silent, using timers at 60 Hz
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/a39625b0994c813578f60c62d6e4045e: No such file or directory
+lx-jni: Java exception seen by native code: java.io.FileNotFoundException: /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/Android/obb/com.Revenko.org.CapybaraAdventure/main.10.com.Revenko.org.CapybaraAdventure.obb: open failed: ENOENT (No such file or directory)
+I/lx-jni: native first called: invoke(JLjava/lang/Class;Ljava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;
+I/Unity: SystemInfo CPU = ARM64 FP ASIMD AES, Cores = 3, Memory = 7168mb
+
+I/Unity: SystemInfo ARM big.LITTLE configuration: 3 big (mask: 0x7), 0 little (mask: 0x0)
+
+I/Unity: ApplicationInfo com.Revenko.org.CapybaraAdventure version 1.1.4
+
+I/Unity: Built from '2021.3/staging' branch, Version '2021.3.16f1 (4016570cf34f)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Enabled'
+
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/il2cpp/unity.ver: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/il2cpp/unity.ver: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/il2cpp: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/il2cpp: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/il2cpp/Resources: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/il2cpp/Resources/Newtonsoft.Json.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/il2cpp/Resources/Newtonsoft.Json.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/il2cpp/Resources/Newtonsoft.Json.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/il2cpp/Metadata: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/il2cpp/Resources/Newtonsoft.Json.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/il2cpp/Resources/Newtonsoft.Json.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: stat assets/bin/Data/data.unity3d: No such file or directory
+lx: stat assets/bin/Data/data.unity3d: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/40369945-A796-4D1D-AD1C-99FC19A1461F/CapybaraAdventure.app/droid/base.apk/assets/bin/Data/globalgamemanagers.resG: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/40369945-A796-4D1D-AD1C-99FC19A1461F/CapybaraAdventure.app/droid/base.apk/assets/bin/Data/globalgamemanagers.res: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/40369945-A796-4D1D-AD1C-99FC19A1461F/CapybaraAdventure.app/droid/base.apk/assets/bin/Data/globalgamemanagers.resS: Not a directory
+lx: stat assets/bin/Data/data.unity3d: No such file or directory
+I/Unity: Company Name: Revenko.org
+I/Unity: Product Name: Capybara Adventure
+I/lx: Vulkan: the app opened libvulkan.so
+lx: dlsym(libvulkan.so, vkGetInstanceProcAddr) -> found
+lx: dlsym(libvulkan.so, vkGetInstanceProcAddr) -> found
+I/lx: Vulkan: not in this app (no library asked for it), so engines use OpenGL ES
+I/lx: EGL: OpenGL ES drawn through Metal (ANGLE)
+I/lx: EGL: ANGLE 1.5 on Metal (1.5 (ANGLE 2.1.1 git hash: d39da9a2abc4))
+I/lx: EGL: ANGLE gave an OpenGL ES 3.0 context
+I/lx: EGL: window surface on Metal, 2250x1146
+lx: dlsym glFramebufferTexture3D: not found
+lx: dlsym glGetTexLevelParameterfv: not found
+lx: dlsym glGetTexLevelParameteriv: not found
+lx: dlsym glTexImage2DMultisample: not found
+lx: dlsym glFramebufferTexture: not found
+lx: dlsym glProgramUniform1fv: not found
+lx: dlsym glProgramUniform1iv: not found
+lx: dlsym glProgramUniform2fv: not found
+lx: dlsym glProgramUniform2iv: not found
+lx: dlsym glProgramUniform3fv: not found
+lx: dlsym glProgramUniform3iv: not found
+lx: dlsym glProgramUniform4fv: not found
+lx: dlsym glProgramUniform4iv: not found
+lx: dlsym glProgramUniformMatrix2fv: not found
+lx: dlsym glProgramUniformMatrix3fv: not found
+lx: dlsym glProgramUniformMatrix4fv: not found
+lx: dlsym glProgramUniformMatrix2x3fv: not found
+lx: dlsym glProgramUniformMatrix3x2fv: not found
+lx: dlsym glProgramUniformMatrix2x4fv: not found
+lx: dlsym glProgramUniformMatrix4x2fv: not found
+lx: dlsym glProgramUniformMatrix3x4fv: not found
+lx: dlsym glProgramUniformMatrix4x3fv: not found
+lx: dlsym glProgramUniform1uiv: not found
+lx: dlsym glProgramUniform2uiv: not found
+W/lx: GL function glTexImage2DMultisample isn't in ANGLE
+D/Unity:  GL_AMD_performance_monitor GL_ANGLE_blob_cache GL_ANGLE_client_arrays GL_ANGLE_clip_cull_distance GL_ANGLE_compressed_texture_etc GL_ANGLE_depth_texture GL_ANGLE_framebuffer_blit GL_ANGLE_framebuffer_multisample GL_ANGLE_get_serialized_context_string GL_ANGLE_get_tex_level_parameter GL_ANGLE_instanced_arrays GL_ANGLE_memory_size GL_ANGLE_pack_reverse_row_order GL_ANGLE_polygon_mode GL_ANGLE_program_binary_readiness_query GL_ANGLE_program_cache_control GL_ANGLE_provoking_vertex GL_ANGLE_renderability_validation GL_ANGLE_request_extension GL_ANGLE_robust_client_memory GL_ANGLE_shader_pixel_local_storage GL_ANGLE_shader_pixel_local_storage_coherent GL_ANGLE_stencil_texturing GL_ANGLE_translated_shader_source GL_ANGLE_trim_memory GL_APPLE_clip_distance GL_ARM_rgba8 GL_CHROMIUM_bind_generates_resource GL_CHROMIUM_bind_uniform_location GL_CHROMIUM_copy_texture GL_CHROMIUM_lose_context GL_EXT_blend_func_extended GL_EXT_blend_minmax GL_EXT_clip_control GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT
+D/Unity: _compressed_ETC1_RGB8_sub_texture GL_EXT_conservative_depth GL_EXT_debug_label GL_EXT_debug_marker GL_EXT_depth_clamp GL_EXT_discard_framebuffer GL_EXT_disjoint_timer_query GL_EXT_draw_buffers GL_EXT_draw_buffers_indexed GL_EXT_frag_depth GL_EXT_instanced_arrays GL_EXT_map_buffer_range GL_EXT_occlusion_query_boolean GL_EXT_polygon_offset_clamp GL_EXT_read_format_bgra GL_EXT_render_snorm GL_EXT_robustness GL_EXT_sRGB GL_EXT_shader_texture_lod GL_EXT_texture_filter_anisotropic GL_EXT_texture_format_BGRA8888 GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm16 GL_EXT_texture_rg GL_EXT_texture_shadow_lod GL_EXT_texture_storage GL_KHR_debug GL_KHR_parallel_shader_compile GL_KHR_robustness GL_KHR_texture_compression_astc_ldr GL_MESA_framebuffer_flip_y GL_NV_fence GL_NV_framebuffer_blit GL_NV_pixel_buffer_object GL_NV_shader_noperspective_interpolation GL_OES_EGL_image GL_OES_EGL_sync GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth24 GL_OES_depth32 GL_OES_depth_texture GL_OES_draw_buffers_indexed GL_OES_eleme
+D/Unity: nt_index_uint GL_OES_fbo_render_mipmap GL_OES_get_program_binary GL_OES_mapbuffer GL_OES_packed_depth_stencil GL_OES_required_internalformat GL_OES_rgb8_rgba8 GL_OES_sample_variables GL_OES_standard_derivatives GL_OES_surfaceless_context GL_OES_texture_3D GL_OES_texture_float GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_texture_npot GL_OES_texture_stencil8 GL_OES_vertex_array_object
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/640f3cd7b6fca68e6bb31fdc307352a2: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/cache/UnityShaderCache/: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/cache/UnityShaderCache/: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/40369945-A796-4D1D-AD1C-99FC19A1461F/CapybaraAdventure.app/droid/base.apk/assets/bin/Data/unity default resources.resG: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/40369945-A796-4D1D-AD1C-99FC19A1461F/CapybaraAdventure.app/droid/base.apk/assets/bin/Data/unity default resources.res: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/40369945-A796-4D1D-AD1C-99FC19A1461F/CapybaraAdventure.app/droid/base.apk/assets/bin/Data/unity default resources.resS: Not a directory
+I/lx-jni: native first called: fmodGetInfo(I)I
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/40369945-A796-4D1D-AD1C-99FC19A1461F/CapybaraAdventure.app/droid/base.apk/assets/bin/Data/globalgamemanagers.assets.resG: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/40369945-A796-4D1D-AD1C-99FC19A1461F/CapybaraAdventure.app/droid/base.apk/assets/bin/Data/globalgamemanagers.assets.res: Not a directory
+lx: stat assets/bin/Data/data.unity3d: No such file or directory
+lx: stat assets/bin/Data/data.unity3d: No such file or directory
+2026-12-29 12:02:43.247 CapybaraAdventure[4830:20934] perf: audio session ready in 345 ms (off the main thread)
+I/lx-jni: native first called: fmodProcess(Ljava/nio/ByteBuffer;)I
+lx: a condition wait has lasted 10 s; thread 0x170793000 calls:
+I/IL2CPP: Locale en-US
+lx:   at 0x100246240 (not translated code: lxs_pthread_cond_wait+0x1f4 in CapybaraAdventure)
+lx:   at libil2cpp.so+0xd69000
+lx:   stack libil2cpp.so+0xd69000
+lx:   stack libil2cpp.so+0xd26428
+lx:   stack libil2cpp.so+0xd263c0
+lx:   stack libil2cpp.so+0xd61260
+lx:   stack libil2cpp.so+0xd7de74
+lx:   stack libil2cpp.so+0xd2e27c
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/cache/UnityShaderCache/15eba25636e9ef87fe763a3f2d58e6a3: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/cache/UnityShaderCache/8ed5ebc4840489a57fabfcc302306155: No such file or directory
+I/lx: EGL: frame 1 shown on Metal (2250x1146), middle pixel 35,31,32,255
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/Unity/682f5e4a-a509-4dfa-94eb-16692bf81e3e/Analytics/values: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/Unity/682f5e4a-a509-4dfa-94eb-16692bf81e3e/Analytics/values: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/Unity/682f5e4a-a509-4dfa-94eb-16692bf81e3e/Analytics/config: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/files/Unity/682f5e4a-a509-4dfa-94eb-16692bf81e3e/Analytics/values: No such file or directory
+I/lx-jni: native first called: nativeSetInputArea(IIII)V
+I/lx-jni: native first called: nativeSetKeyboardIsVisible(Z)V
+lx: open /system/app/Superuser.apk: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/cache/UnityShaderCache/f0d98ed222fb6021dd65c13471ae9c04: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/cache/UnityShaderCache/86bd676d8c643b1fbc9784a02c3bccd0: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/cache/UnityShaderCache/2ab99fd240be70af95c57f80c4c928f1: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/cache/UnityShaderCache/0cf87a7848d804431b82a5a63fb9e7f7: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/cache/UnityShaderCache/16c190da3657ec4d91b7e714e18b7d0d: No such file or directory
+I/lx: EGL: frame 30 shown on Metal (2250x1146), middle pixel 55,25,21,255
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/cache/UnityShaderCache/118a9a8d383b187f902dbb0832513c39: No such file or directory
+I/lx: EGL: 80 frames in 5.0 s (15.9 fps) through Metal, longest gap 2142 ms
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/cache/UnityShaderCache/bbf69c8a65467901944f7658acb1cf29: No such file or directory
+I/lx: EGL: frame 300 shown on Metal (2250x1146), middle pixel 143,98,80,255
+I/lx: EGL: 246 frames in 5.0 s (49.1 fps) through Metal, longest gap 151 ms
+2026-12-29 12:02:57.638 CapybaraAdventure[4830:20235] D/UnityAds: com.unity3d.services.core.misc.Utilities.writeFile() (line:-1) :: Wrote file: /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/files/UnityAdsStorage-public-data.json
+2026-12-29 12:02:57.639 CapybaraAdventure[4830:20235] D/UnityAds: com.unity3d.services.core.misc.Utilities.writeFile() (line:-1) :: Wrote file: /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/files/UnityAdsStorage-private-data.json
+2026-12-29 12:02:57.643 CapybaraAdventure[4830:20235] D/UnityAds: com.unity3d.services.core.misc.Utilities.writeFile() (line:-1) :: Wrote file: /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/files/UnityAdsStorage-public-data.json
+2026-12-29 12:02:57.705 CapybaraAdventure[4830:20235] D/UnityAds: com.unity3d.services.core.device.Storage.sendEvent() (line:-1) :: Couldn't send storage event to WebApp
+2026-12-29 12:02:57.708 CapybaraAdventure[4830:20235] D/UnityAds: com.unity3d.services.core.misc.Utilities.writeFile() (line:-1) :: Wrote file: /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/files/UnityAdsStorage-public-data.json
+2026-12-29 12:02:57.709 CapybaraAdventure[4830:20235] D/UnityAds: com.unity3d.services.core.device.Storage.sendEvent() (line:-1) :: Couldn't send storage event to WebApp
+2026-12-29 12:02:57.709 CapybaraAdventure[4830:20235] D/UnityAds: com.unity3d.services.ads.UnityAdsImplementation.initialize() (line:-1) :: ENTERED METHOD
+2026-12-29 12:02:57.709 CapybaraAdventure[4830:20235] D/UnityAds: com.unity3d.services.UnityServices.initialize() (line:-1) :: ENTERED METHOD
+I/lx-jni: native first called: nativeProxyInvoke(JLjava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+2026-12-29 12:02:57.738 CapybaraAdventure[4830:20235] I/UnityAds: com.unity3d.services.UnityServices.initialize() (line:-1) :: Initializing Unity Services 4.4.2 (4420) with game id 5253776 in production mode
+2026-12-29 12:02:57.748 CapybaraAdventure[4830:20235] I/UnityAds: com.unity3d.services.UnityServices.initialize() (line:-1) :: Unity Services environment check OK
+2026-12-29 12:02:57.775 CapybaraAdventure[4830:21571] droid-gms: advertising ID asked for: none on iPhone, answered as a deleted one (zeros, tracking limited)
+2026-12-29 12:02:57.790 CapybaraAdventure[4830:21571] I/UnityAds: com.unity3d.services.core.configuration.InitializeThread$InitializeStateConfig.execute() (line:-1) :: Unity Ads init: load configuration from https://configv2.unityads.unity3d.com/webview/4.4.2/release/config.json
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/cache/UnityShaderCache/6c692e53e9d157e3a6ec271b613bce82: No such file or directory
+2026-12-29 12:02:58.029 CapybaraAdventure[4830:21571] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-29 12:02:58.029 CapybaraAdventure[4830:21571] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/4B0F87C9-823B-43DB-B527-034648F95341/Documents/droid-data/external/cache/UnityShaderCache/be9c595094b419d7449161784c19e2ce: No such file or directory
+I/lx: EGL: 97 frames in 5.0 s (19.4 fps) through Metal, longest gap 1034 ms
+2026-12-29 12:03:03.171 CapybaraAdventure[4830:20044] ax: check ok, 0 views hold painted text, 0 elements
+I/lx: EGL: 244 frames in 5.0 s (48.7 fps) through Metal, longest gap 79 ms
+I/lx: EGL: 244 frames in 5.0 s (48.7 fps) through Metal, longest gap 150 ms
+I/lx: EGL: 256 frames in 5.2 s (49.6 fps) through Metal, longest gap 167 ms
+I/lx: EGL: 255 frames in 5.0 s (51.0 fps) through Metal, longest gap 66 ms
+com.duckyisc00l.capybaraadventure: 4830
