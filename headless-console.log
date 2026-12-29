@@ -1,0 +1,280 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 5 of the app's libraries in memory
+bench: 3 Android functions they import aren't there: _ctype_ __get_h_errno __libc_init
+bench: 5 native libraries; 3 native methods bound by name, 0 without a Java side here
+lx: 5 translated libraries started
+lx: libioctl.so code at 0xff37b3405000, data at 0xff37b3407000
+lx: libluajit.so code at 0xff376d847000, data at 0xff376d8ee000
+lx: libkoreader-monolibtic.so code at 0xff3722d00000, data at 0xff3723ea0000
+lx: libluajit-launcher.so code at 0xff37abeb0000, data at 0xff37abeb5000
+lx: libsdcv.so code at 0xff376d695000, data at 0xff376d763000
+bench: 0 libraries had a JNI_OnLoad
+droid: start org.koreader.launcher.fdroid density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+I/MainActivity: loading libluajit-launcher
+I/MainActivity: loading libluajit
+V/NativeThread: waiting for activity
+I/Assets: loading koreader-monolibtic
+I/DeviceInfo: MANUFACTURER: apple
+BRAND       : apple
+MODEL       : iphone
+DEVICE      : iphone
+PRODUCT     : iphone
+HARDWARE    : apple
+I/Lights: Using Generic driver
+V/Surface: Using Native Content implementation
+V/MainActivity: native orientation: landscape
+V/EventReceiver: Filtering 3 events: 
+android.intent.action.ACTION_POWER_CONNECTED
+android.intent.action.ACTION_POWER_DISCONNECTED
+android.intent.action.DOWNLOAD_COMPLETE
+
+V/NativeGlue: Start: 0xff37ac64fa70
+V/NativeGlue: Resume: 0xff37ac64fa70
+V/NativeGlue: InputQueueCreated: 0xff37ac64fa70 -- 0xff37ac64fc10
+V/Timeout: onResume: updating system timeout: 0
+V/Timeout: onResume
+droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+droid: SurfaceView 2289x1170 attached, 1 callbacks: surface created
+V/NativeGlue: ConfigurationChanged: 0xff37ac64fa70
+V/NativeGlue: WindowFocusChanged: 0xff37ac64fa70 -- 1
+V/NativeThread: Activity gained focus.
+droid: SurfaceView 2289x1170 attached, 1 callbacks: surface created
+V/NativeGlue: NativeWindowCreated: 0xff37ac64fa70 -- 0xff37ac6a0110
+V/NativeThread: Activity window ready.
+V/NativeThread: Launching LuaJIT assets
+V/Surface: surface changed {
+  width:  2289
+  height: 1170
+  format: RGBA_8888
+}
+V/NativeGlue: NativeWindowResized: 0xff37ac64fa70 -- 0xff37ac6a0110
+I/Assets: New install
+V/Assets: Uncompressing module/koreader.7z
+I/lx-jni: native first called: extract(Landroid/content/res/AssetManager;Ljava/lang/String;Ljava/lang/String;)I
+I/Assets: update installed in 808 milliseconds
+lx: dlsym luaJIT_BC_setupkoenv: not found
+lx: dlsym luaJIT_BC_ffi/loadlib: not found
+I/KOReader: has monolibtic? yes
+I/KOReader: lib_search_path: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/?
+I/KOReader: lib_basic_format: lib%s.so
+I/KOReader: lib_version_format: lib%s.so
+lx: dlsym luaJIT_BC_lfs: not found
+I/KOReader: package.loadlib: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/libkoreader-monolibtic.so [libs/libkoreader-lfs]
+lx: dlsym luaJIT_BC_ffi/posix_h: not found
+I/KOReader: ffi.load: rt.so.1 (RTLD_GLOBAL)
+lx: dlopen librt.so.1: not a translated library
+I/MainActivity: New intent: Intent { act=android.intent.action.MAIN cmp=org.koreader.launcher.fdroid/org.koreader.launcher.MainActivity }.action
+---------------------------------------------
+                launching...
+  _  _____  ____                _
+ | |/ / _ \|  _ \ ___  __ _  __| | ___ _ __
+ | ' / | | | |_) / _ \/ _` |/ _` |/ _ \ '__|
+ | . \ |_| |  _ <  __/ (_| | (_| |  __/ |
+ |_|\_\___/|_| \_\___|\__,_|\__,_|\___|_|
+
+ It's a scroll... It's a codex... It's KOReader!
+
+ [*] Current time: 12/29/26-07:08:38
+lx: dlsym luaJIT_BC_userpatch: not found
+lx: dlsym luaJIT_BC_version: not found
+ [*] Version: v2026.07.1
+
+lx: dlsym luaJIT_BC_luadefaults: not found
+lx: dlsym luaJIT_BC_datastorage: not found
+lx: dlsym luaJIT_BC_luasettings: not found
+lx: dlsym luaJIT_BC_dump: not found
+lx: dlsym luaJIT_BC_logger: not found
+lx: dlsym luaJIT_BC_ffi/serpent: not found
+lx: dlsym luaJIT_BC_util: not found
+lx: dlsym luaJIT_BC_ffi/utf8proc: not found
+lx: dlsym luaJIT_BC_ffi/utf8proc_h: not found
+I/KOReader: ffi.findlib: utf8proc [3]
+I/KOReader: ffi.load: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/libkoreader-monolibtic.so
+lx: dlsym luaJIT_BC_ffi/util: not found
+lx: dlsym luaJIT_BC_ffi/posix: not found
+lx: dlsym luaJIT_BC_ffi/sha2: not found
+lx: dlsym luaJIT_BC_gettext: not found
+lx: dlsym luaJIT_BC_random: not found
+lx: dlsym luaJIT_BC_ffi/blitbuffer: not found
+I/KOReader: ffi.findlib: blitbuffer
+I/KOReader: ffi.load: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/libkoreader-monolibtic.so
+lx: dlsym luaJIT_BC_dbg: not found
+lx: dlsym luaJIT_BC_device: not found
+lx: dlsym luaJIT_BC_device/android/device: not found
+I/KOReader: Android 14 - S (API 34) - flavor: fdroid
+bench: first frame, 2289x1170
+I/KOReader: initializing for device iphone
+I/KOReader: framebuffer resolution: {
+  h = 1170,
+  w = 2289
+} --[[table: 0x256268903aa8]]
+I/KOReader: ffi.findlib: wrap-mupdf
+I/KOReader: ffi.load: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/libkoreader-monolibtic.so
+I/KOReader: ffi.findlib: sqlite3 [0]
+I/KOReader: ffi.load: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/libkoreader-monolibtic.so
+I/KOReader: Performing one-time migration for 20200421
+W/KOReader: os.remove: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/koreader/cache/fontlist/fontinfo.dat: No such file or directory
+I/KOReader: ffi.findlib: freetype [6]
+I/KOReader: ffi.load: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/libkoreader-monolibtic.so
+I/KOReader: ffi.findlib: harfbuzz [0]
+I/KOReader: ffi.load: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/libkoreader-monolibtic.so
+I/KOReader: ffi.findlib: zstd [1]
+I/KOReader: ffi.load: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/libkoreader-monolibtic.so
+I/KOReader: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/koreader/cache/fontlist/fontinfo.dat fopen: No such file or directory -> initializing it
+lx: /proc/cpuinfo written for a 64-bit app
+I/KOReader: Performing one-time migration for 20210306 (1/2)
+I/KOReader: Performing one-time migration for 20210306 (2/2)
+I/KOReader: Performing one-time migration for 20210330
+I/KOReader: ffi.findlib: leptonica [6]
+I/KOReader: ffi.load: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/libkoreader-monolibtic.so
+I/KOReader: ffi.findlib: k2pdfopt [2]
+I/KOReader: ffi.load: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/libkoreader-monolibtic.so
+I/KOReader: package.loadlib: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/libkoreader-monolibtic.so [lpeg]
+I/KOReader: ffi.findlib: archive [13]
+I/KOReader: ffi.load: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/libkoreader-monolibtic.so
+I/KOReader: Performing one-time migration for 20210404
+I/KOReader: Performing one-time migration for 20210409
+W/KOReader: os.rename: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/koreader/cache/fontinfo.dat: No such file or directory
+I/KOReader: Performing one-time migration for 20210412
+W/KOReader: os.rename: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/koreader/cache/calibre-libraries.lua: No such file or directory
+W/KOReader: os.rename: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/koreader/cache/calibre-books.dat: No such file or directory
+I/KOReader: Performing one-time migration for 20210414
+W/KOReader: os.remove: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/koreader/cache/calibre/books.dat: No such file or directory
+I/KOReader: Performing one-time migration for 20210503 & 20210508
+I/KOReader: Performing one-time migration for 20210518
+I/KOReader: Performing one-time migration for 20210521
+I/KOReader: Performing one-time migration for 20210531
+I/KOReader: Performing one-time migration for 20210622
+W/KOReader: os.remove: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/koreader/cache/fontlist/fontinfo.dat: No such file or directory
+I/KOReader: Performing one-time migration for 20210629
+I/KOReader: Performing one-time migration for 20210715
+I/KOReader: Performing one-time migration for 20210720
+I/KOReader: Performing one-time migration for 20210831
+I/KOReader: Performing one-time migration for 20210925
+I/KOReader: Performing one-time migration for 20220116
+I/KOReader: Performing one-time migration for 20220205
+I/KOReader: Performing one-time migration for 20220819
+I/KOReader: Performing one-time migration for 20220914
+W/KOReader: os.remove: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/koreader/cache/fontlist/fontinfo.dat: No such file or directory
+I/KOReader: Performing one-time migration for 20220930
+W/KOReader: loadfile: cannot open /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/koreader/defaults.persistent.lua: No such file or directory
+W/KOReader: os.rename: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/koreader/defaults.persistent.lua: No such file or directory
+I/KOReader: Performing one-time migration for 20221027
+I/KOReader: Performing one-time migration for 20230531
+I/KOReader: Performing one-time migration for 20230703
+I/KOReader: Performing one-time migration for 20230707
+I/KOReader: Performing one-time migration for 20230710
+I/KOReader: Performing one-time migration for 20230731
+I/KOReader: Performing one-time migration for 20230802
+I/KOReader: statistics.sqlite3 not found.
+I/KOReader: Performing one-time migration for 20230901
+I/KOReader: Performing one-time migration for 20231217
+I/KOReader: Performing one-time migration for 20240408
+I/KOReader: Performing one-time migration for 20240616
+W/KOReader: os.remove: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/koreader/cache/fontlist/fontinfo.dat: No such file or directory
+I/KOReader: Performing one-time migration for 20240731
+I/KOReader: Performing one-time migration for 20240911
+I/KOReader: Performing one-time migration for 20240914
+I/KOReader: Performing one-time migration for 20240915
+I/KOReader: Performing one-time migration for 20240928
+I/KOReader: Performing one-time migration for 20241123
+I/KOReader: Performing one-time migration for 20241207
+I/KOReader: Performing one-time migration for 20241208
+I/KOReader: Performing one-time migration for 20241228
+I/KOReader: Performing one-time migration for 20250207
+I/KOReader: Performing one-time migration for 20250302
+I/KOReader: Performing one-time migration for 20250318
+I/KOReader: Performing one-time migration for 20250405
+I/KOReader: Performing one-time migration for 20250601
+I/KOReader: Performing one-time migration for 20250914
+I/KOReader: Performing one-time migration for 20250929
+I/KOReader: Performing one-time migration for 20260306
+I/KOReader: Performing one-time migration for 20260428
+I/KOReader: Performing one-time migration for 20260512
+I/KOReader: Performing one-time migration for 20260517
+I/KOReader: Performing one-time migration for 20260623
+I/KOReader: package.loadlib: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/libkoreader-monolibtic.so [libs/libkoreader-xtext]
+I/KOReader: package.loadlib: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/libkoreader-monolibtic.so [libs/libkoreader-nnsvg]
+I/KOReader: opening file /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/koreader/help/quickstart-en-v2026.07.1.html
+I/KOReader: package.loadlib: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/libkoreader-monolibtic.so [libs/libkoreader-cre]
+I/KOReader: Inhibiting user input
+I/KOReader: Looking for plugins in directory: plugins
+I/KOReader: Looking for plugins in directory: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/koreader/plugins/
+I/KOReader: package.loadlib: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/libkoreader-monolibtic.so [rapidjson]
+I/KOReader: package.loadlib: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/libkoreader-monolibtic.so [socket.score]
+I/KOReader: package.loadlib: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/libkoreader-monolibtic.so [mime.mcore]
+I/KOReader: package.loadlib: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/libkoreader-monolibtic.so [ssl.core]
+I/KOReader: package.loadlib: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/libkoreader-monolibtic.so [ssl.context]
+I/KOReader: package.loadlib: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/libkoreader-monolibtic.so [ssl.x509]
+I/KOReader: package.loadlib: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/work/bundle/libkoreader-monolibtic.so [ssl.config]
+I/KOReader: CoverBrowser: setting default display modes
+W/KOReader: BookInfo cache DB schema updated from version 0 to version 20201210
+W/KOReader: Deleting existing /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/koreader/settings/bookinfo_cache.sqlite3 to recreate it
+W/KOReader: No gestures file or invalid gestures file found, copying defaults
+I/KOReader: Restoring user input handling
+== bench: exploring past the first screen ==
+native frames: 4 in  2289x1170, 64 or more colours on screen
+SUMMARY: PASS
+
+## Steps
+- `wait 3000` -> ok
+- `shot 01-launch` -> saved 01-launch.png
+- `dump 01-launch` -> saved 01-launch.tree.txt
+- `wait 3000` -> ok
+- `shot 02-later` -> saved 02-later.png
+- `explore 8` -> 0 taps, 0 opened a screen, dialog or menu, 0 with an error
+
+## The app's native code
+native frames: 4 in  2289x1170, 64 or more colours on screen
+
+## Missing Android features hit
+
+## Exploring (taps on the app's screens)
+- errors after taps: 0
+
+## Smoothness
+- idle layouts: 0 in 1 s (0 views measured)
+- idle main thread: longest task 0 ms, 0 over 16 ms
+- full relayout: 0.0 ms, 5 views measured
+- one-view relayout: 0.01 ms, 5 views measured
+
+## Notes (system actions)
+
+## Log (last 200 lines)
+```
+droid: start org.koreader.launcher.fdroid density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+I/MainActivity: loading libluajit-launcher
+I/MainActivity: loading libluajit
+I/Assets: loading koreader-monolibtic
+I/DeviceInfo: MANUFACTURER: apple
+BRAND       : apple
+MODEL       : iphone
+DEVICE      : iphone
+PRODUCT     : iphone
+HARDWARE    : apple
+I/Lights: Using Generic driver
+V/Surface: Using Native Content implementation
+V/MainActivity: native orientation: landscape
+V/EventReceiver: Filtering 3 events: 
+android.intent.action.ACTION_POWER_CONNECTED
+android.intent.action.ACTION_POWER_DISCONNECTED
+android.intent.action.DOWNLOAD_COMPLETE
+
+V/Timeout: onResume: updating system timeout: 0
+V/Timeout: onResume
+droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+droid: SurfaceView 2289x1170 attached, 1 callbacks: surface created
+droid: SurfaceView 2289x1170 attached, 1 callbacks: surface created
+V/Surface: surface changed {
+  width:  2289
+  height: 1170
+  format: RGBA_8888
+}
+I/Assets: New install
+V/Assets: Uncompressing module/koreader.7z
+I/Assets: update installed in 808 milliseconds
+I/MainActivity: New intent: Intent { act=android.intent.action.MAIN cmp=org.koreader.launcher.fdroid/org.koreader.launcher.MainActivity }.action
+```
+
