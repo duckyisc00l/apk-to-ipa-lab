@@ -1,0 +1,88 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffbfcff
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsFrameLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view ConstraintLayout [0,0 1170x2289]
+              canvas ViewPager #slideshow_pager [0,0 1170x1899]
+                scroll ScrollView [0,0 1170x1899]
+                  view LinearLayout [0,0 1170x1899]
+                    image AppCompatImageView [45,45 1080x630] img=main_logo.png
+                    label MaterialTextView [241,675 687x64] "Welcome to monocles chat"
+                    label MaterialTextView [45,784 1079x197] "monocles chat is an app that connects you to a global network called XMPP. This network includes services, called gateways, for chatting with other networks such as SMS, IRC, Matrix, and more."
+                    view FlowLayout [105,1026 960x720]
+                      image SVGImageView [30,30 180x180] drawn
+                      image AppCompatImageView [270,30 180x180] img=android_messages.png
+                      image AppCompatImageView [510,30 180x180] img=ic_call_24dp.png tint=#ff49454f
+                      image AppCompatImageView [750,30 180x180] img=ic_email_48dp.png tint=#ff49454f
+                      image AppCompatImageView [30,270 180x180] img=irc.png tint=#ff49454f
+                      image AppCompatImageView [270,270 180x180] img=matrix.png tint=#ff49454f
+                      image AppCompatImageView [510,270 180x180] img=xmpp_logo.png
+                      image AppCompatImageView [750,270 180x180] img=snikket.png
+                      image SVGImageView [390,510 180x180] drawn
+                scroll ScrollView [1170,0 1170x1899]
+                  view LinearLayout [0,0 1170x1899]
+                    image AppCompatImageView [393,45 384x384] img=xmpp_logo.png
+                    label MaterialTextView [201,429 768x64] "How the XMPP network works"
+                    label MaterialTextView [45,538 1069x444] "The XMPP network is powered by a protocol called XMPP. It is a decentralized network, which means no one owns or controls the whole thing. It is a federated network which means anyone can run a XMPP service. Messages to other XMPP users are per default end-to-end encrypted with OMEMO.\n\nAddresses are called XMPP addresses and look similar to email addresses:"
+                    label MaterialTextView [267,1027 635x64] "username@monocles.eu"
+                    image SVGImageView [45,1181 1080x673] drawn
+              view ConstraintLayout #frameLayout [0,1899 1170x390] bg=#ffc2d4f2
+                view DotsIndicator #dots_indicator [357,96 456x48]
+                  view LinearLayout [0,0 456x48]
+                    view FrameLayout [0,0 168x48]
+                      image AppCompatImageView #dot [24,0 120x48] bg=#ffffffff
+                    view FrameLayout [168,0 96x48]
+                      image AppCompatImageView #dot [24,0 48x48] bg=#ff001676
+                    view FrameLayout [264,0 96x48]
+                      image AppCompatImageView #dot [24,0 48x48] bg=#ff001676
+                    view FrameLayout [360,0 96x48]
+                      image AppCompatImageView #dot [24,0 48x48] bg=#ff001676
+                button MaterialButton #button_next [873,171 201x144] "NEXT"
+
+# drawn (screen position and size)
+image [90,150 990x421]
+text 'Welcome to monocles chat' [241,671 687x54]
+text 'monocles chat is an app that c' [45,781 1054x42]
+text 'network called XMPP. This netw' [45,830 1040x42]
+text 'called gateways, for chatting ' [45,879 1077x42]
+text 'as SMS, IRC, Matrix, and more.' [45,929 604x42]
+path #33013255 [148,1092 102x58]
+path #26013255 [145,1089 107x58]
+path #ffffffff [145,1088 107x58]
+image [375,1056 180x180]
+image [615,1056 180x180]
+image [855,1056 180x180]
+image [135,1341 180x90]
+image [387,1296 156x180]
+image [615,1296 180x180]
+image [855,1296 180x180]
+path #ffe96d1f [540,1568 106x116]
+path #ffa0ce67 [520,1569 106x116]
+path #ff439639 [519,1569 106x118]
+path #ffd9541e [539,1568 106x117]
+image [1608,90 294x294]
+text 'How the XMPP network works' [1371,425 768x54]
+text 'The XMPP network is powered by' [1215,535 992x42]
+text 'XMPP. It is a decentralized ne' [1215,584 1034x42]
+text 'one owns or controls the whole' [1215,633 1067x42]
+text 'network which means anyone can' [1215,683 1064x42]
+text 'Messages to other XMPP users a' [1215,732 910x42]
+text 'end-to-end encrypted with OMEM' [1215,781 713x42]
+text '' [1215,830 0x42]
+text 'Addresses are called XMPP addr' [1215,880 1061x42]
+text 'to email addresses:' [1215,929 380x42]
+text 'username@monocles.eu' [1437,1023 635x54]
+path #ff000000 [1393,1227 26x23]
+path #ff000000 [1389,1312 34x20]
+path #ff000000 [1217,1269 26x23]
+path #ff000000 [1301,1227 26x23]
+path #ff000000 [1301,1227 26x23]
+path #ff000000 [1301,1311 26x23]
+path #ff000000 [1247,1253 49x12]
+path #ff000000 [1247,1295 49x12]
+path #ff000000 [1333,1322 51x1]
+path #ff000000 [1313,1253 0x54]
+path #ff000000 [1332,1238 51x1]
+text 'NEXT' [921,2114 105x42]
