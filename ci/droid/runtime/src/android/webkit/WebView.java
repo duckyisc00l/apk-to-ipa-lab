@@ -269,8 +269,6 @@ public class WebView extends AbsoluteLayout {
             for (int i = 0; i < a.length; i++) a[i] = Json.as(args.get(i), types[i]);
             if (tr) Droid.log("droid-web: " + object + "." + method + " is " + best + " on " + o.getClass().getName());
             if (tr) {   // shortcut: Unity Ads diagnosis (Dec 30); take out once Capybara's ads start
-                StackTraceElement[] st = Thread.currentThread().getStackTrace();
-                Droid.log("droid-web: stack here " + st.length + " frames, top " + (st.length > 0 ? st[0] : null) + ", " + (st.length > 1 ? st[1] : null));
                 try {
                     Class<?> wb = Class.forName("com.unity3d.services.core.webview.bridge.WebViewBridge");
                     java.lang.reflect.Field f = wb.getDeclaredField("_classTable"); f.setAccessible(true); Object t = f.get(null);
