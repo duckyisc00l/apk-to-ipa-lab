@@ -1,0 +1,38 @@
+2026-12-30 01:38:46.302 VpnCheck[27167:77481] perf: probe on
+2026-12-30 01:38:46.363 VpnCheck[27167:77612] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-30 01:38:46.363 VpnCheck[27167:77612] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-30 01:38:46.365 VpnCheck[27167:77612] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@ef434b0)
+2026-12-30 01:38:46.366 VpnCheck[27167:77612] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@ef43090)
+2026-12-30 01:38:47.295 VpnCheck[27167:77612] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-30 01:38:47.295 VpnCheck[27167:77612] netcheck: KeyStore BKS ok (0 entries)
+2026-12-30 01:38:47.534 VpnCheck[27167:77481] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-30 01:38:47.579 VpnCheck[27167:77612] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-30 01:38:47.699 VpnCheck[27167:77481] droid: data in the app group group.com.duckyisc00l.vpncheck
+2026-12-30 01:38:47.705 VpnCheck[27167:77481] droid-vpn: the app starts as its VPN extension (Simulator check)
+2026-12-30 01:38:47.735 VpnCheck[27167:77481] droid: locale en_US
+2026-12-30 01:38:47.736 VpnCheck[27167:77481] droid: start lab.vpncheck density 3.0 screen 1179x2556
+2026-12-30 01:38:47.737 VpnCheck[27167:77481] droid-vpn: the iPhone Simulator runs no VPNs: the VPN service runs in the app, with a test flow for iOS's side
+2026-12-30 01:38:47.739 VpnCheck[27167:77481] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-30 01:38:47.740 VpnCheck[27167:77481] perf: VPN extension: the app started in 19 ms
+2026-12-30 01:38:47.741 VpnCheck[27167:77481] droid-vpn: tunnel start Intent { act=android.net.VpnService cmp=lab.vpncheck/.CheckVpn }
+2026-12-30 01:38:47.743 VpnCheck[27167:77481] droid-vpn: establish {"session":"VPN Check","mtu":1500,"blocking":true,"addresses":["10.111.0.2/32"],"routes":["10.111.0.53/32"],"excluded":[],"dns":["10.111.0.53"],"searchDomains":[]}
+2026-12-30 01:38:47.753 VpnCheck[27167:77481] droid-vpn: tunnel up in 9 ms
+2026-12-30 01:38:47.754 VpnCheck[27167:77481] I/VpnCheck: state connected
+2026-12-30 01:38:47.776 VpnCheck[27167:77481] droid: content frame 0,20 375x647 of 375x667 points
+2026-12-30 01:38:47.779 VpnCheck[27167:77744] perf: warmed the main font in 29 ms (background, from main())
+2026-12-30 01:38:48.182 VpnCheck[27167:77481] perf: first frame 159441 ms after launch, 1881 ms after main()
+2026-12-30 01:38:48.183 VpnCheck[27167:77481] perf: startup (ms after main): app delegate 193, didFinishLaunching 1236, native libraries 1245, droid start 1435, Application made 1435, providers 1435, Application.onCreate 1439, window 1463, first frame 1881
+2026-12-30 01:38:49.345 VpnCheck[27167:77481] perf: VPN extension memory started: 49 MB as iOS counts it (limit about 50), Java heap 8 of 20 MB
+2026-12-30 01:38:49.346 VpnCheck[27167:77481] perf: stall 108 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 108 ms
+2026-12-30 01:38:49.871 VpnCheck[27167:77618] droid-vpn: test: DNS example.com answered in 5 ms (rcode 0, 2 answers)
+2026-12-30 01:38:49.871 VpnCheck[27167:77618] droid-vpn: test: DNS doubleclick.net answered in 105 ms (rcode 0, 1 answers)
+2026-12-30 01:38:49.952 VpnCheck[27167:77618] droid-vpn: test: 200 of 200 DNS queries at once answered in 54 ms
+2026-12-30 01:38:50.059 VpnCheck[27167:77618] droid-vpn: test: 2000 of 2000 pings (1400 bytes) answered in 107 ms: 25.0 MB/s through the app's tunnel
+2026-12-30 01:38:50.059 VpnCheck[27167:77618] droid-vpn: moved 2202 packets in (2745 KB), 2202 out (2751 KB), 0 dropped, in 2 s
+2026-12-30 01:38:50.060 VpnCheck[27167:77618] droid-vpn: test: done
+2026-12-30 01:38:51.433 VpnCheck[27167:77744] perf: warmed fallback fonts in 652 ms (background), each ms: 118 81 22 5 3 14 0 3 8 7 3 0 2 1 0 0 0 0
+2026-12-30 01:38:57.746 VpnCheck[27167:77778] perf: VPN extension memory near the limit, collected: 59 MB as iOS counts it (limit about 50), Java heap 8 of 21 MB
+2026-12-30 01:39:01.305 VpnCheck[27167:77481] perf: startup at 15 s (ms after main): app delegate 193, didFinishLaunching 1236, native libraries 1245, droid start 1435, Application made 1435, providers 1435, Application.onCreate 1439, window 1463
+2026-12-30 01:39:07.750 VpnCheck[27167:77778] perf: VPN extension memory near the limit, collected: 59 MB as iOS counts it (limit about 50), Java heap 7 of 21 MB
+2026-12-30 01:39:17.758 VpnCheck[27167:77778] perf: VPN extension memory near the limit, collected: 50 MB as iOS counts it (limit about 50), Java heap 7 of 12 MB
+2026-12-30 01:39:27.762 VpnCheck[27167:77778] perf: VPN extension memory near the limit, collected: 48 MB as iOS counts it (limit about 50), Java heap 7 of 8 MB

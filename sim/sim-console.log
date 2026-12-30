@@ -1,0 +1,127 @@
+2026-12-30 01:36:19.218 VpnCheck[20054:58833] perf: probe on
+2026-12-30 01:36:19.416 VpnCheck[20054:58931] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-30 01:36:19.417 VpnCheck[20054:58931] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-30 01:36:19.421 VpnCheck[20054:58931] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@1473c270)
+2026-12-30 01:36:19.422 VpnCheck[20054:58931] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@14744e40)
+2026-12-30 01:36:19.493 VpnCheck[20054:58931] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-30 01:36:19.494 VpnCheck[20054:58931] netcheck: KeyStore BKS ok (0 entries)
+2026-12-30 01:36:19.659 VpnCheck[20054:58931] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-30 01:36:19.950 VpnCheck[20054:58833] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-30 01:36:20.058 VpnCheck[20054:58833] droid: data in the app group group.com.duckyisc00l.vpncheck
+2026-12-30 01:36:20.074 VpnCheck[20054:58833] droid: locale en_US
+2026-12-30 01:36:20.075 VpnCheck[20054:58833] droid: start lab.vpncheck density 2.0 screen 750x1294
+2026-12-30 01:36:20.393 VpnCheck[20054:58833] droid-vpn: the iPhone Simulator runs no VPNs: the VPN service runs in the app, with a test flow for iOS's side
+2026-12-30 01:36:20.395 VpnCheck[20054:58833] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-30 01:36:20.403 VpnCheck[20054:58833] droid-check: Locale methods: toLanguageTag | of 19 | toLanguageTag() = en-US
+2026-12-30 01:36:20.404 VpnCheck[20054:58833] droid-check: reflection stack arguments ok
+2026-12-30 01:36:20.407 VpnCheck[20054:58833] droid: content frame 0,20 375x647 of 375x667 points
+2026-12-30 01:36:21.372 VpnCheck[20054:58833] droid: game controller 10 connected: Gamepad (player 1)
+2026-12-30 01:36:21.378 VpnCheck[20054:58833] droid: resume lab.vpncheck.MainActivity
+2026-12-30 01:36:21.382 VpnCheck[20054:58833] perf: first text measure on the main thread 0 ms
+2026-12-30 01:36:21.430 VpnCheck[20054:58953] perf: warmed the main font in 560 ms (background, from main())
+2026-12-30 01:36:21.440 VpnCheck[20054:58833] perf: first frame 12699 ms after launch, 2223 ms after main()
+2026-12-30 01:36:21.440 VpnCheck[20054:58833] perf: startup (ms after main): app delegate 714, didFinishLaunching 734, native libraries 795, droid start 858, Application made 859, providers 859, Application.onCreate 1184, window 1198, MainActivity resumed 2161, MainActivity.onCreate 2163, first frame 2223
+2026-12-30 01:36:21.440 VpnCheck[20054:58833] perf: stall 303 ms = app code (taps, posts) 9 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 1 ms), drawing 17 ms (13 views), other 276 ms
+2026-12-30 01:36:21.441 VpnCheck[20054:58833] perf: flat views 7, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-30 01:36:21.543 VpnCheck[20054:58833] droid: window focus -> android.app.Activity$1
+2026-12-30 01:36:22.140 VpnCheck[20054:58833] perf: 5 frames, main thread stalls 2 over 16.7 ms, 1 over 50 ms, longest 303.1 ms, runtime work 123 us avg, 379 us max | so far 1 s drawing, 2 stalls, 1 over 50 ms, longest 303.1 ms, work max 379 us
+2026-12-30 01:36:22.909 VpnCheck[20054:58833] ax: check ok, 2 views hold painted text, 6 elements
+2026-12-30 01:36:25.282 VpnCheck[20054:58953] perf: warmed fallback fonts in 850 ms (background), each ms: 170 114 120 9 6 20 0 2 0 10 4 2 2 1 2 0 4 0
+2026-12-30 01:36:25.434 VpnCheck[20054:58833] perf: text input warmed in 13 ms
+2026-12-30 01:36:34.218 VpnCheck[20054:58833] perf: startup at 15 s (ms after main): app delegate 714, didFinishLaunching 734, native libraries 795, droid start 858, Application made 859, providers 859, Application.onCreate 1184, window 1198, MainActivity resumed 2161, MainActivity.onCreate 2163, text input warmed 6223
+2026-12-30 01:36:40.406 VpnCheck[20054:58956] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:364)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:131)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-30 01:36:40.407 VpnCheck[20054:58956] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:364)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:231)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:208)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-30 01:36:40.407 VpnCheck[20054:58956] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:442)
+    at lab.droid.ios.Main.main(Main.java:120)
+2026-12-30 01:36:40.407 VpnCheck[20054:58956] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:574)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:100)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-30 01:36:40.407 VpnCheck[20054:58956] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:401)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:102)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-30 01:36:40.408 VpnCheck[20054:58956] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:991)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:44)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:18)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-30 01:37:10.409 VpnCheck[20054:58956] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:364)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:131)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-30 01:37:10.410 VpnCheck[20054:58956] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:364)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:231)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:208)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-30 01:37:10.410 VpnCheck[20054:58956] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:442)
+    at lab.droid.ios.Main.main(Main.java:120)
+2026-12-30 01:37:10.410 VpnCheck[20054:58956] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:574)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:100)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-30 01:37:10.411 VpnCheck[20054:58956] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:401)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:102)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-30 01:37:10.411 VpnCheck[20054:58956] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:991)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:44)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:18)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:837)
+2026-12-30 01:37:24.618 VpnCheck[20054:58833] perf: stall 523 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 523 ms
+2026-12-30 01:37:24.931 VpnCheck[20054:58833] perf: stall 313 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 313 ms
+2026-12-30 01:37:26.083 VpnCheck[20054:58833] perf: stall 101 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 101 ms
+2026-12-30 01:37:34.143 VpnCheck[20054:58833] ax: first ask from accessibility, 3 elements
+2026-12-30 01:37:53.101 VpnCheck[20054:58833] perf: touch on android.widget.Button, which has no touch handler
+2026-12-30 01:37:53.109 VpnCheck[20054:58833] droid-vpn: establish {"session":"VPN Check","mtu":1500,"blocking":true,"addresses":["10.111.0.2/32"],"routes":["10.111.0.53/32"],"excluded":[],"dns":["10.111.0.53"],"searchDomains":[]}
+2026-12-30 01:37:53.116 VpnCheck[20054:58833] droid-vpn: tunnel up in 6 ms
+2026-12-30 01:37:53.117 VpnCheck[20054:58833] I/VpnCheck: state connected
+2026-12-30 01:37:53.121 VpnCheck[20054:58833] perf: stall 136 ms = app code (taps, posts) 15 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (2 views), other 120 ms
+2026-12-30 01:37:53.137 VpnCheck[20054:58833] frames: display link silent, using timers at 60 Hz
+2026-12-30 01:37:53.142 VpnCheck[20054:58833] perf: tap to frame 39.8 ms (Connect)
+2026-12-30 01:37:53.684 VpnCheck[20054:58833] perf: 1 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 136.4 ms, runtime work 116 us avg, 116 us max | so far 2 s drawing, 11 stalls, 5 over 50 ms, longest 303.1 ms, work max 379 us
+2026-12-30 01:37:55.242 VpnCheck[20054:70814] droid-vpn: test: DNS example.com answered in 110 ms (rcode 0, 2 answers)
+2026-12-30 01:37:55.242 VpnCheck[20054:70814] droid-vpn: test: DNS doubleclick.net answered in 105 ms (rcode 0, 1 answers)
+2026-12-30 01:37:55.390 VpnCheck[20054:70814] droid-vpn: test: 200 of 200 DNS queries at once answered in 136 ms
+2026-12-30 01:37:55.493 VpnCheck[20054:70814] droid-vpn: test: 2000 of 2000 pings (1400 bytes) answered in 103 ms: 25.8 MB/s through the app's tunnel
+2026-12-30 01:37:55.494 VpnCheck[20054:70814] droid-vpn: moved 2202 packets in (2745 KB), 2202 out (2751 KB), 0 dropped, in 2 s
+2026-12-30 01:37:55.494 VpnCheck[20054:70814] droid-vpn: test: done
+2026-12-30 01:38:32.278 VpnCheck[20054:58833] perf: touch on android.widget.Button, which has no touch handler
+2026-12-30 01:38:32.378 VpnCheck[20054:58833] I/VpnCheck: state off
+2026-12-30 01:38:32.378 VpnCheck[20054:70370] I/VpnCheck: loop read 2202 packets
+2026-12-30 01:38:32.378 VpnCheck[20054:58833] droid-vpn: the VPN service stopped
+2026-12-30 01:38:32.385 VpnCheck[20054:58833] perf: tap to frame 7.3 ms (Disconnect)
+2026-12-30 01:38:32.783 VpnCheck[20054:58833] perf: 1 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.1 ms, runtime work 40 us avg, 40 us max | so far 3 s drawing, 11 stalls, 5 over 50 ms, longest 303.1 ms, work max 379 us
