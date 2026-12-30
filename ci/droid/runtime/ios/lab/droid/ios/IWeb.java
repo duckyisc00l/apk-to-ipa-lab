@@ -63,7 +63,8 @@ final class IWeb implements NWeb {
     }
     /** the lab's Simulator runs (LAB_THREADS): each page load's start, end and failure, and the first call of each JavaScript interface method */
     private static final boolean TRACE = System.getenv("LAB_THREADS") != null;
-    private final java.util.Set<String> traced = new java.util.HashSet<String>();
+    private int calls, evals;
+    private static String cut(String s) { return s == null ? "null" : s.length() > 200 ? s.substring(0, 200) + "..." : s; }
     private void trace(String s) { if (TRACE) Droid.log("droid-web: " + s); }
     private void navStarted() { trace("started " + url()); progress = 10; if (sink != null) { sink.started(url()); sink.progress(10); } }
     private void navFinished(WKWebView w) {
@@ -85,8 +86,10 @@ final class IWeb implements NWeb {
             String r = null;
             try {
                 org.json.JSONObject o = new org.json.JSONObject(msg.substring(BRIDGE.length()));
-                if (TRACE && traced.add(o.optString("o") + "." + o.optString("m"))) trace("first call " + o.optString("o") + "." + o.optString("m") + (sink == null ? " (no app side)" : ""));
-                if (sink != null) r = sink.bridge(o.optString("o"), o.optString("m"), o.optJSONArray("a") == null ? "[]" : o.optJSONArray("a").toString());
+                String args = o.optJSONArray("a") == null ? "[]" : o.optJSONArray("a").toString();
+                long t0 = System.nanoTime();
+                if (sink != null) r = sink.bridge(o.optString("o"), o.optString("m"), args);
+                if (TRACE && calls++ < 60) trace("call " + o.optString("o") + "." + o.optString("m") + " " + cut(args) + " -> " + cut(r) + " in " + (System.nanoTime() - t0) / 1000000 + " ms" + (sink == null ? " (no app side)" : ""));
             } catch (Throwable t) { Droid.report("JavaScript interface call", t); }
             done.invoke(r == null ? null : new NSString(r));
             return;
@@ -154,6 +157,7 @@ final class IWeb implements NWeb {
         web.loadRequest(r);
     }
     public void evaluate(String js, final Value cb) {
+        if (TRACE && evals++ < 60) trace("evaluate " + cut(js));
         // Android hands back the result as JSON; ask the page for exactly that
         String wrapped = "(function(){try{var r=eval(" + org.json.JSONObject.quote(js == null ? "" : js) + ");return r===undefined?'null':JSON.stringify(r);}catch(e){return 'null';}})()";
         web.evaluateJavaScript(wrapped, new VoidBlock2<NSObject, NSError>() {
