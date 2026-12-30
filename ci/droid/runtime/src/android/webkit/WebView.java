@@ -76,7 +76,7 @@ public class WebView extends AbsoluteLayout {
     public void setWebChromeClient(WebChromeClient c) { mChrome = c; }
     public WebChromeClient getWebChromeClient() { return mChrome; }
     public void setDownloadListener(DownloadListener l) { mDownload = l; }
-    public void addJavascriptInterface(Object o, String name) { mJs.put(name, o); if (mWeb != null) mWeb.bridgeObject(name); }
+    public void addJavascriptInterface(Object o, String name) { synchronized (lab$all) { lab$all.add(new java.lang.ref.WeakReference<WebView>(this)); } mJs.put(name, o); if (mWeb != null) mWeb.bridgeObject(name); }
     public void removeJavascriptInterface(String name) { mJs.remove(name); }
     public static void setWebContentsDebuggingEnabled(boolean e) {}
     /** Pages are shown by the iPhone's WebKit, which keeps up with current web features; apps that check the WebView
@@ -244,7 +244,16 @@ public class WebView extends AbsoluteLayout {
             ConsoleMessage.MessageLevel l = level == 1 ? ConsoleMessage.MessageLevel.WARNING : level == 2 ? ConsoleMessage.MessageLevel.ERROR : level == 3 ? ConsoleMessage.MessageLevel.DEBUG : ConsoleMessage.MessageLevel.LOG;
             if (mChrome == null || !mChrome.onConsoleMessage(new ConsoleMessage(message, getUrl(), 0, l))) Droid.log("web console: " + message);
         }
-        public String bridge(String object, String method, String argsJson) {
+        public String bridge(String object, String method, String argsJson) { return lab$bridge(object, method, argsJson); }
+    }
+    /** the lab's bench (step jsbridge): a page's call to a JavaScript interface, on the newest web view that has it */
+    private static final List<java.lang.ref.WeakReference<WebView>> lab$all = new ArrayList<java.lang.ref.WeakReference<WebView>>();
+    public static String lab$bridgeNewest(String object, String method, String argsJson) {
+        synchronized (lab$all) { for (int i = lab$all.size() - 1; i >= 0; i--) { WebView w = lab$all.get(i).get(); if (w != null && w.mJs.containsKey(object)) return w.lab$bridge(object, method, argsJson); } }
+        return "no web view has " + object;
+    }
+    private String lab$bridge(String object, String method, String argsJson) {
+        {
             Object o = mJs.get(object);
             boolean tr = System.getenv("LAB_THREADS") != null;   // the lab's Simulator runs
             if (o == null) { if (tr) Droid.log("droid-web: no interface " + object + " on this web view (it has " + mJs.keySet() + ")"); return null; }

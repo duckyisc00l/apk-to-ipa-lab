@@ -100,6 +100,11 @@ public final class Main {
                 else if (cmd.equals("tile")) { res = lab.droid.Tiles.link("lab://lab-tile?n=" + p[1]) ? "ok" : "FAIL"; be.run(800); }   // a Control Center control tapped
                 else if (cmd.equals("push")) { res = HeadlessExtras.testPush(s.substring(5)) ? "ok" : "FAIL (the app never registered for push)"; if (!res.equals("ok")) ok = false; be.run(400); }
                 else if (cmd.equals("back")) { be.back(); be.run(400); res = "ok"; }
+                else if (cmd.equals("jsbridge")) {   // "jsbridge OBJECT METHOD [args as JSON]": what a page's call to a JavaScript interface does (no web engine here)
+                    String[] q = s.split(" ", 4); String[] out1 = new String[1]; final String o1 = q[1], m1 = q[2], a1 = q.length > 3 ? q[3] : "[]";
+                    be.post(new Runnable() { public void run() { out1[0] = android.webkit.WebView.lab$bridgeNewest(o1, m1, a1); } }, 0);   // on the main thread, as a page's call is
+                    be.run(1500); res = "ok -> " + out1[0];
+                }
                 else if (cmd.equals("threads")) {   // how many threads the app has now, Java ones by name and all of the process's (a thread-leak hunt)
                     java.util.Map<String, Integer> by = new java.util.TreeMap<String, Integer>();
                     for (Thread t : Thread.getAllStackTraces().keySet()) { String k = t.getName().replaceAll("[0-9]+", "#"); Integer c = by.get(k); by.put(k, c == null ? 1 : c + 1); }
