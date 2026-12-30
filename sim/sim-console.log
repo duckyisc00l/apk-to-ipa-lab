@@ -1,0 +1,139 @@
+2026-12-30 05:41:28.731 ReleaseCheck[5309:21340] perf: probe on
+2026-12-30 05:41:28.949 ReleaseCheck[5309:21340] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-30 05:41:29.260 ReleaseCheck[5309:21340] droid: data in this app's own folder
+2026-12-30 05:41:29.393 ReleaseCheck[5309:21340] droid: locale en_US
+2026-12-30 05:41:29.430 ReleaseCheck[5309:21340] droid: start lab.droid.check density 3.0 screen 1206x2334
+2026-12-30 05:41:29.585 ReleaseCheck[5309:21340] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-30 05:41:29.621 ReleaseCheck[5309:21340] droid-check: Locale methods: toLanguageTag | of 19 | toLanguageTag() = en-US
+2026-12-30 05:41:29.623 ReleaseCheck[5309:21340] droid-check: reflection stack arguments ok
+2026-12-30 05:41:29.696 ReleaseCheck[5309:21340] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-30 05:41:30.147 ReleaseCheck[5309:21340] droid: game controller 10 connected: Gamepad (player 1)
+2026-12-30 05:41:30.283 ReleaseCheck[5309:21340] perf: image ImageView#7f050005 -> ic_dot.png
+2026-12-30 05:41:30.303 ReleaseCheck[5309:21340] I/LabCheck: obb dir /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/9E5A3F6F-FC4F-4315-9F30-5CC1C89695C6/Documents/droid-data/external/Android/obb/lab.droid.check: []
+2026-12-30 05:41:30.397 ReleaseCheck[5309:21340] droid: resume lab.droid.check.MainActivity
+2026-12-30 05:41:30.417 ReleaseCheck[5309:21340] perf: first text measure on the main thread 14 ms
+2026-12-30 05:41:30.536 ReleaseCheck[5309:21340] droid: app resume (lab.droid.check.MainActivity)
+2026-12-30 05:41:30.541 ReleaseCheck[5309:21340] perf: first frame 67256 ms after launch, 1810 ms after main()
+2026-12-30 05:41:30.542 ReleaseCheck[5309:21340] perf: startup (ms after main): app delegate 166, didFinishLaunching 219, native libraries 402, droid start 699, Application made 700, providers 700, Application.onCreate 885, window 995, MainActivity resumed 1666, MainActivity.onCreate 1668, first frame 1810
+2026-12-30 05:41:30.542 ReleaseCheck[5309:21340] perf: stall 469 ms = app code (taps, posts) 276 ms (inflating 120 ms, 1 layouts), frame pass 0 ms (measure+layout 30 ms), drawing 64 ms (35 views), other 129 ms
+2026-12-30 05:41:30.542 ReleaseCheck[5309:21340] perf:   by view class (own ms x calls): TextView 30 ms (measure 29.0 x20, layout 0.0 x9, create 0.7 x5, attach 0.4 x5); LinearLayout 5 ms (measure 0.0 x14, layout 0.2 x7, create 0.3 x4, attach 5.0 x4); Spinner 1 ms (measure 0.0 x2, layout 0.0 x1, create 1.0 x1, attach 0.0 x1); Button 1 ms (measure 0.1 x20, layout 0.0 x8, create 0.4 x8, attach 0.4 x8)
+2026-12-30 05:41:30.542 ReleaseCheck[5309:21340] perf: flat views 14, turned real: children 2, touches 1, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-30 05:41:30.715 ReleaseCheck[5309:21340] frames: display link silent, using timers at 60 Hz
+2026-12-30 05:41:31.074 ReleaseCheck[5309:21340] perf: 28 frames, main thread stalls 2 over 16.7 ms, 1 over 50 ms, longest 469.8 ms, runtime work 54 us avg, 86 us max | so far 1 s drawing, 2 stalls, 1 over 50 ms, longest 469.8 ms, work max 86 us
+2026-12-30 05:41:32.075 ReleaseCheck[5309:21340] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 75 us avg, 177 us max | so far 2 s drawing, 2 stalls, 1 over 50 ms, longest 469.8 ms, work max 177 us
+2026-12-30 05:41:32.133 ReleaseCheck[5309:21340] ax: check ok, 5 views hold painted text, 22 elements
+2026-12-30 05:41:32.401 ReleaseCheck[5309:21340] droid: window focus -> android.app.Activity$1 (held 2004 ms for its threads)
+2026-12-30 05:41:32.189 ReleaseCheck[5309:21414] perf: warmed the main font in 0 ms (background, from main())
+2026-12-30 05:41:32.771 ReleaseCheck[5309:21396] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-30 05:41:32.790 ReleaseCheck[5309:21396] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-30 05:41:32.807 ReleaseCheck[5309:21396] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@a135690)
+2026-12-30 05:41:32.813 ReleaseCheck[5309:21396] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@a13ac90)
+2026-12-30 05:41:33.078 ReleaseCheck[5309:21340] perf: 19 frames, main thread stalls 2 over 16.7 ms, 0 over 50 ms, longest 17.0 ms, runtime work 108 us avg, 747 us max | so far 3 s drawing, 4 stalls, 1 over 50 ms, longest 469.8 ms, work max 747 us
+2026-12-30 05:41:35.070 ReleaseCheck[5309:21340] perf: text input warmed in 52 ms
+2026-12-30 05:41:35.071 ReleaseCheck[5309:21340] perf: stall 62 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 62 ms
+2026-12-30 05:41:34.919 ReleaseCheck[5309:21396] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-30 05:41:35.187 ReleaseCheck[5309:21396] netcheck: KeyStore BKS ok (0 entries)
+2026-12-30 05:41:40.609 ReleaseCheck[5309:21665] perf: audio session ready in 1350 ms (off the main thread)
+2026-12-30 05:41:41.403 ReleaseCheck[5309:21396] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-30 05:41:43.738 ReleaseCheck[5309:21340] perf: startup at 15 s (ms after main): app delegate 166, didFinishLaunching 219, native libraries 402, droid start 699, Application made 700, providers 700, Application.onCreate 885, window 995, MainActivity resumed 1666, MainActivity.onCreate 1668, text input warmed 6340
+2026-12-30 05:41:44.025 ReleaseCheck[5309:21450] I/LabCheck: audiotrack played 11025 of 11025 frames
+2026-12-30 05:41:44.105 ReleaseCheck[5309:21340] perf: stall 67 ms = app code (taps, posts) 62 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 4 ms
+2026-12-30 05:41:44.579 ReleaseCheck[5309:21340] perf: stall 335 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 335 ms
+2026-12-30 05:41:44.993 ReleaseCheck[5309:21340] I/LabCheck: mediaplayer ready, duration 250 ms
+2026-12-30 05:41:45.091 ReleaseCheck[5309:21450] droid: decoding audio/mpeg 44100 Hz x1 on iOS
+2026-12-30 05:41:45.093 ReleaseCheck[5309:21450] I/LabCheck: mediacodec output {sample-rate=44100, channel-count=1, pcm-encoding=2, mime=audio/raw}
+2026-12-30 05:41:45.097 ReleaseCheck[5309:21450] I/LabCheck: mediacodec decoded 21 mp3 frames to 23663 samples, peak 3899
+2026-12-30 05:41:45.362 ReleaseCheck[5309:21340] I/LabCheck: mediaplayer finished
+2026-12-30 05:41:56.824 ReleaseCheck[5309:21432] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:118)
+2026-12-30 05:41:56.832 ReleaseCheck[5309:21432] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:165)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:1)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 05:41:56.839 ReleaseCheck[5309:21432] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:53)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 05:41:56.840 ReleaseCheck[5309:21432] droid-thread: lab-view-warm RUNNABLE
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at android.view.LayoutInflater$2.run(LayoutInflater.java:200)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 05:41:56.840 ReleaseCheck[5309:21432] droid-thread: Thread-15 TERMINATED
+2026-12-30 05:41:56.841 ReleaseCheck[5309:21432] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:165)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 05:41:56.846 ReleaseCheck[5309:21432] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:574)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:97)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 05:41:56.855 ReleaseCheck[5309:21432] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 05:41:56.855 ReleaseCheck[5309:21432] droid-thread: lab-font-warm RUNNABLE
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.CgCanvas$1.run(CgCanvas.java:208)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 05:41:59.606 ReleaseCheck[5309:21414] perf: warmed fallback fonts in 23681 ms (background), each ms: 12913 4196 281 896 196 1320 3 573 498 600 63 60 134 126 492 1 20 1
+2026-12-30 05:42:13.991 ReleaseCheck[5309:21340] perf: stall 82 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 82 ms
+2026-12-30 05:42:14.011 ReleaseCheck[5309:21340] perf: stall 50 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 50 ms
+2026-12-30 05:42:17.537 ReleaseCheck[5309:21340] perf: stall 51 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 51 ms
+2026-12-30 05:42:36.463 ReleaseCheck[5309:21432] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:118)
+2026-12-30 05:42:36.464 ReleaseCheck[5309:21432] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:165)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 05:42:36.466 ReleaseCheck[5309:21432] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:165)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:1)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 05:42:36.468 ReleaseCheck[5309:21432] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:53)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 05:42:36.468 ReleaseCheck[5309:21432] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:574)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:97)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 05:42:36.468 ReleaseCheck[5309:21432] droid-thread: lab-view-warm RUNNABLE
+    at android.view.LayoutInflater$2.run(LayoutInflater.java:203)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 05:42:36.469 ReleaseCheck[5309:21432] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 05:42:55.579 ReleaseCheck[5309:21447] perf: warmed 13 view classes in 59141 ms (background)
