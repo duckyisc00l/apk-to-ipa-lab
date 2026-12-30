@@ -1,0 +1,10 @@
+APK2IPA missing-parts feedback v1
+app: VPN Check | package lab.vpncheck | version 1.0 | sdk 21-34
+converter: 19923a60bc | 2026-12-30 01:19 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52653363911
+summary: 1 Android part called but not translated; 100.0% of Android uses covered
+verdict: Stopped by: nothing; it runs, and 1 Android part it used still do nothing. Fixable: yes, in the translator's Android runtime.
+called-missing:
+  VPN: this build can't make an iPhone VPN (no Network Extension) x2
+iphone-parts:
+  VPN
+end
