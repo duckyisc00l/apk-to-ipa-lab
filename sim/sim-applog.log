@@ -1,0 +1,819 @@
+2026-12-30 15:54:07.124 Df Merge2048[17395:d1cc] [com.apple.xpc:connection] [0x10f21e820] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2026-12-30 15:54:07.275 Df Merge2048[17395:d1cc] perf: probe on
+2026-12-30 15:54:07.301 A  Merge2048[17395:d27b] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-30 15:54:07.306 Df Merge2048[17395:d1cc] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-30 15:54:07.307 Df Merge2048[17395:d27b] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2026-12-30 15:54:07.307 Df Merge2048[17395:d27b] [com.apple.xpc:connection] [0x10f227140] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-30 15:54:07.332 Df Merge2048[17395:d1cc] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
+2026-12-30 15:54:07.332 Df Merge2048[17395:d1cc] [com.apple.runningboard:connection] Initializing connection
+2026-12-30 15:54:07.333 Df Merge2048[17395:d1cc] [com.apple.runningboard:process] Removing all cached process handles
+2026-12-30 15:54:07.333 Df Merge2048[17395:d27c] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-12-30 15:54:07.333 Df Merge2048[17395:d1cc] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.open
+2026-12-30 15:54:07.333 Df Merge2048[17395:d27c] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-12-30 15:54:07.333 Df Merge2048[17395:d264] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2026-12-30 15:54:07.333 Df Merge2048[17395:d27c] [com.apple.xpc:connection] [0x10f9cc280] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-30 15:54:07.333 Df Merge2048[17395:d264] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2026-12-30 15:54:07.334 Df Merge2048[17395:d264] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x10f21d760>
+2026-12-30 15:54:07.334 Df Merge2048[17395:d1cc] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service
+2026-12-30 15:54:07.335 Df Merge2048[17395:d1cc] [com.apple.FrontBoard:Common] FBSWorkspace registering source: com.apple.frontboard.systemappservices
+2026-12-30 15:54:07.336 A  Merge2048[17395:d282] (RunningBoardServices) didChangeInheritances
+2026-12-30 15:54:07.337 Df Merge2048[17395:d1cc] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x10f9ac980; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.workspace-service>
+2026-12-30 15:54:07.337 Df Merge2048[17395:d27c] [com.apple.runningboard:connection] Handshake succeeded
+2026-12-30 15:54:07.337 Df Merge2048[17395:d1cc] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x10f904820 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
+2026-12-30 15:54:07.337 Df Merge2048[17395:d27c] [com.apple.runningboard:connection] Identity resolved as app<com.duckyisc00l.merge2048((null))>
+2026-12-30 15:54:07.338 Df Merge2048[17395:d1cc] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x10f904820 com.apple.frontboard.systemappservices> sent handshake
+2026-12-30 15:54:07.338 Df Merge2048[17395:d1cc] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x10f9acda0>
+2026-12-30 15:54:07.340 Df Merge2048[17395:d264] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x10f21d760>
+2026-12-30 15:54:07.341 Df Merge2048[17395:d264] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x10f8e0b00>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 732 (elapsed = 0).
+2026-12-30 15:54:07.341 Df Merge2048[17395:d264] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UIApplicationSceneKeyboardSettings on FBSSceneSettings
+2026-12-30 15:54:07.347 Df Merge2048[17395:d264] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneOcclusionSettings> on FBSSceneSettings
+2026-12-30 15:54:07.348 Df Merge2048[17395:d264] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneInterfaceProtectionSettings> on FBSSceneSettings
+2026-12-30 15:54:07.349 Df Merge2048[17395:d1cc] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x10f9cc500> for initial
+2026-12-30 15:54:07.349 Df Merge2048[17395:d264] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferencesHostSettingsExtension on FBSSceneSettings
+2026-12-30 15:54:07.349 Df Merge2048[17395:d264] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneSafeAreaSettingsExtension on FBSSceneSettings
+2026-12-30 15:54:07.349 Df Merge2048[17395:d1cc] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x10f9cc500> for CADisplay KVO
+2026-12-30 15:54:07.355 Df Merge2048[17395:d1cc] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2026-12-30 15:54:07.356 Df Merge2048[17395:d264] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferenceClientSettingsExtension on FBSSceneClientSettings
+2026-12-30 15:54:07.356 Df Merge2048[17395:d1cc] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
+2026-12-30 15:54:07.363 Df Merge2048[17395:d264] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIHomeAffordanceHostSceneSettings> on FBSSceneSettings
+2026-12-30 15:54:07.364 Df Merge2048[17395:d264] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISystemShellSceneHostingEnvironmentSettings on FBSSceneSettings
+2026-12-30 15:54:07.365 Df Merge2048[17395:d264] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneRenderingEnvironmentSettings on FBSSceneSettings
+2026-12-30 15:54:07.367 Df Merge2048[17395:d264] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneRenderingEnvironmentClientSettings> on FBSSceneClientSettings
+2026-12-30 15:54:07.368 Df Merge2048[17395:d264] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneTransitioningHostSettings> on FBSSceneSettings
+2026-12-30 15:54:07.368 Df Merge2048[17395:d264] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneFocusSystemSettings> on FBSSceneSettings
+2026-12-30 15:54:07.369 Df Merge2048[17395:d264] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationSettingsExtension on FBSSceneSettings
+2026-12-30 15:54:07.369 Df Merge2048[17395:d264] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationClientSettingsExtension on FBSSceneClientSettings
+2026-12-30 15:54:07.370 Df Merge2048[17395:d264] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneWindowingControlClientSettings on FBSSceneClientSettings
+2026-12-30 15:54:07.371 Df Merge2048[17395:d264] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingContentSizePreferenceClientSettings> on FBSSceneClientSettings
+2026-12-30 15:54:07.372 Df Merge2048[17395:d264] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneHostingTraitCollectionPropagationSettings on FBSSceneSettings
+2026-12-30 15:54:07.374 Df Merge2048[17395:d264] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationSettings> on FBSSceneSettings
+2026-12-30 15:54:07.375 Df Merge2048[17395:d264] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationClientSettings> on FBSSceneClientSettings
+2026-12-30 15:54:07.376 Df Merge2048[17395:d264] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingEventDeferringSettings> on FBSSceneSettings
+2026-12-30 15:54:07.380 Df Merge2048[17395:d264] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneSettings
+2026-12-30 15:54:07.381 Df Merge2048[17395:d264] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneClientSettings
+2026-12-30 15:54:07.381 Df Merge2048[17395:d264] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingViewControllerPreferencePropagationClientSettings> on FBSSceneClientSettings
+2026-12-30 15:54:07.383 Df Merge2048[17395:d264] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneZoomTransitionSettings> on FBSSceneSettings
+2026-12-30 15:54:07.383 Df Merge2048[17395:d27c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
+2026-12-30 15:54:07.386 Df Merge2048[17395:d27c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
+2026-12-30 15:54:07.421 Df Merge2048[17395:d27c] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneSettings setting counterpart class: UIApplicationSceneSettings
+2026-12-30 15:54:07.423 Df Merge2048[17395:d27c] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneClientSettings setting counterpart class: UIApplicationSceneClientSettings
+2026-12-30 15:54:07.423 Df Merge2048[17395:d27c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
+2026-12-30 15:54:07.483 Df Merge2048[17395:d27a] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-30 15:54:07.483 Df Merge2048[17395:d27a] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-30 15:54:07.500 Df Merge2048[17395:d27a] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@10d12a50)
+2026-12-30 15:54:07.502 Df Merge2048[17395:d27a] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@10d12630)
+2026-12-30 15:54:07.518 A  Merge2048[17395:d264] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-30 15:54:07.542 Df Merge2048[17395:d1cc] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2026-12-30 15:54:07.543 Df Merge2048[17395:d1cc] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-30 15:54:07.543 Df Merge2048[17395:d1cc] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-30 15:54:07.543 Df Merge2048[17395:d1cc] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-30 15:54:07.544 Df Merge2048[17395:d1cc] [com.apple.UIKit:UpdateScheduler] Selected display: name=LCD (PurpleMain), id=1
+2026-12-30 15:54:07.549 Df Merge2048[17395:d1cc] [com.apple.app_launch_measurement:ApplicationLaunch] alm_acquire_pageins_recording_assertion: acquired pageins recording assertion!
+2026-12-30 15:54:07.554 Df Merge2048[17395:d1cc] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: Persistent SceneSession Map Update, expirationHandler: <__NSGlobalBlock__: 0x1e78c84e8>
+2026-12-30 15:54:07.650 Df Merge2048[17395:d1cc] [com.apple.UIKit:BackgroundTask] Reusing background assertion <BKSProcessAssertion: 0x10f21d760>
+2026-12-30 15:54:07.650 Df Merge2048[17395:d1cc] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x10f21d760>
+2026-12-30 15:54:07.650 Df Merge2048[17395:d1cc] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x113854c40>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 733 (elapsed = 0).
+2026-12-30 15:54:07.651 Df Merge2048[17395:d1cc] [com.apple.UIKit:Application] Deactivation reason added: 5; deactivation reasons: 1024 -> 1056; animating application lifecycle event: 1
+2026-12-30 15:54:07.651 Df Merge2048[17395:d27a] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-30 15:54:07.652 Df Merge2048[17395:d1cc] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x11388be00> (947EFCB9-78AF-4129-B917-5CB751CF7D82)
+2026-12-30 15:54:07.652 Df Merge2048[17395:d1cc] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x11388be00> (947EFCB9-78AF-4129-B917-5CB751CF7D82)
+2026-12-30 15:54:07.654 Df Merge2048[17395:d1cc] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x11388be00> (947EFCB9-78AF-4129-B917-5CB751CF7D82)
+2026-12-30 15:54:07.654 Df Merge2048[17395:d1cc] [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifier: 0x11393c930>; with scene: <UIWindowScene: 0x11388be00>
+2026-12-30 15:54:07.654 Df Merge2048[17395:d1cc] [com.apple.BacklightServices:scenes] 0x10fa850e0 setDelegate:<0x10fa87180 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:com.duckyisc00l.merge2048-default
+2026-12-30 15:54:07.656 Df Merge2048[17395:d1cc] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x11388be00> (947EFCB9-78AF-4129-B917-5CB751CF7D82)
+2026-12-30 15:54:07.656 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDeferring] [0x11393d6c0] Initialized with scene: <UIWindowScene: 0x11388be00>; behavior: <_UIEventDeferringBehavior_iOS: 0x113879520>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2026-12-30 15:54:07.657 Df Merge2048[17395:d1cc] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2026-12-30 15:54:07.657 Df Merge2048[17395:d1cc] [com.apple.xpc:connection] [0x10f9ccdc0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-30 15:54:07.673 Df Merge2048[17395:d1cc] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x10f888360; process scope; status: target> was:none
+2026-12-30 15:54:07.673 Df Merge2048[17395:d1cc] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2026-12-30 15:54:07.673 Df Merge2048[17395:d1cc] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x11388be00; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.merge2048-default
+2026-12-30 15:54:07.674 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDeferring] [0x11393d6c0] Scene target of event deferring environments did update: scene: 0x11388be00; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-30 15:54:07.674 Df Merge2048[17395:d1cc] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x11388be00; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.merge2048-default
+2026-12-30 15:54:07.674 Df Merge2048[17395:d1cc] [com.apple.UIKit:KeyWindow] Stack[KeyWindow] 0x10fa86a30: Taking no further action for migration from LastOneWins -> SystemShellManaged as there are no scenes
+2026-12-30 15:54:07.674 Df Merge2048[17395:d1cc] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2026-12-30 15:54:07.674 Df Merge2048[17395:d283] [com.apple.BackBoard:EventDelivery] BKSHIDEventObserver - connection activation
+2026-12-30 15:54:07.674 Df Merge2048[17395:d1cc] [com.apple.UIKit:KeyWindow] Key window needs update: 0; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x11388be00; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x0; reason: UIWindowScene: 0x11388be00: Window scene became target of keyboard environment
+2026-12-30 15:54:07.675 Df Merge2048[17395:d1cc] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x11388be00> (947EFCB9-78AF-4129-B917-5CB751CF7D82)
+2026-12-30 15:54:07.676 Df Merge2048[17395:d1cc] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x11388be00> (947EFCB9-78AF-4129-B917-5CB751CF7D82)
+2026-12-30 15:54:07.679 Df Merge2048[17395:d1cc] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x11388be00> (947EFCB9-78AF-4129-B917-5CB751CF7D82)
+2026-12-30 15:54:07.680 F  Merge2048[17395:d1cc] [com.apple.runtime-issues:UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-30 15:54:07.680 A  Merge2048[17395:d1cc] (libsystem_trace.dylib) Activity for state dumps
+2026-12-30 15:54:07.680 Df Merge2048[17395:d1cc] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x11388be00> (947EFCB9-78AF-4129-B917-5CB751CF7D82)
+2026-12-30 15:54:07.682 Df Merge2048[17395:d27a] netcheck: KeyStore BKS ok (0 entries)
+2026-12-30 15:54:07.683 Df Merge2048[17395:d1cc] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.merge2048-default  persistentID: 947EFCB9-78AF-4129-B917-5CB751CF7D82
+2026-12-30 15:54:07.684 Df Merge2048[17395:d1cc] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 1056
+2026-12-30 15:54:07.687 Df Merge2048[17395:d1cc] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1056 -> 3104; animating application lifecycle event: 1
+2026-12-30 15:54:07.689 Df Merge2048[17395:d1cc] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-30 15:54:07.693 Df Merge2048[17395:d1cc] [com.apple.xpc:connection] [0x10f9cd680] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2026-12-30 15:54:07.694 Df Merge2048[17395:d1cc] (UIKitCore) You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-30 15:54:07.772 Df Merge2048[17395:d283] [com.apple.xpc:connection] [0x10f9cdf40] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2026-12-30 15:54:07.853 Df Merge2048[17395:d27a] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-30 15:54:07.961 Df Merge2048[17395:d1cc] droid: data in this app's own folder
+2026-12-30 15:54:08.034 Df Merge2048[17395:d1cc] droid: language en (1 texts; phone: [en-US])
+2026-12-30 15:54:08.034 Df Merge2048[17395:d1cc] droid: language en (1 texts; phone: [en-US])
+2026-12-30 15:54:08.034 Df Merge2048[17395:d1cc] droid: locale en_US
+2026-12-30 15:54:08.034 Df Merge2048[17395:d1cc] droid: locale en_US
+2026-12-30 15:54:08.035 Df Merge2048[17395:d1cc] droid: start com.mahiron.merge2048 density 3.0 screen 1206x2334
+2026-12-30 15:54:08.035 Df Merge2048[17395:d1cc] droid: start com.mahiron.merge2048 density 3.0 screen 1206x2334
+2026-12-30 15:54:08.067 Df Merge2048[17395:d1cc] [com.apple.gamecontroller:Session] Creating the shared game controller session...
+2026-12-30 15:54:08.080 Df Merge2048[17395:d1cc] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x10f889320; process scope; status: target> was:none
+2026-12-30 15:54:08.080 A  Merge2048[17395:d1cc] (GameController) [GCDeviceSession] Activate
+2026-12-30 15:54:08.088 Df Merge2048[17395:d1cc] [com.apple.avkit:AVKit] +[AVPictureInPicturePlatformAdapter isPictureInPictureSupported]_block_invoke isPictureInPictureSupported NO
+2026-12-30 15:54:08.092 Df Merge2048[17395:d27e] [com.apple.xpc:connection] [0x113b35400] activating connection: mach=true listener=false peer=false name=com.apple.distributed_notifications@1v3
+2026-12-30 15:54:08.092 Df Merge2048[17395:d1cc] [com.apple.xpc:connection] [0x113b35680] activating connection: mach=true listener=false peer=false name=com.apple.distributed_notifications@1v3
+2026-12-30 15:54:08.094 Df Merge2048[17395:d1cc] [com.apple.xpc:connection] [0x113b35540] activating connection: mach=true listener=false peer=false name=com.apple.contactsd
+2026-12-30 15:54:08.096 A  Merge2048[17395:d1cc] (TCC) tcc_send_request_authorization() IPC
+2026-12-30 15:54:08.096 Df Merge2048[17395:d1cc] [com.apple.xpc:connection] [0x113b357c0] activating connection: mach=true listener=false peer=false name=com.apple.tccd
+2026-12-30 15:54:08.103 Df Merge2048[17395:d1cc] [com.apple.xpc:connection] [0x113b357c0] invalidated after the last release of the connection object
+2026-12-30 15:54:08.104 Df Merge2048[17395:d1cc] [com.apple.contacts:aggregate-store] Adding shared photo decorator (includeSharedPhotoContacts=YES)
+2026-12-30 15:54:08.108 Df Merge2048[17395:d1cc] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-30 15:54:08.108 Df Merge2048[17395:d1cc] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-30 15:54:08.115 Df Merge2048[17395:d1cc] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-30 15:54:08.116 Df Merge2048[17395:d1cc] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-30 15:54:08.117 Df Merge2048[17395:d1cc] droid-check: reflection stack arguments ok
+2026-12-30 15:54:08.117 Df Merge2048[17395:d1cc] droid-check: reflection stack arguments ok
+2026-12-30 15:54:08.121 Df Merge2048[17395:d1cc] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-30 15:54:08.121 Df Merge2048[17395:d1cc] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-30 15:54:08.122 Df Merge2048[17395:d1cc] [com.apple.UIKit:Orientation] <UIWindowScene: 0x11388be00> (947EFCB9-78AF-4129-B917-5CB751CF7D82) Scene updated orientation preferences: none -> ( Pu )
+2026-12-30 15:54:08.141 Df Merge2048[17395:d1cc] [com.apple.UIKit:KeyWindow] Key window API is scene-level: YES
+2026-12-30 15:54:08.141 Df Merge2048[17395:d1cc] [com.apple.UIKit:KeyWindow] UIWindowScene: 0x11388be00: Window became key in scene: UIWindow: 0x10fa38400; contextId: 0x3A7C0CE: reason: UIWindowScene: 0x11388be00: Window requested to become key in scene: 0x10fa38400
+2026-12-30 15:54:08.141 Df Merge2048[17395:d1cc] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x11388be00; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x10fa38400; reason: UIWindowScene: 0x11388be00: Window requested to become key in scene: 0x10fa38400
+2026-12-30 15:54:08.141 Df Merge2048[17395:d1cc] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x10fa38400; contextId: 0x3A7C0CE; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.merge2048-default
+2026-12-30 15:54:08.141 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDeferring] [0x11393d6c0] Begin local event deferring requested for token: 0x10f88ab20; environments: 1; reason: UIWindowScene: 0x11388be00: Begin event deferring in keyboardFocus for window: 0x10fa38400
+2026-12-30 15:54:08.142 Df Merge2048[17395:d27e] [com.apple.BackBoard:EventDelivery] BKSHIDEventDeliveryManager - connection activation
+2026-12-30 15:54:08.145 Df Merge2048[17395:d27c] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x10f888360; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.merge2048-default; status: ancestor> was:target
+2026-12-30 15:54:08.148 Df Merge2048[17395:d1cc] [com.apple.UserNotifications:Connections] [com.duckyisc00l.merge2048] Creating a user notification center
+2026-12-30 15:54:08.148 Df Merge2048[17395:d1cc] [com.apple.UserNotifications:Connections] [com.duckyisc00l.merge2048] Getting notification settings (async)
+2026-12-30 15:54:08.151 Df Merge2048[17395:d1cc] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3104 -> 2080; animating application lifecycle event: 1
+2026-12-30 15:54:08.152 Df Merge2048[17395:d27c] [com.apple.xpc:connection] [0x113b6ca00] activating connection: mach=true listener=false peer=false name=com.apple.usernotifications.listener
+2026-12-30 15:54:08.158 Df Merge2048[17395:d1cc] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2026-12-30 15:54:08.158 Df Merge2048[17395:d1cc] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2026-12-30 15:54:08.158 Df Merge2048[17395:d27c] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 2
+2026-12-30 15:54:08.158 Df Merge2048[17395:d27c] [com.apple.UIKit:BackgroundTask] Ending task with identifier 2 and description: <_UIBackgroundTaskInfo: 0x113854c40>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 733 (elapsed = 0), _expireHandler: <__NSGlobalBlock__: 0x1e78c84e8>
+2026-12-30 15:54:08.158 Df Merge2048[17395:d27c] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x10f21d760> (used by background task with identifier 2: <_UIBackgroundTaskInfo: 0x113854c40>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 733 (elapsed = 0))
+2026-12-30 15:54:08.158 Df Merge2048[17395:d1cc] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2026-12-30 15:54:08.161 Df Merge2048[17395:d27c] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-30 15:54:08.161 Df Merge2048[17395:d1cc] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x11388be00> (947EFCB9-78AF-4129-B917-5CB751CF7D82)
+2026-12-30 15:54:08.163 Df Merge2048[17395:d27c] [com.apple.xpc:session] [0x10fa3d2c0] Session created.
+2026-12-30 15:54:08.163 Df Merge2048[17395:d27c] [com.apple.xpc:session] [0x10fa3d2c0] Session created from connection [0x113b6c280]
+2026-12-30 15:54:08.164 Df Merge2048[17395:d27c] [com.apple.xpc:connection] [0x113b6c280] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-30 15:54:08.165 Df Merge2048[17395:d27c] [com.apple.xpc:session] [0x10fa3d2c0] Session activated
+2026-12-30 15:54:08.178 Df Merge2048[17395:d27c] [com.apple.UserNotifications:Connections] [com.duckyisc00l.merge2048] Got notification settings [ hasResult: 1 hasCompletionHandler: 1 ]
+2026-12-30 15:54:08.242 A  Merge2048[17395:d288] (RunningBoardServices) didChangeInheritances
+2026-12-30 15:54:08.245 Df Merge2048[17395:d1cc] [com.apple.xpc:connection] [0x113b6c500] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2026-12-30 15:54:08.251 A  Merge2048[17395:d288] (RunningBoardServices) didChangeInheritances
+2026-12-30 15:54:08.288 Df Merge2048[17395:d288] [com.apple.CoreAnalytics:client] No XPC connection in Simulator
+2026-12-30 15:54:08.288 Df Merge2048[17395:d1cc] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [9924601B-CD49-4F12-AC62-A784DEBDD1C4] (reporting strategy default)>
+2026-12-30 15:54:08.288 E  Merge2048[17395:d288] [com.apple.app_launch_measurement:General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-30 15:54:08.288 Df Merge2048[17395:d1cc] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [38550CB6-3F46-4E59-944E-1112D4A4355D] (reporting strategy default)>
+2026-12-30 15:54:08.289 Df Merge2048[17395:d1cc] [com.apple.network:activity] Set activity <nw_activity 50:1 [9924601B-CD49-4F12-AC62-A784DEBDD1C4] (reporting strategy default)> as the global parent
+2026-12-30 15:54:08.289 Df Merge2048[17395:d1cc] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2026-12-30 15:54:08.289 Df Merge2048[17395:d1cc] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x10f8e0b00>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 732 (elapsed = 1), _expireHandler: (null)
+2026-12-30 15:54:08.289 Df Merge2048[17395:d1cc] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x10f21d760> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x10f8e0b00>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 732 (elapsed = 1))
+2026-12-30 15:54:08.289 Df Merge2048[17395:d1cc] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x10f21d760> for task identifier: 1
+2026-12-30 15:54:08.290 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2026-12-30 15:54:08.290 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2026-12-30 15:54:08.290 Df Merge2048[17395:d1cc] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-12-30 15:54:08.291 Df Merge2048[17395:d1cc] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.merge2048-default  persistentID: 947EFCB9-78AF-4129-B917-5CB751CF7D82
+2026-12-30 15:54:08.292 Df Merge2048[17395:d1cc] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x11388be00> (947EFCB9-78AF-4129-B917-5CB751CF7D82)
+2026-12-30 15:54:08.359 A  Merge2048[17395:d288] (RunningBoardServices) didChangeInheritances
+2026-12-30 15:54:08.493 A  Merge2048[17395:d27c] (RunningBoardServices) didChangeInheritances
+2026-12-30 15:54:08.521 Sd Merge2048[17395:0] (21AB2359-DEEC-3444-94FE-B7257E43BE34) IOHIDManager State
+{
+    DispatchQueue = 0;
+    RunLoop = 1;
+    createOptions = 0;
+    isOpen = 0;
+    openOptions = 0;
+}
+2026-12-30 15:54:08.521 Df Merge2048[17395:d1cc] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2026-12-30 15:54:08.522 Df Merge2048[17395:d1cc] health: phone check on (take a screenshot to see the report)
+2026-12-30 15:54:08.522 Df Merge2048[17395:d1cc] health: phone check on (take a screenshot to see the report)
+2026-12-30 15:54:08.570 Df Merge2048[17395:d1cc] [com.apple.gamecontroller:Session] Connected devices changed (2 added, 0 removed) -> [2] {(
+    <GCKeyboard 0x114c80280 'Generic Keyboard'>,
+    <GCController 0x10f984300 'MFi'/'Gamepad'>
+)}
+2026-12-30 15:54:08.590 Df Merge2048[17395:d1cc] droid: game controller 10 connected: Gamepad (player 1)
+2026-12-30 15:54:08.590 Df Merge2048[17395:d1cc] droid: game controller 10 connected: Gamepad (player 1)
+2026-12-30 15:54:08.590 Df Merge2048[17395:d1cc] [com.apple.gamecontroller:Session] Connected devices changed (0 added, 0 removed) -> [2] {(
+    <GCKeyboard 0x114c80280 'Generic Keyboard'>,
+    <GCController 0x10f984300 'MFi'/'Gamepad'>
+)}
+2026-12-30 15:54:08.602 Df Merge2048[17395:d1cc] [com.apple.gamecontroller:Session] Connected devices changed (0 added, 0 removed) -> [2] {(
+    <GCKeyboard 0x114c80280 'Generic Keyboard'>,
+    <GCController 0x10f984300 'MFi'/'Gamepad'>
+)}
+2026-12-30 15:54:08.602 A  Merge2048[17395:d1cc] (GameControllerFoundation) [HID Event System Client] Activate
+2026-12-30 15:54:08.605 Df Merge2048[17395:d1cc] frames: display link silent, using timers at 60 Hz
+2026-12-30 15:54:08.605 Df Merge2048[17395:d1cc] frames: display link silent, using timers at 60 Hz
+2026-12-30 15:54:08.613 Df Merge2048[17395:d1cc] [com.apple.UIKit:Orientation] <UIWindowScene: 0x11388be00> (947EFCB9-78AF-4129-B917-5CB751CF7D82) Scene updated orientation preferences: ( Pu ) -> ( Ll Lr )
+2026-12-30 15:54:08.625 Df Merge2048[17395:d1cc] [com.apple.runningboard:connection] Creating side-channel connection to com.apple.runningboard
+2026-12-30 15:54:08.625 Df Merge2048[17395:d1cc] [com.apple.xpc:connection] [0x113b6d540] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-30 15:54:08.628 Df Merge2048[17395:d1cc] [com.apple.runningboard:process] Hit the server for a process handle 88a01f6000043f3 that resolved to: [app<com.duckyisc00l.merge2048((null))>:17395]
+2026-12-30 15:54:08.653 Df Merge2048[17395:d1cc] droid: Godot in the Simulator: started on its Compatibility renderer (the Simulator's Metal can't run Godot's Vulkan renderers)
+2026-12-30 15:54:08.654 Df Merge2048[17395:d1cc] droid: Godot in the Simulator: started on its Compatibility renderer (the Simulator's Metal can't run Godot's Vulkan renderers)
+2026-12-30 15:54:08.655 Df Merge2048[17395:d1cc] D/GodotActivity: Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --edge_to_edge, --background_color, #121019, --rendering-method, gl_compatibility, --rendering-driver, opengl3]
+2026-12-30 15:54:08.655 Df Merge2048[17395:d1cc] D/GodotActivity: Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --edge_to_edge, --background_color, #121019, --rendering-method, gl_compatibility, --rendering-driver, opengl3]
+2026-12-30 15:54:08.655 Df Merge2048[17395:d1cc] D/GodotActivity: Launch intent Intent { act=android.intent.action.MAIN cmp=com.mahiron.merge2048/com.godot.game.GodotApp } with parameters []
+2026-12-30 15:54:08.655 Df Merge2048[17395:d1cc] D/GodotActivity: Launch intent Intent { act=android.intent.action.MAIN cmp=com.mahiron.merge2048/com.godot.game.GodotApp } with parameters []
+2026-12-30 15:54:08.674 Df Merge2048[17395:d1cc] V/GodotActivity: Creating new Godot fragment instance.
+2026-12-30 15:54:08.674 Df Merge2048[17395:d1cc] V/GodotActivity: Creating new Godot fragment instance.
+2026-12-30 15:54:08.713 Df Merge2048[17395:d1cc] V/Godot: Initializing Godot plugin registry
+2026-12-30 15:54:08.713 Df Merge2048[17395:d1cc] V/Godot: Initializing Godot plugin registry
+2026-12-30 15:54:08.717 Df Merge2048[17395:d1cc] I/GodotPluginRegistry: Registering runtime plugin AndroidRuntime
+2026-12-30 15:54:08.717 Df Merge2048[17395:d1cc] I/GodotPluginRegistry: Registering runtime plugin AndroidRuntime
+2026-12-30 15:54:08.718 Df Merge2048[17395:d1cc] V/Godot: InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --edge_to_edge, --background_color, #121019, --rendering-method, gl_compatibility, --rendering-driver, opengl3]
+2026-12-30 15:54:08.718 Df Merge2048[17395:d1cc] V/Godot: InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --edge_to_edge, --background_color, #121019, --rendering-method, gl_compatibility, --rendering-driver, opengl3]
+2026-12-30 15:54:08.727 Df Merge2048[17395:d1cc] V/Godot: Godot native layer initialization completed: true
+2026-12-30 15:54:08.727 Df Merge2048[17395:d1cc] V/Godot: Godot native layer initialization completed: true
+2026-12-30 15:54:08.728 Df Merge2048[17395:d1cc] V/Godot: Setting up native layer with params: [--xr-mode, off, --fullscreen, --rendering-method, gl_compatibility, --rendering-driver, opengl3]
+2026-12-30 15:54:08.728 Df Merge2048[17395:d1cc] V/Godot: Setting up native layer with params: [--xr-mode, off, --fullscreen, --rendering-method, gl_compatibility, --rendering-driver, opengl3]
+2026-12-30 15:54:08.914 Df Merge2048[17395:d1cc] V/Godot: Godot native layer setup completed
+2026-12-30 15:54:08.914 Df Merge2048[17395:d1cc] V/Godot: Godot native layer setup completed
+2026-12-30 15:54:08.914 Df Merge2048[17395:d1cc] V/Godot: OnInitRenderView: GodotFragment{10240150} (00d6a32e-b130-43a8-886b-6a3188a41769 id=0x7f07002c)
+2026-12-30 15:54:08.914 Df Merge2048[17395:d1cc] V/Godot: OnInitRenderView: GodotFragment{10240150} (00d6a32e-b130-43a8-886b-6a3188a41769 id=0x7f07002c)
+2026-12-30 15:54:08.915 Df Merge2048[17395:d1cc] D/Godot: Render view should be transparent: false
+2026-12-30 15:54:08.915 Df Merge2048[17395:d1cc] D/Godot: Render view should be transparent: false
+2026-12-30 15:54:08.915 Df Merge2048[17395:d1cc] D/Godot: renderingDevice: opengl3 (Commandline)
+			renderer: gl_compatibility (Default)
+2026-12-30 15:54:08.915 Df Merge2048[17395:d1cc] D/Godot: renderingDevice: opengl3 (Commandline)			renderer: gl_compatibility (Default)
+2026-12-30 15:54:08.928 Df Merge2048[17395:d1cc] V/Godot: OnStart: GodotFragment{10240150} (00d6a32e-b130-43a8-886b-6a3188a41769 id=0x7f07002c)
+2026-12-30 15:54:08.928 Df Merge2048[17395:d1cc] V/Godot: OnStart: GodotFragment{10240150} (00d6a32e-b130-43a8-886b-6a3188a41769 id=0x7f07002c)
+2026-12-30 15:54:08.928 Df Merge2048[17395:d1cc] droid: resume com.godot.game.GodotApp
+2026-12-30 15:54:08.929 Df Merge2048[17395:d1cc] droid: resume com.godot.game.GodotApp
+2026-12-30 15:54:08.929 Df Merge2048[17395:d1cc] V/Godot: OnResume: GodotFragment{10240150} (00d6a32e-b130-43a8-886b-6a3188a41769 id=0x7f07002c)
+2026-12-30 15:54:08.929 Df Merge2048[17395:d1cc] V/Godot: OnResume: GodotFragment{10240150} (00d6a32e-b130-43a8-886b-6a3188a41769 id=0x7f07002c)
+2026-12-30 15:54:08.929 Df Merge2048[17395:d1cc] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+2026-12-30 15:54:08.930 Df Merge2048[17395:d1cc] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+2026-12-30 15:54:08.930 Df Merge2048[17395:d1cc] droid: SurfaceView 1206x2334 attached, 1 callbacks: surface created
+2026-12-30 15:54:08.930 Df Merge2048[17395:d1cc] droid: SurfaceView 1206x2334 attached, 1 callbacks: surface created
+2026-12-30 15:54:08.931 Df Merge2048[17395:d1cc] perf: flat views 7, turned real: children 2, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-30 15:54:08.931 Df Merge2048[17395:d1cc] perf: flat views 7, turned real: children 2, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-30 15:54:08.931 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDeferring] [0x11393d6c0] Scene target of event deferring environments did update: scene: 0x11388be00; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-30 15:54:08.934 Df Merge2048[17395:d1cc] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x11388be00; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.merge2048-default
+2026-12-30 15:54:08.937 Df Merge2048[17395:d1cc] [com.apple.FrontBoard:SceneExtension] Realizing settings extension SBUISecureRenderingSettingsExtension on FBSSceneSettings
+2026-12-30 15:54:08.944 Df Merge2048[17395:d1cc] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x11388be00> (947EFCB9-78AF-4129-B917-5CB751CF7D82)
+2026-12-30 15:54:08.952 Df Merge2048[17395:d298] perf: warmed the main font in 157 ms (background, from main())
+2026-12-30 15:54:08.953 Df Merge2048[17395:d298] perf: warmed the main font in 157 ms (background, from main())
+2026-12-30 15:54:08.967 Df Merge2048[17395:d1cc] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x11388be00> (947EFCB9-78AF-4129-B917-5CB751CF7D82)
+2026-12-30 15:54:08.967 Df Merge2048[17395:d1cc] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.merge2048-default  persistentID: 947EFCB9-78AF-4129-B917-5CB751CF7D82
+2026-12-30 15:54:08.968 Df Merge2048[17395:d1cc] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2026-12-30 15:54:08.968 Df Merge2048[17395:d1cc] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-12-30 15:54:08.969 Df Merge2048[17395:d1cc] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2026-12-30 15:54:08.969 Df Merge2048[17395:d1cc] droid: app resume (com.godot.game.GodotApp)
+2026-12-30 15:54:08.969 Df Merge2048[17395:d1cc] droid: app resume (com.godot.game.GodotApp)
+2026-12-30 15:54:08.970 A  Merge2048[17395:d1cc] (GameController) Notify ApplicationDidBecomeActive
+2026-12-30 15:54:08.970 Df Merge2048[17395:d1cc] [com.apple.contacts:CNTCCVersion2] CNTCCVersion2, app is coming into the foreground. reprompt? 0
+2026-12-30 15:54:08.970 Df Merge2048[17395:d1cc] [com.apple.contacts:CNTCCVersion2] CNTCCVersion2, app is coming into the foreground. reprompt? 1
+2026-12-30 15:54:08.970 Df Merge2048[17395:d1cc] perf: first frame 4530 ms after launch, 1696 ms after main()
+2026-12-30 15:54:08.971 Df Merge2048[17395:d1cc] perf: first frame 4530 ms after launch, 1696 ms after main()
+2026-12-30 15:54:08.971 Df Merge2048[17395:d1cc] perf: startup (ms after main): app delegate 109, didFinishLaunching 422, native libraries 512, droid start 761, Application made 763, providers 778, Application.onCreate 840, window 869, GodotApp resumed 1655, GodotApp.onCreate 1655, first frame 1696
+2026-12-30 15:54:08.971 Df Merge2048[17395:d1cc] perf: startup (ms after main): app delegate 109, didFinishLaunching 422, native libraries 512, droid start 761, Application made 763, providers 778, Application.onCreate 840, window 869, GodotApp resumed 1655, GodotApp.onCreate 1655, first frame 1696
+2026-12-30 15:54:08.971 Df Merge2048[17395:d1cc] perf: stall 448 ms = app code (taps, posts) 326 ms (inflating 5 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 71 ms (1 views), other 49 ms
+2026-12-30 15:54:08.971 Df Merge2048[17395:d1cc] perf: stall 448 ms = app code (taps, posts) 326 ms (inflating 5 ms, 1 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 71 ms (1 views), other 49 ms
+2026-12-30 15:54:09.112 Df Merge2048[17395:d1cc] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-30 15:54:09.121 Df Merge2048[17395:d1cc] perf: stall 150 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 30 ms (12 views), other 120 ms
+2026-12-30 15:54:09.122 Df Merge2048[17395:d1cc] perf: stall 150 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 30 ms (12 views), other 120 ms
+2026-12-30 15:54:09.125 Df Merge2048[17395:d1cc] droid: window focus -> android.app.Activity$1
+2026-12-30 15:54:09.125 Df Merge2048[17395:d1cc] droid: window focus -> android.app.Activity$1
+2026-12-30 15:54:09.125 Df Merge2048[17395:d1cc] droid: SurfaceView 1206x2334 attached, 1 callbacks: surface created
+2026-12-30 15:54:09.125 Df Merge2048[17395:d1cc] droid: SurfaceView 1206x2334 attached, 1 callbacks: surface created
+2026-12-30 15:54:09.130 Df Merge2048[17395:d1cc] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-12-30 15:54:09.149 Df Merge2048[17395:d1cc] [com.apple.UIKit:KeyboardSceneDelegate] forceReloadInputViews
+2026-12-30 15:54:09.157 Df Merge2048[17395:d1cc] [com.apple.UIKit:KeyboardSceneDelegate] Reloading input views for key-window scene responder: <(null): 0x0; > force:Y
+2026-12-30 15:54:09.164 Df Merge2048[17395:d1cc] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2026-12-30 15:54:09.167 Df Merge2048[17395:d1cc] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.merge2048-default  persistentID: 947EFCB9-78AF-4129-B917-5CB751CF7D82
+2026-12-30 15:54:09.167 Df Merge2048[17395:d1cc] [com.apple.UIKit:Orientation] <UIWindowScene: 0x11388be00> (947EFCB9-78AF-4129-B917-5CB751CF7D82) Scene will change interface orientation: landscapeRight (3)
+2026-12-30 15:54:09.168 Df Merge2048[17395:d1cc] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x11388be00> (947EFCB9-78AF-4129-B917-5CB751CF7D82)
+2026-12-30 15:54:09.176 Df Merge2048[17395:d2e1] W/RegularContextFactory: creating OpenGL ES 3.0 context :
+2026-12-30 15:54:09.177 Df Merge2048[17395:d2e1] W/RegularContextFactory: creating OpenGL ES 3.0 context :
+2026-12-30 15:54:09.307 Df Merge2048[17395:d2e1] [com.apple.xpc:connection] [0x113b6f980] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-30 15:54:09.318 Df Merge2048[17395:d2e1] [com.apple.xpc:connection] [0x113b6fac0] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-30 15:54:09.319 Df Merge2048[17395:d2e1] [com.apple.xpc:connection] [0x113b6fc00] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-30 15:54:09.371 Df Merge2048[17395:d2e1] droid-gl: OpenGL ES 1.5 drawn through Metal (ANGLE)
+2026-12-30 15:54:09.371 Df Merge2048[17395:d2e1] droid-gl: OpenGL ES 1.5 drawn through Metal (ANGLE)
+2026-12-30 15:54:09.377 Df Merge2048[17395:d1cc] droid: content frame 62,0 750x382 of 874x402 points
+2026-12-30 15:54:09.378 Df Merge2048[17395:d1cc] droid: content frame 62,0 750x382 of 874x402 points
+2026-12-30 15:54:09.380 Df Merge2048[17395:d1cc] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x11388be00> (947EFCB9-78AF-4129-B917-5CB751CF7D82)
+2026-12-30 15:54:09.387 Df Merge2048[17395:d1cc] perf: stall 222 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 205 ms), drawing 0 ms (0 views), other 222 ms
+2026-12-30 15:54:09.387 Df Merge2048[17395:d1cc] perf: stall 222 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 205 ms), drawing 0 ms (0 views), other 222 ms
+2026-12-30 15:54:09.388 Df Merge2048[17395:d1cc] perf:   by view class (own ms x calls): FrameLayout 206 ms (measure 0.0 x12, layout 205.9 x8)
+2026-12-30 15:54:09.388 Df Merge2048[17395:d1cc] perf:   by view class (own ms x calls): FrameLayout 206 ms (measure 0.0 x12, layout 205.9 x8)
+2026-12-30 15:54:09.388 Df Merge2048[17395:d1cc] droid: SurfaceView surface held 263 ms for the app's threads
+2026-12-30 15:54:09.388 Df Merge2048[17395:d1cc] droid: SurfaceView surface held 263 ms for the app's threads
+2026-12-30 15:54:09.457 Df Merge2048[17395:d1cc] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.merge2048-default  persistentID: 947EFCB9-78AF-4129-B917-5CB751CF7D82
+2026-12-30 15:54:09.478 Df Merge2048[17395:d1cc] perf: stall 91 ms = app code (taps, posts) 16 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (8 views), other 74 ms
+2026-12-30 15:54:09.479 Df Merge2048[17395:d1cc] perf: stall 91 ms = app code (taps, posts) 16 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (8 views), other 74 ms
+2026-12-30 15:54:09.493 Df Merge2048[17395:d2e1] droid-gl: window surface on Metal, 2250x1146
+2026-12-30 15:54:09.493 Df Merge2048[17395:d2e1] droid-gl: window surface on Metal, 2250x1146
+2026-12-30 15:54:09.925 Df Merge2048[17395:d1cc] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.merge2048-default  persistentID: 947EFCB9-78AF-4129-B917-5CB751CF7D82
+2026-12-30 15:54:09.927 Df Merge2048[17395:d1cc] [com.apple.UIKit:InterfaceStyle] Should not send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x11388be00> (947EFCB9-78AF-4129-B917-5CB751CF7D82)
+2026-12-30 15:54:09.927 Df Merge2048[17395:d1cc] perf: stall 448 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 448 ms
+2026-12-30 15:54:09.928 Df Merge2048[17395:d1cc] perf: stall 448 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 448 ms
+2026-12-30 15:54:09.928 Df Merge2048[17395:d1cc] perf: 6 frames, main thread stalls 6 over 16.7 ms, 5 over 50 ms, longest 448.9 ms, runtime work 275 us avg, 971 us max | so far 1 s drawing, 6 stalls, 5 over 50 ms, longest 448.9 ms, work max 971 us
+2026-12-30 15:54:09.928 Df Merge2048[17395:d1cc] perf: 6 frames, main thread stalls 6 over 16.7 ms, 5 over 50 ms, longest 448.9 ms, runtime work 275 us avg, 971 us max | so far 1 s drawing, 6 stalls, 5 over 50 ms, longest 448.9 ms, work max 971 us
+2026-12-30 15:54:09.984 Df Merge2048[17395:d2e1] I/GodotInputHandler: === New Input Device: Gamepad
+2026-12-30 15:54:09.985 Df Merge2048[17395:d2e1] I/GodotInputHandler: === New Input Device: Gamepad
+2026-12-30 15:54:09.986 Df Merge2048[17395:d2e1] I/GodotInputHandler:  - Mapping Android axis 0 to Godot axis 0
+2026-12-30 15:54:09.986 Df Merge2048[17395:d2e1] I/GodotInputHandler:  - Mapping Android axis 0 to Godot axis 0
+2026-12-30 15:54:09.986 Df Merge2048[17395:d2e1] I/GodotInputHandler:  - Mapping Android axis 1 to Godot axis 1
+2026-12-30 15:54:09.987 Df Merge2048[17395:d2e1] I/GodotInputHandler:  - Mapping Android axis 1 to Godot axis 1
+2026-12-30 15:54:09.987 Df Merge2048[17395:d2e1] I/GodotInputHandler:  - Mapping Android axis 11 to Godot axis 2
+2026-12-30 15:54:09.987 Df Merge2048[17395:d2e1] I/GodotInputHandler:  - Mapping Android axis 11 to Godot axis 2
+2026-12-30 15:54:09.988 Df Merge2048[17395:d2e1] I/GodotInputHandler:  - Mapping Android axis 14 to Godot axis 3
+2026-12-30 15:54:09.988 Df Merge2048[17395:d2e1] I/GodotInputHandler:  - Mapping Android axis 14 to Godot axis 3
+2026-12-30 15:54:09.989 Df Merge2048[17395:d2e1] I/GodotInputHandler:  - Mapping Android axis 17 to Godot axis 4
+2026-12-30 15:54:09.989 Df Merge2048[17395:d2e1] I/GodotInputHandler:  - Mapping Android axis 17 to Godot axis 4
+2026-12-30 15:54:09.990 Df Merge2048[17395:d2e1] I/GodotInputHandler:  - Mapping Android axis 18 to Godot axis 5
+2026-12-30 15:54:09.990 Df Merge2048[17395:d2e1] I/GodotInputHandler:  - Mapping Android axis 18 to Godot axis 5
+2026-12-30 15:54:09.991 Df Merge2048[17395:d2e1] I/GodotInputHandler:  - Mapping Android axis 22 to Godot axis 6
+2026-12-30 15:54:09.991 Df Merge2048[17395:d2e1] I/GodotInputHandler:  - Mapping Android axis 22 to Godot axis 6
+2026-12-30 15:54:09.992 Df Merge2048[17395:d2e1] I/GodotInputHandler:  - Mapping Android axis 23 to Godot axis 7
+2026-12-30 15:54:09.992 Df Merge2048[17395:d2e1] I/GodotInputHandler:  - Mapping Android axis 23 to Godot axis 7
+2026-12-30 15:54:10.002 Df Merge2048[17395:d1cc] perf: stall 75 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 75 ms
+2026-12-30 15:54:10.002 Df Merge2048[17395:d1cc] perf: stall 75 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 75 ms
+2026-12-30 15:54:10.006 Df Merge2048[17395:d1cc] [com.apple.UIKit:Orientation] <UIWindowScene: 0x11388be00> (947EFCB9-78AF-4129-B917-5CB751CF7D82) Scene updated orientation preferences: ( Ll Lr ) -> ( Pu )
+2026-12-30 15:54:10.144 Df Merge2048[17395:d1cc] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.merge2048-default  persistentID: 947EFCB9-78AF-4129-B917-5CB751CF7D82
+2026-12-30 15:54:10.147 Df Merge2048[17395:d1cc] [com.apple.UIKit:Orientation] <UIWindowScene: 0x11388be00> (947EFCB9-78AF-4129-B917-5CB751CF7D82) Scene will change interface orientation: portrait (1)
+2026-12-30 15:54:10.148 Df Merge2048[17395:d1cc] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x11388be00> (947EFCB9-78AF-4129-B917-5CB751CF7D82)
+2026-12-30 15:54:10.151 Df Merge2048[17395:d1cc] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-30 15:54:10.151 Df Merge2048[17395:d1cc] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-30 15:54:10.159 Df Merge2048[17395:d1cc] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x11388be00> (947EFCB9-78AF-4129-B917-5CB751CF7D82)
+2026-12-30 15:54:10.160 Df Merge2048[17395:d1cc] perf: stall 149 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 149 ms
+2026-12-30 15:54:10.160 Df Merge2048[17395:d1cc] perf: stall 149 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 149 ms
+2026-12-30 15:54:10.173 Df Merge2048[17395:d1cc] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.merge2048-default  persistentID: 947EFCB9-78AF-4129-B917-5CB751CF7D82
+2026-12-30 15:54:10.191 Df Merge2048[17395:d2da] perf: warmed 9 view classes in 0 ms (background)
+2026-12-30 15:54:10.199 Df Merge2048[17395:d2da] perf: warmed 9 view classes in 0 ms (background)
+2026-12-30 15:54:10.209 Df Merge2048[17395:d1cc] [com.apple.network:activity] <nw_activity 50:1 [9924601B-CD49-4F12-AC62-A784DEBDD1C4] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 4863ms
+2026-12-30 15:54:10.210 Df Merge2048[17395:d1cc] [com.apple.network:activity] <nw_activity 50:2 [38550CB6-3F46-4E59-944E-1112D4A4355D] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 4863ms
+2026-12-30 15:54:10.210 Df Merge2048[17395:d1cc] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [9924601B-CD49-4F12-AC62-A784DEBDD1C4] (global parent) (reporting strategy default) complete (reason success)>
+2026-12-30 15:54:10.210 Df Merge2048[17395:d1cc] [com.apple.network:activity] Unset the global parent activity
+2026-12-30 15:54:10.210 Df Merge2048[17395:d1cc] [com.apple.app_launch_measurement:ApplicationLaunch] alm_release_pageins_recording_assertion: releasing pageins recording assertion
+2026-12-30 15:54:10.210 E  Merge2048[17395:d27b] [com.apple.app_launch_measurement:General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+2026-12-30 15:54:10.212 E  Merge2048[17395:d2e1] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-30 15:54:10.213 Df Merge2048[17395:d2e1] (libCoreFSCache.dylib) Invalidating cache
+2026-12-30 15:54:10.213 Df Merge2048[17395:d2e1] [com.apple.xpc:connection] [0x113b352c0] activating connection: mach=false listener=false peer=false name=com.apple.MTLCompilerService
+2026-12-30 15:54:10.479 Df Merge2048[17395:d1cc] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.merge2048-default  persistentID: 947EFCB9-78AF-4129-B917-5CB751CF7D82
+2026-12-30 15:54:10.480 Df Merge2048[17395:d1cc] [com.apple.UIKit:InterfaceStyle] Should not send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x11388be00> (947EFCB9-78AF-4129-B917-5CB751CF7D82)
+2026-12-30 15:54:10.562 Df Merge2048[17395:d2e1] [com.apple.xpc:connection] [0x113b34640] activating connection: mach=false listener=false peer=false name=com.apple.MTLCompilerService
+2026-12-30 15:54:10.562 A  Merge2048[17395:d27b] (Metal) Metal Compiling Shader
+2026-12-30 15:54:10.886 Df Merge2048[17395:d1cc] [com.apple.BackBoard:Display] [FBSDisplaySource 1-1] silently connecting raw configuration: <FBSDisplayConfiguration: 0x10f984e00; Main; mode: "402x874@3x 60Hz p3 SDR">
+2026-12-30 15:54:11.111 Df Merge2048[17395:d1cc] perf: stall 81 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 81 ms
+2026-12-30 15:54:11.111 Df Merge2048[17395:d1cc] perf: stall 81 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 81 ms
+2026-12-30 15:54:11.249 E  Merge2048[17395:d398] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-30 15:54:11.249 Df Merge2048[17395:d398] (libCoreFSCache.dylib) Invalidating cache
+2026-12-30 15:54:11.250 A  Merge2048[17395:d27b] (Metal) Metal Compiling Shader
+2026-12-30 15:54:11.250 A  Merge2048[17395:d282] (Metal) Metal Compiling Shader
+2026-12-30 15:54:12.960 Df Merge2048[17395:d298] perf: warmed fallback fonts in 1003 ms (background), each ms: 206 130 20 11 5 36 0 13 38 14 3 2 46 4 1 3 3 0
+2026-12-30 15:54:12.960 Df Merge2048[17395:d298] perf: warmed fallback fonts in 1003 ms (background), each ms: 206 130 20 11 5 36 0 13 38 14 3 2 46 4 1 3 3 0
+2026-12-30 15:54:13.225 A  Merge2048[17395:d264] (Metal) Metal Compiling Shader
+2026-12-30 15:54:13.228 Df Merge2048[17395:d1cc] perf: text input warmed in 71 ms
+2026-12-30 15:54:13.228 Df Merge2048[17395:d1cc] perf: text input warmed in 71 ms
+2026-12-30 15:54:13.234 Df Merge2048[17395:d1cc] perf: stall 81 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 81 ms
+2026-12-30 15:54:13.234 Df Merge2048[17395:d1cc] perf: stall 81 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 81 ms
+2026-12-30 15:54:13.256 A  Merge2048[17395:d282] (Metal) Metal Compiling Shader
+2026-12-30 15:54:13.279 A  Merge2048[17395:d282] (Metal) Metal Compiling Shader
+2026-12-30 15:54:13.443 A  Merge2048[17395:d264] (Metal) Metal Compiling Shader
+2026-12-30 15:54:13.623 A  Merge2048[17395:d282] (Metal) Metal Compiling Shader
+2026-12-30 15:54:13.796 A  Merge2048[17395:d282] (Metal) Metal Compiling Shader
+2026-12-30 15:54:13.945 A  Merge2048[17395:d27c] (Metal) Metal Compiling Shader
+2026-12-30 15:54:14.095 A  Merge2048[17395:d282] (Metal) Metal Compiling Shader
+2026-12-30 15:54:14.115 A  Merge2048[17395:d27c] (Metal) Metal Compiling Shader
+2026-12-30 15:54:14.144 A  Merge2048[17395:d282] (Metal) Metal Compiling Shader
+2026-12-30 15:54:14.258 Df Merge2048[17395:d481] D/ProfileInstaller: Installing profile for com.mahiron.merge2048
+2026-12-30 15:54:14.258 Df Merge2048[17395:d481] D/ProfileInstaller: Installing profile for com.mahiron.merge2048
+2026-12-30 15:54:14.279 A  Merge2048[17395:d27c] (Metal) Metal Compiling Shader
+2026-12-30 15:54:14.466 A  Merge2048[17395:d282] (Metal) Metal Compiling Shader
+2026-12-30 15:54:14.624 A  Merge2048[17395:d27c] (Metal) Metal Compiling Shader
+2026-12-30 15:54:14.812 A  Merge2048[17395:d282] (Metal) Metal Compiling Shader
+2026-12-30 15:54:15.075 A  Merge2048[17395:d282] (Metal) Metal Compiling Shader
+2026-12-30 15:54:15.075 A  Merge2048[17395:d27c] (Metal) Metal Compiling Shader
+2026-12-30 15:54:15.718 E  Merge2048[17395:d399] [com.apple.Metal:Metal Compiler Warning] Warning: Compilation succeeded with: 
+
+program_source:99:19: warning: unused variable 'p' [-Wunused-variable]
+    volatile bool p = true;
+                  ^
+2026-12-30 15:54:15.755 A  Merge2048[17395:d27b] (Metal) Metal Compiling Shader
+2026-12-30 15:54:15.967 A  Merge2048[17395:d27e] (Metal) Metal Compiling Shader
+2026-12-30 15:54:15.967 A  Merge2048[17395:d27b] (Metal) Metal Compiling Shader
+2026-12-30 15:54:16.106 A  Merge2048[17395:d282] (Metal) Metal Compiling Shader
+2026-12-30 15:54:16.335 Df Merge2048[17395:d282] [com.apple.audio.caulk:alloc] Registered notify signal com.apple.caulk.alloc.rtdump (0)
+2026-12-30 15:54:16.349 Df Merge2048[17395:d2e1] [com.apple.coreaudio:AudioConverter]        ACv2Workarounds.mm:51    com.duckyisc00l.merge2048: fix84702776_86723525_86479548_89800354_SinglePacketDesc: false
+2026-12-30 15:54:16.357 Df Merge2048[17395:d2e1] [com.apple.audio.caulk:alloc] Registered notify signal com.apple.caulk.alloc.audiodump (0)
+2026-12-30 15:54:16.360 Df Merge2048[17395:d2e1] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1077  Created a new in process converter -> 0x113a43f90, from  2 ch,  44100 Hz, Int16, interleaved to  2 ch,  44100 Hz, Float32, deinterleaved
+2026-12-30 15:54:16.363 Df Merge2048[17395:d2e1] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:488   AudioQueueObject: aq@0x12368b200: New output; format  2 ch,  44100 Hz, Int16, interleaved (passthrough? no)
+2026-12-30 15:54:16.630 Df Merge2048[17395:d282] (CoreAudio)   HALPlugInManagement.cpp:443    HALPlugInManagement::RegisterPlugIns: loading in-process plug-ins
+2026-12-30 15:54:16.641 E  Merge2048[17395:d282] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x113a77cc0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-30 15:54:16.804 Df Merge2048[17395:d282] [com.apple.coreaudio:ddagg]        AggregateDevice.mm:887   Creating DefaultDeviceAggregate
+2026-12-30 15:54:16.849 Df Merge2048[17395:d282] [com.apple.coreaudio:ddagg]        AggregateDevice.mm:688   Built valid aggregate 110
+2026-12-30 15:54:16.854 Df Merge2048[17395:d282] [com.apple.coreaudio:aqme]           AQMixEngine.cpp:735   AQMEDevice (0x123696158) has neither a defaultOutStreamClient nor a defaultInStreamClient
+2026-12-30 15:54:16.947 Df Merge2048[17395:d282] [com.apple.extensionkit:NSExtension] Class EXGetExtensionClass(void) returning EXConcreteExtension
+2026-12-30 15:54:16.948 Df Merge2048[17395:d282] [com.apple.xpc:connection] [0x113b34140] activating connection: mach=true listener=false peer=false name=com.apple.pluginkit.pkd
+2026-12-30 15:54:16.948 A  Merge2048[17395:d282] (PlugInKit) continuous-discovery
+2026-12-30 15:54:16.948 Df Merge2048[17395:d282] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x10f88a100> created discovery driver
+2026-12-30 15:54:16.948 Df Merge2048[17395:d282] [com.apple.PlugInKit:discovery] [d 3776A85F-B7B2-498D-831D-4E960AA8A81D] <PKHost:0x10fac2ac0> Beginning discovery for flags: 0, point: com.apple.AudioUnit
+2026-12-30 15:54:16.955 Df Merge2048[17395:d288] [com.apple.PlugInKit:discovery] [d 3776A85F-B7B2-498D-831D-4E960AA8A81D] <PKHost:0x10fac2ac0> Completed discovery. Final # of matches: 0
+2026-12-30 15:54:16.955 Df Merge2048[17395:d288] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x10f88a100> delivering update to host (0 plugins)
+2026-12-30 15:54:16.955 A  Merge2048[17395:d288] (ExtensionFoundation) discovering extensions
+2026-12-30 15:54:16.955 Df Merge2048[17395:d288] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit";
+}, extensionSet {(
+)}
+2026-12-30 15:54:16.955 Df Merge2048[17395:d288] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x10f88a100> installing watchers for continuous discovery
+2026-12-30 15:54:16.956 A  Merge2048[17395:d282] (PlugInKit) continuous-discovery
+2026-12-30 15:54:16.956 Df Merge2048[17395:d288] [com.apple.launchservices:appinstallation] registering for distributed notification com.apple.LaunchServices.pluginsregistered in this process
+2026-12-30 15:54:16.956 Df Merge2048[17395:d282] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x10f88ba80> created discovery driver
+2026-12-30 15:54:16.956 Df Merge2048[17395:d282] [com.apple.PlugInKit:discovery] [d 726DB5A3-3AEC-434B-B206-38D34592C1F3] <PKHost:0x10fac2ac0> Beginning discovery for flags: 0, point: com.apple.AudioUnit-UI
+2026-12-30 15:54:16.956 Df Merge2048[17395:d288] [com.apple.launchservices:appinstallation] registering for distributed notification com.apple.LaunchServices.pluginsunregistered in this process
+2026-12-30 15:54:16.957 Df Merge2048[17395:d288] [com.apple.launchservices:progress] Establishing xpc connection to lsd
+2026-12-30 15:54:16.958 Df Merge2048[17395:d288] [com.apple.xpc:connection] [0x113b366c0] activating connection: mach=true listener=false peer=false name=com.apple.lsd.xpc
+2026-12-30 15:54:16.958 Df Merge2048[17395:d27e] [com.apple.PlugInKit:discovery] [d 726DB5A3-3AEC-434B-B206-38D34592C1F3] <PKHost:0x10fac2ac0> Completed discovery. Final # of matches: 0
+2026-12-30 15:54:16.958 Df Merge2048[17395:d27e] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x10f88ba80> delivering update to host (0 plugins)
+2026-12-30 15:54:16.958 A  Merge2048[17395:d27e] (ExtensionFoundation) discovering extensions
+2026-12-30 15:54:16.958 Df Merge2048[17395:d27e] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit-UI";
+}, extensionSet {(
+)}
+2026-12-30 15:54:16.959 Df Merge2048[17395:d27e] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x10f88ba80> installing watchers for continuous discovery
+2026-12-30 15:54:16.959 A  Merge2048[17395:d282] (PlugInKit) continuous-discovery
+2026-12-30 15:54:16.959 Df Merge2048[17395:d282] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x10f88bb40> created discovery driver
+2026-12-30 15:54:16.959 Df Merge2048[17395:d282] [com.apple.PlugInKit:discovery] [d 920B2DD1-A277-4B86-B4E7-83D2858B1C0A] <PKHost:0x10fac2ac0> Beginning discovery for flags: 0, point: com.apple.AudioUnit-Speech
+2026-12-30 15:54:16.959 Df Merge2048[17395:d27e] [com.apple.launchservices:progress] Received LSWorkspaceObserverPing, xpc connection established
+2026-12-30 15:54:16.964 Df Merge2048[17395:d27e] [com.apple.PlugInKit:discovery] [d 920B2DD1-A277-4B86-B4E7-83D2858B1C0A] <PKHost:0x10fac2ac0> Completed discovery. Final # of matches: 4
+2026-12-30 15:54:16.964 Df Merge2048[17395:d27e] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x10f88bb40> delivering update to host (4 plugins)
+2026-12-30 15:54:16.965 A  Merge2048[17395:d27e] (ExtensionFoundation) discovering extensions
+2026-12-30 15:54:16.967 Df Merge2048[17395:d27e] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit-Speech";
+}, extensionSet {(
+    <EXConcreteExtension: 0x1323ad260> {id = com.apple.ax.KonaTTSSupport.KonaSynthesizer},
+    <EXConcreteExtension: 0x1323ad340> {id = com.apple.ax.MauiTTSSupport.MauiAUSP},
+    <EXConcreteExtension: 0x1323ad420> {id = com.apple.speech.MacinTalkFramework.MacinTalkAUSP},
+    <EXConcreteExtension: 0x1323ad500> {id = com.apple.texttospeech.SiriAUSP}
+)}
+2026-12-30 15:54:16.967 Df Merge2048[17395:d27e] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x10f88bb40> installing watchers for continuous discovery
+2026-12-30 15:54:16.974 Df Merge2048[17395:d282] [com.apple.coreaudio:EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:244   EnhanceDialogueProcessor() - Product does not support Enhance Dialogue
+2026-12-30 15:54:16.975 Df Merge2048[17395:d282] [com.apple.coreaudio:EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:244   EnhanceDialogueProcessor() - Product does not support Enhance Dialogue
+2026-12-30 15:54:16.975 Df Merge2048[17395:d282] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1077  Created a new in process converter -> 0x113a42250, from  2 ch,  48000 Hz, Float32, deinterleaved to  2 ch,  48000 Hz, Float32, interleaved
+2026-12-30 15:54:16.981 Df Merge2048[17395:d27e] [com.apple.coreaudio:SpatialMgr] SpatializationManager.cpp:1461  Could not load preset file, invalid model/product name!
+2026-12-30 15:54:16.981 Df Merge2048[17395:d27e] [com.apple.coreaudio:aqme]        MEMixerChannel.cpp:3273  2-channel audiovisual content is NOT eligible for spatialization
+2026-12-30 15:54:16.982 Df Merge2048[17395:d27e] [com.apple.coreaudio:aqme]  MEDeviceStreamClient.cpp:245   AQME Default-InputOutput: client starting: <CA_UISoundClientBase@0x12370d6c0>; running count now 1
+2026-12-30 15:54:16.982 Df Merge2048[17395:d27e] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2857  FetchAndLogFrameSize starting IO deviceID=110, frame size is 512
+2026-12-30 15:54:17.006 Df Merge2048[17395:d2e1] [com.apple.coreaudio:aqme]              AQIONode.cpp:744   client <AudioQueueObject@0x12368b200; ; [17395]; play> is NOT Now Playing eligible
+2026-12-30 15:54:17.006 Df Merge2048[17395:d2e1] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:3224  CheckSpatialization: aq@0x12368b200 automatic spatialization check: spatialize=0
+2026-12-30 15:54:17.006 Df Merge2048[17395:d2e1] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:3252  CheckSpatialization: aq@0x12368b200 CheckSpatialization mAutomaticSpatialization=1, mSpatializationEnabled=0 mContentRequiresAUSpatialMixer=0 mHasMetadata=0 mIsOffline=0 STSLabel valid:0 is stereo: 1
+2026-12-30 15:54:17.011 Df Merge2048[17395:d27e] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2826  aqmeio@0x114cbde18, device 110 (iOSSimulatorAudioDevice-17395-0), AudioDeviceStart (err 0)
+2026-12-30 15:54:17.025 Df Merge2048[17395:d2e1] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10030 SetLoudnessFromLM: -> aq@0x12368b200:
+2026-12-30 15:54:17.036 Df Merge2048[17395:d2e1] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10148 SetLoudnessFromLM: is CoreAudioServices/LoudnessManager enabled? yes
+2026-12-30 15:54:17.041 Df Merge2048[17395:d2e1] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10151 SetLoudnessFromLM: is CoreAudioServices/LoudnessManagerV2 enabled? yes
+2026-12-30 15:54:17.041 Df Merge2048[17395:d2e1] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10154 SetLoudnessFromLM: is CoreAudioServices/lm-disable-hardware-check on? no
+2026-12-30 15:54:17.042 E  Merge2048[17395:d2e1] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1755  ReadPListFile: unable to open stream for LoudnessManager plist
+2026-12-30 15:54:17.042 E  Merge2048[17395:d2e1] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1261  GetHardwarePlatformKey: cannot get acoustic ID
+2026-12-30 15:54:17.043 Df Merge2048[17395:d2e1] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1387  GetHardwarePlatformKey: GetHardwarePlatformKey(): hardware platform key is iPhone
+2026-12-30 15:54:17.043 E  Merge2048[17395:d2e1] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-30 15:54:17.043 Df Merge2048[17395:d2e1] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10157 SetLoudnessFromLM: is hardware supported? no
+2026-12-30 15:54:17.044 E  Merge2048[17395:d2e1] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-30 15:54:17.044 Df Merge2048[17395:d2e1] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10167 SetLoudnessFromLM: hardware not supported, Loudness Manager disabled
+2026-12-30 15:54:17.064 Df Merge2048[17395:d2e1] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1077  Created a new in process converter -> 0x1138f4000, from  2 ch,  44100 Hz, Int16, interleaved to  2 ch,  44100 Hz, Float32, deinterleaved
+2026-12-30 15:54:17.071 Df Merge2048[17395:d2e1] [com.apple.coreaudio:aqme]              AQIONode.cpp:744   client <AudioQueueObject@0x12368b200; ; [17395]; play> is NOT Now Playing eligible
+2026-12-30 15:54:17.073 Df Merge2048[17395:d2e1] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:5764  ApplyParameters: aq@0x12368b200 volume 1.000 1.000 1.000 1.000 1.000 1.000, 1.000
+2026-12-30 15:54:17.074 Df Merge2048[17395:d2e1] [com.apple.coreaudio:aqme]  MEDeviceStreamClient.cpp:245   AQME Default-InputOutput: client starting: <AudioQueueObject@0x12368b200; ; [17395]; play>; running count now 2
+2026-12-30 15:54:17.094 Df Merge2048[17395:d50e] [com.apple.coreaudio:default] AQSTL aq(0x12368b200) start time resolved to: 5179 ioTS st: 5179 ht: 742.687131
+2026-12-30 15:54:17.477 Df Merge2048[17395:d2e1] perf: GL frames shown 1, first one (2250x1146, Metal)
+2026-12-30 15:54:17.477 Df Merge2048[17395:d2e1] perf: GL frames shown 1, first one (2250x1146, Metal)
+2026-12-30 15:54:17.486 Df Merge2048[17395:d2e1] droid-gl: window surface on Metal, 1206x2334
+2026-12-30 15:54:17.486 Df Merge2048[17395:d2e1] droid-gl: window surface on Metal, 1206x2334
+2026-12-30 15:54:17.488 Df Merge2048[17395:d2e1] [com.apple.xpc:connection] [0x113b36940] activating connection: mach=true listener=false peer=false name=com.apple.IOSurface.Remote
+2026-12-30 15:54:17.500 A  Merge2048[17395:d27e] (Metal) Metal Compiling Shader
+2026-12-30 15:54:17.504 A  Merge2048[17395:d282] (Metal) Metal Compiling Shader
+2026-12-30 15:54:17.506 A  Merge2048[17395:d282] (Metal) Metal Compiling Shader
+2026-12-30 15:54:17.510 A  Merge2048[17395:d282] (Metal) Metal Compiling Shader
+2026-12-30 15:54:17.544 Df Merge2048[17395:d2e1] perf: GL frames shown 1, first one (1206x2334, Metal)
+2026-12-30 15:54:17.545 Df Merge2048[17395:d2e1] perf: GL frames shown 1, first one (1206x2334, Metal)
+2026-12-30 15:54:18.205 Df Merge2048[17395:d2e1] V/Godot: OnGodotSetupCompleted
+2026-12-30 15:54:18.205 Df Merge2048[17395:d2e1] V/Godot: OnGodotSetupCompleted
+2026-12-30 15:54:18.443 Df Merge2048[17395:d2e1] V/Godot: OnGodotMainLoopStarted
+2026-12-30 15:54:18.444 Df Merge2048[17395:d2e1] V/Godot: OnGodotMainLoopStarted
+2026-12-30 15:54:22.278 Df Merge2048[17395:d1cc] perf: startup at 15 s (ms after main): app delegate 109, didFinishLaunching 422, native libraries 512, droid start 761, Application made 763, providers 778, Application.onCreate 840, window 869, GodotApp resumed 1655, GodotApp.onCreate 1655, text input warmed 5954
+2026-12-30 15:54:22.280 Df Merge2048[17395:d1cc] perf: startup at 15 s (ms after main): app delegate 109, didFinishLaunching 422, native libraries 512, droid start 761, Application made 763, providers 778, Application.onCreate 840, window 869, GodotApp resumed 1655, GodotApp.onCreate 1655, text input warmed 5954
+2026-12-30 15:54:23.460 A  Merge2048[17395:d288] (Metal) Metal Compiling Shader
+2026-12-30 15:54:23.461 A  Merge2048[17395:d282] (Metal) Metal Compiling Shader
+2026-12-30 15:54:23.892 A  Merge2048[17395:d288] (Metal) Metal Compiling Shader
+2026-12-30 15:54:23.892 A  Merge2048[17395:d282] (Metal) Metal Compiling Shader
+2026-12-30 15:54:24.229 A  Merge2048[17395:d286] (Metal) Metal Compiling Shader
+2026-12-30 15:54:24.234 A  Merge2048[17395:d282] (Metal) Metal Compiling Shader
+2026-12-30 15:54:24.293 A  Merge2048[17395:d282] (Metal) Metal Compiling Shader
+2026-12-30 15:54:24.298 A  Merge2048[17395:d27e] (Metal) Metal Compiling Shader
+2026-12-30 15:54:24.309 A  Merge2048[17395:d282] (Metal) Metal Compiling Shader
+2026-12-30 15:54:24.319 A  Merge2048[17395:d282] (Metal) Metal Compiling Shader
+2026-12-30 15:54:24.340 A  Merge2048[17395:d282] (Metal) Metal Compiling Shader
+2026-12-30 15:54:24.344 A  Merge2048[17395:d282] (Metal) Metal Compiling Shader
+2026-12-30 15:54:24.350 A  Merge2048[17395:d27e] (Metal) Metal Compiling Shader
+2026-12-30 15:54:24.355 A  Merge2048[17395:d27e] (Metal) Metal Compiling Shader
+2026-12-30 15:54:24.377 A  Merge2048[17395:d286] (Metal) Metal Compiling Shader
+2026-12-30 15:54:24.381 A  Merge2048[17395:d27e] (Metal) Metal Compiling Shader
+2026-12-30 15:54:24.588 A  Merge2048[17395:d282] (Metal) Metal Compiling Shader
+2026-12-30 15:54:24.588 A  Merge2048[17395:d286] (Metal) Metal Compiling Shader
+2026-12-30 15:54:24.876 A  Merge2048[17395:d282] (Metal) Metal Compiling Shader
+2026-12-30 15:54:24.880 A  Merge2048[17395:d286] (Metal) Metal Compiling Shader
+2026-12-30 15:54:24.900 A  Merge2048[17395:d286] (Metal) Metal Compiling Shader
+2026-12-30 15:54:24.915 A  Merge2048[17395:d282] (Metal) Metal Compiling Shader
+2026-12-30 15:54:24.920 A  Merge2048[17395:d286] (Metal) Metal Compiling Shader
+2026-12-30 15:54:24.924 A  Merge2048[17395:d286] (Metal) Metal Compiling Shader
+2026-12-30 15:54:25.694 Df Merge2048[17395:d2e1] perf: GL frames shown 10, 1.1 fps since the first (1206x2334, Metal)
+2026-12-30 15:54:25.696 Df Merge2048[17395:d2e1] perf: GL frames shown 10, 1.1 fps since the first (1206x2334, Metal)
+2026-12-30 15:54:28.018 Df Merge2048[17395:d27b] (libAudioDSP.dylib) cannot migrate AudioUnit assets for current process
+2026-12-30 15:54:28.122 Df Merge2048[17395:d2b1] droid-thread: Thread-11 RUNNABLE
+2026-12-30 15:54:28.125 Df Merge2048[17395:d2b1] droid-thread: Thread-11 RUNNABLE
+2026-12-30 15:54:28.125 Df Merge2048[17395:d2b1] droid-thread: Thread-16 RUNNABLE
+2026-12-30 15:54:28.125 Df Merge2048[17395:d2b1] droid-thread: Thread-16 RUNNABLE
+2026-12-30 15:54:28.126 Df Merge2048[17395:d2b1] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:1)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:85)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:54:28.126 Df Merge2048[17395:d2b1] droid-thread: droid-perf-watchdog TIMED_WAITING    at java.lang.Thread.internalSleep(Native Method)    at java.lang.Thread.sleep(Thread.java:1009)    at java.lang.Thread.sleep(Thread.java:1)    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)    at lab.droid.ios.IosPerf.access$100(IosPerf.java:85)    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:54:28.126 Df Merge2048[17395:d2b1] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:0)
+    at java.lang.Thread.getAllStackTraces(Thread.java:165)
+    at lab.droid.Droid$1.run(Droid.java:97)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:54:28.126 Df Merge2048[17395:d2b1] droid-thread: lab-threads RUNNABLE    at java.lang.Thread.internalGetStackTrace(Native Method)    at java.lang.Thread.getStackTrace(Thread.java:0)    at java.lang.Thread.getAllStackTraces(Thread.java:165)    at lab.droid.Droid$1.run(Droid.java:97)    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:54:28.127 Df Merge2048[17395:d2b1] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:65763)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:207)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:54:28.127 Df Merge2048[17395:d2b1] droid-thread: FinalizerWatchdogDaemon WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Object.wait(Object.java:37)    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:65763)    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:207)    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:54:28.127 Df Merge2048[17395:d2b1] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:118)
+2026-12-30 15:54:28.127 Df Merge2048[17395:d2b1] droid-thread: main RUNNABLE    at org.robovm.apple.uikit.UIApplication.main(Native Method)    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)    at lab.droid.ios.Main.main(Main.java:118)
+2026-12-30 15:54:28.127 Df Merge2048[17395:d2b1] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:54:28.128 Df Merge2048[17395:d2b1] droid-thread: FinalizerDaemon WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Object.wait(Object.java:37)    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:0)    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:54:28.128 Df Merge2048[17395:d2b1] droid-thread: GLThread 13 RUNNABLE
+    at org.godotengine.godot.GodotLib.step(Native Method)
+    at org.godotengine.godot.gl.GodotRenderer.onDrawFrame(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.guardedRun(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.run(Unknown Source)
+2026-12-30 15:54:28.128 Df Merge2048[17395:d2b1] droid-thread: GLThread 13 RUNNABLE    at org.godotengine.godot.GodotLib.step(Native Method)    at org.godotengine.godot.gl.GodotRenderer.onDrawFrame(Unknown Source)    at org.godotengine.godot.gl.GLSurfaceView$GLThread.guardedRun(Unknown Source)    at org.godotengine.godot.gl.GLSurfaceView$GLThread.run(Unknown Source)
+2026-12-30 15:54:28.128 Df Merge2048[17395:d2b1] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:54:28.128 Df Merge2048[17395:d2b1] droid-thread: ReferenceQueueDaemon WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Object.wait(Object.java:37)    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:54:28.128 Df Merge2048[17395:d2b1] droid-thread: Thread-14 RUNNABLE
+2026-12-30 15:54:28.128 Df Merge2048[17395:d2b1] droid-thread: Thread-14 RUNNABLE
+2026-12-30 15:54:28.927 E  Merge2048[17395:d50f] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-30 15:54:38.138 Df Merge2048[17395:d1cc] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-30 15:54:38.139 Df Merge2048[17395:d1cc] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-30 15:54:58.132 Df Merge2048[17395:d2b1] droid-thread: Thread-11 RUNNABLE
+2026-12-30 15:54:58.133 Df Merge2048[17395:d2b1] droid-thread: Thread-11 RUNNABLE
+2026-12-30 15:54:58.133 Df Merge2048[17395:d2b1] droid-thread: Thread-16 RUNNABLE
+2026-12-30 15:54:58.133 Df Merge2048[17395:d2b1] droid-thread: Thread-16 RUNNABLE
+2026-12-30 15:54:58.134 Df Merge2048[17395:d2b1] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:1)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:85)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:54:58.134 Df Merge2048[17395:d2b1] droid-thread: droid-perf-watchdog TIMED_WAITING    at java.lang.Thread.internalSleep(Native Method)    at java.lang.Thread.sleep(Thread.java:1009)    at java.lang.Thread.sleep(Thread.java:1)    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)    at lab.droid.ios.IosPerf.access$100(IosPerf.java:85)    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:54:58.134 Df Merge2048[17395:d2b1] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:0)
+    at java.lang.Thread.getAllStackTraces(Thread.java:165)
+    at lab.droid.Droid$1.run(Droid.java:97)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:54:58.134 Df Merge2048[17395:d2b1] droid-thread: lab-threads RUNNABLE    at java.lang.Thread.internalGetStackTrace(Native Method)    at java.lang.Thread.getStackTrace(Thread.java:0)    at java.lang.Thread.getAllStackTraces(Thread.java:165)    at lab.droid.Droid$1.run(Droid.java:97)    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:54:58.134 Df Merge2048[17395:d2b1] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:65763)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:207)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:54:58.134 Df Merge2048[17395:d2b1] droid-thread: FinalizerWatchdogDaemon WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Object.wait(Object.java:37)    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:65763)    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:207)    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:54:58.134 Df Merge2048[17395:d2b1] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:118)
+2026-12-30 15:54:58.135 Df Merge2048[17395:d2b1] droid-thread: main RUNNABLE    at org.robovm.apple.uikit.UIApplication.main(Native Method)    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)    at lab.droid.ios.Main.main(Main.java:118)
+2026-12-30 15:54:58.135 Df Merge2048[17395:d2b1] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:0)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:54:58.135 Df Merge2048[17395:d2b1] droid-thread: FinalizerDaemon WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Object.wait(Object.java:37)    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:0)    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:54:58.135 Df Merge2048[17395:d2b1] droid-thread: GLThread 13 RUNNABLE
+    at org.godotengine.godot.GodotLib.step(Native Method)
+    at org.godotengine.godot.gl.GodotRenderer.onDrawFrame(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.guardedRun(Unknown Source)
+    at org.godotengine.godot.gl.GLSurfaceView$GLThread.run(Unknown Source)
+2026-12-30 15:54:58.135 Df Merge2048[17395:d2b1] droid-thread: GLThread 13 RUNNABLE    at org.godotengine.godot.GodotLib.step(Native Method)    at org.godotengine.godot.gl.GodotRenderer.onDrawFrame(Unknown Source)    at org.godotengine.godot.gl.GLSurfaceView$GLThread.guardedRun(Unknown Source)    at org.godotengine.godot.gl.GLSurfaceView$GLThread.run(Unknown Source)
+2026-12-30 15:54:58.135 Df Merge2048[17395:d2b1] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:54:58.135 Df Merge2048[17395:d2b1] droid-thread: ReferenceQueueDaemon WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Object.wait(Object.java:37)    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:55:45.952 Df Merge2048[17395:d1cc] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.duckyisc00l.merge2048-default
+2026-12-30 15:55:45.953 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:55:45.953 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:55:45.953 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:55:45.967 Df Merge2048[17395:d1cc] perf: touch on org.godotengine.godot.GodotGLRenderView, which took it
+2026-12-30 15:55:45.968 Df Merge2048[17395:d1cc] perf: touch on org.godotengine.godot.GodotGLRenderView, which took it
+2026-12-30 15:55:46.048 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-30 15:55:46.127 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:55:46.127 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:55:46.127 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:55:46.431 Df Merge2048[17395:d1cc] perf: tap redrew nothing in the runtime within 300 ms (‹: a native control, or nothing to change)
+2026-12-30 15:55:46.431 Df Merge2048[17395:d1cc] perf: tap redrew nothing in the runtime within 300 ms (‹: a native control, or nothing to change)
+2026-12-30 15:55:48.749 Df Merge2048[17395:d2e1] perf: GL frames shown 100, 1.1 fps since the first (1206x2334, Metal)
+2026-12-30 15:55:48.750 Df Merge2048[17395:d2e1] perf: GL frames shown 100, 1.1 fps since the first (1206x2334, Metal)
+2026-12-30 15:56:03.222 Df Merge2048[17395:d1cc] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.duckyisc00l.merge2048-default
+2026-12-30 15:56:03.223 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:03.223 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:03.223 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:03.225 Df Merge2048[17395:d1cc] perf: touch on org.godotengine.godot.GodotGLRenderView, which took it
+2026-12-30 15:56:03.226 Df Merge2048[17395:d1cc] perf: touch on org.godotengine.godot.GodotGLRenderView, which took it
+2026-12-30 15:56:03.260 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:03.260 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:03.260 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:03.292 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-30 15:56:03.329 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:03.329 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:03.329 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:03.377 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:03.377 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:03.377 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:03.485 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:03.485 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:03.485 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:03.510 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:03.511 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:03.511 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:03.538 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:03.538 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:03.538 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:03.630 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:03.630 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:03.630 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:03.738 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:03.738 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:03.738 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:03.791 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:03.791 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:03.791 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:03.844 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:03.844 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:03.844 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:03.978 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:04.033 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:04.034 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:04.034 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:04.338 Df Merge2048[17395:d1cc] perf: tap redrew nothing in the runtime within 300 ms (‹: a native control, or nothing to change)
+2026-12-30 15:56:04.338 Df Merge2048[17395:d1cc] perf: tap redrew nothing in the runtime within 300 ms (‹: a native control, or nothing to change)
+2026-12-30 15:56:24.449 Df Merge2048[17395:d1cc] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.duckyisc00l.merge2048-default
+2026-12-30 15:56:24.450 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:24.450 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:24.450 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:24.453 Df Merge2048[17395:d1cc] perf: touch on org.godotengine.godot.GodotGLRenderView, which took it
+2026-12-30 15:56:24.454 Df Merge2048[17395:d1cc] perf: touch on org.godotengine.godot.GodotGLRenderView, which took it
+2026-12-30 15:56:24.541 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-30 15:56:24.555 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:24.555 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:24.555 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:24.605 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:24.605 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:24.605 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:24.688 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:24.688 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:24.688 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:24.815 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:24.815 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:24.815 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:24.843 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:24.843 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:24.843 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:24.895 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:24.895 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:24.895 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:24.955 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:24.955 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:24.955 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:25.073 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:25.073 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:25.073 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:25.105 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:25.105 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:25.105 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:25.180 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:25.180 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:25.180 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:25.209 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:25.327 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:25.328 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:25.328 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:25.633 Df Merge2048[17395:d1cc] perf: tap redrew nothing in the runtime within 300 ms (‹: a native control, or nothing to change)
+2026-12-30 15:56:25.634 Df Merge2048[17395:d1cc] perf: tap redrew nothing in the runtime within 300 ms (‹: a native control, or nothing to change)
+2026-12-30 15:56:42.372 Df Merge2048[17395:d1cc] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.duckyisc00l.merge2048-default
+2026-12-30 15:56:42.373 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:42.373 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:42.373 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:42.381 Df Merge2048[17395:d1cc] perf: touch on org.godotengine.godot.GodotGLRenderView, which took it
+2026-12-30 15:56:42.388 Df Merge2048[17395:d1cc] perf: touch on org.godotengine.godot.GodotGLRenderView, which took it
+2026-12-30 15:56:42.468 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-30 15:56:42.489 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:42.489 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:42.489 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:42.529 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:42.529 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:42.530 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:42.632 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:42.632 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:42.632 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:42.671 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:42.671 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:42.671 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:42.777 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:42.778 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:42.778 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:42.805 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:42.805 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:42.805 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:42.845 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:42.845 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:42.845 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:42.966 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:42.966 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:42.966 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:42.990 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:42.990 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:42.990 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:43.013 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:43.013 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:43.013 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:43.058 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:43.188 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:43.188 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:43.188 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:43.489 Df Merge2048[17395:d1cc] perf: tap redrew nothing in the runtime within 300 ms (‹: a native control, or nothing to change)
+2026-12-30 15:56:43.489 Df Merge2048[17395:d1cc] perf: tap redrew nothing in the runtime within 300 ms (‹: a native control, or nothing to change)
+2026-12-30 15:56:58.970 Df Merge2048[17395:d1cc] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.duckyisc00l.merge2048-default
+2026-12-30 15:56:58.971 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:58.971 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:58.972 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:58.976 Df Merge2048[17395:d1cc] perf: touch on org.godotengine.godot.GodotGLRenderView, which took it
+2026-12-30 15:56:58.978 Df Merge2048[17395:d1cc] perf: touch on org.godotengine.godot.GodotGLRenderView, which took it
+2026-12-30 15:56:59.007 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:59.007 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:59.007 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:59.021 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-30 15:56:59.118 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:59.118 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:59.118 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:59.140 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:59.140 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:59.140 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:59.174 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:59.175 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:59.175 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:59.206 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:59.206 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:59.206 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:59.358 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:59.358 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:59.358 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:59.466 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:59.466 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:59.466 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:59.592 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:59.592 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:59.592 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:59.612 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:59.612 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:59.612 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:59.650 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:59.650 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:59.650 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:56:59.724 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:59.839 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10f985200; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:56:59.840 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:56:59.840 Df Merge2048[17395:d1cc] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x10fa38400>; contextId: 0x3A7C0CE
+2026-12-30 15:57:00.140 Df Merge2048[17395:d1cc] perf: tap redrew nothing in the runtime within 300 ms (‹: a native control, or nothing to change)
+2026-12-30 15:57:00.141 Df Merge2048[17395:d1cc] perf: tap redrew nothing in the runtime within 300 ms (‹: a native control, or nothing to change)

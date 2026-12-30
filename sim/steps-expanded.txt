@@ -1,0 +1,17 @@
+# Godot 4 2048 Merge (portrait). Dec 24 on the bench: the home screen with "New game" at about 62% across, 73% down.
+# A new game shows the 4x4 board; swipes move the tiles (a merge or a new tile proves the game took them).
+area app
+wait 25
+shot 0-menu
+tap 62% 72.8%
+wait 4
+shot 1-board
+swipe 50% 55% 15% 55%
+wait 1
+swipe 50% 40% 50% 75%
+wait 1
+swipe 30% 55% 85% 55%
+wait 1
+swipe 50% 70% 50% 30%
+wait 3
+shot 2-moved
