@@ -1,0 +1,855 @@
+2026-12-30 16:23:56.562 CapybaraWeb[6657:24384] perf: probe on
+Loading class 'java.util.logging.ConsoleHandler' failed
+java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-30 16:23:56.603 CapybaraWeb[6657:24540] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@104d6840)
+2026-12-30 16:23:56.604 CapybaraWeb[6657:24540] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@104d6420)
+2026-12-30 16:23:56.725 CapybaraWeb[6657:24540] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-30 16:23:56.726 CapybaraWeb[6657:24540] netcheck: KeyStore BKS ok (0 entries)
+2026-12-30 16:23:56.793 CapybaraWeb[6657:24540] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-30 16:23:56.841 CapybaraWeb[6657:24384] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+I/IL2CPP: JNI_OnLoad
+lx: JNI_OnLoad libil2cpp.so -> 0x10006
+lx: JNI_OnLoad libmain.so -> 0x10006
+lx: JNI_OnLoad libunity.so -> 0x10006
+lx: 4 translated libraries started
+lx: lib_burst_generated.so code at 0x1024f0000, data at 0x108504000
+lx: libil2cpp.so code at 0x10250c000, data at 0x108508000
+lx: libmain.so code at 0x106074000, data at 0x108bf0000
+lx: libunity.so code at 0x106078000, data at 0x108bf4000
+2026-12-30 16:23:57.031 CapybaraWeb[6657:24384] droid: data in this app's own folder
+2026-12-30 16:23:57.072 CapybaraWeb[6657:24384] droid: locale en_US
+2026-12-30 16:23:57.073 CapybaraWeb[6657:24384] droid: start com.Revenko.org.CapybaraAdventure density 2.0 screen 1334x750
+2026-12-30 16:23:57.152 CapybaraWeb[6657:24384] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-30 16:23:57.159 CapybaraWeb[6657:24384] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-30 16:23:57.159 CapybaraWeb[6657:24384] droid-check: reflection stack arguments ok
+2026-12-30 16:23:57.161 CapybaraWeb[6657:24384] droid: content frame 0,0 667x375 of 667x375 points
+2026-12-30 16:23:57.310 CapybaraWeb[6657:24384] health: phone check on (take a screenshot to see the report)
+2026-12-30 16:23:57.347 CapybaraWeb[6657:24384] droid: game controller 10 connected: Gamepad (player 1)
+I/lx-jni: native first called: load(Ljava/lang/String;)Z
+I/IL2CPP: JNI_OnLoad
+I/lx-jni: native first called: initJni(Landroid/content/Context;)V
+I/lx-jni: native first called: initCamera2Jni()V
+I/lx-jni: native first called: initHFPStatusJni()V
+2026-12-30 16:23:57.389 CapybaraWeb[6657:24384] droid: resume com.unity3d.player.UnityPlayerActivity
+I/lx-jni: native first called: nativeRestartActivityIndicator()V
+I/lx-jni: native first called: nativeUpdateOrientationLockState(I)V
+2026-12-30 16:23:57.391 CapybaraWeb[6657:24384] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+2026-12-30 16:23:57.392 CapybaraWeb[6657:24384] droid: SurfaceView 1334x750 attached, 1 callbacks: surface created
+2026-12-30 16:23:57.418 CapybaraWeb[6657:24384] droid: app resume (com.unity3d.player.UnityPlayerActivity)
+2026-12-30 16:23:57.420 CapybaraWeb[6657:24384] perf: first frame 4927 ms after launch, 858 ms after main()
+2026-12-30 16:23:57.420 CapybaraWeb[6657:24384] perf: startup (ms after main): app delegate 225, didFinishLaunching 285, native libraries 315, window 427, droid start 511, Application made 511, providers 511, Application.onCreate 596, UnityPlayerActivity resumed 828, UnityPlayerActivity.onCreate 828, first frame 858
+2026-12-30 16:23:57.420 CapybaraWeb[6657:24384] perf: stall 119 ms = app code (taps, posts) 41 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 98 ms (7 views), other 0 ms
+2026-12-30 16:23:57.421 CapybaraWeb[6657:24384] perf: flat views 3, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-30 16:23:57.442 CapybaraWeb[6657:24589] perf: warmed the main font in 93 ms (background, from main())
+2026-12-30 16:23:57.564 CapybaraWeb[6657:24384] droid: window focus -> android.app.Activity$1
+2026-12-30 16:23:57.564 CapybaraWeb[6657:24384] droid: SurfaceView 1334x750 attached, 1 callbacks: surface created
+I/lx-jni: native first called: nativeRecreateGfxState(ILandroid/view/Surface;)V
+I/lx: ANativeWindow from a Surface: 1334x750
+I/lx-jni: native first called: nativeFocusChanged(Z)V
+I/lx-jni: native first called: nativeSendSurfaceChangedEvent()V
+I/lx-jni: native first called: nativeResume()V
+I/lx-jni: native first called: nativeRender()Z
+lx: /proc/cpuinfo written for a 64-bit app
+I/Unity: MemoryManager: Using 'Dynamic Heap' Allocator.
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/8f9d6aa207d738255be1442d3d458b2f: No such file or directory
+lx-jni: Java exception seen by native code: java.io.FileNotFoundException: /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/Android/obb/com.Revenko.org.CapybaraAdventure/main.10.com.Revenko.org.CapybaraAdventure.obb: open failed: ENOENT (No such file or directory)
+I/lx-jni: native first called: invoke(JLjava/lang/Class;Ljava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;
+I/Unity: SystemInfo CPU = ARM64 FP ASIMD AES, Cores = 3, Memory = 7168mb
+
+I/Unity: SystemInfo ARM big.LITTLE configuration: 3 big (mask: 0x7), 0 little (mask: 0x0)
+
+I/Unity: ApplicationInfo com.Revenko.org.CapybaraAdventure version 1.1.4
+
+I/Unity: Built from '2021.3/staging' branch, Version '2021.3.16f1 (4016570cf34f)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Enabled'
+
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/il2cpp/unity.ver: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/il2cpp/unity.ver: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/il2cpp: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/il2cpp: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/il2cpp/Resources: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/il2cpp/Resources/Newtonsoft.Json.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/il2cpp/Resources/Newtonsoft.Json.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/il2cpp/Resources/Newtonsoft.Json.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/il2cpp/Metadata: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/il2cpp/Resources/Newtonsoft.Json.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/il2cpp/Resources/Newtonsoft.Json.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+2026-12-30 16:23:57.703 CapybaraWeb[6657:24384] frames: display link silent, using timers at 60 Hz
+lx: stat assets/bin/Data/data.unity3d: No such file or directory
+lx: stat assets/bin/Data/data.unity3d: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/33AAC8A2-CBC0-42E0-A47F-214AB702B031/CapybaraWeb.app/droid/base.apk/assets/bin/Data/globalgamemanagers.resG: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/33AAC8A2-CBC0-42E0-A47F-214AB702B031/CapybaraWeb.app/droid/base.apk/assets/bin/Data/globalgamemanagers.res: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/33AAC8A2-CBC0-42E0-A47F-214AB702B031/CapybaraWeb.app/droid/base.apk/assets/bin/Data/globalgamemanagers.resS: Not a directory
+lx: stat assets/bin/Data/data.unity3d: No such file or directory
+I/Unity: Company Name: Revenko.org
+I/Unity: Product Name: Capybara Adventure
+I/lx: Vulkan: the app opened libvulkan.so
+lx: dlsym(libvulkan.so, vkGetInstanceProcAddr) -> found
+lx: dlsym(libvulkan.so, vkGetInstanceProcAddr) -> found
+I/lx: Vulkan: not in this app (no library asked for it), so engines use OpenGL ES
+I/lx: EGL: OpenGL ES drawn through Metal (ANGLE)
+I/lx: EGL: ANGLE 1.5 on Metal (1.5 (ANGLE 2.1.1 git hash: d39da9a2abc4))
+I/lx: EGL: ANGLE gave an OpenGL ES 3.0 context
+I/lx: EGL: window surface on Metal, 1334x750
+lx: dlsym glFramebufferTexture3D: not found
+lx: dlsym glGetTexLevelParameterfv: not found
+lx: dlsym glGetTexLevelParameteriv: not found
+lx: dlsym glTexImage2DMultisample: not found
+lx: dlsym glFramebufferTexture: not found
+lx: dlsym glProgramUniform1fv: not found
+lx: dlsym glProgramUniform1iv: not found
+lx: dlsym glProgramUniform2fv: not found
+lx: dlsym glProgramUniform2iv: not found
+lx: dlsym glProgramUniform3fv: not found
+lx: dlsym glProgramUniform3iv: not found
+lx: dlsym glProgramUniform4fv: not found
+lx: dlsym glProgramUniform4iv: not found
+lx: dlsym glProgramUniformMatrix2fv: not found
+lx: dlsym glProgramUniformMatrix3fv: not found
+lx: dlsym glProgramUniformMatrix4fv: not found
+lx: dlsym glProgramUniformMatrix2x3fv: not found
+lx: dlsym glProgramUniformMatrix3x2fv: not found
+lx: dlsym glProgramUniformMatrix2x4fv: not found
+lx: dlsym glProgramUniformMatrix4x2fv: not found
+lx: dlsym glProgramUniformMatrix3x4fv: not found
+lx: dlsym glProgramUniformMatrix4x3fv: not found
+lx: dlsym glProgramUniform1uiv: not found
+lx: dlsym glProgramUniform2uiv: not found
+W/lx: GL function glTexImage2DMultisample isn't in ANGLE
+D/Unity:  GL_AMD_performance_monitor GL_ANGLE_blob_cache GL_ANGLE_client_arrays GL_ANGLE_clip_cull_distance GL_ANGLE_compressed_texture_etc GL_ANGLE_depth_texture GL_ANGLE_framebuffer_blit GL_ANGLE_framebuffer_multisample GL_ANGLE_get_serialized_context_string GL_ANGLE_get_tex_level_parameter GL_ANGLE_instanced_arrays GL_ANGLE_memory_size GL_ANGLE_pack_reverse_row_order GL_ANGLE_polygon_mode GL_ANGLE_program_binary_readiness_query GL_ANGLE_program_cache_control GL_ANGLE_provoking_vertex GL_ANGLE_renderability_validation GL_ANGLE_request_extension GL_ANGLE_rgbx_internal_format GL_ANGLE_robust_client_memory GL_ANGLE_shader_pixel_local_storage GL_ANGLE_shader_pixel_local_storage_coherent GL_ANGLE_stencil_texturing GL_ANGLE_translated_shader_source GL_ANGLE_trim_memory GL_APPLE_clip_distance GL_ARM_rgba8 GL_CHROMIUM_bind_generates_resource GL_CHROMIUM_bind_uniform_location GL_CHROMIUM_copy_texture GL_CHROMIUM_lose_context GL_EXT_blend_func_extended GL_EXT_blend_minmax GL_EXT_clip_control GL_EXT_color_buffer_float GL_EXT_
+D/Unity: color_buffer_half_float GL_EXT_compressed_ETC1_RGB8_sub_texture GL_EXT_conservative_depth GL_EXT_debug_label GL_EXT_debug_marker GL_EXT_depth_clamp GL_EXT_discard_framebuffer GL_EXT_disjoint_timer_query GL_EXT_draw_buffers GL_EXT_draw_buffers_indexed GL_EXT_frag_depth GL_EXT_instanced_arrays GL_EXT_map_buffer_range GL_EXT_occlusion_query_boolean GL_EXT_polygon_offset_clamp GL_EXT_read_format_bgra GL_EXT_render_snorm GL_EXT_robustness GL_EXT_sRGB GL_EXT_shader_texture_lod GL_EXT_texture_filter_anisotropic GL_EXT_texture_format_BGRA8888 GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm16 GL_EXT_texture_rg GL_EXT_texture_shadow_lod GL_EXT_texture_storage GL_KHR_debug GL_KHR_parallel_shader_compile GL_KHR_robustness GL_KHR_texture_compression_astc_ldr GL_MESA_framebuffer_flip_y GL_NV_fence GL_NV_framebuffer_blit GL_NV_pixel_buffer_object GL_NV_shader_noperspective_interpolation GL_OES_EGL_image GL_OES_EGL_sync GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth24 GL_OES_depth32 GL_OES_depth_texture GL_OES_dra
+D/Unity: w_buffers_indexed GL_OES_element_index_uint GL_OES_fbo_render_mipmap GL_OES_get_program_binary GL_OES_mapbuffer GL_OES_packed_depth_stencil GL_OES_required_internalformat GL_OES_rgb8_rgba8 GL_OES_sample_variables GL_OES_standard_derivatives GL_OES_surfaceless_context GL_OES_texture_3D GL_OES_texture_float GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_texture_npot GL_OES_texture_stencil8 GL_OES_vertex_array_object
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/56a3dcee132bce7af83ada5552b73856: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/cache/UnityShaderCache/: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/cache/UnityShaderCache/: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/33AAC8A2-CBC0-42E0-A47F-214AB702B031/CapybaraWeb.app/droid/base.apk/assets/bin/Data/unity default resources.resG: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/33AAC8A2-CBC0-42E0-A47F-214AB702B031/CapybaraWeb.app/droid/base.apk/assets/bin/Data/unity default resources.res: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/33AAC8A2-CBC0-42E0-A47F-214AB702B031/CapybaraWeb.app/droid/base.apk/assets/bin/Data/unity default resources.resS: Not a directory
+I/lx-jni: native first called: fmodGetInfo(I)I
+2026-12-30 16:23:58.304 CapybaraWeb[6657:24384] perf: 11 frames, main thread stalls 2 over 16.7 ms, 1 over 50 ms, longest 119.3 ms, runtime work 153 us avg, 1232 us max | so far 1 s drawing, 2 stalls, 1 over 50 ms, longest 119.3 ms, work max 1232 us
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/33AAC8A2-CBC0-42E0-A47F-214AB702B031/CapybaraWeb.app/droid/base.apk/assets/bin/Data/globalgamemanagers.assets.resG: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/33AAC8A2-CBC0-42E0-A47F-214AB702B031/CapybaraWeb.app/droid/base.apk/assets/bin/Data/globalgamemanagers.assets.res: Not a directory
+lx: stat assets/bin/Data/data.unity3d: No such file or directory
+lx: stat assets/bin/Data/data.unity3d: No such file or directory
+I/IL2CPP: Locale en-US
+2026-12-30 16:23:58.715 CapybaraWeb[6657:24845] perf: audio session ready in 304 ms (off the main thread)
+I/lx-jni: native first called: fmodProcess(Ljava/nio/ByteBuffer;)I
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/cache/UnityShaderCache/15eba25636e9ef87fe763a3f2d58e6a3: No such file or directory
+2026-12-30 16:24:01.348 CapybaraWeb[6657:24589] perf: warmed fallback fonts in 902 ms (background), each ms: 188 94 11 42 3 16 0 7 97 4 1 2 5 0 0 0 0 0
+2026-12-30 16:24:02.049 CapybaraWeb[6657:24384] perf: text input warmed in 46 ms
+2026-12-30 16:24:02.052 CapybaraWeb[6657:24384] perf: stall 51 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 51 ms
+I/lx: EGL: frame 1 shown on Metal (1334x750), middle pixel 35,31,32,255
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/Unity/682f5e4a-a509-4dfa-94eb-16692bf81e3e/Analytics/values: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/Unity/682f5e4a-a509-4dfa-94eb-16692bf81e3e/Analytics/values: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/Unity/682f5e4a-a509-4dfa-94eb-16692bf81e3e/Analytics/config: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/files/Unity/682f5e4a-a509-4dfa-94eb-16692bf81e3e/Analytics/values: No such file or directory
+I/lx-jni: native first called: nativeSetInputArea(IIII)V
+I/lx-jni: native first called: nativeSetKeyboardIsVisible(Z)V
+2026-12-30 16:24:02.487 CapybaraWeb[6657:24384] perf: flat views 3, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 1, used directly 0
+lx: open /system/app/Superuser.apk: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/cache/UnityShaderCache/f0d98ed222fb6021dd65c13471ae9c04: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/cache/UnityShaderCache/86bd676d8c643b1fbc9784a02c3bccd0: No such file or directory
+2026-12-30 16:24:03.320 CapybaraWeb[6657:24384] perf: 50 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 18.1 ms, runtime work 271 us avg, 10652 us max | so far 2 s drawing, 5 stalls, 2 over 50 ms, longest 119.3 ms, work max 10652 us
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/cache/UnityShaderCache/2ab99fd240be70af95c57f80c4c928f1: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/cache/UnityShaderCache/8ed5ebc4840489a57fabfcc302306155: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/cache/UnityShaderCache/0cf87a7848d804431b82a5a63fb9e7f7: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/cache/UnityShaderCache/16c190da3657ec4d91b7e714e18b7d0d: No such file or directory
+2026-12-30 16:24:04.323 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.4 ms, runtime work 50 us avg, 150 us max | so far 3 s drawing, 5 stalls, 2 over 50 ms, longest 119.3 ms, work max 10652 us
+I/lx: EGL: frame 30 shown on Metal (1334x750), middle pixel 56,36,36,255
+2026-12-30 16:24:05.323 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.6 ms, runtime work 54 us avg, 141 us max | so far 4 s drawing, 5 stalls, 2 over 50 ms, longest 119.3 ms, work max 10652 us
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/cache/UnityShaderCache/118a9a8d383b187f902dbb0832513c39: No such file or directory
+2026-12-30 16:24:06.326 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.2 ms, runtime work 51 us avg, 281 us max | so far 5 s drawing, 5 stalls, 2 over 50 ms, longest 119.3 ms, work max 10652 us
+I/lx: EGL: 162 frames in 5.0 s (32.4 fps) through Metal, longest gap 1116 ms
+2026-12-30 16:24:07.327 CapybaraWeb[6657:24384] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 52 us avg, 117 us max | so far 6 s drawing, 5 stalls, 2 over 50 ms, longest 119.3 ms, work max 10652 us
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/cache/UnityShaderCache/bbf69c8a65467901944f7658acb1cf29: No such file or directory
+2026-12-30 16:24:08.332 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 19.9 ms, runtime work 55 us avg, 139 us max | so far 7 s drawing, 6 stalls, 2 over 50 ms, longest 119.3 ms, work max 10652 us
+2026-12-30 16:24:09.334 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.5 ms, runtime work 48 us avg, 125 us max | so far 8 s drawing, 6 stalls, 2 over 50 ms, longest 119.3 ms, work max 10652 us
+I/lx: EGL: frame 300 shown on Metal (1334x750), middle pixel 143,98,80,255
+2026-12-30 16:24:10.336 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.0 ms, runtime work 72 us avg, 1153 us max | so far 9 s drawing, 6 stalls, 2 over 50 ms, longest 119.3 ms, work max 10652 us
+2026-12-30 16:24:11.337 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.1 ms, runtime work 57 us avg, 268 us max | so far 10 s drawing, 6 stalls, 2 over 50 ms, longest 119.3 ms, work max 10652 us
+2026-12-30 16:24:11.563 CapybaraWeb[6657:24384] perf: startup at 15 s (ms after main): app delegate 225, didFinishLaunching 285, native libraries 315, window 427, droid start 511, Application made 511, providers 511, Application.onCreate 596, UnityPlayerActivity resumed 828, UnityPlayerActivity.onCreate 828, text input warmed 5488
+2026-12-30 16:24:12.117 CapybaraWeb[6657:24630] D/UnityAds: com.unity3d.services.core.misc.Utilities.writeFile() (line:-1) :: Wrote file: /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/files/UnityAdsStorage-public-data.json
+2026-12-30 16:24:12.117 CapybaraWeb[6657:24630] D/UnityAds: com.unity3d.services.core.misc.Utilities.writeFile() (line:-1) :: Wrote file: /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/files/UnityAdsStorage-private-data.json
+2026-12-30 16:24:12.119 CapybaraWeb[6657:24630] D/UnityAds: com.unity3d.services.core.misc.Utilities.writeFile() (line:-1) :: Wrote file: /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/files/UnityAdsStorage-public-data.json
+2026-12-30 16:24:12.120 CapybaraWeb[6657:24630] D/UnityAds: com.unity3d.services.core.device.Storage.sendEvent() (line:-1) :: Couldn't send storage event to WebApp
+2026-12-30 16:24:12.121 CapybaraWeb[6657:24630] D/UnityAds: com.unity3d.services.core.misc.Utilities.writeFile() (line:-1) :: Wrote file: /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/files/UnityAdsStorage-public-data.json
+2026-12-30 16:24:12.122 CapybaraWeb[6657:24630] D/UnityAds: com.unity3d.services.core.device.Storage.sendEvent() (line:-1) :: Couldn't send storage event to WebApp
+2026-12-30 16:24:12.122 CapybaraWeb[6657:24630] D/UnityAds: com.unity3d.services.ads.UnityAdsImplementation.initialize() (line:-1) :: ENTERED METHOD
+2026-12-30 16:24:12.123 CapybaraWeb[6657:24630] D/UnityAds: com.unity3d.services.UnityServices.initialize() (line:-1) :: ENTERED METHOD
+I/lx-jni: native first called: nativeProxyInvoke(JLjava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+2026-12-30 16:24:12.124 CapybaraWeb[6657:24630] I/UnityAds: com.unity3d.services.UnityServices.initialize() (line:-1) :: Initializing Unity Services 4.4.2 (4420) with game id 5253776 in production mode
+2026-12-30 16:24:12.126 CapybaraWeb[6657:24630] I/UnityAds: com.unity3d.services.UnityServices.initialize() (line:-1) :: Unity Services environment check OK
+2026-12-30 16:24:12.130 CapybaraWeb[6657:26192] droid-gms: advertising ID asked for: none on iPhone, answered as a deleted one (zeros, tracking limited)
+2026-12-30 16:24:12.132 CapybaraWeb[6657:26192] I/UnityAds: com.unity3d.services.core.configuration.InitializeThread$InitializeStateConfig.execute() (line:-1) :: Unity Ads init: load configuration from https://configv2.unityads.unity3d.com/webview/4.4.2/release/config.json
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/cache/UnityShaderCache/6c692e53e9d157e3a6ec271b613bce82: No such file or directory
+2026-12-30 16:24:12.337 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.6 ms, runtime work 65 us avg, 334 us max | so far 11 s drawing, 6 stalls, 2 over 50 ms, longest 119.3 ms, work max 10652 us
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/cache/UnityShaderCache/be9c595094b419d7449161784c19e2ce: No such file or directory
+2026-12-30 16:24:12.454 CapybaraWeb[6657:26192] droid-missing: android.net.ConnectivityManager.getBackgroundDataSetting()
+I/lx: EGL: 221 frames in 5.3 s (41.7 fps) through Metal, longest gap 470 ms
+2026-12-30 16:24:12.814 CapybaraWeb[6657:26192] W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+2026-12-30 16:24:12.814 CapybaraWeb[6657:26192] W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+2026-12-30 16:24:12.815 CapybaraWeb[6657:26192] W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+2026-12-30 16:24:12.816 CapybaraWeb[6657:26192] I/UnityAds: com.unity3d.services.core.configuration.InitializeThread$InitializeStateLoadWeb.execute() (line:-1) :: Unity Ads init: loading webapp from https://webview.unityads.unity3d.com/webview_test/4.0.0/a16db2e695545c16680062eb83fb5fa9f59bbc0b/release/index.html
+2026-12-30 16:24:13.258 CapybaraWeb[6657:24384] W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+2026-12-30 16:24:13.259 CapybaraWeb[6657:24384] W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+2026-12-30 16:24:13.777 CapybaraWeb[6657:24384] droid-missing: android.webkit.WebSettings.setLightTouchEnabled()
+2026-12-30 16:24:13.779 CapybaraWeb[6657:24384] W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+2026-12-30 16:24:13.779 CapybaraWeb[6657:24384] W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+2026-12-30 16:24:13.781 CapybaraWeb[6657:24384] droid-web: load html, 2461596 chars, base file:///Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/cache/UnityAdsCache/UnityAdsWebApp.html?platform=android&origin=https%3A%2F%2Fwebview.unityads.unity3d.com%2Fwebview_test%2F4.0.0%2Fa16db2e695545c16680062eb83fb5fa9f59bbc0b%2Frelease%2Findex.html&version=a16db2e695545c16680062eb83fb5fa9f59bbc0b&isNativeCollectingMetrics=false -> file:///Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/cache/UnityAdsCache/UnityAdsWebApp.html?platform=android&origin=https%3A%2F%2Fwebview.unityads.unity3d.com%2Fwebview_test%2F4.0.0%2Fa16db2e695545c16680062eb83fb5fa9f59bbc0b%2Frelease%2Findex.html&version=a16db2e695545c16680062eb83fb5fa9f59bbc0b&isNativeCollectingMetrics=false
+2026-12-30 16:24:13.832 CapybaraWeb[6657:24384] perf: stall 578 ms = app code (taps, posts) 547 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 30 ms
+2026-12-30 16:24:13.832 CapybaraWeb[6657:24384] perf: 54 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 578.4 ms, runtime work 56 us avg, 206 us max | so far 12 s drawing, 7 stalls, 3 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:14.834 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 19.4 ms, runtime work 67 us avg, 305 us max | so far 13 s drawing, 8 stalls, 3 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:15.690 CapybaraWeb[6657:24384] perf: stall 99 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 99 ms
+2026-12-30 16:24:15.834 CapybaraWeb[6657:24384] perf: 52 frames, main thread stalls 2 over 16.7 ms, 1 over 50 ms, longest 99.6 ms, runtime work 63 us avg, 167 us max | so far 14 s drawing, 10 stalls, 4 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:16.642 CapybaraWeb[6657:24384] droid-web: started file:///Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/cache/UnityAdsCache/UnityAdsWebApp.html?platform=android&origin=https%3A%2F%2Fwebview.unityads.unity3d.com%2Fwebview_test%2F4.0.0%2Fa16db2e695545c16680062eb83fb5fa9f59bbc0b%2Frelease%2Findex.html&version=a16db2e695545c16680062eb83fb5fa9f59bbc0b&isNativeCollectingMetrics=false
+2026-12-30 16:24:16.839 CapybaraWeb[6657:24384] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.3 ms, runtime work 79 us avg, 694 us max | so far 15 s drawing, 10 stalls, 4 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:17.108 CapybaraWeb[6657:24384] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 16:24:17.108 CapybaraWeb[6657:24384] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Sdk\",\"loadComplete\",[],\"1\"]]"] -> null in 0 ms
+2026-12-30 16:24:17.115 CapybaraWeb[6657:24384] droid-web: finished file:///Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/A965DA86-6C2A-4FBF-9AA5-2EEE1A46B9CF/Documents/droid-data/external/cache/UnityAdsCache/UnityAdsWebApp.html?platform=android&origin=https%3A%2F%2Fwebview.unityads.unity3d.com%2Fwebview_test%2F4.0.0%2Fa16db2e695545c16680062eb83fb5fa9f59bbc0b%2Frelease%2Findex.html&version=a16db2e695545c16680062eb83fb5fa9f59bbc0b&isNativeCollectingMetrics=false
+2026-12-30 16:24:17.175 CapybaraWeb[6657:24624] droid-thread: FinalizerWatchdogDaemon TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.sleepFor(Daemons.java:97)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForFinalization(Daemons.java:16843008)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:97)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-30 16:24:17.175 CapybaraWeb[6657:24624] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:118)
+2026-12-30 16:24:17.175 CapybaraWeb[6657:24624] droid-thread: OkHttp ConnectionPool TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:2051)
+    at java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:2)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-30 16:24:17.175 CapybaraWeb[6657:24624] droid-thread: Thread-33 RUNNABLE
+2026-12-30 16:24:17.175 CapybaraWeb[6657:24624] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-30 16:24:17.175 CapybaraWeb[6657:24624] droid-thread: Thread-16 RUNNABLE
+2026-12-30 16:24:17.176 CapybaraWeb[6657:24624] droid-thread: Thread-18 RUNNABLE
+2026-12-30 16:24:17.176 CapybaraWeb[6657:24624] droid-thread: UnityAdsInitializeThread TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at android.os.ConditionVariable.block(ConditionVariable.java:20)
+    at com.unity3d.services.core.webview.WebViewApp.create(Unknown Source)
+    at com.unity3d.services.core.configuration.InitializeThread$InitializeStateCreate.execute(Unknown Source)
+    at com.unity3d.services.core.configuration.InitializeThread.run(Unknown Source)
+2026-12-30 16:24:17.176 CapybaraWeb[6657:24624] droid-thread: Thread-34 RUNNABLE
+2026-12-30 16:24:17.176 CapybaraWeb[6657:24624] droid-thread: UnityMain RUNNABLE
+    at com.unity3d.player.UnityPlayer.nativeRender(Native Method)
+    at com.unity3d.player.UnityPlayer.access$300(Unknown Source)
+    at com.unity3d.player.UnityPlayer$e$1.handleMessage(Unknown Source)
+    at android.os.Handler.dispatchMessage(Handler.java:82)
+    at android.os.Handler$Task.run(Handler.java:36)
+    at android.os.Looper.loop(Looper.java)
+    at com.unity3d.player.UnityPlayer$e.run(Unknown Source)
+2026-12-30 16:24:17.176 CapybaraWeb[6657:24624] droid-thread: Thread-15 RUNNABLE
+2026-12-30 16:24:17.176 CapybaraWeb[6657:24624] droid-thread: Thread-17 RUNNABLE
+2026-12-30 16:24:17.177 CapybaraWeb[6657:24624] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-30 16:24:17.177 CapybaraWeb[6657:24624] droid-thread: Thread-9 RUNNABLE
+2026-12-30 16:24:17.177 CapybaraWeb[6657:24624] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:0)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-30 16:24:17.177 CapybaraWeb[6657:24624] droid-thread: FMODAudioDevice TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at lab.droid.ios.IosAudio$IPcm.write(IosAudio.java:304)
+    at android.media.AudioTrack.out(AudioTrack.java:65649)
+    at android.media.AudioTrack.write(AudioTrack.java:126)
+    at android.media.AudioTrack.write(AudioTrack.java:116)
+    at org.fmod.FMODAudioDevice.run(Unknown Source)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-30 16:24:17.177 CapybaraWeb[6657:24624] droid-thread: UnityChoreographer WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java)
+    at android.os.Looper.loop(Looper.java)
+    at android.os.HandlerThread.run(HandlerThread.java)
+2026-12-30 16:24:17.177 CapybaraWeb[6657:24624] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:69)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-30 16:24:17.177 CapybaraWeb[6657:24624] droid-thread: Thread-32 RUNNABLE
+I/lx: EGL: 142 frames in 5.0 s (28.2 fps) through Metal, longest gap 1065 ms
+2026-12-30 16:24:17.842 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.3 ms, runtime work 185 us avg, 7077 us max | so far 16 s drawing, 10 stalls, 4 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:18.843 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 18.4 ms, runtime work 62 us avg, 246 us max | so far 17 s drawing, 11 stalls, 4 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:19.845 CapybaraWeb[6657:24384] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 18.3 ms, runtime work 62 us avg, 166 us max | so far 18 s drawing, 12 stalls, 4 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:20.849 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.1 ms, runtime work 62 us avg, 264 us max | so far 19 s drawing, 12 stalls, 4 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:21.853 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.1 ms, runtime work 57 us avg, 219 us max | so far 20 s drawing, 12 stalls, 4 over 50 ms, longest 578.4 ms, work max 10652 us
+lx: a condition wait has lasted 10 s; thread 0x170033000 calls:
+I/lx: EGL: 235 frames in 5.0 s (46.8 fps) through Metal, longest gap 111 ms
+lx:   at 0x100abeb58 (not translated code: lxs_pthread_cond_wait+0x1f4 in CapybaraWeb)
+lx:   at libil2cpp.so+0xd69000
+lx:   stack libil2cpp.so+0xd69000
+lx:   stack libil2cpp.so+0xd26428
+lx:   stack libil2cpp.so+0xd263c0
+lx:   stack libil2cpp.so+0xd61260
+lx:   stack libil2cpp.so+0xd7de74
+lx:   stack libil2cpp.so+0xd2e27c
+2026-12-30 16:24:22.855 CapybaraWeb[6657:24384] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.5 ms, runtime work 59 us avg, 166 us max | so far 21 s drawing, 12 stalls, 4 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:23.855 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 19.4 ms, runtime work 60 us avg, 327 us max | so far 22 s drawing, 13 stalls, 4 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:24.857 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 15.6 ms, runtime work 50 us avg, 217 us max | so far 23 s drawing, 13 stalls, 4 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:25.862 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.1 ms, runtime work 56 us avg, 121 us max | so far 24 s drawing, 13 stalls, 4 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:26.863 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.3 ms, runtime work 53 us avg, 265 us max | so far 25 s drawing, 13 stalls, 4 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:27.177 CapybaraWeb[6657:24384] ax: check ok, 0 views hold painted text, 0 elements
+I/lx: EGL: 220 frames in 5.0 s (43.8 fps) through Metal, longest gap 106 ms
+2026-12-30 16:24:27.867 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 16.0 ms, runtime work 62 us avg, 388 us max | so far 26 s drawing, 13 stalls, 4 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:28.874 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 21.0 ms, runtime work 70 us avg, 863 us max | so far 27 s drawing, 14 stalls, 4 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:29.875 CapybaraWeb[6657:24384] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.2 ms, runtime work 55 us avg, 152 us max | so far 28 s drawing, 14 stalls, 4 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:30.877 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.3 ms, runtime work 57 us avg, 238 us max | so far 29 s drawing, 14 stalls, 4 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:31.879 CapybaraWeb[6657:24384] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 16.7 ms, runtime work 62 us avg, 256 us max | so far 30 s drawing, 15 stalls, 4 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 222 frames in 5.0 s (44.4 fps) through Metal, longest gap 208 ms
+2026-12-30 16:24:32.880 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 18.1 ms, runtime work 48 us avg, 157 us max | so far 31 s drawing, 16 stalls, 4 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:33.742 CapybaraWeb[6657:24384] perf: stall 193 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 193 ms
+2026-12-30 16:24:33.884 CapybaraWeb[6657:24384] perf: 49 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 193.7 ms, runtime work 56 us avg, 175 us max | so far 32 s drawing, 17 stalls, 5 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:34.885 CapybaraWeb[6657:24384] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 16.6 ms, runtime work 54 us avg, 296 us max | so far 33 s drawing, 17 stalls, 5 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:35.888 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 20.5 ms, runtime work 63 us avg, 327 us max | so far 34 s drawing, 18 stalls, 5 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:36.891 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.4 ms, runtime work 58 us avg, 616 us max | so far 35 s drawing, 18 stalls, 5 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 233 frames in 5.0 s (46.6 fps) through Metal, longest gap 184 ms
+2026-12-30 16:24:37.895 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.8 ms, runtime work 49 us avg, 338 us max | so far 36 s drawing, 18 stalls, 5 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:38.895 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 17.6 ms, runtime work 43 us avg, 117 us max | so far 37 s drawing, 19 stalls, 5 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:39.899 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.4 ms, runtime work 48 us avg, 149 us max | so far 38 s drawing, 19 stalls, 5 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:40.900 CapybaraWeb[6657:24384] perf: 57 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 40.5 ms, runtime work 43 us avg, 128 us max | so far 39 s drawing, 20 stalls, 5 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:41.905 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.6 ms, runtime work 48 us avg, 138 us max | so far 40 s drawing, 20 stalls, 5 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 246 frames in 5.0 s (49.2 fps) through Metal, longest gap 96 ms
+2026-12-30 16:24:42.905 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.7 ms, runtime work 39 us avg, 94 us max | so far 41 s drawing, 20 stalls, 5 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:43.907 CapybaraWeb[6657:24384] perf: 58 frames, main thread stalls 3 over 16.7 ms, 0 over 50 ms, longest 25.5 ms, runtime work 58 us avg, 225 us max | so far 42 s drawing, 23 stalls, 5 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:44.909 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 15.3 ms, runtime work 55 us avg, 199 us max | so far 43 s drawing, 23 stalls, 5 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:45.912 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.8 ms, runtime work 33 us avg, 109 us max | so far 44 s drawing, 23 stalls, 5 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:46.916 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.7 ms, runtime work 34 us avg, 144 us max | so far 45 s drawing, 23 stalls, 5 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:47.180 CapybaraWeb[6657:24624] droid-thread: FinalizerWatchdogDaemon TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.sleepFor(Daemons.java:97)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForFinalization(Daemons.java:16843008)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:97)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-30 16:24:47.180 CapybaraWeb[6657:24624] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:118)
+2026-12-30 16:24:47.180 CapybaraWeb[6657:24624] droid-thread: OkHttp ConnectionPool TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:2051)
+    at java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:2)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-30 16:24:47.180 CapybaraWeb[6657:24624] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-30 16:24:47.181 CapybaraWeb[6657:24624] droid-thread: Thread-16 RUNNABLE
+2026-12-30 16:24:47.181 CapybaraWeb[6657:24624] droid-thread: UnityAdsInitializeThread TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at android.os.ConditionVariable.block(ConditionVariable.java:20)
+    at com.unity3d.services.core.webview.WebViewApp.create(Unknown Source)
+    at com.unity3d.services.core.configuration.InitializeThread$InitializeStateCreate.execute(Unknown Source)
+    at com.unity3d.services.core.configuration.InitializeThread.run(Unknown Source)
+2026-12-30 16:24:47.181 CapybaraWeb[6657:24624] droid-thread: Thread-34 RUNNABLE
+2026-12-30 16:24:47.181 CapybaraWeb[6657:24624] droid-thread: UnityMain RUNNABLE
+    at com.unity3d.player.UnityPlayer.nativeRender(Native Method)
+    at com.unity3d.player.UnityPlayer.access$300(Unknown Source)
+    at com.unity3d.player.UnityPlayer$e$1.handleMessage(Unknown Source)
+    at android.os.Handler.dispatchMessage(Handler.java:82)
+    at android.os.Handler$Task.run(Handler.java:36)
+    at android.os.Looper.loop(Looper.java)
+    at com.unity3d.player.UnityPlayer$e.run(Unknown Source)
+2026-12-30 16:24:47.181 CapybaraWeb[6657:24624] droid-thread: Thread-15 RUNNABLE
+2026-12-30 16:24:47.181 CapybaraWeb[6657:24624] droid-thread: Thread-17 RUNNABLE
+2026-12-30 16:24:47.182 CapybaraWeb[6657:24624] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-30 16:24:47.182 CapybaraWeb[6657:24624] droid-thread: Thread-9 RUNNABLE
+2026-12-30 16:24:47.182 CapybaraWeb[6657:24624] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:0)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-30 16:24:47.182 CapybaraWeb[6657:24624] droid-thread: FMODAudioDevice TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at lab.droid.ios.IosAudio$IPcm.write(IosAudio.java:304)
+    at android.media.AudioTrack.out(AudioTrack.java:65649)
+    at android.media.AudioTrack.write(AudioTrack.java:126)
+    at android.media.AudioTrack.write(AudioTrack.java:116)
+    at org.fmod.FMODAudioDevice.run(Unknown Source)
+    at java.lang.Thread.run(Thread.java:2)
+2026-12-30 16:24:47.182 CapybaraWeb[6657:24624] droid-thread: UnityChoreographer WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java)
+    at android.os.Looper.loop(Looper.java)
+    at android.os.HandlerThread.run(HandlerThread.java)
+2026-12-30 16:24:47.183 CapybaraWeb[6657:24624] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:69)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:2)
+I/lx: EGL: 250 frames in 5.0 s (49.8 fps) through Metal, longest gap 85 ms
+2026-12-30 16:24:47.918 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.0 ms, runtime work 39 us avg, 113 us max | so far 46 s drawing, 23 stalls, 5 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:48.919 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.2 ms, runtime work 46 us avg, 277 us max | so far 47 s drawing, 23 stalls, 5 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:49.921 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.8 ms, runtime work 35 us avg, 85 us max | so far 48 s drawing, 23 stalls, 5 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:50.925 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 16.2 ms, runtime work 37 us avg, 92 us max | so far 49 s drawing, 23 stalls, 5 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:51.927 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 2 over 16.7 ms, 0 over 50 ms, longest 26.2 ms, runtime work 50 us avg, 184 us max | so far 50 s drawing, 25 stalls, 5 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 257 frames in 5.0 s (51.3 fps) through Metal, longest gap 71 ms
+2026-12-30 16:24:52.932 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 2 over 16.7 ms, 0 over 50 ms, longest 18.0 ms, runtime work 47 us avg, 99 us max | so far 51 s drawing, 27 stalls, 5 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:53.934 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 15.4 ms, runtime work 48 us avg, 138 us max | so far 52 s drawing, 27 stalls, 5 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:54.937 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 15.6 ms, runtime work 48 us avg, 76 us max | so far 53 s drawing, 27 stalls, 5 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:55.944 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 17.0 ms, runtime work 52 us avg, 270 us max | so far 54 s drawing, 28 stalls, 5 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:56.955 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 2 over 16.7 ms, 0 over 50 ms, longest 23.8 ms, runtime work 52 us avg, 343 us max | so far 55 s drawing, 30 stalls, 5 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 236 frames in 5.1 s (46.7 fps) through Metal, longest gap 156 ms
+2026-12-30 16:24:57.957 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 17.5 ms, runtime work 45 us avg, 107 us max | so far 56 s drawing, 31 stalls, 5 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:24:58.962 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 18.0 ms, runtime work 50 us avg, 166 us max | so far 57 s drawing, 32 stalls, 5 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:00.016 CapybaraWeb[6657:24384] perf: stall 228 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 228 ms
+2026-12-30 16:25:00.017 CapybaraWeb[6657:24384] perf: 49 frames, main thread stalls 5 over 16.7 ms, 1 over 50 ms, longest 228.1 ms, runtime work 53 us avg, 401 us max | so far 58 s drawing, 37 stalls, 6 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:01.031 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 5 over 16.7 ms, 0 over 50 ms, longest 29.9 ms, runtime work 59 us avg, 399 us max | so far 59 s drawing, 42 stalls, 6 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:02.031 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 5 over 16.7 ms, 0 over 50 ms, longest 20.0 ms, runtime work 59 us avg, 275 us max | so far 60 s drawing, 47 stalls, 6 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 188 frames in 5.0 s (37.5 fps) through Metal, longest gap 266 ms
+2026-12-30 16:25:03.047 CapybaraWeb[6657:24384] perf: 61 frames, main thread stalls 10 over 16.7 ms, 0 over 50 ms, longest 22.5 ms, runtime work 62 us avg, 363 us max | so far 61 s drawing, 57 stalls, 6 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:04.047 CapybaraWeb[6657:24384] perf: 58 frames, main thread stalls 7 over 16.7 ms, 0 over 50 ms, longest 23.7 ms, runtime work 61 us avg, 203 us max | so far 62 s drawing, 64 stalls, 6 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:05.060 CapybaraWeb[6657:24384] perf: 61 frames, main thread stalls 9 over 16.7 ms, 0 over 50 ms, longest 23.9 ms, runtime work 61 us avg, 401 us max | so far 63 s drawing, 73 stalls, 6 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:06.066 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 5 over 16.7 ms, 0 over 50 ms, longest 23.2 ms, runtime work 56 us avg, 301 us max | so far 64 s drawing, 78 stalls, 6 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:07.072 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 9 over 16.7 ms, 0 over 50 ms, longest 21.7 ms, runtime work 53 us avg, 179 us max | so far 65 s drawing, 87 stalls, 6 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 179 frames in 5.0 s (35.5 fps) through Metal, longest gap 143 ms
+2026-12-30 16:25:08.077 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 7 over 16.7 ms, 0 over 50 ms, longest 19.9 ms, runtime work 54 us avg, 207 us max | so far 66 s drawing, 94 stalls, 6 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:09.082 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 10 over 16.7 ms, 0 over 50 ms, longest 35.1 ms, runtime work 58 us avg, 265 us max | so far 67 s drawing, 104 stalls, 6 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:10.083 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 8 over 16.7 ms, 0 over 50 ms, longest 21.6 ms, runtime work 50 us avg, 109 us max | so far 68 s drawing, 112 stalls, 6 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:11.091 CapybaraWeb[6657:24384] perf: 61 frames, main thread stalls 15 over 16.7 ms, 0 over 50 ms, longest 24.1 ms, runtime work 62 us avg, 213 us max | so far 69 s drawing, 127 stalls, 6 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:12.101 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 9 over 16.7 ms, 0 over 50 ms, longest 22.6 ms, runtime work 48 us avg, 99 us max | so far 70 s drawing, 136 stalls, 6 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 188 frames in 5.0 s (37.4 fps) through Metal, longest gap 134 ms
+2026-12-30 16:25:13.109 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 13 over 16.7 ms, 0 over 50 ms, longest 24.3 ms, runtime work 66 us avg, 248 us max | so far 71 s drawing, 149 stalls, 6 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:13.294 CapybaraWeb[6657:26192] E/UnityAds: com.unity3d.services.core.configuration.InitializeThread$InitializeStateCreate.execute() (line:-1) :: Unity Ads WebApp creation failed
+2026-12-30 16:25:13.328 CapybaraWeb[6657:26192] E/UnityAds: com.unity3d.services.core.configuration.InitializeThread$InitializeStateError.execute() (line:-1) :: Unity Ads init: halting init in create_webview_timeout: Unity Ads WebApp creation failed
+2026-12-30 16:25:13.335 CapybaraWeb[6657:26192] W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+2026-12-30 16:25:13.336 CapybaraWeb[6657:26192] W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+2026-12-30 16:25:13.338 CapybaraWeb[6657:26192] E/UnityAds: com.unity3d.services.core.configuration.InitializationNotificationCenter.triggerOnSdkInitializationFailed() (line:-1) :: SDK Failed to Initialize due to Unity Ads failed to initialize due to internal error
+I/Unity: Initialization Error: INTERNAL_ERROR - Unity Ads failed to initialize due to internal error
+
+I/lx: EGL: frame 3000 shown on Metal (1334x750), middle pixel 41,95,121,255
+2026-12-30 16:25:14.109 CapybaraWeb[6657:24384] perf: 58 frames, main thread stalls 13 over 16.7 ms, 0 over 50 ms, longest 31.7 ms, runtime work 66 us avg, 337 us max | so far 72 s drawing, 162 stalls, 6 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:15.112 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 11 over 16.7 ms, 0 over 50 ms, longest 25.2 ms, runtime work 68 us avg, 486 us max | so far 73 s drawing, 173 stalls, 6 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:16.117 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 8 over 16.7 ms, 0 over 50 ms, longest 38.2 ms, runtime work 62 us avg, 238 us max | so far 74 s drawing, 181 stalls, 6 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:17.118 CapybaraWeb[6657:24384] perf: 58 frames, main thread stalls 12 over 16.7 ms, 0 over 50 ms, longest 20.6 ms, runtime work 54 us avg, 191 us max | so far 75 s drawing, 193 stalls, 6 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:17.205 CapybaraWeb[6657:24624] droid-threads: 16 {FMODAudioDevice=1, FinalizerDaemon=1, FinalizerWatchdogDaemon=1, OkHttp ConnectionPool=1, ReferenceQueueDaemon=1, Thread-#=5, UnityChoreographer=1, UnityMain=1, droid-perf-watchdog=1, lab-threads=1, main=1, pool-#-thread-#=1}
+I/lx: EGL: 166 frames in 5.0 s (33.1 fps) through Metal, longest gap 156 ms
+2026-12-30 16:25:18.126 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 6 over 16.7 ms, 0 over 50 ms, longest 26.4 ms, runtime work 55 us avg, 220 us max | so far 76 s drawing, 199 stalls, 6 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:19.130 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 7 over 16.7 ms, 0 over 50 ms, longest 28.3 ms, runtime work 59 us avg, 237 us max | so far 77 s drawing, 206 stalls, 6 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:20.139 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 15 over 16.7 ms, 0 over 50 ms, longest 32.8 ms, runtime work 55 us avg, 155 us max | so far 78 s drawing, 221 stalls, 6 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:21.146 CapybaraWeb[6657:24384] perf: 61 frames, main thread stalls 18 over 16.7 ms, 0 over 50 ms, longest 26.5 ms, runtime work 68 us avg, 417 us max | so far 79 s drawing, 239 stalls, 6 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:22.153 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 10 over 16.7 ms, 0 over 50 ms, longest 31.5 ms, runtime work 71 us avg, 280 us max | so far 80 s drawing, 249 stalls, 6 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 178 frames in 5.0 s (35.6 fps) through Metal, longest gap 152 ms
+2026-12-30 16:25:23.154 CapybaraWeb[6657:24384] perf: 61 frames, main thread stalls 12 over 16.7 ms, 0 over 50 ms, longest 25.6 ms, runtime work 59 us avg, 257 us max | so far 81 s drawing, 261 stalls, 6 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:23.782 CapybaraWeb[6657:24384] perf: stall 324 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 324 ms
+2026-12-30 16:25:24.162 CapybaraWeb[6657:24384] perf: 41 frames, main thread stalls 10 over 16.7 ms, 1 over 50 ms, longest 324.6 ms, runtime work 51 us avg, 117 us max | so far 82 s drawing, 271 stalls, 7 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:25.170 CapybaraWeb[6657:24384] perf: 61 frames, main thread stalls 14 over 16.7 ms, 0 over 50 ms, longest 28.0 ms, runtime work 51 us avg, 98 us max | so far 83 s drawing, 285 stalls, 7 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:26.173 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 11 over 16.7 ms, 0 over 50 ms, longest 27.8 ms, runtime work 56 us avg, 209 us max | so far 84 s drawing, 296 stalls, 7 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:27.176 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 12 over 16.7 ms, 0 over 50 ms, longest 27.4 ms, runtime work 50 us avg, 210 us max | so far 85 s drawing, 308 stalls, 7 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 142 frames in 5.1 s (28.0 fps) through Metal, longest gap 404 ms
+2026-12-30 16:25:28.181 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 8 over 16.7 ms, 0 over 50 ms, longest 33.0 ms, runtime work 52 us avg, 142 us max | so far 86 s drawing, 316 stalls, 7 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:29.183 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 3 over 16.7 ms, 0 over 50 ms, longest 23.3 ms, runtime work 50 us avg, 154 us max | so far 87 s drawing, 319 stalls, 7 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:30.196 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 6 over 16.7 ms, 0 over 50 ms, longest 28.5 ms, runtime work 48 us avg, 161 us max | so far 88 s drawing, 325 stalls, 7 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:30.917 CapybaraWeb[6657:24384] perf: stall 244 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 244 ms
+2026-12-30 16:25:31.197 CapybaraWeb[6657:24384] perf: 47 frames, main thread stalls 8 over 16.7 ms, 1 over 50 ms, longest 244.4 ms, runtime work 64 us avg, 284 us max | so far 89 s drawing, 333 stalls, 8 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:32.205 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 11 over 16.7 ms, 0 over 50 ms, longest 44.9 ms, runtime work 78 us avg, 589 us max | so far 90 s drawing, 344 stalls, 8 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 206 frames in 5.0 s (41.0 fps) through Metal, longest gap 234 ms
+2026-12-30 16:25:33.211 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 11 over 16.7 ms, 0 over 50 ms, longest 27.5 ms, runtime work 48 us avg, 246 us max | so far 91 s drawing, 355 stalls, 8 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:34.215 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 12 over 16.7 ms, 0 over 50 ms, longest 28.9 ms, runtime work 52 us avg, 130 us max | so far 92 s drawing, 367 stalls, 8 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:35.221 CapybaraWeb[6657:24384] perf: 61 frames, main thread stalls 19 over 16.7 ms, 0 over 50 ms, longest 30.3 ms, runtime work 69 us avg, 573 us max | so far 93 s drawing, 386 stalls, 8 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:36.414 CapybaraWeb[6657:24384] perf: stall 420 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 420 ms
+2026-12-30 16:25:36.414 CapybaraWeb[6657:24384] perf: 45 frames, main thread stalls 11 over 16.7 ms, 1 over 50 ms, longest 420.0 ms, runtime work 59 us avg, 234 us max | so far 94 s drawing, 397 stalls, 9 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:37.419 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 7 over 16.7 ms, 0 over 50 ms, longest 34.4 ms, runtime work 63 us avg, 264 us max | so far 95 s drawing, 404 stalls, 9 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:37.664 CapybaraWeb[6657:24384] perf: stall 68 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 68 ms
+I/lx: EGL: 194 frames in 5.0 s (38.8 fps) through Metal, longest gap 411 ms
+2026-12-30 16:25:38.423 CapybaraWeb[6657:24384] perf: 57 frames, main thread stalls 14 over 16.7 ms, 1 over 50 ms, longest 68.7 ms, runtime work 59 us avg, 277 us max | so far 96 s drawing, 418 stalls, 10 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:39.441 CapybaraWeb[6657:24384] perf: 62 frames, main thread stalls 19 over 16.7 ms, 0 over 50 ms, longest 34.2 ms, runtime work 65 us avg, 320 us max | so far 97 s drawing, 437 stalls, 10 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:40.443 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 19 over 16.7 ms, 0 over 50 ms, longest 30.7 ms, runtime work 61 us avg, 127 us max | so far 98 s drawing, 456 stalls, 10 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:41.453 CapybaraWeb[6657:24384] perf: 61 frames, main thread stalls 18 over 16.7 ms, 0 over 50 ms, longest 30.3 ms, runtime work 55 us avg, 421 us max | so far 99 s drawing, 474 stalls, 10 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:42.457 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 18 over 16.7 ms, 0 over 50 ms, longest 27.2 ms, runtime work 54 us avg, 153 us max | so far 100 s drawing, 492 stalls, 10 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 196 frames in 5.0 s (38.8 fps) through Metal, longest gap 140 ms
+2026-12-30 16:25:43.459 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 13 over 16.7 ms, 0 over 50 ms, longest 27.7 ms, runtime work 57 us avg, 238 us max | so far 101 s drawing, 505 stalls, 10 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:44.463 CapybaraWeb[6657:24384] perf: 61 frames, main thread stalls 18 over 16.7 ms, 0 over 50 ms, longest 25.6 ms, runtime work 63 us avg, 201 us max | so far 102 s drawing, 523 stalls, 10 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:45.475 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 20 over 16.7 ms, 0 over 50 ms, longest 32.4 ms, runtime work 69 us avg, 800 us max | so far 103 s drawing, 543 stalls, 10 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:46.483 CapybaraWeb[6657:24384] perf: 61 frames, main thread stalls 14 over 16.7 ms, 0 over 50 ms, longest 28.3 ms, runtime work 86 us avg, 1221 us max | so far 104 s drawing, 557 stalls, 10 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:47.100 CapybaraWeb[6657:24384] perf: stall 486 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 486 ms
+2026-12-30 16:25:47.234 CapybaraWeb[6657:24624] droid-threads: 16 {FMODAudioDevice=1, FinalizerDaemon=1, FinalizerWatchdogDaemon=1, OkHttp ConnectionPool=1, ReferenceQueueDaemon=1, Thread-#=5, UnityChoreographer=1, UnityMain=1, droid-perf-watchdog=1, lab-threads=1, main=1, pool-#-thread-#=1}
+2026-12-30 16:25:47.320 CapybaraWeb[6657:24384] perf: stall 219 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 219 ms
+2026-12-30 16:25:47.500 CapybaraWeb[6657:24384] perf: 22 frames, main thread stalls 11 over 16.7 ms, 2 over 50 ms, longest 486.5 ms, runtime work 62 us avg, 170 us max | so far 105 s drawing, 568 stalls, 12 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 162 frames in 5.0 s (32.2 fps) through Metal, longest gap 481 ms
+2026-12-30 16:25:48.501 CapybaraWeb[6657:24384] perf: 55 frames, main thread stalls 18 over 16.7 ms, 0 over 50 ms, longest 43.4 ms, runtime work 70 us avg, 423 us max | so far 106 s drawing, 586 stalls, 12 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:49.013 CapybaraWeb[6657:24384] perf: stall 237 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 237 ms
+2026-12-30 16:25:49.511 CapybaraWeb[6657:24384] perf: 43 frames, main thread stalls 15 over 16.7 ms, 1 over 50 ms, longest 237.4 ms, runtime work 57 us avg, 151 us max | so far 107 s drawing, 601 stalls, 13 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:49.624 CapybaraWeb[6657:24384] perf: stall 63 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 63 ms
+2026-12-30 16:25:50.527 CapybaraWeb[6657:24384] perf: 55 frames, main thread stalls 29 over 16.7 ms, 1 over 50 ms, longest 63.8 ms, runtime work 65 us avg, 277 us max | so far 108 s drawing, 630 stalls, 14 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:51.537 CapybaraWeb[6657:24384] perf: 58 frames, main thread stalls 20 over 16.7 ms, 0 over 50 ms, longest 43.5 ms, runtime work 51 us avg, 174 us max | so far 109 s drawing, 650 stalls, 14 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:52.544 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 10 over 16.7 ms, 0 over 50 ms, longest 22.4 ms, runtime work 64 us avg, 1289 us max | so far 110 s drawing, 660 stalls, 14 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:53.049 CapybaraWeb[6657:24384] perf: stall 370 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 370 ms
+I/lx: EGL: 116 frames in 5.1 s (22.7 fps) through Metal, longest gap 389 ms
+2026-12-30 16:25:53.550 CapybaraWeb[6657:24384] perf: 39 frames, main thread stalls 15 over 16.7 ms, 1 over 50 ms, longest 370.1 ms, runtime work 69 us avg, 412 us max | so far 111 s drawing, 675 stalls, 15 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:54.426 CapybaraWeb[6657:24384] perf: stall 302 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 302 ms
+2026-12-30 16:25:54.551 CapybaraWeb[6657:24384] perf: 44 frames, main thread stalls 14 over 16.7 ms, 1 over 50 ms, longest 302.9 ms, runtime work 59 us avg, 246 us max | so far 112 s drawing, 689 stalls, 16 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:55.552 CapybaraWeb[6657:24384] perf: 61 frames, main thread stalls 17 over 16.7 ms, 0 over 50 ms, longest 37.5 ms, runtime work 56 us avg, 130 us max | so far 113 s drawing, 706 stalls, 16 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:56.557 CapybaraWeb[6657:24384] perf: 61 frames, main thread stalls 30 over 16.7 ms, 0 over 50 ms, longest 37.3 ms, runtime work 56 us avg, 107 us max | so far 114 s drawing, 736 stalls, 16 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:57.554 CapybaraWeb[6657:24384] perf: stall 345 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 345 ms
+2026-12-30 16:25:57.583 CapybaraWeb[6657:24384] perf: 42 frames, main thread stalls 12 over 16.7 ms, 1 over 50 ms, longest 345.6 ms, runtime work 50 us avg, 245 us max | so far 115 s drawing, 748 stalls, 17 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 134 frames in 5.1 s (26.5 fps) through Metal, longest gap 344 ms
+2026-12-30 16:25:58.605 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 28 over 16.7 ms, 0 over 50 ms, longest 36.5 ms, runtime work 66 us avg, 313 us max | so far 116 s drawing, 776 stalls, 17 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:25:59.609 CapybaraWeb[6657:24384] perf: 59 frames, main thread stalls 23 over 16.7 ms, 0 over 50 ms, longest 39.5 ms, runtime work 51 us avg, 179 us max | so far 117 s drawing, 799 stalls, 17 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:00.070 CapybaraWeb[6657:24384] perf: stall 202 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 202 ms
+2026-12-30 16:26:00.818 CapybaraWeb[6657:24384] perf: stall 274 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 273 ms
+2026-12-30 16:26:00.818 CapybaraWeb[6657:24384] perf: 47 frames, main thread stalls 22 over 16.7 ms, 2 over 50 ms, longest 274.2 ms, runtime work 57 us avg, 280 us max | so far 118 s drawing, 821 stalls, 19 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:01.830 CapybaraWeb[6657:24384] perf: 61 frames, main thread stalls 22 over 16.7 ms, 0 over 50 ms, longest 35.0 ms, runtime work 72 us avg, 929 us max | so far 119 s drawing, 843 stalls, 19 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:02.832 CapybaraWeb[6657:24384] perf: 61 frames, main thread stalls 17 over 16.7 ms, 0 over 50 ms, longest 32.1 ms, runtime work 52 us avg, 186 us max | so far 120 s drawing, 860 stalls, 19 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 160 frames in 5.0 s (32.0 fps) through Metal, longest gap 313 ms
+2026-12-30 16:26:03.849 CapybaraWeb[6657:24384] perf: 62 frames, main thread stalls 20 over 16.7 ms, 0 over 50 ms, longest 32.5 ms, runtime work 54 us avg, 270 us max | so far 121 s drawing, 880 stalls, 19 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:04.853 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 14 over 16.7 ms, 0 over 50 ms, longest 28.7 ms, runtime work 48 us avg, 176 us max | so far 122 s drawing, 894 stalls, 19 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:05.857 CapybaraWeb[6657:24384] perf: 61 frames, main thread stalls 16 over 16.7 ms, 0 over 50 ms, longest 31.6 ms, runtime work 45 us avg, 85 us max | so far 123 s drawing, 910 stalls, 19 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:06.869 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 22 over 16.7 ms, 0 over 50 ms, longest 23.6 ms, runtime work 51 us avg, 190 us max | so far 124 s drawing, 932 stalls, 19 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:07.880 CapybaraWeb[6657:24384] perf: 61 frames, main thread stalls 14 over 16.7 ms, 0 over 50 ms, longest 31.7 ms, runtime work 56 us avg, 198 us max | so far 125 s drawing, 946 stalls, 19 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 218 frames in 5.0 s (43.6 fps) through Metal, longest gap 90 ms
+2026-12-30 16:26:08.881 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 18 over 16.7 ms, 0 over 50 ms, longest 40.3 ms, runtime work 46 us avg, 125 us max | so far 126 s drawing, 964 stalls, 19 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:09.883 CapybaraWeb[6657:24384] perf: 62 frames, main thread stalls 19 over 16.7 ms, 0 over 50 ms, longest 31.4 ms, runtime work 48 us avg, 198 us max | so far 127 s drawing, 983 stalls, 19 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:10.888 CapybaraWeb[6657:24384] perf: 62 frames, main thread stalls 22 over 16.7 ms, 0 over 50 ms, longest 36.2 ms, runtime work 69 us avg, 345 us max | so far 128 s drawing, 1005 stalls, 19 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:11.898 CapybaraWeb[6657:24384] perf: 61 frames, main thread stalls 22 over 16.7 ms, 0 over 50 ms, longest 33.3 ms, runtime work 71 us avg, 945 us max | so far 129 s drawing, 1027 stalls, 19 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:12.904 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 15 over 16.7 ms, 0 over 50 ms, longest 23.7 ms, runtime work 57 us avg, 360 us max | so far 130 s drawing, 1042 stalls, 19 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 210 frames in 5.0 s (41.9 fps) through Metal, longest gap 107 ms
+2026-12-30 16:26:13.920 CapybaraWeb[6657:24384] perf: 61 frames, main thread stalls 22 over 16.7 ms, 0 over 50 ms, longest 36.1 ms, runtime work 53 us avg, 238 us max | so far 131 s drawing, 1064 stalls, 19 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:14.930 CapybaraWeb[6657:24384] perf: 62 frames, main thread stalls 21 over 16.7 ms, 0 over 50 ms, longest 27.3 ms, runtime work 53 us avg, 118 us max | so far 132 s drawing, 1085 stalls, 19 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:15.696 CapybaraWeb[6657:24384] perf: stall 100 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 100 ms
+2026-12-30 16:26:15.937 CapybaraWeb[6657:24384] perf: 55 frames, main thread stalls 12 over 16.7 ms, 1 over 50 ms, longest 100.9 ms, runtime work 50 us avg, 185 us max | so far 133 s drawing, 1097 stalls, 20 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:16.940 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 19 over 16.7 ms, 0 over 50 ms, longest 29.4 ms, runtime work 49 us avg, 91 us max | so far 134 s drawing, 1116 stalls, 20 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:17.239 CapybaraWeb[6657:24624] droid-threads: 16 {FMODAudioDevice=1, FinalizerDaemon=1, FinalizerWatchdogDaemon=1, ReferenceQueueDaemon=1, Thread-#=6, UnityChoreographer=1, UnityMain=1, droid-perf-watchdog=1, lab-threads=1, main=1, pool-#-thread-#=1}
+2026-12-30 16:26:17.947 CapybaraWeb[6657:24384] perf: 61 frames, main thread stalls 21 over 16.7 ms, 0 over 50 ms, longest 35.1 ms, runtime work 59 us avg, 433 us max | so far 135 s drawing, 1137 stalls, 20 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 205 frames in 5.1 s (40.6 fps) through Metal, longest gap 110 ms
+2026-12-30 16:26:18.965 CapybaraWeb[6657:24384] perf: 62 frames, main thread stalls 22 over 16.7 ms, 0 over 50 ms, longest 32.8 ms, runtime work 50 us avg, 115 us max | so far 136 s drawing, 1159 stalls, 20 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:19.975 CapybaraWeb[6657:24384] perf: 63 frames, main thread stalls 24 over 16.7 ms, 0 over 50 ms, longest 32.1 ms, runtime work 53 us avg, 138 us max | so far 137 s drawing, 1183 stalls, 20 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:20.981 CapybaraWeb[6657:24384] perf: 62 frames, main thread stalls 24 over 16.7 ms, 0 over 50 ms, longest 30.8 ms, runtime work 48 us avg, 125 us max | so far 138 s drawing, 1207 stalls, 20 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:21.982 CapybaraWeb[6657:24384] perf: 61 frames, main thread stalls 21 over 16.7 ms, 0 over 50 ms, longest 27.7 ms, runtime work 45 us avg, 106 us max | so far 139 s drawing, 1228 stalls, 20 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:22.999 CapybaraWeb[6657:24384] perf: 63 frames, main thread stalls 23 over 16.7 ms, 0 over 50 ms, longest 35.7 ms, runtime work 49 us avg, 125 us max | so far 140 s drawing, 1251 stalls, 20 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 198 frames in 5.0 s (39.5 fps) through Metal, longest gap 97 ms
+2026-12-30 16:26:24.000 CapybaraWeb[6657:24384] perf: 61 frames, main thread stalls 19 over 16.7 ms, 0 over 50 ms, longest 35.1 ms, runtime work 50 us avg, 100 us max | so far 141 s drawing, 1270 stalls, 20 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:25.001 CapybaraWeb[6657:24384] perf: 61 frames, main thread stalls 12 over 16.7 ms, 0 over 50 ms, longest 29.0 ms, runtime work 46 us avg, 122 us max | so far 142 s drawing, 1282 stalls, 20 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:26.015 CapybaraWeb[6657:24384] perf: 62 frames, main thread stalls 19 over 16.7 ms, 0 over 50 ms, longest 32.6 ms, runtime work 43 us avg, 105 us max | so far 143 s drawing, 1301 stalls, 20 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:27.016 CapybaraWeb[6657:24384] perf: 62 frames, main thread stalls 25 over 16.7 ms, 0 over 50 ms, longest 32.0 ms, runtime work 46 us avg, 90 us max | so far 144 s drawing, 1326 stalls, 20 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:28.020 CapybaraWeb[6657:24384] perf: 61 frames, main thread stalls 24 over 16.7 ms, 0 over 50 ms, longest 28.5 ms, runtime work 52 us avg, 280 us max | so far 145 s drawing, 1350 stalls, 20 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 180 frames in 5.0 s (36.0 fps) through Metal, longest gap 197 ms
+2026-12-30 16:26:29.028 CapybaraWeb[6657:24384] perf: 62 frames, main thread stalls 24 over 16.7 ms, 0 over 50 ms, longest 29.8 ms, runtime work 51 us avg, 111 us max | so far 146 s drawing, 1374 stalls, 20 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:30.032 CapybaraWeb[6657:24384] perf: 61 frames, main thread stalls 24 over 16.7 ms, 0 over 50 ms, longest 32.8 ms, runtime work 47 us avg, 104 us max | so far 147 s drawing, 1398 stalls, 20 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:31.050 CapybaraWeb[6657:24384] perf: 63 frames, main thread stalls 30 over 16.7 ms, 0 over 50 ms, longest 34.1 ms, runtime work 47 us avg, 106 us max | so far 148 s drawing, 1428 stalls, 20 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:32.057 CapybaraWeb[6657:24384] perf: 62 frames, main thread stalls 26 over 16.7 ms, 0 over 50 ms, longest 39.1 ms, runtime work 51 us avg, 112 us max | so far 149 s drawing, 1454 stalls, 20 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:33.060 CapybaraWeb[6657:24384] perf: 62 frames, main thread stalls 28 over 16.7 ms, 0 over 50 ms, longest 32.6 ms, runtime work 48 us avg, 151 us max | so far 150 s drawing, 1482 stalls, 20 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 186 frames in 5.0 s (37.2 fps) through Metal, longest gap 95 ms
+2026-12-30 16:26:34.075 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 23 over 16.7 ms, 0 over 50 ms, longest 25.2 ms, runtime work 45 us avg, 121 us max | so far 151 s drawing, 1505 stalls, 20 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:35.078 CapybaraWeb[6657:24384] perf: 62 frames, main thread stalls 32 over 16.7 ms, 0 over 50 ms, longest 29.8 ms, runtime work 58 us avg, 174 us max | so far 152 s drawing, 1537 stalls, 20 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:35.949 CapybaraWeb[6657:24384] perf: stall 51 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 51 ms
+2026-12-30 16:26:36.326 CapybaraWeb[6657:24384] perf: stall 376 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 376 ms
+2026-12-30 16:26:36.326 CapybaraWeb[6657:24384] perf: 55 frames, main thread stalls 21 over 16.7 ms, 2 over 50 ms, longest 376.8 ms, runtime work 68 us avg, 316 us max | so far 153 s drawing, 1558 stalls, 22 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:37.342 CapybaraWeb[6657:24384] perf: 63 frames, main thread stalls 27 over 16.7 ms, 0 over 50 ms, longest 33.7 ms, runtime work 50 us avg, 113 us max | so far 154 s drawing, 1585 stalls, 22 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 161 frames in 5.1 s (31.8 fps) through Metal, longest gap 406 ms
+2026-12-30 16:26:38.349 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 27 over 16.7 ms, 0 over 50 ms, longest 32.8 ms, runtime work 65 us avg, 251 us max | so far 155 s drawing, 1612 stalls, 22 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: frame 6000 shown on Metal (1334x750), middle pixel 41,95,121,255
+2026-12-30 16:26:39.370 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 28 over 16.7 ms, 0 over 50 ms, longest 34.4 ms, runtime work 55 us avg, 105 us max | so far 156 s drawing, 1640 stalls, 22 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:40.372 CapybaraWeb[6657:24384] perf: 63 frames, main thread stalls 27 over 16.7 ms, 0 over 50 ms, longest 36.0 ms, runtime work 56 us avg, 181 us max | so far 157 s drawing, 1667 stalls, 22 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:41.389 CapybaraWeb[6657:24384] perf: 63 frames, main thread stalls 32 over 16.7 ms, 0 over 50 ms, longest 34.3 ms, runtime work 71 us avg, 1099 us max | so far 158 s drawing, 1699 stalls, 22 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:42.394 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 30 over 16.7 ms, 0 over 50 ms, longest 42.9 ms, runtime work 54 us avg, 97 us max | so far 159 s drawing, 1729 stalls, 22 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 143 frames in 5.0 s (28.6 fps) through Metal, longest gap 623 ms
+2026-12-30 16:26:43.394 CapybaraWeb[6657:24384] perf: 62 frames, main thread stalls 30 over 16.7 ms, 0 over 50 ms, longest 37.9 ms, runtime work 52 us avg, 158 us max | so far 160 s drawing, 1759 stalls, 22 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:44.403 CapybaraWeb[6657:24384] perf: 63 frames, main thread stalls 31 over 16.7 ms, 0 over 50 ms, longest 37.4 ms, runtime work 54 us avg, 127 us max | so far 161 s drawing, 1790 stalls, 22 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:45.417 CapybaraWeb[6657:24384] perf: 63 frames, main thread stalls 30 over 16.7 ms, 0 over 50 ms, longest 42.7 ms, runtime work 59 us avg, 123 us max | so far 162 s drawing, 1820 stalls, 22 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:46.428 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 31 over 16.7 ms, 0 over 50 ms, longest 33.7 ms, runtime work 48 us avg, 107 us max | so far 163 s drawing, 1851 stalls, 22 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:47.115 CapybaraWeb[6657:24384] perf: stall 299 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 299 ms
+2026-12-30 16:26:47.275 CapybaraWeb[6657:24624] droid-threads: 16 {FMODAudioDevice=1, FinalizerDaemon=1, FinalizerWatchdogDaemon=1, ReferenceQueueDaemon=1, Thread-#=6, UnityChoreographer=1, UnityMain=1, droid-perf-watchdog=1, lab-threads=1, main=1, pool-#-thread-#=1}
+2026-12-30 16:26:47.453 CapybaraWeb[6657:24384] perf: 49 frames, main thread stalls 21 over 16.7 ms, 1 over 50 ms, longest 299.9 ms, runtime work 57 us avg, 171 us max | so far 164 s drawing, 1872 stalls, 23 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 170 frames in 5.1 s (33.3 fps) through Metal, longest gap 264 ms
+2026-12-30 16:26:48.474 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 35 over 16.7 ms, 0 over 50 ms, longest 36.5 ms, runtime work 53 us avg, 152 us max | so far 165 s drawing, 1907 stalls, 23 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:49.496 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 36 over 16.7 ms, 0 over 50 ms, longest 45.4 ms, runtime work 57 us avg, 212 us max | so far 166 s drawing, 1943 stalls, 23 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:50.513 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 34 over 16.7 ms, 0 over 50 ms, longest 36.0 ms, runtime work 49 us avg, 112 us max | so far 167 s drawing, 1977 stalls, 23 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:51.078 CapybaraWeb[6657:24384] perf: stall 315 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 315 ms
+2026-12-30 16:26:51.534 CapybaraWeb[6657:24384] perf: 46 frames, main thread stalls 21 over 16.7 ms, 1 over 50 ms, longest 315.0 ms, runtime work 57 us avg, 113 us max | so far 168 s drawing, 1998 stalls, 24 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:52.544 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 34 over 16.7 ms, 0 over 50 ms, longest 39.9 ms, runtime work 66 us avg, 368 us max | so far 169 s drawing, 2032 stalls, 24 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 198 frames in 5.0 s (39.5 fps) through Metal, longest gap 353 ms
+2026-12-30 16:26:53.550 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 27 over 16.7 ms, 0 over 50 ms, longest 47.2 ms, runtime work 58 us avg, 95 us max | so far 170 s drawing, 2059 stalls, 24 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:54.561 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 29 over 16.7 ms, 0 over 50 ms, longest 29.9 ms, runtime work 57 us avg, 164 us max | so far 171 s drawing, 2088 stalls, 24 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:55.573 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 29 over 16.7 ms, 0 over 50 ms, longest 41.7 ms, runtime work 83 us avg, 1922 us max | so far 172 s drawing, 2117 stalls, 24 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:56.599 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 30 over 16.7 ms, 0 over 50 ms, longest 45.4 ms, runtime work 62 us avg, 321 us max | so far 173 s drawing, 2147 stalls, 24 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:57.603 CapybaraWeb[6657:24384] perf: 63 frames, main thread stalls 33 over 16.7 ms, 0 over 50 ms, longest 42.2 ms, runtime work 55 us avg, 156 us max | so far 174 s drawing, 2180 stalls, 24 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 213 frames in 5.0 s (42.2 fps) through Metal, longest gap 208 ms
+2026-12-30 16:26:58.612 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 30 over 16.7 ms, 0 over 50 ms, longest 44.5 ms, runtime work 56 us avg, 159 us max | so far 175 s drawing, 2210 stalls, 24 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:59.615 CapybaraWeb[6657:24384] perf: 63 frames, main thread stalls 32 over 16.7 ms, 0 over 50 ms, longest 45.3 ms, runtime work 60 us avg, 241 us max | so far 176 s drawing, 2242 stalls, 24 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:26:59.892 CapybaraWeb[6657:24384] perf: stall 54 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 53 ms
+2026-12-30 16:27:00.615 CapybaraWeb[6657:24384] perf: 62 frames, main thread stalls 27 over 16.7 ms, 1 over 50 ms, longest 54.2 ms, runtime work 54 us avg, 152 us max | so far 177 s drawing, 2269 stalls, 25 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:01.621 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 32 over 16.7 ms, 0 over 50 ms, longest 35.8 ms, runtime work 60 us avg, 336 us max | so far 178 s drawing, 2301 stalls, 25 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:02.626 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 31 over 16.7 ms, 0 over 50 ms, longest 32.8 ms, runtime work 51 us avg, 157 us max | so far 179 s drawing, 2332 stalls, 25 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 205 frames in 5.0 s (41.0 fps) through Metal, longest gap 192 ms
+2026-12-30 16:27:03.647 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 32 over 16.7 ms, 0 over 50 ms, longest 35.6 ms, runtime work 57 us avg, 227 us max | so far 180 s drawing, 2364 stalls, 25 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:04.658 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 31 over 16.7 ms, 0 over 50 ms, longest 39.7 ms, runtime work 55 us avg, 102 us max | so far 181 s drawing, 2395 stalls, 25 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:05.661 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 33 over 16.7 ms, 0 over 50 ms, longest 37.5 ms, runtime work 51 us avg, 117 us max | so far 182 s drawing, 2428 stalls, 25 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:06.669 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 32 over 16.7 ms, 0 over 50 ms, longest 38.7 ms, runtime work 54 us avg, 95 us max | so far 183 s drawing, 2460 stalls, 25 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:07.674 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 31 over 16.7 ms, 0 over 50 ms, longest 38.2 ms, runtime work 57 us avg, 123 us max | so far 184 s drawing, 2491 stalls, 25 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 214 frames in 5.0 s (42.8 fps) through Metal, longest gap 148 ms
+2026-12-30 16:27:08.678 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 37 over 16.7 ms, 0 over 50 ms, longest 48.3 ms, runtime work 52 us avg, 160 us max | so far 185 s drawing, 2528 stalls, 25 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:09.680 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 34 over 16.7 ms, 0 over 50 ms, longest 41.9 ms, runtime work 55 us avg, 314 us max | so far 186 s drawing, 2562 stalls, 25 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:10.683 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 33 over 16.7 ms, 0 over 50 ms, longest 38.3 ms, runtime work 50 us avg, 94 us max | so far 187 s drawing, 2595 stalls, 25 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:11.683 CapybaraWeb[6657:24384] perf: 62 frames, main thread stalls 30 over 16.7 ms, 0 over 50 ms, longest 46.0 ms, runtime work 50 us avg, 131 us max | so far 188 s drawing, 2625 stalls, 25 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:12.701 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 32 over 16.7 ms, 0 over 50 ms, longest 37.6 ms, runtime work 52 us avg, 183 us max | so far 189 s drawing, 2657 stalls, 25 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 214 frames in 5.0 s (42.8 fps) through Metal, longest gap 164 ms
+2026-12-30 16:27:13.705 CapybaraWeb[6657:24384] perf: 63 frames, main thread stalls 33 over 16.7 ms, 0 over 50 ms, longest 36.9 ms, runtime work 63 us avg, 397 us max | so far 190 s drawing, 2690 stalls, 25 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:14.715 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 34 over 16.7 ms, 0 over 50 ms, longest 41.0 ms, runtime work 55 us avg, 99 us max | so far 191 s drawing, 2724 stalls, 25 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:15.730 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 32 over 16.7 ms, 0 over 50 ms, longest 34.9 ms, runtime work 49 us avg, 99 us max | so far 192 s drawing, 2756 stalls, 25 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:16.730 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 31 over 16.7 ms, 0 over 50 ms, longest 47.0 ms, runtime work 53 us avg, 95 us max | so far 193 s drawing, 2787 stalls, 25 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:17.307 CapybaraWeb[6657:24624] droid-threads: 16 {FMODAudioDevice=1, FinalizerDaemon=1, FinalizerWatchdogDaemon=1, ReferenceQueueDaemon=1, Thread-#=6, UnityChoreographer=1, UnityMain=1, droid-perf-watchdog=1, lab-threads=1, main=1, pool-#-thread-#=1}
+2026-12-30 16:27:17.732 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 33 over 16.7 ms, 0 over 50 ms, longest 49.2 ms, runtime work 56 us avg, 151 us max | so far 194 s drawing, 2820 stalls, 25 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:18.755 CapybaraWeb[6657:24384] perf: stall 58 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 57 ms
+2026-12-30 16:27:18.756 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 33 over 16.7 ms, 1 over 50 ms, longest 58.3 ms, runtime work 62 us avg, 211 us max | so far 195 s drawing, 2853 stalls, 26 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 213 frames in 5.4 s (39.4 fps) through Metal, longest gap 444 ms
+2026-12-30 16:27:19.755 CapybaraWeb[6657:24384] perf: 63 frames, main thread stalls 33 over 16.7 ms, 0 over 50 ms, longest 47.4 ms, runtime work 63 us avg, 143 us max | so far 196 s drawing, 2886 stalls, 26 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:20.434 CapybaraWeb[6657:24384] perf: stall 52 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 52 ms
+2026-12-30 16:27:20.761 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 34 over 16.7 ms, 1 over 50 ms, longest 52.6 ms, runtime work 58 us avg, 214 us max | so far 197 s drawing, 2920 stalls, 27 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:21.775 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 34 over 16.7 ms, 0 over 50 ms, longest 42.3 ms, runtime work 54 us avg, 132 us max | so far 198 s drawing, 2954 stalls, 27 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:22.780 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 37 over 16.7 ms, 0 over 50 ms, longest 39.4 ms, runtime work 58 us avg, 145 us max | so far 199 s drawing, 2991 stalls, 27 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:23.860 CapybaraWeb[6657:24384] perf: stall 283 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 283 ms
+2026-12-30 16:27:23.860 CapybaraWeb[6657:24384] perf: 52 frames, main thread stalls 29 over 16.7 ms, 1 over 50 ms, longest 283.5 ms, runtime work 50 us avg, 93 us max | so far 200 s drawing, 3020 stalls, 28 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 182 frames in 5.0 s (36.3 fps) through Metal, longest gap 288 ms
+2026-12-30 16:27:24.877 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 35 over 16.7 ms, 0 over 50 ms, longest 46.4 ms, runtime work 57 us avg, 178 us max | so far 201 s drawing, 3055 stalls, 28 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:25.890 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 34 over 16.7 ms, 0 over 50 ms, longest 46.4 ms, runtime work 57 us avg, 209 us max | so far 202 s drawing, 3089 stalls, 28 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:26.921 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 34 over 16.7 ms, 0 over 50 ms, longest 43.9 ms, runtime work 57 us avg, 140 us max | so far 203 s drawing, 3123 stalls, 28 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:27.925 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 32 over 16.7 ms, 0 over 50 ms, longest 46.9 ms, runtime work 57 us avg, 136 us max | so far 204 s drawing, 3155 stalls, 28 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 206 frames in 5.0 s (41.0 fps) through Metal, longest gap 144 ms
+2026-12-30 16:27:28.935 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 37 over 16.7 ms, 0 over 50 ms, longest 45.4 ms, runtime work 62 us avg, 529 us max | so far 205 s drawing, 3192 stalls, 28 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:29.937 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 30 over 16.7 ms, 0 over 50 ms, longest 44.6 ms, runtime work 58 us avg, 146 us max | so far 206 s drawing, 3222 stalls, 28 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:30.543 CapybaraWeb[6657:24384] perf: stall 53 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 53 ms
+2026-12-30 16:27:30.940 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 35 over 16.7 ms, 1 over 50 ms, longest 53.5 ms, runtime work 52 us avg, 99 us max | so far 207 s drawing, 3257 stalls, 29 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:31.955 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 35 over 16.7 ms, 0 over 50 ms, longest 35.8 ms, runtime work 54 us avg, 146 us max | so far 208 s drawing, 3292 stalls, 29 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:32.963 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 35 over 16.7 ms, 0 over 50 ms, longest 44.2 ms, runtime work 54 us avg, 100 us max | so far 209 s drawing, 3327 stalls, 29 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:33.130 CapybaraWeb[6657:24384] perf: stall 50 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 49 ms
+I/lx: EGL: 211 frames in 5.0 s (42.1 fps) through Metal, longest gap 190 ms
+2026-12-30 16:27:33.974 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 33 over 16.7 ms, 1 over 50 ms, longest 50.2 ms, runtime work 57 us avg, 166 us max | so far 210 s drawing, 3360 stalls, 30 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:34.986 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 35 over 16.7 ms, 0 over 50 ms, longest 41.8 ms, runtime work 58 us avg, 128 us max | so far 211 s drawing, 3395 stalls, 30 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:36.007 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 36 over 16.7 ms, 0 over 50 ms, longest 40.2 ms, runtime work 57 us avg, 146 us max | so far 212 s drawing, 3431 stalls, 30 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:36.478 CapybaraWeb[6657:24384] perf: stall 275 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 275 ms
+2026-12-30 16:27:37.028 CapybaraWeb[6657:24384] perf: 49 frames, main thread stalls 25 over 16.7 ms, 1 over 50 ms, longest 275.8 ms, runtime work 59 us avg, 198 us max | so far 213 s drawing, 3456 stalls, 31 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:37.250 CapybaraWeb[6657:24384] perf: stall 50 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 49 ms
+2026-12-30 16:27:38.052 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 35 over 16.7 ms, 1 over 50 ms, longest 50.4 ms, runtime work 55 us avg, 133 us max | so far 214 s drawing, 3491 stalls, 32 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 199 frames in 5.0 s (39.8 fps) through Metal, longest gap 483 ms
+2026-12-30 16:27:39.061 CapybaraWeb[6657:24384] perf: 63 frames, main thread stalls 35 over 16.7 ms, 0 over 50 ms, longest 47.8 ms, runtime work 58 us avg, 114 us max | so far 215 s drawing, 3526 stalls, 32 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:40.080 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 33 over 16.7 ms, 0 over 50 ms, longest 41.4 ms, runtime work 57 us avg, 150 us max | so far 216 s drawing, 3559 stalls, 32 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:41.100 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 34 over 16.7 ms, 0 over 50 ms, longest 44.0 ms, runtime work 58 us avg, 266 us max | so far 217 s drawing, 3593 stalls, 32 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:42.131 CapybaraWeb[6657:24384] perf: 66 frames, main thread stalls 36 over 16.7 ms, 0 over 50 ms, longest 44.9 ms, runtime work 55 us avg, 149 us max | so far 218 s drawing, 3629 stalls, 32 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:43.137 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 34 over 16.7 ms, 0 over 50 ms, longest 45.2 ms, runtime work 70 us avg, 915 us max | so far 219 s drawing, 3663 stalls, 32 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:43.503 CapybaraWeb[6657:24384] perf: stall 51 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 50 ms
+I/lx: EGL: 203 frames in 5.0 s (40.4 fps) through Metal, longest gap 137 ms
+2026-12-30 16:27:44.142 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 33 over 16.7 ms, 1 over 50 ms, longest 51.1 ms, runtime work 68 us avg, 808 us max | so far 220 s drawing, 3696 stalls, 33 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:44.239 CapybaraWeb[6657:24384] perf: stall 50 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 50 ms
+2026-12-30 16:27:45.023 CapybaraWeb[6657:24384] perf: stall 50 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 50 ms
+2026-12-30 16:27:45.144 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 31 over 16.7 ms, 2 over 50 ms, longest 50.6 ms, runtime work 54 us avg, 98 us max | so far 221 s drawing, 3727 stalls, 35 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:46.145 CapybaraWeb[6657:24384] perf: 63 frames, main thread stalls 33 over 16.7 ms, 0 over 50 ms, longest 39.9 ms, runtime work 56 us avg, 126 us max | so far 222 s drawing, 3760 stalls, 35 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:47.168 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 34 over 16.7 ms, 0 over 50 ms, longest 47.8 ms, runtime work 54 us avg, 180 us max | so far 223 s drawing, 3794 stalls, 35 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:47.322 CapybaraWeb[6657:24624] droid-threads: 16 {FMODAudioDevice=1, FinalizerDaemon=1, FinalizerWatchdogDaemon=1, ReferenceQueueDaemon=1, Thread-#=6, UnityChoreographer=1, UnityMain=1, droid-perf-watchdog=1, lab-threads=1, main=1, pool-#-thread-#=1}
+2026-12-30 16:27:47.692 CapybaraWeb[6657:24384] perf: stall 53 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 53 ms
+2026-12-30 16:27:48.200 CapybaraWeb[6657:24384] perf: 66 frames, main thread stalls 31 over 16.7 ms, 1 over 50 ms, longest 53.3 ms, runtime work 61 us avg, 263 us max | so far 224 s drawing, 3825 stalls, 36 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:48.739 CapybaraWeb[6657:24384] perf: stall 73 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 72 ms
+2026-12-30 16:27:48.792 CapybaraWeb[6657:24384] perf: stall 53 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 52 ms
+I/lx: EGL: 205 frames in 5.1 s (40.4 fps) through Metal, longest gap 153 ms
+2026-12-30 16:27:49.204 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 26 over 16.7 ms, 2 over 50 ms, longest 73.3 ms, runtime work 58 us avg, 163 us max | so far 225 s drawing, 3851 stalls, 38 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:50.211 CapybaraWeb[6657:24384] perf: 63 frames, main thread stalls 34 over 16.7 ms, 0 over 50 ms, longest 40.4 ms, runtime work 49 us avg, 149 us max | so far 226 s drawing, 3885 stalls, 38 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:50.597 CapybaraWeb[6657:24384] perf: stall 50 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 49 ms
+2026-12-30 16:27:51.212 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 32 over 16.7 ms, 1 over 50 ms, longest 50.2 ms, runtime work 49 us avg, 108 us max | so far 227 s drawing, 3917 stalls, 39 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:52.229 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 33 over 16.7 ms, 0 over 50 ms, longest 45.1 ms, runtime work 47 us avg, 97 us max | so far 228 s drawing, 3950 stalls, 39 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:52.981 CapybaraWeb[6657:24384] perf: stall 54 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 53 ms
+2026-12-30 16:27:53.032 CapybaraWeb[6657:24384] perf: stall 51 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 51 ms
+2026-12-30 16:27:53.246 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 32 over 16.7 ms, 2 over 50 ms, longest 54.4 ms, runtime work 62 us avg, 769 us max | so far 229 s drawing, 3982 stalls, 41 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 203 frames in 5.0 s (40.5 fps) through Metal, longest gap 338 ms
+2026-12-30 16:27:54.253 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 26 over 16.7 ms, 0 over 50 ms, longest 42.4 ms, runtime work 44 us avg, 135 us max | so far 230 s drawing, 4008 stalls, 41 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: frame 9000 shown on Metal (1334x750), middle pixel 41,95,121,255
+2026-12-30 16:27:54.923 CapybaraWeb[6657:24384] perf: stall 55 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 54 ms
+2026-12-30 16:27:55.259 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 31 over 16.7 ms, 1 over 50 ms, longest 55.0 ms, runtime work 48 us avg, 109 us max | so far 231 s drawing, 4039 stalls, 42 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:56.262 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 22 over 16.7 ms, 0 over 50 ms, longest 36.5 ms, runtime work 42 us avg, 184 us max | so far 232 s drawing, 4061 stalls, 42 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:57.267 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 30 over 16.7 ms, 0 over 50 ms, longest 34.6 ms, runtime work 43 us avg, 76 us max | so far 233 s drawing, 4091 stalls, 42 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:58.306 CapybaraWeb[6657:24384] perf: 66 frames, main thread stalls 30 over 16.7 ms, 0 over 50 ms, longest 42.0 ms, runtime work 50 us avg, 175 us max | so far 234 s drawing, 4121 stalls, 42 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 230 frames in 5.0 s (45.9 fps) through Metal, longest gap 153 ms
+2026-12-30 16:27:59.106 CapybaraWeb[6657:24384] perf: stall 51 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 50 ms
+2026-12-30 16:27:59.325 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 34 over 16.7 ms, 1 over 50 ms, longest 51.0 ms, runtime work 58 us avg, 132 us max | so far 235 s drawing, 4155 stalls, 43 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:27:59.888 CapybaraWeb[6657:24384] perf: stall 64 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 64 ms
+2026-12-30 16:27:59.950 CapybaraWeb[6657:24384] perf: stall 61 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 61 ms
+2026-12-30 16:28:00.034 CapybaraWeb[6657:24384] perf: stall 50 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 50 ms
+2026-12-30 16:28:00.326 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 30 over 16.7 ms, 3 over 50 ms, longest 64.7 ms, runtime work 56 us avg, 155 us max | so far 236 s drawing, 4185 stalls, 46 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:00.792 CapybaraWeb[6657:24384] perf: stall 53 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 53 ms
+2026-12-30 16:28:00.948 CapybaraWeb[6657:24384] perf: stall 63 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 62 ms
+2026-12-30 16:28:01.335 CapybaraWeb[6657:24384] perf: 63 frames, main thread stalls 30 over 16.7 ms, 2 over 50 ms, longest 63.1 ms, runtime work 56 us avg, 116 us max | so far 237 s drawing, 4215 stalls, 48 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:01.587 CapybaraWeb[6657:24384] perf: stall 50 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 49 ms
+2026-12-30 16:28:02.339 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 32 over 16.7 ms, 1 over 50 ms, longest 50.0 ms, runtime work 64 us avg, 522 us max | so far 238 s drawing, 4247 stalls, 49 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:02.870 CapybaraWeb[6657:24384] perf: stall 106 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 106 ms
+2026-12-30 16:28:03.002 CapybaraWeb[6657:24384] perf: stall 78 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 77 ms
+2026-12-30 16:28:03.361 CapybaraWeb[6657:24384] perf: 60 frames, main thread stalls 27 over 16.7 ms, 2 over 50 ms, longest 106.4 ms, runtime work 58 us avg, 159 us max | so far 239 s drawing, 4274 stalls, 51 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 193 frames in 5.0 s (38.5 fps) through Metal, longest gap 197 ms
+2026-12-30 16:28:04.361 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 31 over 16.7 ms, 0 over 50 ms, longest 48.0 ms, runtime work 52 us avg, 127 us max | so far 240 s drawing, 4305 stalls, 51 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:04.789 CapybaraWeb[6657:24384] perf: stall 51 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 51 ms
+2026-12-30 16:28:05.377 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 30 over 16.7 ms, 1 over 50 ms, longest 51.5 ms, runtime work 56 us avg, 115 us max | so far 241 s drawing, 4335 stalls, 52 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:05.599 CapybaraWeb[6657:24384] perf: stall 58 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 58 ms
+2026-12-30 16:28:05.830 CapybaraWeb[6657:24384] perf: stall 55 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 54 ms
+2026-12-30 16:28:06.267 CapybaraWeb[6657:24384] perf: stall 50 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 50 ms
+2026-12-30 16:28:06.400 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 27 over 16.7 ms, 3 over 50 ms, longest 58.6 ms, runtime work 57 us avg, 113 us max | so far 242 s drawing, 4362 stalls, 55 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:07.443 CapybaraWeb[6657:24384] perf: stall 52 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 51 ms
+2026-12-30 16:28:07.443 CapybaraWeb[6657:24384] perf: 66 frames, main thread stalls 33 over 16.7 ms, 1 over 50 ms, longest 52.6 ms, runtime work 57 us avg, 136 us max | so far 243 s drawing, 4395 stalls, 56 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:07.621 CapybaraWeb[6657:24384] perf: stall 57 ms = app code (taps, posts) 1 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 55 ms
+2026-12-30 16:28:07.678 CapybaraWeb[6657:24384] perf: stall 56 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 56 ms
+2026-12-30 16:28:07.990 CapybaraWeb[6657:24384] perf: stall 50 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 50 ms
+2026-12-30 16:28:08.153 CapybaraWeb[6657:24384] perf: stall 53 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 52 ms
+2026-12-30 16:28:08.459 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 27 over 16.7 ms, 4 over 50 ms, longest 57.0 ms, runtime work 60 us avg, 119 us max | so far 244 s drawing, 4422 stalls, 60 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 169 frames in 5.0 s (33.8 fps) through Metal, longest gap 251 ms
+2026-12-30 16:28:09.476 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 30 over 16.7 ms, 1 over 50 ms, longest 56.6 ms, runtime work 55 us avg, 116 us max | so far 245 s drawing, 4452 stalls, 61 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:10.489 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 31 over 16.7 ms, 2 over 50 ms, longest 64.9 ms, runtime work 57 us avg, 118 us max | so far 246 s drawing, 4483 stalls, 63 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:11.519 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 34 over 16.7 ms, 1 over 50 ms, longest 50.5 ms, runtime work 54 us avg, 118 us max | so far 247 s drawing, 4517 stalls, 64 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:12.545 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 32 over 16.7 ms, 0 over 50 ms, longest 46.4 ms, runtime work 59 us avg, 170 us max | so far 248 s drawing, 4549 stalls, 64 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:13.559 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 28 over 16.7 ms, 2 over 50 ms, longest 60.9 ms, runtime work 57 us avg, 88 us max | so far 249 s drawing, 4577 stalls, 66 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 201 frames in 5.0 s (40.1 fps) through Metal, longest gap 152 ms
+2026-12-30 16:28:14.573 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 28 over 16.7 ms, 0 over 50 ms, longest 49.8 ms, runtime work 60 us avg, 128 us max | so far 250 s drawing, 4605 stalls, 66 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:15.576 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 28 over 16.7 ms, 2 over 50 ms, longest 60.2 ms, runtime work 62 us avg, 188 us max | so far 251 s drawing, 4633 stalls, 68 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:16.580 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 28 over 16.7 ms, 1 over 50 ms, longest 50.1 ms, runtime work 115 us avg, 3380 us max | so far 252 s drawing, 4661 stalls, 69 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:17.335 CapybaraWeb[6657:24624] droid-threads: 16 {FMODAudioDevice=1, FinalizerDaemon=1, FinalizerWatchdogDaemon=1, ReferenceQueueDaemon=1, Thread-#=6, UnityChoreographer=1, UnityMain=1, droid-perf-watchdog=1, lab-threads=1, main=1, pool-#-thread-#=1}
+2026-12-30 16:28:17.635 CapybaraWeb[6657:24384] perf: 67 frames, main thread stalls 29 over 16.7 ms, 4 over 50 ms, longest 63.7 ms, runtime work 65 us avg, 177 us max | so far 253 s drawing, 4690 stalls, 73 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:18.651 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 28 over 16.7 ms, 2 over 50 ms, longest 57.0 ms, runtime work 58 us avg, 165 us max | so far 254 s drawing, 4718 stalls, 75 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 200 frames in 5.1 s (39.0 fps) through Metal, longest gap 183 ms
+2026-12-30 16:28:19.672 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 26 over 16.7 ms, 3 over 50 ms, longest 78.4 ms, runtime work 55 us avg, 172 us max | so far 255 s drawing, 4744 stalls, 78 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:20.696 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 31 over 16.7 ms, 1 over 50 ms, longest 55.5 ms, runtime work 57 us avg, 172 us max | so far 256 s drawing, 4775 stalls, 79 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:21.696 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 31 over 16.7 ms, 0 over 50 ms, longest 47.8 ms, runtime work 50 us avg, 219 us max | so far 257 s drawing, 4806 stalls, 79 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:22.722 CapybaraWeb[6657:24384] perf: 66 frames, main thread stalls 30 over 16.7 ms, 0 over 50 ms, longest 48.5 ms, runtime work 56 us avg, 245 us max | so far 258 s drawing, 4836 stalls, 79 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:23.731 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 29 over 16.7 ms, 2 over 50 ms, longest 50.6 ms, runtime work 59 us avg, 194 us max | so far 259 s drawing, 4865 stalls, 81 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 225 frames in 5.0 s (44.9 fps) through Metal, longest gap 72 ms
+2026-12-30 16:28:24.738 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 29 over 16.7 ms, 1 over 50 ms, longest 52.9 ms, runtime work 68 us avg, 437 us max | so far 260 s drawing, 4894 stalls, 82 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:25.767 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 29 over 16.7 ms, 1 over 50 ms, longest 57.4 ms, runtime work 59 us avg, 211 us max | so far 261 s drawing, 4923 stalls, 83 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:26.780 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 29 over 16.7 ms, 0 over 50 ms, longest 47.8 ms, runtime work 57 us avg, 155 us max | so far 262 s drawing, 4952 stalls, 83 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:27.874 CapybaraWeb[6657:24384] perf: 55 frames, main thread stalls 25 over 16.7 ms, 2 over 50 ms, longest 251.3 ms, runtime work 55 us avg, 107 us max | so far 263 s drawing, 4977 stalls, 85 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:28.905 CapybaraWeb[6657:24384] perf: 66 frames, main thread stalls 29 over 16.7 ms, 1 over 50 ms, longest 52.9 ms, runtime work 55 us avg, 140 us max | so far 264 s drawing, 5006 stalls, 86 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 211 frames in 5.0 s (41.9 fps) through Metal, longest gap 273 ms
+2026-12-30 16:28:29.929 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 31 over 16.7 ms, 2 over 50 ms, longest 57.9 ms, runtime work 50 us avg, 106 us max | so far 265 s drawing, 5037 stalls, 88 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:30.944 CapybaraWeb[6657:24384] perf: 44 frames, main thread stalls 20 over 16.7 ms, 1 over 50 ms, longest 361.7 ms, runtime work 54 us avg, 195 us max | so far 266 s drawing, 5057 stalls, 89 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:31.974 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 27 over 16.7 ms, 5 over 50 ms, longest 66.0 ms, runtime work 64 us avg, 234 us max | so far 267 s drawing, 5084 stalls, 94 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:32.988 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 28 over 16.7 ms, 1 over 50 ms, longest 58.4 ms, runtime work 57 us avg, 120 us max | so far 268 s drawing, 5112 stalls, 95 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:34.161 CapybaraWeb[6657:24384] perf: 61 frames, main thread stalls 29 over 16.7 ms, 1 over 50 ms, longest 248.7 ms, runtime work 58 us avg, 256 us max | so far 269 s drawing, 5141 stalls, 96 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 147 frames in 5.1 s (29.0 fps) through Metal, longest gap 463 ms
+2026-12-30 16:28:35.166 CapybaraWeb[6657:24384] perf: 63 frames, main thread stalls 29 over 16.7 ms, 3 over 50 ms, longest 52.3 ms, runtime work 52 us avg, 118 us max | so far 270 s drawing, 5170 stalls, 99 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:36.176 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 32 over 16.7 ms, 2 over 50 ms, longest 60.3 ms, runtime work 63 us avg, 509 us max | so far 271 s drawing, 5202 stalls, 101 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:37.196 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 31 over 16.7 ms, 0 over 50 ms, longest 48.4 ms, runtime work 60 us avg, 218 us max | so far 272 s drawing, 5233 stalls, 101 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:38.197 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 28 over 16.7 ms, 1 over 50 ms, longest 63.0 ms, runtime work 61 us avg, 313 us max | so far 273 s drawing, 5261 stalls, 102 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:39.214 CapybaraWeb[6657:24384] perf: 41 frames, main thread stalls 15 over 16.7 ms, 2 over 50 ms, longest 431.0 ms, runtime work 63 us avg, 248 us max | so far 274 s drawing, 5276 stalls, 104 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 205 frames in 5.0 s (40.8 fps) through Metal, longest gap 375 ms
+2026-12-30 16:28:40.243 CapybaraWeb[6657:24384] perf: 66 frames, main thread stalls 28 over 16.7 ms, 0 over 50 ms, longest 47.7 ms, runtime work 57 us avg, 111 us max | so far 275 s drawing, 5304 stalls, 104 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:41.246 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 28 over 16.7 ms, 3 over 50 ms, longest 57.5 ms, runtime work 55 us avg, 110 us max | so far 276 s drawing, 5332 stalls, 107 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:42.267 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 31 over 16.7 ms, 1 over 50 ms, longest 50.1 ms, runtime work 50 us avg, 91 us max | so far 277 s drawing, 5363 stalls, 108 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:43.287 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 27 over 16.7 ms, 5 over 50 ms, longest 55.9 ms, runtime work 65 us avg, 358 us max | so far 278 s drawing, 5390 stalls, 113 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:44.314 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 29 over 16.7 ms, 2 over 50 ms, longest 57.5 ms, runtime work 57 us avg, 253 us max | so far 279 s drawing, 5419 stalls, 115 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 206 frames in 5.0 s (41.1 fps) through Metal, longest gap 169 ms
+2026-12-30 16:28:45.319 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 23 over 16.7 ms, 6 over 50 ms, longest 73.5 ms, runtime work 58 us avg, 120 us max | so far 280 s drawing, 5442 stalls, 121 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:46.364 CapybaraWeb[6657:24384] perf: 67 frames, main thread stalls 24 over 16.7 ms, 6 over 50 ms, longest 74.9 ms, runtime work 70 us avg, 398 us max | so far 281 s drawing, 5466 stalls, 127 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:47.351 CapybaraWeb[6657:24624] droid-threads: 16 {FMODAudioDevice=1, FinalizerDaemon=1, FinalizerWatchdogDaemon=1, ReferenceQueueDaemon=1, Thread-#=6, UnityChoreographer=1, UnityMain=1, droid-perf-watchdog=1, lab-threads=1, main=1, pool-#-thread-#=1}
+2026-12-30 16:28:47.388 CapybaraWeb[6657:24384] perf: 52 frames, main thread stalls 21 over 16.7 ms, 2 over 50 ms, longest 243.5 ms, runtime work 68 us avg, 464 us max | so far 282 s drawing, 5487 stalls, 129 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:48.394 CapybaraWeb[6657:24384] perf: 63 frames, main thread stalls 24 over 16.7 ms, 7 over 50 ms, longest 60.2 ms, runtime work 71 us avg, 525 us max | so far 283 s drawing, 5511 stalls, 136 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:49.423 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 21 over 16.7 ms, 7 over 50 ms, longest 117.9 ms, runtime work 87 us avg, 908 us max | so far 284 s drawing, 5532 stalls, 143 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 144 frames in 5.1 s (28.0 fps) through Metal, longest gap 425 ms
+2026-12-30 16:28:50.425 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 26 over 16.7 ms, 4 over 50 ms, longest 59.9 ms, runtime work 55 us avg, 207 us max | so far 285 s drawing, 5558 stalls, 147 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:51.444 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 28 over 16.7 ms, 2 over 50 ms, longest 53.6 ms, runtime work 51 us avg, 108 us max | so far 286 s drawing, 5586 stalls, 149 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:52.454 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 28 over 16.7 ms, 3 over 50 ms, longest 56.7 ms, runtime work 63 us avg, 618 us max | so far 287 s drawing, 5614 stalls, 152 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:53.458 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 29 over 16.7 ms, 3 over 50 ms, longest 59.8 ms, runtime work 51 us avg, 143 us max | so far 288 s drawing, 5643 stalls, 155 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:54.459 CapybaraWeb[6657:24384] perf: 63 frames, main thread stalls 27 over 16.7 ms, 2 over 50 ms, longest 59.7 ms, runtime work 71 us avg, 825 us max | so far 289 s drawing, 5670 stalls, 157 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 196 frames in 5.0 s (39.0 fps) through Metal, longest gap 219 ms
+2026-12-30 16:28:55.495 CapybaraWeb[6657:24384] perf: 66 frames, main thread stalls 28 over 16.7 ms, 4 over 50 ms, longest 56.1 ms, runtime work 63 us avg, 548 us max | so far 290 s drawing, 5698 stalls, 161 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:56.511 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 28 over 16.7 ms, 2 over 50 ms, longest 57.1 ms, runtime work 51 us avg, 127 us max | so far 291 s drawing, 5726 stalls, 163 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:57.539 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 30 over 16.7 ms, 1 over 50 ms, longest 53.9 ms, runtime work 52 us avg, 137 us max | so far 292 s drawing, 5756 stalls, 164 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:58.539 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 27 over 16.7 ms, 1 over 50 ms, longest 52.6 ms, runtime work 66 us avg, 948 us max | so far 293 s drawing, 5783 stalls, 165 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:28:59.542 CapybaraWeb[6657:24384] perf: 62 frames, main thread stalls 28 over 16.7 ms, 1 over 50 ms, longest 58.1 ms, runtime work 60 us avg, 270 us max | so far 294 s drawing, 5811 stalls, 166 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 224 frames in 5.0 s (44.4 fps) through Metal, longest gap 123 ms
+2026-12-30 16:29:00.589 CapybaraWeb[6657:24384] perf: 67 frames, main thread stalls 27 over 16.7 ms, 4 over 50 ms, longest 66.4 ms, runtime work 50 us avg, 115 us max | so far 295 s drawing, 5838 stalls, 170 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:01.595 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 28 over 16.7 ms, 1 over 50 ms, longest 55.4 ms, runtime work 65 us avg, 767 us max | so far 296 s drawing, 5866 stalls, 171 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:02.609 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 27 over 16.7 ms, 2 over 50 ms, longest 53.8 ms, runtime work 49 us avg, 91 us max | so far 297 s drawing, 5893 stalls, 173 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:03.619 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 27 over 16.7 ms, 1 over 50 ms, longest 52.2 ms, runtime work 56 us avg, 145 us max | so far 298 s drawing, 5920 stalls, 174 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: 210 frames in 5.0 s (42.0 fps) through Metal, longest gap 130 ms
+2026-12-30 16:29:04.636 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 24 over 16.7 ms, 5 over 50 ms, longest 80.5 ms, runtime work 57 us avg, 197 us max | so far 299 s drawing, 5944 stalls, 179 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:05.669 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 26 over 16.7 ms, 1 over 50 ms, longest 57.4 ms, runtime work 53 us avg, 129 us max | so far 300 s drawing, 5970 stalls, 180 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:06.692 CapybaraWeb[6657:24384] perf: 66 frames, main thread stalls 24 over 16.7 ms, 6 over 50 ms, longest 68.3 ms, runtime work 55 us avg, 187 us max | so far 301 s drawing, 5994 stalls, 186 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:07.708 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 26 over 16.7 ms, 3 over 50 ms, longest 75.3 ms, runtime work 68 us avg, 589 us max | so far 302 s drawing, 6020 stalls, 189 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:08.728 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 24 over 16.7 ms, 5 over 50 ms, longest 75.6 ms, runtime work 56 us avg, 140 us max | so far 303 s drawing, 6044 stalls, 194 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:09.746 CapybaraWeb[6657:24384] perf: 63 frames, main thread stalls 26 over 16.7 ms, 6 over 50 ms, longest 66.3 ms, runtime work 55 us avg, 136 us max | so far 304 s drawing, 6070 stalls, 200 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:10.772 CapybaraWeb[6657:24384] perf: 66 frames, main thread stalls 28 over 16.7 ms, 3 over 50 ms, longest 63.6 ms, runtime work 49 us avg, 108 us max | so far 305 s drawing, 6098 stalls, 203 over 50 ms, longest 578.4 ms, work max 10652 us
+I/lx: EGL: frame 12000 shown on Metal (1334x750), middle pixel 41,95,121,255
+2026-12-30 16:29:11.774 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 25 over 16.7 ms, 2 over 50 ms, longest 58.8 ms, runtime work 57 us avg, 148 us max | so far 306 s drawing, 6123 stalls, 205 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:12.789 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 29 over 16.7 ms, 2 over 50 ms, longest 55.6 ms, runtime work 52 us avg, 95 us max | so far 307 s drawing, 6152 stalls, 207 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:13.810 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 26 over 16.7 ms, 6 over 50 ms, longest 58.6 ms, runtime work 63 us avg, 457 us max | so far 308 s drawing, 6178 stalls, 213 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:14.811 CapybaraWeb[6657:24384] perf: 63 frames, main thread stalls 27 over 16.7 ms, 3 over 50 ms, longest 51.4 ms, runtime work 51 us avg, 125 us max | so far 309 s drawing, 6205 stalls, 216 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:15.829 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 26 over 16.7 ms, 3 over 50 ms, longest 54.3 ms, runtime work 54 us avg, 99 us max | so far 310 s drawing, 6231 stalls, 219 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:16.877 CapybaraWeb[6657:24384] perf: 67 frames, main thread stalls 24 over 16.7 ms, 6 over 50 ms, longest 67.8 ms, runtime work 55 us avg, 166 us max | so far 311 s drawing, 6255 stalls, 225 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:17.389 CapybaraWeb[6657:24624] droid-threads: 16 {FMODAudioDevice=1, FinalizerDaemon=1, FinalizerWatchdogDaemon=1, ReferenceQueueDaemon=1, Thread-#=6, UnityChoreographer=1, UnityMain=1, droid-perf-watchdog=1, lab-threads=1, main=1, pool-#-thread-#=1}
+2026-12-30 16:29:17.893 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 24 over 16.7 ms, 5 over 50 ms, longest 71.5 ms, runtime work 60 us avg, 184 us max | so far 312 s drawing, 6279 stalls, 230 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:18.919 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 24 over 16.7 ms, 5 over 50 ms, longest 64.5 ms, runtime work 55 us avg, 173 us max | so far 313 s drawing, 6303 stalls, 235 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:19.945 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 25 over 16.7 ms, 6 over 50 ms, longest 62.2 ms, runtime work 57 us avg, 104 us max | so far 314 s drawing, 6328 stalls, 241 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:20.991 CapybaraWeb[6657:24384] perf: 67 frames, main thread stalls 27 over 16.7 ms, 3 over 50 ms, longest 63.8 ms, runtime work 54 us avg, 125 us max | so far 315 s drawing, 6355 stalls, 244 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:22.025 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 25 over 16.7 ms, 5 over 50 ms, longest 55.9 ms, runtime work 51 us avg, 89 us max | so far 316 s drawing, 6380 stalls, 249 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:23.031 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 25 over 16.7 ms, 3 over 50 ms, longest 52.3 ms, runtime work 49 us avg, 142 us max | so far 317 s drawing, 6405 stalls, 252 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:24.052 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 24 over 16.7 ms, 6 over 50 ms, longest 64.8 ms, runtime work 55 us avg, 114 us max | so far 318 s drawing, 6429 stalls, 258 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:25.093 CapybaraWeb[6657:24384] perf: 66 frames, main thread stalls 24 over 16.7 ms, 8 over 50 ms, longest 67.5 ms, runtime work 53 us avg, 92 us max | so far 319 s drawing, 6453 stalls, 266 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:26.094 CapybaraWeb[6657:24384] perf: 63 frames, main thread stalls 23 over 16.7 ms, 6 over 50 ms, longest 62.1 ms, runtime work 54 us avg, 98 us max | so far 320 s drawing, 6476 stalls, 272 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:27.129 CapybaraWeb[6657:24384] perf: 67 frames, main thread stalls 22 over 16.7 ms, 7 over 50 ms, longest 62.7 ms, runtime work 66 us avg, 210 us max | so far 321 s drawing, 6498 stalls, 279 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:28.141 CapybaraWeb[6657:24384] perf: 64 frames, main thread stalls 21 over 16.7 ms, 8 over 50 ms, longest 99.5 ms, runtime work 61 us avg, 189 us max | so far 322 s drawing, 6519 stalls, 287 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:29.189 CapybaraWeb[6657:24384] perf: 67 frames, main thread stalls 25 over 16.7 ms, 6 over 50 ms, longest 68.8 ms, runtime work 53 us avg, 132 us max | so far 323 s drawing, 6544 stalls, 293 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:30.212 CapybaraWeb[6657:24384] perf: 65 frames, main thread stalls 22 over 16.7 ms, 8 over 50 ms, longest 73.8 ms, runtime work 53 us avg, 110 us max | so far 324 s drawing, 6566 stalls, 301 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:31.257 CapybaraWeb[6657:24384] perf: 66 frames, main thread stalls 23 over 16.7 ms, 7 over 50 ms, longest 62.1 ms, runtime work 56 us avg, 138 us max | so far 325 s drawing, 6589 stalls, 308 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:32.551 CapybaraWeb[6657:24384] perf: 66 frames, main thread stalls 23 over 16.7 ms, 6 over 50 ms, longest 307.7 ms, runtime work 67 us avg, 712 us max | so far 326 s drawing, 6612 stalls, 314 over 50 ms, longest 578.4 ms, work max 10652 us
+2026-12-30 16:29:33.604 CapybaraWeb[6657:24384] perf: 66 frames, main thread stalls 23 over 16.7 ms, 10 over 50 ms, longest 67.9 ms, runtime work 58 us avg, 165 us max | so far 327 s drawing, 6635 stalls, 324 over 50 ms, longest 578.4 ms, work max 10652 us
