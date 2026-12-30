@@ -1,0 +1,71 @@
+{
+ "app": {
+  "package": "com.DefaultCompany.FlappyBird",
+  "label": "Flappy Bird",
+  "version": "1.0",
+  "version_code": "1",
+  "min_sdk": "22",
+  "target_sdk": "30",
+  "name": "FlappyBird"
+ },
+ "when": "2026-12-30 06:00 UTC",
+ "run": "https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52689874288",
+ "commit": "b52d989cbc",
+ "route": "droid (Android-lite)",
+ "coverage_percent": 99.8,
+ "called_missing": [],
+ "called_missing_before_ai": null,
+ "ai_filled_called": [],
+ "reached_not_called": [
+  {
+   "member": "android.media.AudioManager.startBluetoothSco()",
+   "desc": "()V",
+   "callers": [
+    "com.unity3d.player.HFPStatus.requestHFPStat"
+   ]
+  },
+  {
+   "member": "android.media.AudioManager.stopBluetoothSco()",
+   "desc": "()V",
+   "callers": [
+    "com.unity3d.player.HFPStatus.c"
+   ]
+  },
+  {
+   "member": "android.view.PixelCopy.request()",
+   "desc": "(Landroid/view/SurfaceView;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V",
+   "callers": [
+    "com.unity3d.player.h$a.a"
+   ]
+  }
+ ],
+ "missing_classes": [
+  "android.view.PixelCopy (1)"
+ ],
+ "java_gaps": [
+  "NO HELPER  java/lang/invoke/MethodHandle.bindTo(Ljava/lang/Object;)Ljava/lang/invoke/MethodHandle;  x2",
+  "NO HELPER  java/lang/invoke/MethodHandle.invokeWithArguments([Ljava/lang/Object;)Ljava/lang/Object;  x2",
+  "NO HELPER  java/lang/invoke/MethodHandles$Lookup.in(Ljava/lang/Class;)Ljava/lang/invoke/MethodHandles$Lookup;  x2",
+  "NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflectSpecial(Ljava/lang/reflect/Method;Ljava/lang/Class;)Ljava/lang/invoke/MethodHandle;  x2"
+ ],
+ "java_used_at_run_time": [],
+ "play_services": [],
+ "native_libraries": [],
+ "native_translation": [],
+ "native_methods_hit": [],
+ "errors_caught": [],
+ "first_error": "",
+ "hung": [],
+ "bytecode_problems": [],
+ "ai": {
+  "enabled": false,
+  "status": "off"
+ },
+ "ai_classes": [],
+ "ios": null,
+ "became_iphone_parts": [],
+ "iphone_keeps_to_apple": [],
+ "summary": "0 Android parts called but not translated; 99.8% of Android uses covered",
+ "verdict": "Stopped by: nothing; it ran with no errors and no missing parts on the test run.",
+ "feedback": "APK2IPA missing-parts feedback v1\napp: Flappy Bird | package com.DefaultCompany.FlappyBird | version 1.0 | sdk 22-30\nconverter: b52d989cbc | 2026-12-30 06:00 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52689874288\nsummary: 0 Android parts called but not translated; 99.8% of Android uses covered\nverdict: Stopped by: nothing; it ran with no errors and no missing parts on the test run.\nreached-not-called:\n  android.media.AudioManager.startBluetoothSco()\n  android.media.AudioManager.stopBluetoothSco()\n  android.view.PixelCopy.request()\nmissing-classes:\n  android.view.PixelCopy (1)\njava:\n  NO HELPER  java/lang/invoke/MethodHandle.bindTo(Ljava/lang/Object;)Ljava/lang/invoke/MethodHandle;  x2\n  NO HELPER  java/lang/invoke/MethodHandle.invokeWithArguments([Ljava/lang/Object;)Ljava/lang/Object;  x2\n  NO HELPER  java/lang/invoke/MethodHandles$Lookup.in(Ljava/lang/Class;)Ljava/lang/invoke/MethodHandles$Lookup;  x2\n  NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflectSpecial(Ljava/lang/reflect/Method;Ljava/lang/Class;)Ljava/lang/invoke/MethodHandle;  x2\nend"
+}
