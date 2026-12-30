@@ -100,6 +100,12 @@ public final class Main {
                 else if (cmd.equals("tile")) { res = lab.droid.Tiles.link("lab://lab-tile?n=" + p[1]) ? "ok" : "FAIL"; be.run(800); }   // a Control Center control tapped
                 else if (cmd.equals("push")) { res = HeadlessExtras.testPush(s.substring(5)) ? "ok" : "FAIL (the app never registered for push)"; if (!res.equals("ok")) ok = false; be.run(400); }
                 else if (cmd.equals("back")) { be.back(); be.run(400); res = "ok"; }
+                else if (cmd.equals("threads")) {   // how many threads the app has now, Java ones by name and all of the process's (a thread-leak hunt)
+                    java.util.Map<String, Integer> by = new java.util.TreeMap<String, Integer>();
+                    for (Thread t : Thread.getAllStackTraces().keySet()) { String k = t.getName().replaceAll("[0-9]+", "#"); Integer c = by.get(k); by.put(k, c == null ? 1 : c + 1); }
+                    String[] tasks = new File("/proc/self/task").list();
+                    res = "java " + Thread.activeCount() + ", process " + (tasks == null ? "?" : String.valueOf(tasks.length)) + " " + by;
+                }
                 else if (cmd.equals("histo")) { res = histo(new File(out, "histo-" + p[1] + ".txt")); }   // what holds memory (a long run's leak hunt)
                 else if (cmd.equals("rotate")) { be.setOrientation(p[1]); Droid.requestLayout(); be.run(200); res = "ok"; }
                 else if (cmd.equals("shot")) { be.run(50); be.screenshot(new File(out, p[1] + ".png")); res = "saved " + p[1] + ".png"; NativeBench.stuck(); }
