@@ -90,7 +90,7 @@ final class IWeb implements NWeb {
                 String args = o.optJSONArray("a") == null ? "[]" : o.optJSONArray("a").toString();
                 long t0 = System.nanoTime();
                 if (sink != null) r = sink.bridge(o.optString("o"), o.optString("m"), args);
-                if (TRACE && calls++ < 60) trace("call " + o.optString("o") + "." + o.optString("m") + " " + cut(args) + " -> " + cut(r) + " in " + (System.nanoTime() - t0) / 1000000 + " ms" + (loading > 0 ? " INSIDE loadHTMLString" : "") + (NSThread.isMainThread() ? "" : " off the main thread") + (sink == null ? " (no app side)" : ""));
+                if (TRACE && calls++ < 60) trace("call " + o.optString("o") + "." + o.optString("m") + " " + cut(args) + " -> " + cut(r) + " in " + (System.nanoTime() - t0) / 1000000 + " ms" + (loading > 0 ? " INSIDE loadHTMLString" : "") + (NSThread.getCurrentThread().isMainThread() ? "" : " off the main thread") + (sink == null ? " (no app side)" : ""));
             } catch (Throwable t) { Droid.report("JavaScript interface call", t); }
             done.invoke(r == null ? null : new NSString(r));
             return;
