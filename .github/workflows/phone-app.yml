@@ -175,7 +175,7 @@ jobs:
           cp state/conversions.json "$data/Library/Application Support/"
           shot() { sleep "${2:-0}"; xcrun simctl io "$udid" screenshot "$GITHUB_WORKSPACE/out/shots2/$1.png"; }
           SIMCTL_CHILD_APKLAB_TEST_TOKEN="$GH_TOKEN" SIMCTL_CHILD_APKLAB_TEST_REPO="${{ github.repository }}" \
-          SIMCTL_CHILD_APKLAB_TEST_OPEN_LATEST=1 xcrun simctl launch "$udid" "$BUNDLE"
+          SIMCTL_CHILD_APKLAB_TEST_OPEN_LATEST=1 SIMCTL_CHILD_APKLAB_TEST_SHARE=1 xcrun simctl launch "$udid" "$BUNDLE"
           log="$data/Library/Caches/apklab-test.log"
           for i in $(seq 60); do grep -q "done=" "$log" 2>/dev/null && break; sleep 2; done
           shot 06-result 1
@@ -186,6 +186,7 @@ jobs:
           ipa=$(ls "$data"/Documents/IPAs/*.ipa | head -1)
           unzip -l "$ipa" | head -15
           unzip -l "$ipa" | grep -q "Payload/.*\.app/Info.plist" && echo "IPA_OK"
+          grep -Eq "share=[1-9][0-9]* link=[1-9]" "$log" && echo "SHARE_OK: the report for the developer came with the result" || echo "::warning::no report for the developer came with the result"
           cp "$log" state/apklab-test-2.log
           grep -q "downloaded=" "$log" || { echo "::error::the app did not download the IPA"; exit 1; }
       - uses: actions/upload-artifact@v4

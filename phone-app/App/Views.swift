@@ -644,6 +644,7 @@ struct DetailView: View {
                 Text("It's the \(c.reportArtifact ?? "missing-parts") download at the bottom of the run's page.")
                     .font(.caption).foregroundStyle(.secondary)
             }
+            if lab.shareReports, let t = c.shareText { ShareReportButton(text: t) }
         }
     }
 
@@ -1001,6 +1002,13 @@ struct SettingsView: View {
                 } header: {
                     Text("Offline")
                 }
+                Section {
+                    Toggle("Offer to share reports with the developer", isOn: $lab.shareReports)
+                } header: {
+                    Text("Sharing reports")
+                } footer: {
+                    Text("Off unless you turn it on. When it's on, a finished conversion shows a Share button: you see the report first, and sharing it opens a GitHub issue on \(Lab.developer) with it filled in, for you to submit or close. Only the report goes: no app, IPA, token, links or user names. Issues there are public.")
+                }
                 if lab.labReady { AIKeySection() }
                 Section {
                     Toggle("Download the IPA when it's ready", isOn: $lab.autoDownload)
@@ -1111,5 +1119,43 @@ struct WhichLabSection: View {
         } footer: {
             Text("Signing in finds your own copy of the lab on your GitHub. Type another owner/repo only if you want to use a different one.")
         }
+    }
+}
+
+/// "Share with the developer": the report exactly as it would go, then GitHub's new-issue page with it filled in.
+/// Nothing is sent from the app; the person presses Submit on GitHub, or doesn't.
+struct ShareReportButton: View {
+    let text: String
+    @State private var showing = false
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        Button { showing = true } label: { Label("Share with the developer", systemImage: "paperplane") }
+            .buttonStyle(PillButtonStyle(colors: Look.grey, small: true))
+            .sheet(isPresented: $showing) {
+                NavigationStack {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 14) {
+                            Text("This is all that would be shared. Open on GitHub fills in a new issue on \(Lab.developer) with it; read it there and press Submit, or close the page. Issues there are public and show your GitHub name.")
+                                .font(.subheadline).foregroundStyle(.secondary)
+                            Text(text).font(.system(.caption, design: .monospaced)).textSelection(.enabled)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(12).background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 12))
+                        }
+                        .padding()
+                    }
+                    .navigationTitle("Share the report?")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) { Button("Not now") { showing = false } }
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button("Open on GitHub") {
+                                if let u = Lab.shareLink(text) { openURL(u) }
+                                showing = false
+                            }
+                        }
+                    }
+                }
+            }
     }
 }

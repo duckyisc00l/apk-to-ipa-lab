@@ -23,13 +23,14 @@ struct APKLabApp: App {
 
 /// Simulator checks drive the app through launch environment variables (Debug builds only; the IPA you install is a
 /// Release build and has none of this). APKLAB_TEST_TOKEN signs in, APKLAB_TEST_FILE (a file in Documents) or
-/// APKLAB_TEST_LINK starts a conversion, APKLAB_TEST_OPEN_LATEST opens the newest conversion.
+/// APKLAB_TEST_LINK starts a conversion, APKLAB_TEST_OPEN_LATEST opens the newest conversion, APKLAB_TEST_SHARE turns on sharing reports.
 enum TestHooks {
     @MainActor
     static func run(_ lab: Lab) async {
         #if DEBUG
         let env = ProcessInfo.processInfo.environment
         if let repo = env["APKLAB_TEST_REPO"], !repo.isEmpty { lab.pickLab(repo) }
+        if env["APKLAB_TEST_SHARE"] == "1" { lab.shareReports = true }
         if let t = env["APKLAB_TEST_TOKEN"], !t.isEmpty, lab.token == nil {
             do {
                 try await lab.signIn(token: t)

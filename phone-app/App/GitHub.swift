@@ -214,15 +214,17 @@ final class GitHub {
     }
 
     /// Fallback when the annotation can't be read: the release NAME-ipa-RUNNUMBER and its .ipa.
-    func release(forRunNumber n: Int) async -> (ipa: String?, page: String?)? {
+    func release(forRunNumber n: Int) async -> (ipa: String?, page: String?, share: String?)? {
         guard let rels = try? await call("GET", "/repos/\(repo)/releases?per_page=50", what: "the releases") as? [[String: Any]] else { return nil }
         let pattern = try! NSRegularExpression(pattern: "-ipa-\(n)(-a\\d+)?$")
         for rel in rels {
             guard let tag = rel["tag_name"] as? String,
                   pattern.firstMatch(in: tag, range: NSRange(tag.startIndex..., in: tag)) != nil else { continue }
-            let ipa = (rel["assets"] as? [[String: Any]] ?? [])
-                .first { ($0["name"] as? String ?? "").hasSuffix(".ipa") }?["browser_download_url"] as? String
-            return (ipa, rel["html_url"] as? String)
+            let assets = rel["assets"] as? [[String: Any]] ?? []
+            func url(_ suffix: String) -> String? {
+                assets.first { ($0["name"] as? String ?? "").hasSuffix(suffix) }?["browser_download_url"] as? String
+            }
+            return (url(".ipa"), rel["html_url"] as? String, url("-report-for-developer.txt"))
         }
         return nil
     }

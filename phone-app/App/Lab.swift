@@ -46,6 +46,7 @@ struct Conversion: Codable, Identifiable, Hashable {
     var aiStatus: String?       // what the run says the AI fill-in did
     var aiFilled: Int?
     var reportArtifact: String?
+    var shareText: String?      // the report cut down for the developer (title on line 1); shown before anything is shared
 }
 
 @MainActor
@@ -61,6 +62,8 @@ final class Lab: ObservableObject {
     @Published var aiOn: Bool { didSet { UserDefaults.standard.set(aiOn, forKey: "aiOn") } }
     /// the converted app runs with no internet, as in airplane mode (the lab's "offline" setting)
     @Published var offline: Bool { didSet { UserDefaults.standard.set(offline, forKey: "offline") } }
+    /// offer to share each report with the developer (a GitHub issue the person submits themselves): off unless turned on
+    @Published var shareReports: Bool { didSet { UserDefaults.standard.set(shareReports, forKey: "shareReports") } }
     @Published var aiProvider: String { didSet { UserDefaults.standard.set(aiProvider, forKey: "aiProvider") } }
     var aiSetting: String {
         let p = aiProvider.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -99,6 +102,7 @@ final class Lab: ObservableObject {
         autoDownload = UserDefaults.standard.object(forKey: "autoDownload") as? Bool ?? true
         aiOn = UserDefaults.standard.bool(forKey: "aiOn")
         offline = UserDefaults.standard.bool(forKey: "offline")
+        shareReports = UserDefaults.standard.bool(forKey: "shareReports")
         aiProvider = UserDefaults.standard.string(forKey: "aiProvider") ?? "claude"
         token = Keychain.load()
         conversions = Lab.loadSaved()
@@ -535,10 +539,14 @@ final class Lab: ObservableObject {
         }
         var ipa = result?["ipa_url"] as? String
         var page = result?["release_url"] as? String
+        var share = result?["report_for_developer_url"] as? String
         if (ipa ?? "").isEmpty, let n = run["run_number"] as? Int, let rel = await gh.release(forRunNumber: n) {
             ipa = rel.ipa
             page = rel.page
+            share = rel.share
         }
+        // the shareable report is a public file on the release; it stays on this phone unless the person shares it
+        let shareText = await Lab.text(at: share)
         update(id) {
             if let n = result?["name"] as? String, !n.isEmpty { $0.title = n }
             $0.engine = result?["engine"] as? String
@@ -546,6 +554,7 @@ final class Lab: ObservableObject {
             if let m = result?["missing_parts"] as? String, !m.isEmpty { $0.missingParts = m }
             $0.missingCalled = result?["missing_called"] as? Int
             $0.reportArtifact = result?["missing_parts_artifact"] as? String
+            if let shareText, !shareText.isEmpty { $0.shareText = shareText }
             if let ai = result?["ai"] as? [String: Any] {
                 $0.aiStatus = ai["status"] as? String
                 $0.aiFilled = ai["filled"] as? Int
@@ -569,7 +578,28 @@ final class Lab: ObservableObject {
         }
         let now = conversions.first { $0.id == id }
         log("done=\(now?.phase.rawValue ?? "?") ipa=\(now?.ipaURL ?? "") missing=\(now?.missingParts ?? "-")")
+        log("share=\(now?.shareText?.count ?? 0) link=\(now?.shareText.map { Lab.shareLink($0)?.absoluteString.count ?? 0 } ?? 0)")
         if now?.phase == .ready, autoDownload, now?.localIPA == nil { await download(id) }
+    }
+
+    static let developer = "duckyisc00l/apk-to-ipa-lab"
+
+    /// A new issue on the developer's repo with the report filled in (line 1 the title, the rest the body). Opening it
+    /// sends nothing: the person reads it on GitHub and presses Submit there, under their own account.
+    static func shareLink(_ text: String) -> URL? {
+        let parts = text.split(separator: "\n", maxSplits: 1, omittingEmptySubsequences: false)
+        let title = parts.first.map(String.init) ?? "Missing parts"
+        let body = parts.count > 1 ? String(parts[1]).trimmingCharacters(in: .newlines) : ""
+        let ok = CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~")
+        func enc(_ s: String) -> String { s.addingPercentEncoding(withAllowedCharacters: ok) ?? "" }
+        return URL(string: "https://github.com/\(developer)/issues/new?title=\(enc(title))&body=\(enc(body))")
+    }
+
+    nonisolated static func text(at link: String?) async -> String? {
+        guard let link, let u = URL(string: link), u.scheme == "https",
+              let (data, resp) = try? await URLSession.shared.data(from: u), (resp as? HTTPURLResponse)?.statusCode == 200
+        else { return nil }
+        return String(decoding: data.prefix(16_000), as: UTF8.self)
     }
 
     /// "web / sim (https://…, Name) / arm" -> "iPhone Simulator check"
