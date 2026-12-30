@@ -1,0 +1,184 @@
+{
+ "app": {
+  "package": "com.Revenko.org.CapybaraAdventure",
+  "label": "Capybara Adventure",
+  "version": "1.1.4",
+  "version_code": "10",
+  "min_sdk": "24",
+  "target_sdk": "34",
+  "name": "CapybaraAdventure"
+ },
+ "when": "2026-12-30 05:52 UTC",
+ "run": "https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52689867021",
+ "commit": "b52d989cbc",
+ "route": "droid (Android-lite)",
+ "coverage_percent": 99.4,
+ "called_missing": [],
+ "called_missing_before_ai": null,
+ "ai_filled_called": [],
+ "reached_not_called": [
+  {
+   "member": "android.media.AudioManager.startBluetoothSco()",
+   "desc": "()V",
+   "callers": [
+    "com.unity3d.player.HFPStatus.requestHFPStat"
+   ]
+  },
+  {
+   "member": "android.media.AudioManager.stopBluetoothSco()",
+   "desc": "()V",
+   "callers": [
+    "com.unity3d.player.HFPStatus.c"
+   ]
+  },
+  {
+   "member": "android.net.ConnectivityManager.getBackgroundDataSetting()",
+   "desc": "()Z",
+   "callers": [
+    "com.unity3d.services.core.device.Device.isUsingWifi"
+   ]
+  },
+  {
+   "member": "android.net.http.SslError.getUrl()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "com.unity3d.services.ads.webplayer.WebPlayerView$WebPlayerClient.onReceivedSslError"
+   ]
+  },
+  {
+   "member": "android.view.PixelCopy.request()",
+   "desc": "(Landroid/view/SurfaceView;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V",
+   "callers": [
+    "com.unity3d.player.h$a.a"
+   ]
+  },
+  {
+   "member": "android.webkit.ClientCertRequest.getHost()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "com.unity3d.services.ads.webplayer.WebPlayerView$WebPlayerClient.onReceivedClientCertRequest"
+   ]
+  },
+  {
+   "member": "android.webkit.ClientCertRequest.getPort()",
+   "desc": "()I",
+   "callers": [
+    "com.unity3d.services.ads.webplayer.WebPlayerView$WebPlayerClient.onReceivedClientCertRequest"
+   ]
+  },
+  {
+   "member": "android.webkit.RenderProcessGoneDetail.didCrash()",
+   "desc": "()Z",
+   "callers": [
+    "com.unity3d.services.core.webview.WebViewApp$WebAppClient$2.<init>"
+   ]
+  },
+  {
+   "member": "android.webkit.RenderProcessGoneDetail.rendererPriorityAtExit()",
+   "desc": "()I",
+   "callers": [
+    "com.unity3d.services.core.webview.WebViewApp$WebAppClient$2.<init>"
+   ]
+  },
+  {
+   "member": "android.webkit.WebSettings.setLightTouchEnabled()",
+   "desc": "(Z)V",
+   "callers": [
+    "com.unity3d.services.core.webview.WebView.<init>"
+   ]
+  },
+  {
+   "member": "android.webkit.WebViewClient.onFormResubmission()",
+   "desc": "(Landroid/webkit/WebView;Landroid/os/Message;Landroid/os/Message;)V",
+   "callers": [
+    "com.unity3d.services.ads.webplayer.WebPlayerView$WebPlayerClient.onFormResubmission"
+   ]
+  },
+  {
+   "member": "android.webkit.WebViewClient.onReceivedClientCertRequest()",
+   "desc": "(Landroid/webkit/WebView;Landroid/webkit/ClientCertRequest;)V",
+   "callers": [
+    "com.unity3d.services.ads.webplayer.WebPlayerView$WebPlayerClient.onReceivedClientCertRequest"
+   ]
+  },
+  {
+   "member": "android.webkit.WebViewClient.onReceivedHttpAuthRequest()",
+   "desc": "(Landroid/webkit/WebView;Landroid/webkit/HttpAuthHandler;Ljava/lang/String;Ljava/lang/String;)V",
+   "callers": [
+    "com.unity3d.services.ads.webplayer.WebPlayerView$WebPlayerClient.onReceivedHttpAuthRequest"
+   ]
+  },
+  {
+   "member": "android.webkit.WebViewClient.onReceivedLoginRequest()",
+   "desc": "(Landroid/webkit/WebView;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+   "callers": [
+    "com.unity3d.services.ads.webplayer.WebPlayerView$WebPlayerClient.onReceivedLoginRequest"
+   ]
+  },
+  {
+   "member": "android.webkit.WebViewClient.onReceivedSslError()",
+   "desc": "(Landroid/webkit/WebView;Landroid/webkit/SslErrorHandler;Landroid/net/http/SslError;)V",
+   "callers": [
+    "com.unity3d.services.ads.webplayer.WebPlayerView$WebPlayerClient.onReceivedSslError"
+   ]
+  },
+  {
+   "member": "android.webkit.WebViewClient.onUnhandledKeyEvent()",
+   "desc": "(Landroid/webkit/WebView;Landroid/view/KeyEvent;)V",
+   "callers": [
+    "com.unity3d.services.ads.webplayer.WebPlayerView$WebPlayerClient.onUnhandledKeyEvent"
+   ]
+  },
+  {
+   "member": "android.webkit.WebViewClient.shouldOverrideKeyEvent()",
+   "desc": "(Landroid/webkit/WebView;Landroid/view/KeyEvent;)Z",
+   "callers": [
+    "com.unity3d.services.ads.webplayer.WebPlayerView$WebPlayerClient.shouldOverrideKeyEvent"
+   ]
+  }
+ ],
+ "missing_classes": [
+  "android.net.http.SslError (3)",
+  "android.webkit.ClientCertRequest (2)",
+  "android.webkit.RenderProcessGoneDetail (2)",
+  "android.view.PixelCopy (1)"
+ ],
+ "java_gaps": [
+  "NO HELPER  java/lang/invoke/MethodHandle.bindTo(Ljava/lang/Object;)Ljava/lang/invoke/MethodHandle;  x2",
+  "NO HELPER  java/lang/invoke/MethodHandle.invokeWithArguments([Ljava/lang/Object;)Ljava/lang/Object;  x2",
+  "NO HELPER  java/lang/invoke/MethodHandles$Lookup.in(Ljava/lang/Class;)Ljava/lang/invoke/MethodHandles$Lookup;  x2",
+  "NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflectSpecial(Ljava/lang/reflect/Method;Ljava/lang/Class;)Ljava/lang/invoke/MethodHandle;  x2"
+ ],
+ "java_used_at_run_time": [],
+ "play_services": [],
+ "native_libraries": [
+  "lib_burst_generated.so",
+  "libil2cpp.so",
+  "libmain.so",
+  "libunity.so"
+ ],
+ "native_translation": [
+  "lib_burst_generated.so: code 101 KB, data 6 KB, 104 pointers, 149 exports, ADRP re-aimed 924, canary loads 0, thread pointer stubs 0, unwind table fixes 0",
+  "libil2cpp.so: code 60694 KB, data 7057 KB, 433106 pointers, 2358 exports, ADRP re-aimed 385508, canary loads 0, thread pointer stubs 1837, unwind table fixes 6659",
+  "libmain.so: code 3 KB, data 4 KB, 20 pointers, 8 exports, ADRP re-aimed 19, canary loads 0, thread pointer stubs 1, unwind table fixes 0",
+  "libunity.so: code 17488 KB, data 1313 KB, 29320 pointers, 6 exports, ADRP re-aimed 35424, canary loads 0, thread pointer stubs 2731, unwind table fixes 1",
+  "  note: x18 (cleared by Apple's kernel): 5038 instructions moved to stubs that keep it per thread",
+  "imports: 411 bound (236 shim), 2 missing: __system_property_read gethostbyaddr"
+ ],
+ "native_methods_hit": [],
+ "errors_caught": [],
+ "first_error": "",
+ "hung": [],
+ "bytecode_problems": [],
+ "ai": {
+  "enabled": false,
+  "status": "off"
+ },
+ "ai_classes": [],
+ "ios": null,
+ "became_iphone_parts": [],
+ "iphone_keeps_to_apple": [],
+ "summary": "0 Android parts called but not translated; 4 native libraries; 99.4% of Android uses covered",
+ "verdict": "Stopped by: nothing; it ran with no errors and no missing parts on the test run.",
+ "feedback": "APK2IPA missing-parts feedback v1\napp: Capybara Adventure | package com.Revenko.org.CapybaraAdventure | version 1.1.4 | sdk 24-34\nconverter: b52d989cbc | 2026-12-30 05:52 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52689867021\nsummary: 0 Android parts called but not translated; 4 native libraries; 99.4% of Android uses covered\nverdict: Stopped by: nothing; it ran with no errors and no missing parts on the test run.\nreached-not-called:\n  android.media.AudioManager.startBluetoothSco()\n  android.media.AudioManager.stopBluetoothSco()\n  android.net.ConnectivityManager.getBackgroundDataSetting()\n  android.net.http.SslError.getUrl()\n  android.view.PixelCopy.request()\n  android.webkit.ClientCertRequest.getHost()\n  android.webkit.ClientCertRequest.getPort()\n  android.webkit.RenderProcessGoneDetail.didCrash()\n  android.webkit.RenderProcessGoneDetail.rendererPriorityAtExit()\n  android.webkit.WebSettings.setLightTouchEnabled()\n  android.webkit.WebViewClient.onFormResubmission()\n  android.webkit.WebViewClient.onReceivedClientCertRequest()\n  android.webkit.WebViewClient.onReceivedHttpAuthRequest()\n  android.webkit.WebViewClient.onReceivedLoginRequest()\n  android.webkit.WebViewClient.onReceivedSslError()\n  android.webkit.WebViewClient.onUnhandledKeyEvent()\n  android.webkit.WebViewClient.shouldOverrideKeyEvent()\nmissing-classes:\n  android.net.http.SslError (3)\n  android.webkit.ClientCertRequest (2)\n  android.webkit.RenderProcessGoneDetail (2)\n  android.view.PixelCopy (1)\njava:\n  NO HELPER  java/lang/invoke/MethodHandle.bindTo(Ljava/lang/Object;)Ljava/lang/invoke/MethodHandle;  x2\n  NO HELPER  java/lang/invoke/MethodHandle.invokeWithArguments([Ljava/lang/Object;)Ljava/lang/Object;  x2\n  NO HELPER  java/lang/invoke/MethodHandles$Lookup.in(Ljava/lang/Class;)Ljava/lang/invoke/MethodHandles$Lookup;  x2\n  NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflectSpecial(Ljava/lang/reflect/Method;Ljava/lang/Class;)Ljava/lang/invoke/MethodHandle;  x2\nnative:\n  lib_burst_generated.so\n  libil2cpp.so\n  libmain.so\n  libunity.so\nend"
+}
