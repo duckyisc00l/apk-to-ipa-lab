@@ -1,0 +1,433 @@
+2026-12-30 06:26:57.347 Charades[4046:19196] perf: probe on
+2026-12-30 06:26:57.627 Charades[4046:19196] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+I/IL2CPP: JNI_OnLoad
+lx: JNI_OnLoad libil2cpp.so -> 0x10006
+lx: JNI_OnLoad libmain.so -> 0x10006
+lx: JNI_OnLoad libunity.so -> 0x10006
+lx: 8 translated libraries started
+lx: libAdaptivePerformanceAndroid.so code at 0x1063bc000, data at 0x10acf8000
+lx: libAdaptivePerformanceHint.so code at 0x1063c0000, data at 0x10acfc000
+lx: libAdaptivePerformanceThermalHeadroom.so code at 0x1063c4000, data at 0x10ad00000
+lx: libAndroidCpuUsage.so code at 0x1063c8000, data at 0x10ad04000
+lx: lib_burst_generated.so code at 0x1063cc000, data at 0x10ad08000
+lx: libil2cpp.so code at 0x1063e8000, data at 0x10ad0c000
+lx: libmain.so code at 0x1089a8000, data at 0x10b22c000
+lx: libunity.so code at 0x1089ac000, data at 0x10b230000
+2026-12-30 06:26:57.793 Charades[4046:19563] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-30 06:26:57.796 Charades[4046:19563] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-30 06:26:57.814 Charades[4046:19563] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@11fb62d0)
+2026-12-30 06:26:57.820 Charades[4046:19563] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@11fb8c60)
+2026-12-30 06:26:58.029 Charades[4046:19196] droid: data in this app's own folder
+2026-12-30 06:26:58.088 Charades[4046:19196] droid: language en (1 texts; phone: [en-US])
+2026-12-30 06:26:58.089 Charades[4046:19196] droid: locale en_US
+2026-12-30 06:26:58.090 Charades[4046:19196] droid: start com.feliarroyo.charades density 3.0 screen 1206x2334
+2026-12-30 06:26:58.258 Charades[4046:19563] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-30 06:26:58.260 Charades[4046:19563] netcheck: KeyStore BKS ok (0 entries)
+2026-12-30 06:26:58.289 Charades[4046:19196] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-30 06:26:58.298 Charades[4046:19196] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-30 06:26:58.300 Charades[4046:19196] droid-check: reflection stack arguments ok
+2026-12-30 06:26:58.301 Charades[4046:19196] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-30 06:26:58.494 Charades[4046:19196] perf: slow draw 153 ms in android.widget.FrameLayout#ffffffff 0x0
+2026-12-30 06:26:58.734 Charades[4046:19196] droid: game controller 10 connected: Gamepad (player 1)
+2026-12-30 06:26:58.770 Charades[4046:19196] W/GameSDKManager: gamesdk system service is not available
+I/lx-jni: native first called: load(Ljava/lang/String;)Z
+I/IL2CPP: JNI_OnLoad
+I/lx-jni: native first called: initJni(Landroid/content/Context;)V
+I/lx-jni: native first called: initCamera2Jni()V
+I/lx-jni: native first called: initHFPStatusJni()V
+2026-12-30 06:26:58.801 Charades[4046:19196] droid: resume com.unity3d.player.UnityPlayerActivity
+I/lx-jni: native first called: nativeRestartActivityIndicator()V
+I/lx-jni: native first called: nativeUpdateOrientationLockState(I)V
+2026-12-30 06:26:58.812 Charades[4046:19196] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+2026-12-30 06:26:58.815 Charades[4046:19196] droid: SurfaceView 1206x2334 attached, 1 callbacks: surface created
+2026-12-30 06:26:58.901 Charades[4046:19582] perf: warmed the main font in 549 ms (background, from main())
+2026-12-30 06:26:59.086 Charades[4046:19196] droid: app resume (com.unity3d.player.UnityPlayerActivity)
+2026-12-30 06:26:59.100 Charades[4046:19196] perf: first frame 16973 ms after launch, 1754 ms after main()
+2026-12-30 06:26:59.101 Charades[4046:19196] perf: startup (ms after main): app delegate 96, didFinishLaunching 283, native libraries 381, droid start 744, Application made 745, providers 746, Application.onCreate 950, window 971, UnityPlayerActivity resumed 1457, UnityPlayerActivity.onCreate 1465, first frame 1754
+2026-12-30 06:26:59.102 Charades[4046:19196] perf: stall 444 ms = app code (taps, posts) 66 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 1 ms), drawing 167 ms (7 views), other 210 ms
+2026-12-30 06:26:59.102 Charades[4046:19196] perf: flat views 3, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-30 06:26:59.104 Charades[4046:19196] droid: window focus -> android.app.Activity$1 (held 301 ms for its threads)
+2026-12-30 06:26:59.105 Charades[4046:19196] droid: SurfaceView surface held 290 ms for the app's threads
+2026-12-30 06:26:59.105 Charades[4046:19196] droid: SurfaceView 1206x2334 attached, 1 callbacks: surface created
+I/lx-jni: native first called: nativeRecreateGfxState(ILandroid/view/Surface;)V
+2026-12-30 06:26:59.141 Charades[4046:19563] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-30 06:26:59.190 Charades[4046:19196] frames: display link silent, using timers at 60 Hz
+2026-12-30 06:26:59.191 Charades[4046:19196] perf: stall 51 ms = app code (taps, posts) 50 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 0 ms
+I/lx: ANativeWindow from a Surface: 1206x2334
+I/lx-jni: native first called: nativeFocusChanged(Z)V
+I/lx-jni: native first called: nativeSendSurfaceChangedEvent()V
+I/lx-jni: native first called: nativeResume()V
+I/lx-jni: native first called: nativeRender()Z
+lx: /proc/cpuinfo written for a 64-bit app
+I/Unity: MemoryManager: Using 'Dynamic Heap' Allocator.
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/e6a604a120da59374afa51ca078c1199: No such file or directory
+lx-jni: Java exception seen by native code: java.io.FileNotFoundException: /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/Android/obb/com.feliarroyo.charades/main.1.com.feliarroyo.charades.obb: open failed: ENOENT (No such file or directory)
+I/lx-jni: native first called: invoke(JLjava/lang/Class;Ljava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;
+I/Unity: SystemInfo CPU = ARM64 FP ASIMD AES, Cores = 3, Memory = 7168mb
+
+I/Unity: SystemInfo ARM big.LITTLE configuration: 3 big (mask: 0x7), 0 little (mask: 0x0)
+
+I/Unity: ApplicationInfo com.feliarroyo.charades version 2026.12.02
+
+I/Unity: Built from '2021.3/respin/2021.3.45f2-0da89fac8e' branch, Version '2021.3.45f2 (88f88f591b2e)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Enabled'
+
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/files/il2cpp/unity.ver: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/files/il2cpp/unity.ver: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/files/il2cpp: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/files/il2cpp: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/files/il2cpp/Resources: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/files/il2cpp/Resources/System.Drawing.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/files/il2cpp/Resources/System.Drawing.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/files/il2cpp/Resources/System.Drawing.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/files/il2cpp/Metadata: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/files/il2cpp/Resources/System.Drawing.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/files/il2cpp/Resources/System.Drawing.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+2026-12-30 06:26:59.661 Charades[4046:19196] perf: 7 frames, main thread stalls 4 over 16.7 ms, 2 over 50 ms, longest 444.1 ms, runtime work 296 us avg, 1673 us max | so far 1 s drawing, 4 stalls, 2 over 50 ms, longest 444.1 ms, work max 1673 us
+lx: stat assets/bin/Data/data.unity3d: No such file or directory
+lx: stat assets/bin/Data/data.unity3d: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/E2E68027-B9AA-4071-8F52-9BD876A4B390/Charades.app/droid/base.apk/assets/bin/Data/globalgamemanagers.resG: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/E2E68027-B9AA-4071-8F52-9BD876A4B390/Charades.app/droid/base.apk/assets/bin/Data/globalgamemanagers.res: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/E2E68027-B9AA-4071-8F52-9BD876A4B390/Charades.app/droid/base.apk/assets/bin/Data/globalgamemanagers.resS: Not a directory
+lx: stat assets/bin/Data/data.unity3d: No such file or directory
+I/Unity: Company Name: Felipe Arroyo
+I/Unity: Product Name: Charadas
+I/lx: Vulkan: the app opened libvulkan.so
+lx: dlsym(libvulkan.so, vkGetInstanceProcAddr) -> found
+lx: dlsym(libvulkan.so, vkGetInstanceProcAddr) -> found
+I/lx: Vulkan: not in this app (no library asked for it), so engines use OpenGL ES
+I/lx: EGL: OpenGL ES drawn through Metal (ANGLE)
+I/lx: EGL: ANGLE 1.5 on Metal (1.5 (ANGLE 2.1.1 git hash: d39da9a2abc4))
+I/lx: EGL: ANGLE gave an OpenGL ES 3.0 context
+I/lx: EGL: window surface on Metal, 1206x2334
+lx: dlsym glFramebufferTexture3D: not found
+lx: dlsym glGetTexLevelParameterfv: not found
+lx: dlsym glGetTexLevelParameteriv: not found
+lx: dlsym glTexImage2DMultisample: not found
+lx: dlsym glFramebufferTexture: not found
+lx: dlsym glProgramUniform1fv: not found
+lx: dlsym glProgramUniform1iv: not found
+lx: dlsym glProgramUniform2fv: not found
+lx: dlsym glProgramUniform2iv: not found
+lx: dlsym glProgramUniform3fv: not found
+lx: dlsym glProgramUniform3iv: not found
+lx: dlsym glProgramUniform4fv: not found
+lx: dlsym glProgramUniform4iv: not found
+lx: dlsym glProgramUniformMatrix2fv: not found
+lx: dlsym glProgramUniformMatrix3fv: not found
+lx: dlsym glProgramUniformMatrix4fv: not found
+lx: dlsym glProgramUniformMatrix2x3fv: not found
+lx: dlsym glProgramUniformMatrix3x2fv: not found
+lx: dlsym glProgramUniformMatrix2x4fv: not found
+lx: dlsym glProgramUniformMatrix4x2fv: not found
+lx: dlsym glProgramUniformMatrix3x4fv: not found
+lx: dlsym glProgramUniformMatrix4x3fv: not found
+lx: dlsym glProgramUniform1uiv: not found
+lx: dlsym glProgramUniform2uiv: not found
+W/lx: GL function glTexImage2DMultisample isn't in ANGLE
+D/Unity:  GL_AMD_performance_monitor GL_ANGLE_blob_cache GL_ANGLE_client_arrays GL_ANGLE_clip_cull_distance GL_ANGLE_compressed_texture_etc GL_ANGLE_depth_texture GL_ANGLE_framebuffer_blit GL_ANGLE_framebuffer_multisample GL_ANGLE_get_serialized_context_string GL_ANGLE_get_tex_level_parameter GL_ANGLE_instanced_arrays GL_ANGLE_memory_size GL_ANGLE_pack_reverse_row_order GL_ANGLE_polygon_mode GL_ANGLE_program_binary_readiness_query GL_ANGLE_program_cache_control GL_ANGLE_provoking_vertex GL_ANGLE_renderability_validation GL_ANGLE_request_extension GL_ANGLE_rgbx_internal_format GL_ANGLE_robust_client_memory GL_ANGLE_shader_pixel_local_storage GL_ANGLE_shader_pixel_local_storage_coherent GL_ANGLE_stencil_texturing GL_ANGLE_translated_shader_source GL_ANGLE_trim_memory GL_APPLE_clip_distance GL_ARM_rgba8 GL_CHROMIUM_bind_generates_resource GL_CHROMIUM_bind_uniform_location GL_CHROMIUM_copy_texture GL_CHROMIUM_lose_context GL_EXT_blend_func_extended GL_EXT_blend_minmax GL_EXT_clip_control GL_EXT_color_buffer_float GL_EXT_
+D/Unity: color_buffer_half_float GL_EXT_compressed_ETC1_RGB8_sub_texture GL_EXT_conservative_depth GL_EXT_debug_label GL_EXT_debug_marker GL_EXT_depth_clamp GL_EXT_discard_framebuffer GL_EXT_disjoint_timer_query GL_EXT_draw_buffers GL_EXT_draw_buffers_indexed GL_EXT_frag_depth GL_EXT_instanced_arrays GL_EXT_map_buffer_range GL_EXT_occlusion_query_boolean GL_EXT_polygon_offset_clamp GL_EXT_read_format_bgra GL_EXT_render_snorm GL_EXT_robustness GL_EXT_sRGB GL_EXT_shader_texture_lod GL_EXT_texture_filter_anisotropic GL_EXT_texture_format_BGRA8888 GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm16 GL_EXT_texture_rg GL_EXT_texture_shadow_lod GL_EXT_texture_storage GL_KHR_debug GL_KHR_parallel_shader_compile GL_KHR_robustness GL_KHR_texture_compression_astc_ldr GL_MESA_framebuffer_flip_y GL_NV_fence GL_NV_framebuffer_blit GL_NV_pixel_buffer_object GL_NV_shader_noperspective_interpolation GL_OES_EGL_image GL_OES_EGL_sync GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth24 GL_OES_depth32 GL_OES_depth_texture GL_OES_dra
+D/Unity: w_buffers_indexed GL_OES_element_index_uint GL_OES_fbo_render_mipmap GL_OES_get_program_binary GL_OES_mapbuffer GL_OES_packed_depth_stencil GL_OES_required_internalformat GL_OES_rgb8_rgba8 GL_OES_sample_variables GL_OES_standard_derivatives GL_OES_surfaceless_context GL_OES_texture_3D GL_OES_texture_float GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_texture_npot GL_OES_texture_stencil8 GL_OES_vertex_array_object
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/622db108a92883e56ba655f542b70184: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/cache/UnityShaderCache/: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/cache/UnityShaderCache/: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/E2E68027-B9AA-4071-8F52-9BD876A4B390/Charades.app/droid/base.apk/assets/bin/Data/unity default resources.resG: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/E2E68027-B9AA-4071-8F52-9BD876A4B390/Charades.app/droid/base.apk/assets/bin/Data/unity default resources.res: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/E2E68027-B9AA-4071-8F52-9BD876A4B390/Charades.app/droid/base.apk/assets/bin/Data/unity default resources.resS: Not a directory
+I/lx-jni: native first called: fmodGetInfo(I)I
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/E2E68027-B9AA-4071-8F52-9BD876A4B390/Charades.app/droid/base.apk/assets/bin/Data/globalgamemanagers.assets.resG: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/E2E68027-B9AA-4071-8F52-9BD876A4B390/Charades.app/droid/base.apk/assets/bin/Data/globalgamemanagers.assets.res: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/E2E68027-B9AA-4071-8F52-9BD876A4B390/Charades.app/droid/base.apk/assets/bin/Data/globalgamemanagers.assets.resS: Not a directory
+lx: stat assets/bin/Data/data.unity3d: No such file or directory
+I/IL2CPP: Locale en-US
+2026-12-30 06:27:01.192 Charades[4046:19752] perf: audio session ready in 651 ms (off the main thread)
+I/lx-jni: native first called: fmodProcess(Ljava/nio/ByteBuffer;)I
+W/lx: called AThermal_acquireManager, which the iOS stand-in for Android does not have yet (returned 0)
+W/lx: called AThermal_registerThermalStatusListener, which the iOS stand-in for Android does not have yet (returned 0)
+D/Unity: Adaptive Performance unable to load function APerformanceHint_getManager
+D/Unity: Adaptive Performance unable to load function APerformanceHint_createSession
+D/Unity: Adaptive Performance unable to load function APerformanceHint_reportActualWorkDuration
+D/Unity: Adaptive Performance unable to load function APerformanceHint_updateTargetWorkDuration
+D/Unity: Adaptive Performance unable to load function APerformanceHint_closeSession
+D/Unity: Adaptive Performance unable to load function APerformanceHint_getPreferredUpdateRateNanos
+W/lx: called AThermal_getThermalHeadroom, which the iOS stand-in for Android does not have yet (returned 0)
+W/lx: called AThermal_getCurrentThermalStatus, which the iOS stand-in for Android does not have yet (returned 0)
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/cache/UnityShaderCache/15eba25636e9ef87fe763a3f2d58e6a3: No such file or directory
+2026-12-30 06:27:03.394 Charades[4046:19196] perf: text input warmed in 60 ms
+2026-12-30 06:27:03.396 Charades[4046:19196] perf: stall 64 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 64 ms
+2026-12-30 06:27:03.548 Charades[4046:19582] perf: warmed fallback fonts in 1621 ms (background), each ms: 673 120 21 16 46 121 0 33 1 56 2 9 52 2 8 1 2 4
+I/lx: EGL: frame 1 shown on Metal (1206x2334), middle pixel 35,31,32,255
+I/lx-jni: native first called: nativeSetInputArea(IIII)V
+I/lx-jni: native first called: nativeSetKeyboardIsVisible(Z)V
+2026-12-30 06:27:07.860 Charades[4046:19196] perf: flat views 3, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 1, used directly 0
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/cache/UnityShaderCache/2ab99fd240be70af95c57f80c4c928f1: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/1F5FF3C4-F45B-436A-93DF-6AC84F58E416/Documents/droid-data/external/cache/UnityShaderCache/6421447a8b66f8fd0ba1f21d5881bef1: No such file or directory
+2026-12-30 06:27:08.690 Charades[4046:19196] perf: 49 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.3 ms, runtime work 96 us avg, 544 us max | so far 2 s drawing, 9 stalls, 3 over 50 ms, longest 444.1 ms, work max 1673 us
+I/Unity: Locale set to: es
+
+2026-12-30 06:27:09.695 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.6 ms, runtime work 120 us avg, 1467 us max | so far 3 s drawing, 9 stalls, 3 over 50 ms, longest 444.1 ms, work max 1673 us
+I/lx: EGL: frame 30 shown on Metal (1206x2334), middle pixel 123,50,0,255
+2026-12-30 06:27:10.699 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 122 us avg, 860 us max | so far 4 s drawing, 9 stalls, 3 over 50 ms, longest 444.1 ms, work max 1673 us
+2026-12-30 06:27:11.704 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.2 ms, runtime work 104 us avg, 380 us max | so far 5 s drawing, 9 stalls, 3 over 50 ms, longest 444.1 ms, work max 1673 us
+I/lx: EGL: 136 frames in 5.0 s (27.2 fps) through Metal, longest gap 1162 ms
+2026-12-30 06:27:12.350 Charades[4046:19196] perf: startup at 15 s (ms after main): app delegate 96, didFinishLaunching 283, native libraries 381, droid start 744, Application made 745, providers 746, Application.onCreate 950, window 971, UnityPlayerActivity resumed 1457, UnityPlayerActivity.onCreate 1465, text input warmed 6048
+2026-12-30 06:27:12.707 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 16.1 ms, runtime work 106 us avg, 264 us max | so far 6 s drawing, 9 stalls, 3 over 50 ms, longest 444.1 ms, work max 1673 us
+2026-12-30 06:27:13.714 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 114 us avg, 326 us max | so far 7 s drawing, 9 stalls, 3 over 50 ms, longest 444.1 ms, work max 1673 us
+2026-12-30 06:27:14.716 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.5 ms, runtime work 115 us avg, 819 us max | so far 8 s drawing, 9 stalls, 3 over 50 ms, longest 444.1 ms, work max 1673 us
+I/lx: EGL: frame 300 shown on Metal (1206x2334), middle pixel 123,50,0,255
+2026-12-30 06:27:15.726 Charades[4046:19196] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 27.3 ms, runtime work 162 us avg, 2620 us max | so far 9 s drawing, 10 stalls, 3 over 50 ms, longest 444.1 ms, work max 2620 us
+2026-12-30 06:27:16.731 Charades[4046:19196] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.2 ms, runtime work 120 us avg, 865 us max | so far 10 s drawing, 10 stalls, 3 over 50 ms, longest 444.1 ms, work max 2620 us
+I/lx: EGL: 270 frames in 5.0 s (53.9 fps) through Metal, longest gap 78 ms
+2026-12-30 06:27:17.734 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 118 us avg, 470 us max | so far 11 s drawing, 10 stalls, 3 over 50 ms, longest 444.1 ms, work max 2620 us
+2026-12-30 06:27:18.337 Charades[4046:19605] droid-thread: Thread-14 RUNNABLE
+2026-12-30 06:27:18.338 Charades[4046:19605] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:207)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 06:27:18.338 Charades[4046:19605] droid-thread: main RUNNABLE
+    at $Proxy8.doFrame(Unknown Source)
+    at android.view.Choreographer$Entry.run(Choreographer.java:44)
+    at lab.droid.Frames.frame(Frames.java:55)
+    at lab.droid.Frames$1.run(Frames.java:46)
+    at lab.droid.ios.IosBackend.guard(IosBackend.java:217)
+    at lab.droid.ios.IosBackend.runFrame(IosBackend.java)
+    at lab.droid.ios.IosBackend.access$1400(IosBackend.java:21972)
+    at lab.droid.ios.IosBackend$11.run(IosBackend.java:165)
+    at lab.droid.ios.IosBackend.guard(IosBackend.java:217)
+    at lab.droid.ios.IosBackend.runPosted(IosBackend.java:136)
+    at lab.droid.ios.IosBackend.access$300(IosBackend.java:21684)
+    at lab.droid.ios.IosBackend$7.run(IosBackend.java:65568)
+    at org.robovm.objc.RunnableAsObjCBlockMarshaler.invoked(RunnableAsObjCBlockMarshaler.java:6492)
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+2026-12-30 06:27:18.339 Charades[4046:19605] droid-thread: Thread-21 RUNNABLE
+2026-12-30 06:27:18.339 Charades[4046:19605] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:11)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:65581)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:53)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 06:27:18.339 Charades[4046:19605] droid-thread: Thread-16 RUNNABLE
+2026-12-30 06:27:18.339 Charades[4046:19605] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 06:27:18.340 Charades[4046:19605] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:15248)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:97)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 06:27:18.340 Charades[4046:19605] droid-thread: Thread-15 RUNNABLE
+2026-12-30 06:27:18.340 Charades[4046:19605] droid-thread: Thread-18 RUNNABLE
+2026-12-30 06:27:18.340 Charades[4046:19605] droid-thread: FMODAudioDevice TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at lab.droid.ios.IosAudio$IPcm.write(IosAudio.java)
+    at android.media.AudioTrack.out(AudioTrack.java:113)
+    at android.media.AudioTrack.write(AudioTrack.java:126)
+    at android.media.AudioTrack.write(AudioTrack.java:116)
+    at org.fmod.FMODAudioDevice.run(Unknown Source)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 06:27:18.341 Charades[4046:19605] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:65636)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 06:27:18.341 Charades[4046:19605] droid-thread: UnityChoreographer WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:0)
+    at sun.misc.Unsafe.park(Unsafe.java:10378)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:0)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at android.os.HandlerThread.run(HandlerThread.java:12)
+2026-12-30 06:27:18.341 Charades[4046:19605] droid-thread: Thread-17 RUNNABLE
+2026-12-30 06:27:18.343 Charades[4046:19605] droid-thread: Thread-19 RUNNABLE
+2026-12-30 06:27:18.344 Charades[4046:19605] droid-thread: UnityMain RUNNABLE
+    at com.unity3d.player.UnityPlayer.nativeRender(Native Method)
+    at com.unity3d.player.UnityPlayer._$$Nest$mnativeRender(Unknown Source)
+    at com.unity3d.player.x0.handleMessage(Unknown Source)
+    at android.os.Handler.dispatchMessage(Handler.java:12370)
+    at android.os.Handler$Task.run(Handler.java)
+    at android.os.Looper.loop(Looper.java:43)
+    at com.unity3d.player.y0.run(Unknown Source)
+2026-12-30 06:27:18.737 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 104 us avg, 245 us max | so far 12 s drawing, 10 stalls, 3 over 50 ms, longest 444.1 ms, work max 2620 us
+lx: a condition wait has lasted 10 s; thread 0x16c047000 calls:
+lx:   at 0x104a1ee18 (not translated code: lxs_pthread_cond_wait+0x1f4 in Charades)
+lx:   at libil2cpp.so+0x7e4f10
+lx:   stack libil2cpp.so+0x7e4f10
+lx:   stack libil2cpp.so+0x80dc00
+lx:   stack libil2cpp.so+0x80db98
+lx:   stack libil2cpp.so+0x7d80bc
+lx:   stack libil2cpp.so+0x802150
+lx:   stack libil2cpp.so+0x841940
+2026-12-30 06:27:19.741 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.7 ms, runtime work 100 us avg, 491 us max | so far 13 s drawing, 10 stalls, 3 over 50 ms, longest 444.1 ms, work max 2620 us
+2026-12-30 06:27:20.742 Charades[4046:19196] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.4 ms, runtime work 176 us avg, 4445 us max | so far 14 s drawing, 10 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:21.743 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.4 ms, runtime work 120 us avg, 301 us max | so far 15 s drawing, 10 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+I/lx: EGL: 273 frames in 5.0 s (54.6 fps) through Metal, longest gap 33 ms
+2026-12-30 06:27:22.745 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.7 ms, runtime work 119 us avg, 588 us max | so far 16 s drawing, 10 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:23.748 Charades[4046:19196] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.4 ms, runtime work 97 us avg, 266 us max | so far 17 s drawing, 10 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:24.749 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.0 ms, runtime work 117 us avg, 798 us max | so far 18 s drawing, 10 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:25.752 Charades[4046:19196] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 18.1 ms, runtime work 118 us avg, 452 us max | so far 19 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:26.755 Charades[4046:19196] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 100 us avg, 183 us max | so far 20 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+I/lx: EGL: 260 frames in 5.0 s (51.9 fps) through Metal, longest gap 244 ms
+2026-12-30 06:27:27.761 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 116 us avg, 912 us max | so far 21 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:28.319 Charades[4046:19196] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-30 06:27:28.765 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 98 us avg, 337 us max | so far 22 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:29.766 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.9 ms, runtime work 99 us avg, 264 us max | so far 23 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:30.768 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.8 ms, runtime work 106 us avg, 264 us max | so far 24 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:31.771 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 96 us avg, 335 us max | so far 25 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+I/lx: EGL: 270 frames in 5.0 s (53.8 fps) through Metal, longest gap 41 ms
+2026-12-30 06:27:32.776 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.6 ms, runtime work 95 us avg, 323 us max | so far 26 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:33.780 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 105 us avg, 383 us max | so far 27 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:34.781 Charades[4046:19196] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 107 us avg, 351 us max | so far 28 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:35.785 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.3 ms, runtime work 105 us avg, 272 us max | so far 29 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:36.790 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 124 us avg, 456 us max | so far 30 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+I/lx: EGL: 273 frames in 5.0 s (54.5 fps) through Metal, longest gap 30 ms
+2026-12-30 06:27:37.793 Charades[4046:19196] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 114 us avg, 463 us max | so far 31 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:38.796 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 127 us avg, 976 us max | so far 32 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:39.796 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.8 ms, runtime work 97 us avg, 373 us max | so far 33 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:40.796 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 93 us avg, 205 us max | so far 34 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:41.797 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.1 ms, runtime work 101 us avg, 204 us max | so far 35 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+I/lx: EGL: 258 frames in 5.0 s (51.5 fps) through Metal, longest gap 214 ms
+2026-12-30 06:27:42.800 Charades[4046:19196] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.9 ms, runtime work 108 us avg, 379 us max | so far 36 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:43.804 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 103 us avg, 362 us max | so far 37 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:44.809 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.0 ms, runtime work 129 us avg, 966 us max | so far 38 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:45.814 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.5 ms, runtime work 110 us avg, 916 us max | so far 39 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:46.814 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.2 ms, runtime work 107 us avg, 437 us max | so far 40 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+I/lx: EGL: 288 frames in 5.0 s (57.4 fps) through Metal, longest gap 34 ms
+2026-12-30 06:27:47.814 Charades[4046:19196] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 112 us avg, 480 us max | so far 41 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:48.372 Charades[4046:19605] droid-thread: Thread-14 RUNNABLE
+2026-12-30 06:27:48.372 Charades[4046:19605] droid-thread: FinalizerWatchdogDaemon TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:11)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.sleepFor(Daemons.java:243)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForFinalization(Daemons.java:255)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:213)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 06:27:48.375 Charades[4046:19605] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:65654)
+2026-12-30 06:27:48.376 Charades[4046:19605] droid-thread: Thread-21 RUNNABLE
+2026-12-30 06:27:48.377 Charades[4046:19605] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:11)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:65581)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:53)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 06:27:48.378 Charades[4046:19605] droid-thread: Thread-16 RUNNABLE
+2026-12-30 06:27:48.379 Charades[4046:19605] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:69)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 06:27:48.380 Charades[4046:19605] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:15248)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:97)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 06:27:48.382 Charades[4046:19605] droid-thread: Thread-15 RUNNABLE
+2026-12-30 06:27:48.382 Charades[4046:19605] droid-thread: FMODAudioDevice TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at lab.droid.ios.IosAudio$IPcm.write(IosAudio.java)
+    at android.media.AudioTrack.out(AudioTrack.java:113)
+    at android.media.AudioTrack.write(AudioTrack.java:126)
+    at android.media.AudioTrack.write(AudioTrack.java:116)
+    at org.fmod.FMODAudioDevice.run(Unknown Source)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 06:27:48.383 Charades[4046:19605] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:65636)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 06:27:48.388 Charades[4046:19605] droid-thread: UnityChoreographer WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:0)
+    at sun.misc.Unsafe.park(Unsafe.java:10378)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:0)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at android.os.HandlerThread.run(HandlerThread.java:12)
+2026-12-30 06:27:48.388 Charades[4046:19605] droid-thread: Thread-17 RUNNABLE
+2026-12-30 06:27:48.389 Charades[4046:19605] droid-thread: Thread-19 RUNNABLE
+2026-12-30 06:27:48.389 Charades[4046:19605] droid-thread: UnityMain RUNNABLE
+    at com.unity3d.player.UnityPlayer.nativeRender(Native Method)
+    at com.unity3d.player.UnityPlayer._$$Nest$mnativeRender(Unknown Source)
+    at com.unity3d.player.x0.handleMessage(Unknown Source)
+    at android.os.Handler.dispatchMessage(Handler.java:12370)
+    at android.os.Handler$Task.run(Handler.java)
+    at android.os.Looper.loop(Looper.java:43)
+    at com.unity3d.player.y0.run(Unknown Source)
+2026-12-30 06:27:48.818 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 11.1 ms, runtime work 109 us avg, 281 us max | so far 42 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:49.820 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 96 us avg, 247 us max | so far 43 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:50.824 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.8 ms, runtime work 101 us avg, 249 us max | so far 44 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:51.826 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.8 ms, runtime work 96 us avg, 251 us max | so far 45 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+I/lx: EGL: 269 frames in 5.0 s (53.7 fps) through Metal, longest gap 50 ms
+2026-12-30 06:27:52.830 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.8 ms, runtime work 100 us avg, 283 us max | so far 46 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:53.836 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.9 ms, runtime work 91 us avg, 240 us max | so far 47 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:54.841 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.3 ms, runtime work 92 us avg, 238 us max | so far 48 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:55.842 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.5 ms, runtime work 126 us avg, 493 us max | so far 49 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:56.847 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.7 ms, runtime work 105 us avg, 529 us max | so far 50 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+I/lx: EGL: 265 frames in 5.0 s (52.9 fps) through Metal, longest gap 35 ms
+2026-12-30 06:27:57.851 Charades[4046:19196] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.4 ms, runtime work 119 us avg, 503 us max | so far 51 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:58.854 Charades[4046:19196] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.7 ms, runtime work 120 us avg, 505 us max | so far 52 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:27:59.855 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 100 us avg, 213 us max | so far 53 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:28:00.856 Charades[4046:19196] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.4 ms, runtime work 119 us avg, 385 us max | so far 54 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:28:01.858 Charades[4046:19196] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.0 ms, runtime work 151 us avg, 2291 us max | so far 55 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+I/lx: EGL: 269 frames in 5.0 s (53.7 fps) through Metal, longest gap 208 ms
+2026-12-30 06:28:02.859 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.2 ms, runtime work 105 us avg, 307 us max | so far 56 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:28:03.862 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 139 us avg, 1946 us max | so far 57 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:28:04.866 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.5 ms, runtime work 110 us avg, 971 us max | so far 58 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+I/lx: EGL: frame 3000 shown on Metal (1206x2334), middle pixel 123,50,0,255
+2026-12-30 06:28:05.870 Charades[4046:19196] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 16.3 ms, runtime work 113 us avg, 263 us max | so far 59 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:28:06.870 Charades[4046:19196] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 104 us avg, 284 us max | so far 60 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+I/lx: EGL: 267 frames in 5.0 s (53.3 fps) through Metal, longest gap 31 ms
+2026-12-30 06:28:07.875 Charades[4046:19196] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.1 ms, runtime work 105 us avg, 560 us max | so far 61 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:28:08.878 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.0 ms, runtime work 145 us avg, 1200 us max | so far 62 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:28:09.879 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.7 ms, runtime work 160 us avg, 1781 us max | so far 63 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:28:10.882 Charades[4046:19196] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 110 us avg, 387 us max | so far 64 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:28:11.886 Charades[4046:19196] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 5.9 ms, runtime work 121 us avg, 764 us max | so far 65 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+I/lx: EGL: 279 frames in 5.0 s (55.7 fps) through Metal, longest gap 46 ms
+2026-12-30 06:28:12.890 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 8.3 ms, runtime work 102 us avg, 365 us max | so far 66 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:28:13.895 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.9 ms, runtime work 101 us avg, 331 us max | so far 67 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:28:14.898 Charades[4046:19196] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.6 ms, runtime work 140 us avg, 988 us max | so far 68 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:28:15.898 Charades[4046:19196] perf: 60 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.0 ms, runtime work 106 us avg, 262 us max | so far 69 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:28:16.901 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 6.9 ms, runtime work 110 us avg, 271 us max | so far 70 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+I/lx: EGL: 287 frames in 5.0 s (57.3 fps) through Metal, longest gap 40 ms
+2026-12-30 06:28:17.901 Charades[4046:19196] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.8 ms, runtime work 135 us avg, 953 us max | so far 71 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:28:18.905 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.6 ms, runtime work 152 us avg, 932 us max | so far 72 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:28:19.906 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.6 ms, runtime work 129 us avg, 573 us max | so far 73 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:28:20.911 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 115 us avg, 1223 us max | so far 74 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+2026-12-30 06:28:21.912 Charades[4046:19196] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.7 ms, runtime work 104 us avg, 325 us max | so far 75 s drawing, 11 stalls, 3 over 50 ms, longest 444.1 ms, work max 4445 us
+I/lx: EGL: 272 frames in 5.0 s (54.4 fps) through Metal, longest gap 102 ms
