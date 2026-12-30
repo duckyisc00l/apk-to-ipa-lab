@@ -105,6 +105,14 @@ public final class Droid {
                     }
                 } catch (Throwable x) { log("droid-thread: no dump (" + x + ")"); }
             }
+            // then a one-line count every 30 s, Java threads by name (a thread-leak hunt: Capybara, Dec 30)
+            while (true) {
+                try { Thread.sleep(30000L); } catch (InterruptedException e) { return; }
+                java.util.Map<String, Integer> by = new java.util.TreeMap<String, Integer>();
+                int n = 0;
+                for (Thread th : Thread.getAllStackTraces().keySet()) { n++; String k = th.getName().replaceAll("[0-9]+", "#"); Integer c = by.get(k); by.put(k, c == null ? 1 : c + 1); }
+                log("droid-threads: " + n + " " + by);
+            }
         } }, "lab-threads");
         t.setDaemon(true); t.start();
     }
