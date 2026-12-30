@@ -1,0 +1,112 @@
+2026-12-30 08:14:08.820 ShareCheck[4879:19807] perf: probe on
+2026-12-30 08:14:08.975 ShareCheck[4879:19807] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-30 08:14:09.026 ShareCheck[4879:19857] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-30 08:14:09.027 ShareCheck[4879:19857] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-30 08:14:09.037 ShareCheck[4879:19857] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@9bdb510)
+2026-12-30 08:14:09.056 ShareCheck[4879:19857] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@9bdb0f0)
+2026-12-30 08:14:09.169 ShareCheck[4879:19807] droid: data in this app's own folder
+2026-12-30 08:14:09.195 ShareCheck[4879:19807] droid: locale en_US
+2026-12-30 08:14:09.198 ShareCheck[4879:19807] droid: start lab.droid.check density 3.0 screen 1206x2334
+2026-12-30 08:14:09.264 ShareCheck[4879:19857] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-30 08:14:09.268 ShareCheck[4879:19857] netcheck: KeyStore BKS ok (0 entries)
+2026-12-30 08:14:09.310 ShareCheck[4879:19807] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-30 08:14:09.321 ShareCheck[4879:19807] droid-check: Locale methods: toLanguageTag | of 19 | toLanguageTag() = en-US
+2026-12-30 08:14:09.323 ShareCheck[4879:19807] droid-check: reflection stack arguments ok
+2026-12-30 08:14:09.334 ShareCheck[4879:19807] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-30 08:14:09.498 ShareCheck[4879:19807] droid: game controller 10 connected: Gamepad (player 1)
+2026-12-30 08:14:09.515 ShareCheck[4879:19807] perf: image ImageView#7f050005 -> ic_dot.png
+2026-12-30 08:14:09.576 ShareCheck[4879:19807] droid: resume lab.droid.check.MainActivity
+2026-12-30 08:14:09.586 ShareCheck[4879:19807] perf: first text measure on the main thread 0 ms
+2026-12-30 08:14:09.611 ShareCheck[4879:19857] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-30 08:14:09.612 ShareCheck[4879:19807] droid: app resume (lab.droid.check.MainActivity)
+2026-12-30 08:14:09.633 ShareCheck[4879:19865] perf: warmed the main font in 161 ms (background, from main())
+2026-12-30 08:14:09.704 ShareCheck[4879:19807] perf: first frame 4943 ms after launch, 885 ms after main()
+2026-12-30 08:14:09.704 ShareCheck[4879:19807] perf: startup (ms after main): app delegate 110, didFinishLaunching 158, native libraries 216, droid start 379, Application made 379, providers 379, Application.onCreate 500, window 542, MainActivity resumed 758, MainActivity.onCreate 761, first frame 885
+2026-12-30 08:14:09.704 ShareCheck[4879:19807] perf: stall 250 ms = app code (taps, posts) 105 ms (inflating 54 ms, 1 layouts), frame pass 0 ms (measure+layout 20 ms), drawing 72 ms (33 views), other 72 ms
+2026-12-30 08:14:09.705 ShareCheck[4879:19807] perf:   by view class (own ms x calls): LinearLayout 39 ms (measure 0.1 x14, layout 0.6 x7, create 0.5 x4, attach 37.9 x4); TextView 19 ms (measure 18.5 x20, layout 0.0 x9, create 0.7 x5, attach 0.4 x5); Spinner 2 ms (measure 0.0 x2, layout 0.0 x1, create 2.0 x1, attach 0.0 x1); Button 1 ms (measure 0.2 x16, layout 0.0 x6, create 0.3 x6, attach 0.5 x6)
+2026-12-30 08:14:09.705 ShareCheck[4879:19807] perf: flat views 14, turned real: children 2, touches 1, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-30 08:14:09.914 ShareCheck[4879:19807] frames: display link silent, using timers at 60 Hz
+2026-12-30 08:14:10.454 ShareCheck[4879:19807] perf: 39 frames, main thread stalls 2 over 16.7 ms, 1 over 50 ms, longest 250.2 ms, runtime work 43 us avg, 153 us max | so far 1 s drawing, 2 stalls, 1 over 50 ms, longest 250.2 ms, work max 153 us
+2026-12-30 08:14:11.455 ShareCheck[4879:19807] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.0 ms, runtime work 53 us avg, 104 us max | so far 2 s drawing, 2 stalls, 1 over 50 ms, longest 250.2 ms, work max 153 us
+2026-12-30 08:14:11.585 ShareCheck[4879:19807] droid: window focus -> android.app.Activity$1 (held 2008 ms for its threads)
+2026-12-30 08:14:11.827 ShareCheck[4879:19807] ax: check ok, 5 views hold painted text, 20 elements
+2026-12-30 08:14:12.457 ShareCheck[4879:19807] perf: 8 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 10.0 ms, runtime work 82 us avg, 228 us max | so far 3 s drawing, 2 stalls, 1 over 50 ms, longest 250.2 ms, work max 228 us
+2026-12-30 08:14:13.481 ShareCheck[4879:19865] perf: warmed fallback fonts in 845 ms (background), each ms: 116 137 16 14 15 32 6 7 12 22 10 13 4 2 8 0 4 3
+2026-12-30 08:14:14.399 ShareCheck[4879:19807] perf: text input warmed in 25 ms
+2026-12-30 08:14:23.825 ShareCheck[4879:19807] perf: startup at 15 s (ms after main): app delegate 110, didFinishLaunching 158, native libraries 216, droid start 379, Application made 379, providers 379, Application.onCreate 500, window 542, MainActivity resumed 758, MainActivity.onCreate 761, text input warmed 5581
+2026-12-30 08:15:18.918 ShareCheck[4879:19873] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:65654)
+2026-12-30 08:15:18.919 ShareCheck[4879:19873] droid-thread: lab-view-warm RUNNABLE
+2026-12-30 08:15:18.919 ShareCheck[4879:19873] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:53)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 08:15:18.919 ShareCheck[4879:19873] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:1907147720)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:97)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 08:15:18.920 ShareCheck[4879:19873] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:53)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 08:15:18.920 ShareCheck[4879:19873] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:0)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:197)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 08:15:18.920 ShareCheck[4879:19873] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:65636)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 08:15:18.921 ShareCheck[4879:19873] droid-thread: Thread-11 RUNNABLE
+2026-12-30 08:15:20.901 ShareCheck[4879:19878] perf: warmed 13 view classes in 38 ms (background)
+2026-12-30 08:15:48.933 ShareCheck[4879:19873] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:65654)
+2026-12-30 08:15:48.934 ShareCheck[4879:19873] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:53)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 08:15:48.935 ShareCheck[4879:19873] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:53)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 08:15:48.936 ShareCheck[4879:19873] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java:0)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:197)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 08:15:48.936 ShareCheck[4879:19873] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:65636)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 08:15:48.936 ShareCheck[4879:19873] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:1907147720)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:97)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 08:15:48.937 ShareCheck[4879:19873] droid-thread: Thread-11 RUNNABLE
