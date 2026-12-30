@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       host: { description: "host name, e.g. feeds.simplecast.com", required: true }
+      hello: { description: "optional: a ClientHello record in hex (a tlsprobe: hello line) to send as it is, with variants, and show what the server answers", required: false, default: "" }
 permissions: {}
 jobs:
   probe:
@@ -13,6 +14,8 @@ jobs:
     timeout-minutes: 5
     env: { H: "${{ inputs.host }}" }
     steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: ci/tls }
       - run: |
           case "$H" in *[!A-Za-z0-9.-]*|"") echo "::error::host name only"; exit 1;; esac
           try() { echo "== $1"; shift; timeout 15 openssl s_client -connect "$H:443" "$@" </dev/null 2>&1 | grep -E "Protocol|Cipher is|alert|error|Verify return|Server Temp Key" | head -6; }
@@ -54,3 +57,10 @@ jobs:
             } } }
           J
           javac -cp "bc/*" P.java && java -cp "bc/*:." P "$H"
+      - name: Replay a ClientHello as it is, and variants of it
+        if: ${{ inputs.hello != '' }}
+        env: { HELLO: "${{ inputs.hello }}" }
+        run: |
+          case "$H" in *[!A-Za-z0-9.-]*|"") exit 1;; esac
+          case "$HELLO" in *[!0-9a-fA-F]*) echo "::error::hello: hex only"; exit 1;; esac
+          python3 -I ci/tls/replay.py "$H" "$HELLO"
