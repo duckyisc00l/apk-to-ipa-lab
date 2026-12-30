@@ -22,3 +22,17 @@ jobs:
           try "TLS 1.2, no SNI" -noservername -tls1_2
           try "TLS 1.1" -servername "$H" -tls1_1 -cipher 'DEFAULT:@SECLEVEL=0'
           try "TLS 1.0" -servername "$H" -tls1 -cipher 'DEFAULT:@SECLEVEL=0'
+      - name: The same from OpenSSL 1.0.1 itself (Ubuntu 14.04's 1.0.1f, MobiVM has 1.0.1e)
+        run: |
+          case "$H" in *[!A-Za-z0-9.-]*|"") exit 1;; esac
+          docker run --rm -e H="$H" ubuntu:14.04 bash -c '
+            openssl version
+            t() { echo "== $1"; shift; timeout 15 openssl s_client -connect "$H:443" "$@" </dev/null 2>&1 | grep -E "Protocol|Cipher is|alert|error|Server Temp Key" | head -4; }
+            t "default (SSLv23 method, all ciphers)" -servername "$H"
+            t "TLS 1.2 method" -servername "$H" -tls1_2
+            t "no session ticket" -servername "$H" -no_ticket
+            t "no SSLv2-compatible hello, TLS1.2 only" -servername "$H" -no_ssl2 -no_ssl3 -no_tls1 -no_tls1_1
+            t "only TLS 1.2 + GCM ciphers" -servername "$H" -no_ssl3 -no_tls1 -no_tls1_1 -cipher ECDHE-RSA-AES256-GCM-SHA384:ECDHE-RSA-AES128-GCM-SHA256
+            t "no weak ciphers" -servername "$H" -no_ssl3 -no_tls1 -no_tls1_1 -cipher "HIGH:!aNULL:!eNULL:!EXPORT:!DES:!RC4:!MD5:!PSK:!SRP:!3DES"
+            t "only P-256 curve? (no option in 1.0.1: shorter cipher list)" -servername "$H" -no_ssl3 -no_tls1 -no_tls1_1 -cipher "ECDHE+AESGCM"
+          '
