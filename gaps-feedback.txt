@@ -1,0 +1,39 @@
+APK2IPA missing-parts feedback v1
+app: Capybara Adventure | package com.Revenko.org.CapybaraAdventure | version 1.1.4 | sdk 24-34
+converter: 0ef4931537 | 2026-12-30 11:33 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52741019819
+summary: 0 Android parts called but not translated; 4 native libraries; 99.4% of Android uses covered
+verdict: Stopped by: nothing; it ran with no errors and no missing parts on the test run.
+reached-not-called:
+  android.media.AudioManager.startBluetoothSco()
+  android.media.AudioManager.stopBluetoothSco()
+  android.net.ConnectivityManager.getBackgroundDataSetting()
+  android.net.http.SslError.getUrl()
+  android.view.PixelCopy.request()
+  android.webkit.ClientCertRequest.getHost()
+  android.webkit.ClientCertRequest.getPort()
+  android.webkit.RenderProcessGoneDetail.didCrash()
+  android.webkit.RenderProcessGoneDetail.rendererPriorityAtExit()
+  android.webkit.WebSettings.setLightTouchEnabled()
+  android.webkit.WebViewClient.onFormResubmission()
+  android.webkit.WebViewClient.onReceivedClientCertRequest()
+  android.webkit.WebViewClient.onReceivedHttpAuthRequest()
+  android.webkit.WebViewClient.onReceivedLoginRequest()
+  android.webkit.WebViewClient.onReceivedSslError()
+  android.webkit.WebViewClient.onUnhandledKeyEvent()
+  android.webkit.WebViewClient.shouldOverrideKeyEvent()
+missing-classes:
+  android.net.http.SslError (3)
+  android.webkit.ClientCertRequest (2)
+  android.webkit.RenderProcessGoneDetail (2)
+  android.view.PixelCopy (1)
+java:
+  NO HELPER  java/lang/invoke/MethodHandle.bindTo(Ljava/lang/Object;)Ljava/lang/invoke/MethodHandle;  x2
+  NO HELPER  java/lang/invoke/MethodHandle.invokeWithArguments([Ljava/lang/Object;)Ljava/lang/Object;  x2
+  NO HELPER  java/lang/invoke/MethodHandles$Lookup.in(Ljava/lang/Class;)Ljava/lang/invoke/MethodHandles$Lookup;  x2
+  NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflectSpecial(Ljava/lang/reflect/Method;Ljava/lang/Class;)Ljava/lang/invoke/MethodHandle;  x2
+native:
+  lib_burst_generated.so
+  libil2cpp.so
+  libmain.so
+  libunity.so
+end
