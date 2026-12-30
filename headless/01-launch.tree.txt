@@ -1,0 +1,41 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view LinearLayout [0,0 1170x168] bg=#ff6200ee
+        label TextView [12,48 1146x71] "Life Check"
+        view LinearLayout [1158,0 0x168]
+      view FrameLayout [0,168 1170x2121]
+        scroll ScrollView [0,0 1170x2121]
+          view LinearLayout [0,0 1170x1493]
+            label TextView [48,48 1074x69] "Launch 1"
+            label TextView [48,117 1074x69] "Saved data: first launch"
+            label TextView [48,186 1074x125] "Life: created 1, started 1, resumed 1, paused 0, stopped 0, restarted 0, state saved 0"
+            label TextView [48,311 1074x69] "Life order: ok"
+            label TextView [48,380 1074x69] "Trim memory: none yet"
+            label TextView [48,449 1074x69] "Notifications permission: granted"
+            label TextView [48,518 1074x69] "Camera permission: granted"
+            label TextView [48,587 1074x69] "Opened from notification: no"
+            label TextView [48,656 1074x69] "Churn: not started"
+            button Button [48,725 1074x144] "Ask notifications" bg=#ffd6d7d7
+            button Button [48,869 1074x144] "Ask camera" bg=#ffd6d7d7
+            button Button [48,1013 1074x144] "Notify" bg=#ffd6d7d7
+            button Button [48,1157 1074x144] "Notify soon" bg=#ffd6d7d7
+            button Button [48,1301 1074x144] "Start churn" bg=#ffd6d7d7
+
+# drawn (screen position and size)
+text 'Life Check' [48,44 290x60]
+text 'Launch 1' [48,219 195x48]
+text 'Saved data: first launch' [48,288 502x48]
+text 'Life: created 1, started 1, re' [48,357 990x48]
+text 'stopped 0, restarted 0, state ' [48,413 777x48]
+text 'Life order: ok' [48,482 276x48]
+text 'Trim memory: none yet' [48,551 488x48]
+text 'Notifications permission: gran' [48,620 707x48]
+text 'Camera permission: granted' [48,689 601x48]
+text 'Opened from notification: no' [48,758 607x48]
+text 'Churn: not started' [48,827 383x48]
+text 'Ask notifications' [427,937 319x42]
+text 'Ask camera' [474,1081 222x42]
+text 'Notify' [528,1225 116x42]
+text 'Notify soon' [477,1369 217x42]
+text 'Start churn' [481,1513 208x42]
