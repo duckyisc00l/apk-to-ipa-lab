@@ -1,0 +1,44 @@
+APK2IPA missing-parts feedback v1
+app: Sandwired | package com.patyczak232323.jangs | version 1.3.2 | sdk 23-35
+converter: b52d989cbc | 2026-12-30 05:53 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52689888448
+summary: 0 Android parts called but not translated; 5 native libraries; 98.5% of Android uses covered
+verdict: Stopped by: nothing; it ran with no errors and no missing parts on the test run.
+reached-not-called:
+  android.media.AudioManager.startBluetoothSco()
+  android.media.AudioManager.stopBluetoothSco()
+  android.app.ApplicationExitInfo.getDefiningUid()
+  android.app.ApplicationExitInfo.getDescription()
+  android.app.ApplicationExitInfo.getImportance()
+  android.app.ApplicationExitInfo.getPackageUid()
+  android.app.ApplicationExitInfo.getPid()
+  android.app.ApplicationExitInfo.getProcessName()
+  android.app.ApplicationExitInfo.getProcessStateSummary()
+  android.app.ApplicationExitInfo.getPss()
+  android.app.ApplicationExitInfo.getRealUid()
+  android.app.ApplicationExitInfo.getReason()
+  android.app.ApplicationExitInfo.getRss()
+  android.app.ApplicationExitInfo.getStatus()
+  android.app.ApplicationExitInfo.getTimestamp()
+  android.app.ApplicationExitInfo.getTraceInputStream()
+  android.view.PixelCopy.request()
+  android.view.View.releasePointerCapture()
+  android.view.View.requestPointerCapture()
+  android.widget.TextView.onSelectionChanged()
+missing-classes:
+  android.app.ApplicationExitInfo (15)
+  android.view.PixelCopy (1)
+java:
+  NO HELPER  java/lang/invoke/MethodHandle.bindTo(Ljava/lang/Object;)Ljava/lang/invoke/MethodHandle;  x1
+  NO HELPER  java/lang/invoke/MethodHandle.invokeWithArguments([Ljava/lang/Object;)Ljava/lang/Object;  x1
+  NO HELPER  java/lang/invoke/MethodHandles$Lookup.findSpecial(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/Class;)Ljava/lang/invoke/MethodHandle;  x1
+  NO HELPER  java/lang/invoke/MethodHandles$Lookup.in(Ljava/lang/Class;)Ljava/lang/invoke/MethodHandles$Lookup;  x1
+  NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflectSpecial(Ljava/lang/reflect/Method;Ljava/lang/Class;)Ljava/lang/invoke/MethodHandle;  x1
+  NO HELPER  java/lang/invoke/MethodHandles.lookup()Ljava/lang/invoke/MethodHandles$Lookup;  x1
+  NO HELPER  java/lang/invoke/MethodType.methodType(Ljava/lang/Class;[Ljava/lang/Class;)Ljava/lang/invoke/MethodType;  x1
+native:
+  libc++_shared.so
+  libil2cpp.so
+  libmain.so
+  libswappywrapper.so
+  libunity.so
+end
