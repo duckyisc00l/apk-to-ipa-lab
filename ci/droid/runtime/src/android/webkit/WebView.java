@@ -268,18 +268,6 @@ public class WebView extends AbsoluteLayout {
             Object[] a = new Object[types.length];
             for (int i = 0; i < a.length; i++) a[i] = Json.as(args.get(i), types[i]);
             if (tr) Droid.log("droid-web: " + object + "." + method + " is " + best + " on " + o.getClass().getName());
-            if (tr) {   // shortcut: Unity Ads diagnosis (Dec 30); take out once Capybara's ads start
-                StackTraceElement[] st = Thread.currentThread().getStackTrace();
-                Droid.log("droid-web: stack here " + st.length + " frames, top " + (st.length > 0 ? st[0] : null) + ", " + (st.length > 1 ? st[1] : null));
-                try {
-                    Class<?> wb = Class.forName("com.unity3d.services.core.webview.bridge.WebViewBridge");
-                    java.lang.reflect.Field f = wb.getDeclaredField("_classTable"); f.setAccessible(true); Object t = f.get(null);
-                    Droid.log("droid-web: Unity class table " + (t == null ? "null" : ((Map<?, ?>) t).keySet() + " Sdk=" + ((Map<?, ?>) t).get("com.unity3d.services.core.api.Sdk")));
-                    Class<?> sdk = Class.forName("com.unity3d.services.core.api.Sdk"); Class<?> ex = Class.forName("com.unity3d.services.core.webview.bridge.WebViewExposed");
-                    int n = 0, k = 0; for (java.lang.reflect.Method m : sdk.getMethods()) { n++; if (m.getAnnotation((Class) ex) != null) k++; }
-                    Droid.log("droid-web: Sdk has " + n + " public methods, " + k + " marked WebViewExposed; package " + sdk.getPackage());
-                } catch (Throwable x) { Droid.log("droid-web: Unity look failed: " + x); }
-            }
             try { Object rv = best.invoke(o, a); if (tr) Droid.log("droid-web: " + method + " returned " + rv); return Json.of(best.getReturnType() == void.class ? null : rv, best.getReturnType() == void.class); }
             catch (java.lang.reflect.InvocationTargetException e) { Droid.report("WebView JavaScript interface " + object + "." + method, e.getCause()); }
             catch (Exception e) { Droid.report("WebView JavaScript interface " + object + "." + method, e); }
