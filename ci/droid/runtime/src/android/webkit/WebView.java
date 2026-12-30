@@ -246,7 +246,8 @@ public class WebView extends AbsoluteLayout {
         }
         public String bridge(String object, String method, String argsJson) {
             Object o = mJs.get(object);
-            if (o == null) return null;
+            boolean tr = System.getenv("LAB_THREADS") != null;   // the lab's Simulator runs
+            if (o == null) { if (tr) Droid.log("droid-web: no interface " + object + " on this web view (it has " + mJs.keySet() + ")"); return null; }
             List<Object> args = Json.array(argsJson);
             java.lang.reflect.Method best = null;
             for (java.lang.reflect.Method m : o.getClass().getMethods()) {
@@ -257,6 +258,7 @@ public class WebView extends AbsoluteLayout {
             Class<?>[] types = best.getParameterTypes();
             Object[] a = new Object[types.length];
             for (int i = 0; i < a.length; i++) a[i] = Json.as(args.get(i), types[i]);
+            if (tr) Droid.log("droid-web: " + object + "." + method + " is " + best + " on " + o.getClass().getName());
             try { return Json.of(best.getReturnType() == void.class ? null : best.invoke(o, a), best.getReturnType() == void.class); }
             catch (java.lang.reflect.InvocationTargetException e) { Droid.report("WebView JavaScript interface " + object + "." + method, e.getCause()); }
             catch (Exception e) { Droid.report("WebView JavaScript interface " + object + "." + method, e); }
