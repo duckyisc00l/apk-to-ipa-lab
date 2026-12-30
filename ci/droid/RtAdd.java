@@ -31,6 +31,7 @@ public class RtAdd {
             if (c != null && help.containsKey(c)) { if (Arrays.equals(b, help.get(c))) same++; continue; }
             if (c != null && add.containsKey(c)) { int[] k = new int[1]; b = patch(b, c, add.get(c), k); added += k[0]; seen.add(c); }
             if ("org/robovm/rt/bro/Runtime".equals(c)) { int[] k = new int[1]; b = lock(b, k); added += k[0]; }
+            if ("com/android/org/conscrypt/OpenSSLSocketImpl".equals(c)) { int[] k = new int[1]; b = sni(b, k); added += k[0]; }
             ZipEntry ne = new ZipEntry(n); ne.setTime(en.getTime()); out.putNextEntry(ne); out.write(b); out.closeEntry();
         }
         long t = jar.lastModified();
@@ -87,6 +88,25 @@ public class RtAdd {
                             super.visitMethodInsn(Opcodes.INVOKESPECIAL, c, "<init>", "(Ljava/util/Collection;)V", false); k[0]++;
                         }
                         super.visitFieldInsn(op, o, f, fd);
+                    }
+                };
+            }
+        }, 0);
+        return k[0] > 0 ? w.toByteArray() : in;
+    }
+    // MobiVM's TLS sends SNI only after setHostname (com/android/org/conscrypt/SniDefault.java says why): startHandshake
+    // calls SniDefault.fill(this) first
+    static byte[] sni(byte[] in, final int[] k) {
+        try { if (new String(in, "ISO-8859-1").contains("com/android/org/conscrypt/SniDefault")) return in; } catch (UnsupportedEncodingException e) { }
+        ClassReader r = new ClassReader(in); ClassWriter w = new ClassWriter(ClassWriter.COMPUTE_MAXS);
+        r.accept(new ClassVisitor(Opcodes.ASM9, w) {
+            @Override public MethodVisitor visitMethod(int acc, String n, String d, String s, String[] ex) {
+                MethodVisitor v = super.visitMethod(acc, n, d, s, ex);
+                if (!n.equals("startHandshake") || !d.equals("()V")) return v;
+                return new MethodVisitor(Opcodes.ASM9, v) {
+                    @Override public void visitCode() {
+                        super.visitCode(); super.visitVarInsn(Opcodes.ALOAD, 0);
+                        super.visitMethodInsn(Opcodes.INVOKESTATIC, "com/android/org/conscrypt/SniDefault", "fill", "(Lcom/android/org/conscrypt/OpenSSLSocketImpl;)V", false); k[0]++;
                     }
                 };
             }
