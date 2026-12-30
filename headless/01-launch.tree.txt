@@ -1,0 +1,31 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#ff000000
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view UnityPlayer [0,0 1170x2289]
+          view e [0,0 1170x2289]
+  view FrameLayout [0,0 1170x2289] bg=#52000000
+    view  [84,637 1002x1014] bg=#ffffffff
+      view LinearLayout [0,0 1002x1014]
+        view FrameLayout [0,0 1002x1014]
+          view LinearLayout [0,0 1002x1014]
+            label TextView [0,60 1002x107] "Failure to initialize!"
+            scroll ScrollView [0,167 1002x655]
+              label TextView [0,0 1002x655] "Your hardware does not support this application.\n\nFailed to load 'libmain.so'\n\njava.lang.UnsatisfiedLinkError: no main in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib\n\n Press OK to quit."
+            view LinearLayout [0,822 1002x168]
+              button Button [786,24 192x144] "OK"
+
+# drawn (screen position and size)
+text 'Failure to initialize!' [156,693 517x60]
+text 'Your hardware does not support' [156,801 773x48]
+text 'application.' [156,857 249x48]
+text '' [156,913 0x48]
+text 'Failed to load 'libmain.so'' [156,969 536x48]
+text '' [156,1026 0x48]
+text 'java.lang.UnsatisfiedLinkError' [156,1082 826x48]
+text 'in java.library.path:' [156,1138 401x48]
+text '/usr/java/packages/lib:/usr/li' [156,1194 857x48]
+text '/lib:/usr/lib' [156,1251 237x48]
+text '' [156,1307 0x48]
+text 'Press OK to quit.' [156,1363 355x48]
+text 'OK' [938,1527 56x42]

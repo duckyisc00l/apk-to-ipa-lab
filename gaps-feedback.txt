@@ -1,0 +1,32 @@
+APK2IPA missing-parts feedback v1
+app: Charadas | package com.feliarroyo.charades | version 2026.12.02 | sdk 22-34
+converter: b52d989cbc | 2026-12-30 05:52 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52689881302
+summary: 0 Android parts called but not translated; 8 native libraries; 99.7% of Android uses covered
+verdict: Stopped by: nothing; it ran with no errors and no missing parts on the test run.
+reached-not-called:
+  android.content.Context.checkCallingOrSelfUriPermission()
+  android.app.Fragment.shouldShowRequestPermissionRationale()
+  android.content.Intent.createChooser()
+  android.content.pm.ResolveInfo$DisplayNameComparator.<init>
+  android.media.AudioManager.startBluetoothSco()
+  android.media.AudioManager.stopBluetoothSco()
+  android.view.PixelCopy.request()
+  android.widget.TextView.onSelectionChanged()
+missing-classes:
+  android.content.pm.ResolveInfo$DisplayNameComparator (1)
+  android.view.PixelCopy (1)
+java:
+  NO HELPER  java/lang/invoke/MethodHandle.bindTo(Ljava/lang/Object;)Ljava/lang/invoke/MethodHandle;  x2
+  NO HELPER  java/lang/invoke/MethodHandle.invokeWithArguments([Ljava/lang/Object;)Ljava/lang/Object;  x2
+  NO HELPER  java/lang/invoke/MethodHandles$Lookup.in(Ljava/lang/Class;)Ljava/lang/invoke/MethodHandles$Lookup;  x2
+  NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflectSpecial(Ljava/lang/reflect/Method;Ljava/lang/Class;)Ljava/lang/invoke/MethodHandle;  x2
+native:
+  libAdaptivePerformanceAndroid.so
+  libAdaptivePerformanceHint.so
+  libAdaptivePerformanceThermalHeadroom.so
+  libAndroidCpuUsage.so
+  lib_burst_generated.so
+  libil2cpp.so
+  libmain.so
+  libunity.so
+end

@@ -1,0 +1,128 @@
+{
+ "app": {
+  "package": "com.feliarroyo.charades",
+  "label": "Charadas",
+  "version": "2026.12.02",
+  "version_code": "1",
+  "min_sdk": "22",
+  "target_sdk": "34",
+  "name": "Charades"
+ },
+ "when": "2026-12-30 05:52 UTC",
+ "run": "https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52689881302",
+ "commit": "b52d989cbc",
+ "route": "droid (Android-lite)",
+ "coverage_percent": 99.7,
+ "called_missing": [],
+ "called_missing_before_ai": null,
+ "ai_filled_called": [],
+ "reached_not_called": [
+  {
+   "member": "android.content.Context.checkCallingOrSelfUriPermission()",
+   "desc": "(Landroid/net/Uri;I)I",
+   "callers": [
+    "com.yasirkula.unity.NativeFilePickerSAFEntry.canRead",
+    "com.yasirkula.unity.NativeFilePickerSAFEntry.canWrite"
+   ]
+  },
+  {
+   "member": "android.app.Fragment.shouldShowRequestPermissionRationale()",
+   "desc": "(Ljava/lang/String;)Z",
+   "callers": [
+    "com.yasirkula.unity.NativeFilePickerPermissionFragment.onRequestPermissionsResult"
+   ]
+  },
+  {
+   "member": "android.content.Intent.createChooser()",
+   "desc": "(Landroid/content/Intent;Ljava/lang/CharSequence;Landroid/content/IntentSender;)Landroid/content/Intent;",
+   "callers": [
+    "com.yasirkula.unity.NativeShareFragment.onCreate"
+   ]
+  },
+  {
+   "member": "android.content.pm.ResolveInfo$DisplayNameComparator.<init>",
+   "desc": "(Landroid/content/pm/PackageManager;)V",
+   "callers": [
+    "com.yasirkula.unity.NativeShareCustomShareDialog.onCreateDialog"
+   ]
+  },
+  {
+   "member": "android.media.AudioManager.startBluetoothSco()",
+   "desc": "()V",
+   "callers": [
+    "com.unity3d.player.HFPStatus.requestHFPStat"
+   ]
+  },
+  {
+   "member": "android.media.AudioManager.stopBluetoothSco()",
+   "desc": "()V",
+   "callers": [
+    "com.unity3d.player.HFPStatus.a"
+   ]
+  },
+  {
+   "member": "android.view.PixelCopy.request()",
+   "desc": "(Landroid/view/SurfaceView;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V",
+   "callers": [
+    "com.unity3d.player.v.a"
+   ]
+  },
+  {
+   "member": "android.widget.TextView.onSelectionChanged()",
+   "desc": "(II)V",
+   "callers": [
+    "com.unity3d.player.H.onSelectionChanged"
+   ]
+  }
+ ],
+ "missing_classes": [
+  "android.content.pm.ResolveInfo$DisplayNameComparator (1)",
+  "android.view.PixelCopy (1)"
+ ],
+ "java_gaps": [
+  "NO HELPER  java/lang/invoke/MethodHandle.bindTo(Ljava/lang/Object;)Ljava/lang/invoke/MethodHandle;  x2",
+  "NO HELPER  java/lang/invoke/MethodHandle.invokeWithArguments([Ljava/lang/Object;)Ljava/lang/Object;  x2",
+  "NO HELPER  java/lang/invoke/MethodHandles$Lookup.in(Ljava/lang/Class;)Ljava/lang/invoke/MethodHandles$Lookup;  x2",
+  "NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflectSpecial(Ljava/lang/reflect/Method;Ljava/lang/Class;)Ljava/lang/invoke/MethodHandle;  x2"
+ ],
+ "java_used_at_run_time": [],
+ "play_services": [],
+ "native_libraries": [
+  "libAdaptivePerformanceAndroid.so",
+  "libAdaptivePerformanceHint.so",
+  "libAdaptivePerformanceThermalHeadroom.so",
+  "libAndroidCpuUsage.so",
+  "lib_burst_generated.so",
+  "libil2cpp.so",
+  "libmain.so",
+  "libunity.so"
+ ],
+ "native_translation": [
+  "libAdaptivePerformanceAndroid.so: code 7 KB, data 8 KB, 14 pointers, 12 exports, ADRP re-aimed 19, canary loads 0, thread pointer stubs 0, unwind table fixes 0",
+  "libAdaptivePerformanceHint.so: code 11 KB, data 8 KB, 30 pointers, 18 exports, ADRP re-aimed 74, canary loads 0, thread pointer stubs 2, unwind table fixes 0",
+  "libAdaptivePerformanceThermalHeadroom.so: code 6 KB, data 6 KB, 9 pointers, 3 exports, ADRP re-aimed 13, canary loads 0, thread pointer stubs 0, unwind table fixes 0",
+  "libAndroidCpuUsage.so: code 2 KB, data 4 KB, 8 pointers, 11 exports, ADRP re-aimed 18, canary loads 0, thread pointer stubs 2, unwind table fixes 0",
+  "lib_burst_generated.so: code 101 KB, data 6 KB, 82 pointers, 104 exports, ADRP re-aimed 261, canary loads 0, thread pointer stubs 0, unwind table fixes 0",
+  "libil2cpp.so: code 38559 KB, data 5232 KB, 264276 pointers, 2359 exports, ADRP re-aimed 285412, canary loads 0, thread pointer stubs 1148, unwind table fixes 4490",
+  "libmain.so: code 3 KB, data 4 KB, 20 pointers, 8 exports, ADRP re-aimed 19, canary loads 0, thread pointer stubs 1, unwind table fixes 0",
+  "libunity.so: code 16625 KB, data 1302 KB, 28053 pointers, 6 exports, ADRP re-aimed 33328, canary loads 0, thread pointer stubs 2460, unwind table fixes 1",
+  "  note: x18 (cleared by Apple's kernel): 5038 instructions moved to stubs that keep it per thread",
+  "imports: 412 bound (239 shim), 8 missing: AThermal_acquireManager AThermal_getCurrentThermalStatus AThermal_getThermalHeadroom AThermal_registerThermalStatusListener AThermal_releaseManager AThermal_unregisterThermalStatusListener __system_property_read gethostbyaddr"
+ ],
+ "native_methods_hit": [],
+ "errors_caught": [],
+ "first_error": "",
+ "hung": [],
+ "bytecode_problems": [],
+ "ai": {
+  "enabled": false,
+  "status": "off"
+ },
+ "ai_classes": [],
+ "ios": null,
+ "became_iphone_parts": [],
+ "iphone_keeps_to_apple": [],
+ "summary": "0 Android parts called but not translated; 8 native libraries; 99.7% of Android uses covered",
+ "verdict": "Stopped by: nothing; it ran with no errors and no missing parts on the test run.",
+ "feedback": "APK2IPA missing-parts feedback v1\napp: Charadas | package com.feliarroyo.charades | version 2026.12.02 | sdk 22-34\nconverter: b52d989cbc | 2026-12-30 05:52 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52689881302\nsummary: 0 Android parts called but not translated; 8 native libraries; 99.7% of Android uses covered\nverdict: Stopped by: nothing; it ran with no errors and no missing parts on the test run.\nreached-not-called:\n  android.content.Context.checkCallingOrSelfUriPermission()\n  android.app.Fragment.shouldShowRequestPermissionRationale()\n  android.content.Intent.createChooser()\n  android.content.pm.ResolveInfo$DisplayNameComparator.<init>\n  android.media.AudioManager.startBluetoothSco()\n  android.media.AudioManager.stopBluetoothSco()\n  android.view.PixelCopy.request()\n  android.widget.TextView.onSelectionChanged()\nmissing-classes:\n  android.content.pm.ResolveInfo$DisplayNameComparator (1)\n  android.view.PixelCopy (1)\njava:\n  NO HELPER  java/lang/invoke/MethodHandle.bindTo(Ljava/lang/Object;)Ljava/lang/invoke/MethodHandle;  x2\n  NO HELPER  java/lang/invoke/MethodHandle.invokeWithArguments([Ljava/lang/Object;)Ljava/lang/Object;  x2\n  NO HELPER  java/lang/invoke/MethodHandles$Lookup.in(Ljava/lang/Class;)Ljava/lang/invoke/MethodHandles$Lookup;  x2\n  NO HELPER  java/lang/invoke/MethodHandles$Lookup.unreflectSpecial(Ljava/lang/reflect/Method;Ljava/lang/Class;)Ljava/lang/invoke/MethodHandle;  x2\nnative:\n  libAdaptivePerformanceAndroid.so\n  libAdaptivePerformanceHint.so\n  libAdaptivePerformanceThermalHeadroom.so\n  libAndroidCpuUsage.so\n  lib_burst_generated.so\n  libil2cpp.so\n  libmain.so\n  libunity.so\nend"
+}
