@@ -64,6 +64,7 @@ final class IWeb implements NWeb {
     /** the lab's Simulator runs (LAB_THREADS): each page load's start, end and failure, and the first call of each JavaScript interface method */
     private static final boolean TRACE = System.getenv("LAB_THREADS") != null;
     private int calls, evals;
+    private static int loading;   // trace: a page's call made while loadHTMLString has not returned yet
     private static String cut(String s) { return s == null ? "null" : s.length() > 200 ? s.substring(0, 200) + "..." : s; }
     private void trace(String s) { if (TRACE) Droid.log("droid-web: " + s); }
     private void navStarted() { trace("started " + url()); progress = 10; if (sink != null) { sink.started(url()); sink.progress(10); } }
@@ -89,7 +90,7 @@ final class IWeb implements NWeb {
                 String args = o.optJSONArray("a") == null ? "[]" : o.optJSONArray("a").toString();
                 long t0 = System.nanoTime();
                 if (sink != null) r = sink.bridge(o.optString("o"), o.optString("m"), args);
-                if (TRACE && calls++ < 60) trace("call " + o.optString("o") + "." + o.optString("m") + " " + cut(args) + " -> " + cut(r) + " in " + (System.nanoTime() - t0) / 1000000 + " ms" + (sink == null ? " (no app side)" : ""));
+                if (TRACE && calls++ < 60) trace("call " + o.optString("o") + "." + o.optString("m") + " " + cut(args) + " -> " + cut(r) + " in " + (System.nanoTime() - t0) / 1000000 + " ms" + (loading > 0 ? " INSIDE loadHTMLString" : "") + (NSThread.isMainThread() ? "" : " off the main thread") + (sink == null ? " (no app side)" : ""));
             } catch (Throwable t) { Droid.report("JavaScript interface call", t); }
             done.invoke(r == null ? null : new NSString(r));
             return;
@@ -147,7 +148,7 @@ final class IWeb implements NWeb {
         return new NSURL(url);
     }
     public void webSink(Sink s) { sink = s; }
-    public void loadHtml(String html, String baseUrl) { trace("load html, " + (html == null ? 0 : html.length()) + " chars, base " + baseUrl + " -> " + nsurl(baseUrl)); appLoad = true; web.loadHTMLString(html == null ? "" : html, baseUrl == null ? null : nsurl(baseUrl)); }
+    public void loadHtml(String html, String baseUrl) { trace("load html, " + (html == null ? 0 : html.length()) + " chars, base " + baseUrl + " -> " + nsurl(baseUrl)); appLoad = true; loading++; try { web.loadHTMLString(html == null ? "" : html, baseUrl == null ? null : nsurl(baseUrl)); } finally { loading--; } }
     public void loadUrl(String url, Map<String, String> headers) {
         NSURL u = nsurl(url); if (u == null) return;
         appLoad = true;
