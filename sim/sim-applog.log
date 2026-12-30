@@ -1,0 +1,535 @@
+2026-12-30 15:37:24.668 Df Ricochlime[6420:5dae] [com.apple.xpc:connection] [0x10c604c40] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2026-12-30 15:37:24.822 Df Ricochlime[6420:5dae] perf: probe on
+2026-12-30 15:37:24.869 A  Ricochlime[6420:5ded] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-30 15:37:24.873 Df Ricochlime[6420:5dae] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-30 15:37:24.874 Df Ricochlime[6420:5ded] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2026-12-30 15:37:24.874 Df Ricochlime[6420:5ded] [com.apple.xpc:connection] [0x10c306700] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-30 15:37:24.896 Df Ricochlime[6420:5de2] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2026-12-30 15:37:24.897 Df Ricochlime[6420:5de2] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2026-12-30 15:37:24.897 Df Ricochlime[6420:5de2] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x600002107430>
+2026-12-30 15:37:24.897 Df Ricochlime[6420:5de2] [com.apple.runningboard:connection] Initializing connection
+2026-12-30 15:37:24.897 Df Ricochlime[6420:5de2] [com.apple.runningboard:process] Removing all cached process handles
+2026-12-30 15:37:24.897 Df Ricochlime[6420:5dee] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-12-30 15:37:24.897 Df Ricochlime[6420:5de2] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-12-30 15:37:24.898 Df Ricochlime[6420:5de2] [com.apple.xpc:connection] [0x10c604a90] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-30 15:37:24.900 A  Ricochlime[6420:5df4] (RunningBoardServices) didChangeInheritances
+2026-12-30 15:37:24.902 Df Ricochlime[6420:5dae] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
+2026-12-30 15:37:24.902 Df Ricochlime[6420:5dee] [com.apple.runningboard:connection] Handshake succeeded
+2026-12-30 15:37:24.902 Df Ricochlime[6420:5dee] [com.apple.runningboard:connection] Identity resolved as app<com.duckyisc00l.ricochlime((null))>
+2026-12-30 15:37:24.903 Df Ricochlime[6420:5dae] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.open
+2026-12-30 15:37:24.903 Df Ricochlime[6420:5dae] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service
+2026-12-30 15:37:24.904 Df Ricochlime[6420:5de2] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x600002107430>
+2026-12-30 15:37:24.904 Df Ricochlime[6420:5de2] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x600001700a80>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 427 (elapsed = 0).
+2026-12-30 15:37:24.904 Df Ricochlime[6420:5dae] [com.apple.FrontBoard:Common] FBSWorkspace registering source: com.apple.frontboard.systemappservices
+2026-12-30 15:37:24.904 Df Ricochlime[6420:5de2] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UIApplicationSceneKeyboardSettings on FBSSceneSettings
+2026-12-30 15:37:24.917 Df Ricochlime[6420:5de2] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneOcclusionSettings> on FBSSceneSettings
+2026-12-30 15:37:24.917 Df Ricochlime[6420:5de2] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneInterfaceProtectionSettings> on FBSSceneSettings
+2026-12-30 15:37:24.918 Df Ricochlime[6420:5dae] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x60000020e3e0; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.workspace-service>
+2026-12-30 15:37:24.918 Df Ricochlime[6420:5de2] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferencesHostSettingsExtension on FBSSceneSettings
+2026-12-30 15:37:24.918 Df Ricochlime[6420:5dae] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x600003000240 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
+2026-12-30 15:37:24.919 Df Ricochlime[6420:5dae] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x600003000240 com.apple.frontboard.systemappservices> sent handshake
+2026-12-30 15:37:24.919 Df Ricochlime[6420:5de2] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneSafeAreaSettingsExtension on FBSSceneSettings
+2026-12-30 15:37:24.920 Df Ricochlime[6420:5dae] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x60000020f0c0>
+2026-12-30 15:37:24.921 Df Ricochlime[6420:5de2] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferenceClientSettingsExtension on FBSSceneClientSettings
+2026-12-30 15:37:24.922 Df Ricochlime[6420:5de2] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIHomeAffordanceHostSceneSettings> on FBSSceneSettings
+2026-12-30 15:37:24.922 Df Ricochlime[6420:5de2] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISystemShellSceneHostingEnvironmentSettings on FBSSceneSettings
+2026-12-30 15:37:24.923 Df Ricochlime[6420:5de2] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneRenderingEnvironmentSettings on FBSSceneSettings
+2026-12-30 15:37:24.923 Df Ricochlime[6420:5de2] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneRenderingEnvironmentClientSettings> on FBSSceneClientSettings
+2026-12-30 15:37:24.924 Df Ricochlime[6420:5de2] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneTransitioningHostSettings> on FBSSceneSettings
+2026-12-30 15:37:24.924 Df Ricochlime[6420:5de2] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneFocusSystemSettings> on FBSSceneSettings
+2026-12-30 15:37:24.924 Df Ricochlime[6420:5de2] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationSettingsExtension on FBSSceneSettings
+2026-12-30 15:37:24.924 Df Ricochlime[6420:5de2] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationClientSettingsExtension on FBSSceneClientSettings
+2026-12-30 15:37:24.924 Df Ricochlime[6420:5de2] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneWindowingControlClientSettings on FBSSceneClientSettings
+2026-12-30 15:37:24.925 Df Ricochlime[6420:5de2] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingContentSizePreferenceClientSettings> on FBSSceneClientSettings
+2026-12-30 15:37:24.926 Df Ricochlime[6420:5de2] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneHostingTraitCollectionPropagationSettings on FBSSceneSettings
+2026-12-30 15:37:24.928 Df Ricochlime[6420:5de2] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationSettings> on FBSSceneSettings
+2026-12-30 15:37:24.930 Df Ricochlime[6420:5de2] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationClientSettings> on FBSSceneClientSettings
+2026-12-30 15:37:24.930 Df Ricochlime[6420:5de2] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingEventDeferringSettings> on FBSSceneSettings
+2026-12-30 15:37:24.932 Df Ricochlime[6420:5dae] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x10c607a90> for initial
+2026-12-30 15:37:24.932 Df Ricochlime[6420:5de2] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneSettings
+2026-12-30 15:37:24.933 Df Ricochlime[6420:5dae] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x10c607a90> for CADisplay KVO
+2026-12-30 15:37:24.933 Df Ricochlime[6420:5de2] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneClientSettings
+2026-12-30 15:37:24.934 Df Ricochlime[6420:5de2] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingViewControllerPreferencePropagationClientSettings> on FBSSceneClientSettings
+2026-12-30 15:37:24.936 Df Ricochlime[6420:5de2] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneZoomTransitionSettings> on FBSSceneSettings
+2026-12-30 15:37:24.937 Df Ricochlime[6420:5dae] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2026-12-30 15:37:24.938 Df Ricochlime[6420:5dae] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
+2026-12-30 15:37:24.983 Df Ricochlime[6420:5dae] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2026-12-30 15:37:24.984 Df Ricochlime[6420:5dae] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-30 15:37:24.984 Df Ricochlime[6420:5dae] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-30 15:37:24.984 Df Ricochlime[6420:5dae] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-30 15:37:24.984 Df Ricochlime[6420:5dae] [com.apple.UIKit:UpdateScheduler] Selected display: name=LCD (PurpleMain), id=1
+2026-12-30 15:37:24.987 Df Ricochlime[6420:5df3] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
+2026-12-30 15:37:24.988 Df Ricochlime[6420:5df3] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
+2026-12-30 15:37:24.997 Df Ricochlime[6420:5dec] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-30 15:37:24.999 Df Ricochlime[6420:5df3] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneSettings setting counterpart class: UIApplicationSceneSettings
+2026-12-30 15:37:24.999 Df Ricochlime[6420:5dec] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-30 15:37:24.999 Df Ricochlime[6420:5df3] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneClientSettings setting counterpart class: UIApplicationSceneClientSettings
+2026-12-30 15:37:24.999 Df Ricochlime[6420:5df3] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
+2026-12-30 15:37:25.024 Df Ricochlime[6420:5dae] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: Persistent SceneSession Map Update, expirationHandler: <__NSGlobalBlock__: 0x1e61729e0>
+2026-12-30 15:37:25.024 Df Ricochlime[6420:5dae] [com.apple.UIKit:BackgroundTask] Reusing background assertion <BKSProcessAssertion: 0x600002107430>
+2026-12-30 15:37:25.024 Df Ricochlime[6420:5dae] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x600002107430>
+2026-12-30 15:37:25.024 Df Ricochlime[6420:5dae] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x600001704200>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 427 (elapsed = 0).
+2026-12-30 15:37:25.024 Df Ricochlime[6420:5dae] [com.apple.UIKit:Application] Deactivation reason added: 5; deactivation reasons: 1024 -> 1056; animating application lifecycle event: 1
+2026-12-30 15:37:25.025 Df Ricochlime[6420:5dae] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10c609080> (05925E7E-21D7-4A14-9F01-2B12C76929EC)
+2026-12-30 15:37:25.025 Df Ricochlime[6420:5dae] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x10c609080> (05925E7E-21D7-4A14-9F01-2B12C76929EC)
+2026-12-30 15:37:25.026 Df Ricochlime[6420:5dae] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10c609080> (05925E7E-21D7-4A14-9F01-2B12C76929EC)
+2026-12-30 15:37:25.027 Df Ricochlime[6420:5dae] [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifier: 0x600002901f10>; with scene: <UIWindowScene: 0x10c609080>
+2026-12-30 15:37:25.027 Df Ricochlime[6420:5dae] [com.apple.BacklightServices:scenes] 0x600000c14f60 setDelegate:<0x600000c150e0 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:com.duckyisc00l.ricochlime-default
+2026-12-30 15:37:25.028 Df Ricochlime[6420:5dae] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10c609080> (05925E7E-21D7-4A14-9F01-2B12C76929EC)
+2026-12-30 15:37:25.028 Df Ricochlime[6420:5dae] [com.apple.UIKit:EventDeferring] [0x600002901ce0] Initialized with scene: <UIWindowScene: 0x10c609080>; behavior: <_UIEventDeferringBehavior_iOS: 0x60000020a920>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2026-12-30 15:37:25.028 Df Ricochlime[6420:5dae] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2026-12-30 15:37:25.028 Df Ricochlime[6420:5dae] [com.apple.xpc:connection] [0x10c60b6c0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-30 15:37:25.031 Df Ricochlime[6420:5de2] [com.apple.BackBoard:EventDelivery] BKSHIDEventObserver - connection activation
+2026-12-30 15:37:25.031 Df Ricochlime[6420:5dae] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002601140; process scope; status: target> was:none
+2026-12-30 15:37:25.031 Df Ricochlime[6420:5dae] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2026-12-30 15:37:25.031 Df Ricochlime[6420:5dae] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x10c609080; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.ricochlime-default
+2026-12-30 15:37:25.031 Df Ricochlime[6420:5dae] [com.apple.UIKit:EventDeferring] [0x600002901ce0] Scene target of event deferring environments did update: scene: 0x10c609080; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-30 15:37:25.031 Df Ricochlime[6420:5dae] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10c609080; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.ricochlime-default
+2026-12-30 15:37:25.031 Df Ricochlime[6420:5dae] [com.apple.UIKit:KeyWindow] Stack[KeyWindow] 0x600000c15440: Taking no further action for migration from LastOneWins -> SystemShellManaged as there are no scenes
+2026-12-30 15:37:25.031 Df Ricochlime[6420:5dae] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2026-12-30 15:37:25.032 Df Ricochlime[6420:5dae] [com.apple.UIKit:KeyWindow] Key window needs update: 0; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x10c609080; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x0; reason: UIWindowScene: 0x10c609080: Window scene became target of keyboard environment
+2026-12-30 15:37:25.033 Df Ricochlime[6420:5dae] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10c609080> (05925E7E-21D7-4A14-9F01-2B12C76929EC)
+2026-12-30 15:37:25.033 Df Ricochlime[6420:5dae] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10c609080> (05925E7E-21D7-4A14-9F01-2B12C76929EC)
+2026-12-30 15:37:25.033 Df Ricochlime[6420:5dec] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@e502540)
+2026-12-30 15:37:25.034 Df Ricochlime[6420:5dae] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10c609080> (05925E7E-21D7-4A14-9F01-2B12C76929EC)
+2026-12-30 15:37:25.035 F  Ricochlime[6420:5dae] [com.apple.runtime-issues:UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-30 15:37:25.035 A  Ricochlime[6420:5dae] (libsystem_trace.dylib) Activity for state dumps
+2026-12-30 15:37:25.036 Df Ricochlime[6420:5dae] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10c609080> (05925E7E-21D7-4A14-9F01-2B12C76929EC)
+2026-12-30 15:37:25.037 Df Ricochlime[6420:5dec] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@e502120)
+2026-12-30 15:37:25.038 Df Ricochlime[6420:5dae] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.ricochlime-default  persistentID: 05925E7E-21D7-4A14-9F01-2B12C76929EC
+2026-12-30 15:37:25.039 Df Ricochlime[6420:5dae] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 1056
+2026-12-30 15:37:25.039 Df Ricochlime[6420:5dae] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1056 -> 3104; animating application lifecycle event: 1
+2026-12-30 15:37:25.041 Df Ricochlime[6420:5dae] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-30 15:37:25.042 Df Ricochlime[6420:5dae] [com.apple.xpc:connection] [0x10c7107a0] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2026-12-30 15:37:25.043 Df Ricochlime[6420:5dae] (UIKitCore) You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-30 15:37:25.076 Df Ricochlime[6420:5df4] [com.apple.xpc:connection] [0x10c712cd0] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2026-12-30 15:37:25.170 Df Ricochlime[6420:5dae] droid: data in this app's own folder
+2026-12-30 15:37:25.184 Df Ricochlime[6420:5dec] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-30 15:37:25.185 Df Ricochlime[6420:5dec] netcheck: KeyStore BKS ok (0 entries)
+2026-12-30 15:37:25.219 Df Ricochlime[6420:5dae] droid: locale en_US
+2026-12-30 15:37:25.219 Df Ricochlime[6420:5dae] droid: locale en_US
+2026-12-30 15:37:25.220 Df Ricochlime[6420:5dae] droid: start com.adilhanney.ricochlime density 2.0 screen 750x1294
+2026-12-30 15:37:25.221 Df Ricochlime[6420:5dae] droid: start com.adilhanney.ricochlime density 2.0 screen 750x1294
+2026-12-30 15:37:25.248 Df Ricochlime[6420:5dae] [com.apple.gamecontroller:Session] Creating the shared game controller session...
+2026-12-30 15:37:25.271 Df Ricochlime[6420:5dae] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x6000026095c0; process scope; status: target> was:none
+2026-12-30 15:37:25.271 A  Ricochlime[6420:5dae] (GameController) [GCDeviceSession] Activate
+2026-12-30 15:37:25.281 Df Ricochlime[6420:5dae] [com.apple.avkit:AVKit] +[AVPictureInPicturePlatformAdapter isPictureInPictureSupported]_block_invoke isPictureInPictureSupported NO
+2026-12-30 15:37:25.289 Df Ricochlime[6420:5df5] [com.apple.xpc:connection] [0x10c717db0] activating connection: mach=true listener=false peer=false name=com.apple.distributed_notifications@1v3
+2026-12-30 15:37:25.289 Df Ricochlime[6420:5dae] [com.apple.xpc:connection] [0x10c316810] activating connection: mach=true listener=false peer=false name=com.apple.distributed_notifications@1v3
+2026-12-30 15:37:25.293 Df Ricochlime[6420:5dae] [com.apple.xpc:connection] [0x10c621640] activating connection: mach=true listener=false peer=false name=com.apple.contactsd
+2026-12-30 15:37:25.295 A  Ricochlime[6420:5dae] (TCC) tcc_send_request_authorization() IPC
+2026-12-30 15:37:25.295 Df Ricochlime[6420:5dae] [com.apple.xpc:connection] [0x10c7180c0] activating connection: mach=true listener=false peer=false name=com.apple.tccd
+2026-12-30 15:37:25.302 Df Ricochlime[6420:5dae] [com.apple.xpc:connection] [0x10c7180c0] invalidated after the last release of the connection object
+2026-12-30 15:37:25.303 Df Ricochlime[6420:5dae] [com.apple.contacts:aggregate-store] Adding shared photo decorator (includeSharedPhotoContacts=YES)
+2026-12-30 15:37:25.305 Df Ricochlime[6420:5dae] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-30 15:37:25.306 Df Ricochlime[6420:5dae] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-30 15:37:25.316 Df Ricochlime[6420:5dae] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-30 15:37:25.316 Df Ricochlime[6420:5dae] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-30 15:37:25.316 Df Ricochlime[6420:5dae] droid-check: reflection stack arguments ok
+2026-12-30 15:37:25.316 Df Ricochlime[6420:5dae] droid-check: reflection stack arguments ok
+2026-12-30 15:37:25.318 Df Ricochlime[6420:5dae] droid: content frame 0,20 375x647 of 375x667 points
+2026-12-30 15:37:25.319 Df Ricochlime[6420:5dae] droid: content frame 0,20 375x647 of 375x667 points
+2026-12-30 15:37:25.320 Df Ricochlime[6420:5dae] [com.apple.UIKit:Orientation] <UIWindowScene: 0x10c609080> (05925E7E-21D7-4A14-9F01-2B12C76929EC) Scene updated orientation preferences: none -> ( Pu )
+2026-12-30 15:37:25.323 Df Ricochlime[6420:5dae] [com.apple.UIKit:KeyWindow] Key window API is scene-level: YES
+2026-12-30 15:37:25.323 Df Ricochlime[6420:5dae] [com.apple.UIKit:KeyWindow] UIWindowScene: 0x10c609080: Window became key in scene: UIWindow: 0x10c7131c0; contextId: 0x6B53FBE3: reason: UIWindowScene: 0x10c609080: Window requested to become key in scene: 0x10c7131c0
+2026-12-30 15:37:25.323 Df Ricochlime[6420:5dae] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x10c609080; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x10c7131c0; reason: UIWindowScene: 0x10c609080: Window requested to become key in scene: 0x10c7131c0
+2026-12-30 15:37:25.323 Df Ricochlime[6420:5dae] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x10c7131c0; contextId: 0x6B53FBE3; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.ricochlime-default
+2026-12-30 15:37:25.324 Df Ricochlime[6420:5dae] [com.apple.UIKit:EventDeferring] [0x600002901ce0] Begin local event deferring requested for token: 0x60000260a760; environments: 1; reason: UIWindowScene: 0x10c609080: Begin event deferring in keyboardFocus for window: 0x10c7131c0
+2026-12-30 15:37:25.325 Df Ricochlime[6420:5df4] [com.apple.BackBoard:EventDelivery] BKSHIDEventDeliveryManager - connection activation
+2026-12-30 15:37:25.330 Df Ricochlime[6420:5df5] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002601140; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.ricochlime-default; status: ancestor> was:target
+2026-12-30 15:37:25.333 Df Ricochlime[6420:5dae] [com.apple.UserNotifications:Connections] [com.duckyisc00l.ricochlime] Creating a user notification center
+2026-12-30 15:37:25.333 Df Ricochlime[6420:5dae] [com.apple.UserNotifications:Connections] [com.duckyisc00l.ricochlime] Getting notification settings (async)
+2026-12-30 15:37:25.335 Df Ricochlime[6420:5df5] [com.apple.xpc:connection] [0x10c714c60] activating connection: mach=true listener=false peer=false name=com.apple.usernotifications.listener
+2026-12-30 15:37:25.335 Df Ricochlime[6420:5dae] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3104 -> 2080; animating application lifecycle event: 1
+2026-12-30 15:37:25.337 Df Ricochlime[6420:5dae] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2026-12-30 15:37:25.337 Df Ricochlime[6420:5dae] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2026-12-30 15:37:25.338 Df Ricochlime[6420:5dae] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2026-12-30 15:37:25.341 Df Ricochlime[6420:5dae] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10c609080> (05925E7E-21D7-4A14-9F01-2B12C76929EC)
+2026-12-30 15:37:25.341 Df Ricochlime[6420:5df5] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-30 15:37:25.344 Df Ricochlime[6420:5df5] [com.apple.xpc:session] [0x60000210c780] Session created.
+2026-12-30 15:37:25.344 Df Ricochlime[6420:5df5] [com.apple.xpc:session] [0x60000210c780] Session created from connection [0x10c606480]
+2026-12-30 15:37:25.345 Df Ricochlime[6420:5df5] [com.apple.xpc:connection] [0x10c606480] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-30 15:37:25.346 Df Ricochlime[6420:5df5] [com.apple.xpc:session] [0x60000210c780] Session activated
+2026-12-30 15:37:25.361 Df Ricochlime[6420:5ded] [com.apple.UserNotifications:Connections] [com.duckyisc00l.ricochlime] Got notification settings [ hasResult: 1 hasCompletionHandler: 1 ]
+2026-12-30 15:37:25.432 Df Ricochlime[6420:5dae] [com.apple.xpc:connection] [0x10c616ec0] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2026-12-30 15:37:25.466 A  Ricochlime[6420:5df5] (RunningBoardServices) didChangeInheritances
+2026-12-30 15:37:25.467 A  Ricochlime[6420:5df5] (RunningBoardServices) didChangeInheritances
+2026-12-30 15:37:25.496 Df Ricochlime[6420:5dae] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [312AC8AB-0286-43A3-90DC-5B71C4EE493D] (reporting strategy default)>
+2026-12-30 15:37:25.496 Df Ricochlime[6420:5dae] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [C9A6F8B2-DE62-400C-9672-87480DA1A55D] (reporting strategy default)>
+2026-12-30 15:37:25.496 Df Ricochlime[6420:5dae] [com.apple.network:activity] Set activity <nw_activity 50:1 [312AC8AB-0286-43A3-90DC-5B71C4EE493D] (reporting strategy default)> as the global parent
+2026-12-30 15:37:25.496 Df Ricochlime[6420:5dae] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2026-12-30 15:37:25.496 Df Ricochlime[6420:5dae] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x600001700a80>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 427 (elapsed = 1), _expireHandler: (null)
+2026-12-30 15:37:25.496 Df Ricochlime[6420:5dae] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x600002107430> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x600001700a80>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 427 (elapsed = 1))
+2026-12-30 15:37:25.497 Sd Ricochlime[6420:0] (79E72B83-2384-3A91-8EE7-4315E85E9A91) IOHIDManager State
+{
+    DispatchQueue = 0;
+    RunLoop = 1;
+    createOptions = 0;
+    isOpen = 0;
+    openOptions = 0;
+}
+2026-12-30 15:37:25.497 Df Ricochlime[6420:5ded] [com.apple.CoreAnalytics:client] No XPC connection in Simulator
+2026-12-30 15:37:25.497 E  Ricochlime[6420:5ded] [com.apple.app_launch_measurement:General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-30 15:37:25.497 Df Ricochlime[6420:5dae] health: phone check on (take a screenshot to see the report)
+2026-12-30 15:37:25.497 Df Ricochlime[6420:5dae] health: phone check on (take a screenshot to see the report)
+2026-12-30 15:37:25.524 Df Ricochlime[6420:5dae] [com.apple.gamecontroller:Session] Connected devices changed (2 added, 0 removed) -> [2] {(
+    <GCKeyboard 0x60000028f960 'Generic Keyboard'>,
+    <GCController 0x600003d28780 'MFi'/'Gamepad'>
+)}
+2026-12-30 15:37:25.532 Df Ricochlime[6420:5dae] droid: game controller 10 connected: Gamepad (player 1)
+2026-12-30 15:37:25.535 Df Ricochlime[6420:5dae] droid: game controller 10 connected: Gamepad (player 1)
+2026-12-30 15:37:25.543 Df Ricochlime[6420:5dae] [com.apple.gamecontroller:Session] Connected devices changed (0 added, 0 removed) -> [2] {(
+    <GCKeyboard 0x60000028f960 'Generic Keyboard'>,
+    <GCController 0x600003d28780 'MFi'/'Gamepad'>
+)}
+2026-12-30 15:37:25.544 Df Ricochlime[6420:5dae] [com.apple.gamecontroller:Session] Connected devices changed (0 added, 0 removed) -> [2] {(
+    <GCKeyboard 0x60000028f960 'Generic Keyboard'>,
+    <GCController 0x600003d28780 'MFi'/'Gamepad'>
+)}
+2026-12-30 15:37:25.545 A  Ricochlime[6420:5dae] (GameControllerFoundation) [HID Event System Client] Activate
+2026-12-30 15:37:25.551 Df Ricochlime[6420:5ded] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 2
+2026-12-30 15:37:25.551 Df Ricochlime[6420:5ded] [com.apple.UIKit:BackgroundTask] Ending task with identifier 2 and description: <_UIBackgroundTaskInfo: 0x600001704200>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 427 (elapsed = 1), _expireHandler: <__NSGlobalBlock__: 0x1e61729e0>
+2026-12-30 15:37:25.551 Df Ricochlime[6420:5ded] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x600002107430> (used by background task with identifier 2: <_UIBackgroundTaskInfo: 0x600001704200>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 427 (elapsed = 1))
+2026-12-30 15:37:25.551 Df Ricochlime[6420:5ded] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x600002107430> for task identifier: 2
+2026-12-30 15:37:25.601 Df Ricochlime[6420:5dec] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-30 15:37:25.603 A  Ricochlime[6420:5ded] (RunningBoardServices) didChangeInheritances
+2026-12-30 15:37:25.668 Df Ricochlime[6420:5dae] [com.apple.xpc:connection] [0x10c62d1f0] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-30 15:37:25.672 Df Ricochlime[6420:5dae] [com.apple.xpc:connection] [0x10c72ca60] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-30 15:37:25.672 Df Ricochlime[6420:5dae] [com.apple.xpc:connection] [0x10c72bfb0] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-30 15:37:25.727 Df Ricochlime[6420:5dae] droid-missing: system service textservices
+2026-12-30 15:37:25.727 Df Ricochlime[6420:5dae] droid-missing: system service textservices
+2026-12-30 15:37:25.742 Df Ricochlime[6420:5dae] W/AccessibilityBridge: can't invoke AccessibilityNodeInfo#getSourceNodeId with reflection
+2026-12-30 15:37:25.752 Df Ricochlime[6420:5dae] W/AccessibilityBridge: can't invoke AccessibilityNodeInfo#getSourceNodeId with reflection
+2026-12-30 15:37:25.752 Df Ricochlime[6420:5dae] W/AccessibilityBridge: can't invoke AccessibiiltyRecord#getSourceNodeId with reflection
+2026-12-30 15:37:25.752 Df Ricochlime[6420:5dae] W/AccessibilityBridge: can't invoke AccessibiiltyRecord#getSourceNodeId with reflection
+2026-12-30 15:37:25.752 Df Ricochlime[6420:5dae] W/AccessibilityBridge: can't access childNodeIdsField with reflection
+2026-12-30 15:37:25.752 Df Ricochlime[6420:5dae] W/AccessibilityBridge: can't access childNodeIdsField with reflection
+2026-12-30 15:37:25.802 Df Ricochlime[6420:5dae] droid: resume com.adilhanney.ricochlime.MainActivity
+2026-12-30 15:37:25.802 Df Ricochlime[6420:5dae] droid: resume com.adilhanney.ricochlime.MainActivity
+2026-12-30 15:37:25.805 Df Ricochlime[6420:5dae] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+2026-12-30 15:37:25.805 Df Ricochlime[6420:5dae] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+2026-12-30 15:37:25.805 Df Ricochlime[6420:5dae] droid-missing: android.view.WindowInsets.getRoundedCorner()
+2026-12-30 15:37:25.805 Df Ricochlime[6420:5dae] droid-missing: android.view.WindowInsets.getRoundedCorner()
+2026-12-30 15:37:25.807 Df Ricochlime[6420:5dae] droid: SurfaceView 750x1294 attached, 1 callbacks: surface created
+2026-12-30 15:37:25.807 Df Ricochlime[6420:5dae] droid: SurfaceView 750x1294 attached, 1 callbacks: surface created
+2026-12-30 15:37:25.808 Df Ricochlime[6420:5dae] [com.apple.UIKit:EventDeferring] [0x600002901ce0] Scene target of event deferring environments did update: scene: 0x10c609080; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-30 15:37:25.808 Df Ricochlime[6420:5dae] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10c609080; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.ricochlime-default
+2026-12-30 15:37:25.808 Df Ricochlime[6420:5dae] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2026-12-30 15:37:25.810 Df Ricochlime[6420:5dae] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2026-12-30 15:37:25.810 Df Ricochlime[6420:5dae] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2026-12-30 15:37:25.811 Df Ricochlime[6420:5dae] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.ricochlime-default  persistentID: 05925E7E-21D7-4A14-9F01-2B12C76929EC
+2026-12-30 15:37:25.812 Df Ricochlime[6420:5dae] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10c609080> (05925E7E-21D7-4A14-9F01-2B12C76929EC)
+2026-12-30 15:37:25.812 Df Ricochlime[6420:5dae] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-12-30 15:37:25.812 Df Ricochlime[6420:5dae] [com.apple.FrontBoard:SceneExtension] Realizing settings extension SBUISecureRenderingSettingsExtension on FBSSceneSettings
+2026-12-30 15:37:25.814 Df Ricochlime[6420:5dae] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10c609080> (05925E7E-21D7-4A14-9F01-2B12C76929EC)
+2026-12-30 15:37:25.814 Df Ricochlime[6420:5dae] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10c609080> (05925E7E-21D7-4A14-9F01-2B12C76929EC)
+2026-12-30 15:37:25.815 Df Ricochlime[6420:5dae] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.ricochlime-default  persistentID: 05925E7E-21D7-4A14-9F01-2B12C76929EC
+2026-12-30 15:37:25.815 Df Ricochlime[6420:5dae] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2026-12-30 15:37:25.815 Df Ricochlime[6420:5dae] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-12-30 15:37:25.815 Df Ricochlime[6420:5dae] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2026-12-30 15:37:25.815 Df Ricochlime[6420:5dae] droid: app resume (com.adilhanney.ricochlime.MainActivity)
+2026-12-30 15:37:25.816 Df Ricochlime[6420:5dae] droid: app resume (com.adilhanney.ricochlime.MainActivity)
+2026-12-30 15:37:25.816 A  Ricochlime[6420:5dae] (GameController) Notify ApplicationDidBecomeActive
+2026-12-30 15:37:25.816 Df Ricochlime[6420:5dae] [com.apple.contacts:CNTCCVersion2] CNTCCVersion2, app is coming into the foreground. reprompt? 0
+2026-12-30 15:37:25.816 Df Ricochlime[6420:5dae] [com.apple.contacts:CNTCCVersion2] CNTCCVersion2, app is coming into the foreground. reprompt? 1
+2026-12-30 15:37:25.817 Df Ricochlime[6420:5dae] perf: first frame 7157 ms after launch, 995 ms after main()
+2026-12-30 15:37:25.817 Df Ricochlime[6420:5dae] perf: first frame 7157 ms after launch, 995 ms after main()
+2026-12-30 15:37:25.817 Df Ricochlime[6420:5dae] perf: startup (ms after main): app delegate 161, didFinishLaunching 224, native libraries 246, droid start 399, Application made 399, providers 408, Application.onCreate 493, window 505, MainActivity resumed 981, MainActivity.onCreate 981, first frame 995
+2026-12-30 15:37:25.817 Df Ricochlime[6420:5dae] perf: startup (ms after main): app delegate 161, didFinishLaunching 224, native libraries 246, droid start 399, Application made 399, providers 408, Application.onCreate 493, window 505, MainActivity resumed 981, MainActivity.onCreate 981, first frame 995
+2026-12-30 15:37:25.817 Df Ricochlime[6420:5dae] perf: stall 320 ms = app code (taps, posts) 262 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 1 ms), drawing 84 ms (1 views), other 0 ms
+2026-12-30 15:37:25.818 Df Ricochlime[6420:5dae] perf: stall 320 ms = app code (taps, posts) 262 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 1 ms), drawing 84 ms (1 views), other 0 ms
+2026-12-30 15:37:25.818 Df Ricochlime[6420:5dae] perf: flat views 1, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-30 15:37:25.818 Df Ricochlime[6420:5dae] perf: flat views 1, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-30 15:37:25.856 Df Ricochlime[6420:5df7] perf: warmed the main font in 539 ms (background, from main())
+2026-12-30 15:37:25.857 Df Ricochlime[6420:5df7] perf: warmed the main font in 539 ms (background, from main())
+2026-12-30 15:37:25.870 Df Ricochlime[6420:5df5] [com.apple.audio.caulk:alloc] Registered notify signal com.apple.caulk.alloc.rtdump (0)
+2026-12-30 15:37:25.873 Df Ricochlime[6420:5dae] [com.apple.coreaudio:AudioConverter]        ACv2Workarounds.mm:51    com.duckyisc00l.ricochlime: fix84702776_86723525_86479548_89800354_SinglePacketDesc: false
+2026-12-30 15:37:25.879 Df Ricochlime[6420:5dae] [com.apple.audio.caulk:alloc] Registered notify signal com.apple.caulk.alloc.audiodump (0)
+2026-12-30 15:37:25.880 Df Ricochlime[6420:5dae] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1067  Created a new in process converter -> 0x600000c430f0, from  1 ch,  44100 Hz, Float32 to  1 ch,  44100 Hz, Float32 (actually:  1 ch,  44100 Hz, Float32)
+2026-12-30 15:37:25.881 Df Ricochlime[6420:5dae] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:487   AudioQueueObject: aq@0x10c87d600: New output; format  1 ch,  44100 Hz, Float32 (passthrough? no)
+2026-12-30 15:37:25.998 Df Ricochlime[6420:5df5] (CoreAudio)   HALPlugInManagement.cpp:443    HALPlugInManagement::RegisterPlugIns: loading in-process plug-ins
+2026-12-30 15:37:26.000 E  Ricochlime[6420:5df5] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x6000002af2e0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-30 15:37:26.072 A  Ricochlime[6420:5df3] (RunningBoardServices) didChangeInheritances
+2026-12-30 15:37:26.074 Df Ricochlime[6420:5df5] [com.apple.coreaudio:ddagg]        AggregateDevice.mm:887   Creating DefaultDeviceAggregate
+2026-12-30 15:37:26.098 Df Ricochlime[6420:5df5] [com.apple.coreaudio:ddagg]        AggregateDevice.mm:688   Built valid aggregate 109
+2026-12-30 15:37:26.100 Df Ricochlime[6420:5df5] [com.apple.coreaudio:aqme]           AQMixEngine.cpp:733   AQMEDevice (0x10c7084f8) has neither a defaultOutStreamClient nor a defaultInStreamClient
+2026-12-30 15:37:26.160 Df Ricochlime[6420:5dae] [com.apple.extensionkit:NSExtension] Class EXGetExtensionClass(void) returning EXConcreteExtension
+2026-12-30 15:37:26.160 Df Ricochlime[6420:5dae] [com.apple.xpc:connection] [0x10c6211b0] activating connection: mach=true listener=false peer=false name=com.apple.pluginkit.pkd
+2026-12-30 15:37:26.161 A  Ricochlime[6420:5dae] (PlugInKit) continuous-discovery
+2026-12-30 15:37:26.161 Df Ricochlime[6420:5dae] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x60000260bf60> created discovery driver
+2026-12-30 15:37:26.161 Df Ricochlime[6420:5dae] [com.apple.PlugInKit:discovery] [d 8C020E65-3A88-4FA6-9A7A-BC2FE6ADD0CA] <PKHost:0x60000172fe80> Beginning discovery for flags: 0, point: com.apple.AudioUnit
+2026-12-30 15:37:26.167 Df Ricochlime[6420:5ded] [com.apple.PlugInKit:discovery] [d 8C020E65-3A88-4FA6-9A7A-BC2FE6ADD0CA] <PKHost:0x60000172fe80> Completed discovery. Final # of matches: 0
+2026-12-30 15:37:26.167 Df Ricochlime[6420:5df3] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x60000260bf60> delivering update to host (0 plugins)
+2026-12-30 15:37:26.167 A  Ricochlime[6420:5df3] (ExtensionFoundation) discovering extensions
+2026-12-30 15:37:26.168 Df Ricochlime[6420:5df3] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit";
+}, extensionSet {(
+)}
+2026-12-30 15:37:26.168 A  Ricochlime[6420:5dae] (PlugInKit) continuous-discovery
+2026-12-30 15:37:26.168 Df Ricochlime[6420:5dae] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x600002609ec0> created discovery driver
+2026-12-30 15:37:26.168 Df Ricochlime[6420:5df3] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x60000260bf60> installing watchers for continuous discovery
+2026-12-30 15:37:26.168 Df Ricochlime[6420:5dae] [com.apple.PlugInKit:discovery] [d D104BF15-258E-4FC8-821B-32CEA8F28E91] <PKHost:0x60000172fe80> Beginning discovery for flags: 0, point: com.apple.AudioUnit-UI
+2026-12-30 15:37:26.168 Df Ricochlime[6420:5df3] [com.apple.launchservices:appinstallation] registering for distributed notification com.apple.LaunchServices.pluginsregistered in this process
+2026-12-30 15:37:26.169 Df Ricochlime[6420:5df3] [com.apple.launchservices:appinstallation] registering for distributed notification com.apple.LaunchServices.pluginsunregistered in this process
+2026-12-30 15:37:26.170 Df Ricochlime[6420:5ded] [com.apple.PlugInKit:discovery] [d D104BF15-258E-4FC8-821B-32CEA8F28E91] <PKHost:0x60000172fe80> Completed discovery. Final # of matches: 0
+2026-12-30 15:37:26.170 Df Ricochlime[6420:5df4] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x600002609ec0> delivering update to host (0 plugins)
+2026-12-30 15:37:26.170 A  Ricochlime[6420:5df4] (ExtensionFoundation) discovering extensions
+2026-12-30 15:37:26.170 Df Ricochlime[6420:5df4] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit-UI";
+}, extensionSet {(
+)}
+2026-12-30 15:37:26.170 Df Ricochlime[6420:5df4] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x600002609ec0> installing watchers for continuous discovery
+2026-12-30 15:37:26.170 A  Ricochlime[6420:5dae] (PlugInKit) continuous-discovery
+2026-12-30 15:37:26.171 Df Ricochlime[6420:5dae] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x600002604360> created discovery driver
+2026-12-30 15:37:26.171 Df Ricochlime[6420:5df3] [com.apple.launchservices:progress] Establishing xpc connection to lsd
+2026-12-30 15:37:26.171 Df Ricochlime[6420:5df3] [com.apple.xpc:connection] [0x10c6213e0] activating connection: mach=true listener=false peer=false name=com.apple.lsd.xpc
+2026-12-30 15:37:26.171 Df Ricochlime[6420:5dae] [com.apple.PlugInKit:discovery] [d 08218061-A1A1-4C3F-B4B0-7BC0F5D7E73D] <PKHost:0x60000172fe80> Beginning discovery for flags: 0, point: com.apple.AudioUnit-Speech
+2026-12-30 15:37:26.173 Df Ricochlime[6420:5ded] [com.apple.launchservices:progress] Received LSWorkspaceObserverPing, xpc connection established
+2026-12-30 15:37:26.174 Df Ricochlime[6420:5ded] [com.apple.PlugInKit:discovery] [d 08218061-A1A1-4C3F-B4B0-7BC0F5D7E73D] <PKHost:0x60000172fe80> Completed discovery. Final # of matches: 4
+2026-12-30 15:37:26.174 Df Ricochlime[6420:5df4] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x600002604360> delivering update to host (4 plugins)
+2026-12-30 15:37:26.174 A  Ricochlime[6420:5df4] (ExtensionFoundation) discovering extensions
+2026-12-30 15:37:26.176 Df Ricochlime[6420:5df4] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit-Speech";
+}, extensionSet {(
+    <EXConcreteExtension: 0x600003991520> {id = com.apple.texttospeech.SiriAUSP},
+    <EXConcreteExtension: 0x6000039bd860> {id = com.apple.speech.MacinTalkFramework.MacinTalkAUSP},
+    <EXConcreteExtension: 0x60000399c4e0> {id = com.apple.ax.KonaTTSSupport.KonaSynthesizer},
+    <EXConcreteExtension: 0x600003991450> {id = com.apple.ax.MauiTTSSupport.MauiAUSP}
+)}
+2026-12-30 15:37:26.177 Df Ricochlime[6420:5df4] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x600002604360> installing watchers for continuous discovery
+2026-12-30 15:37:26.185 Df Ricochlime[6420:5dae] [com.apple.coreaudio:EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:226   EnhanceDialogueProcessor() - Product does not support Enhance Dialogue
+2026-12-30 15:37:26.185 Df Ricochlime[6420:5dae] [com.apple.coreaudio:EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:226   EnhanceDialogueProcessor() - Product does not support Enhance Dialogue
+2026-12-30 15:37:26.185 Df Ricochlime[6420:5dae] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1067  Created a new in process converter -> 0x600000c47330, from  2 ch,  48000 Hz, Float32, deinterleaved to  2 ch,  48000 Hz, Float32, interleaved
+2026-12-30 15:37:26.189 Df Ricochlime[6420:5dae] [com.apple.coreaudio:aqme]              AQIONode.cpp:693   client <AudioQueueObject@0x10c87d600; ; [6420]; play> is NOT Now Playing eligible
+2026-12-30 15:37:26.189 Df Ricochlime[6420:5dae] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:3236  CheckSpatialization: aq@0x10c87d600 automatic spatialization check: spatialize=0
+2026-12-30 15:37:26.189 Df Ricochlime[6420:5dae] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:3249  CheckSpatialization: aq@0x10c87d600 CheckSpatialization mAutomaticSpatialization=1, mSpatializationEnabled=0 mContentRequiresAUSpatialMixer=0 mHasMetadata=0 mIsOffline=0 STSLabel valid:0 is stereo: 0
+2026-12-30 15:37:26.190 Df Ricochlime[6420:5df4] [com.apple.coreaudio:SpatialMgr] SpatializationManager.cpp:1459  Could not load preset file, invalid model/product name!
+2026-12-30 15:37:26.190 Df Ricochlime[6420:5df4] [com.apple.coreaudio:aqme]        MEMixerChannel.cpp:3254  2-channel audiovisual content is NOT eligible for spatialization
+2026-12-30 15:37:26.191 Df Ricochlime[6420:5df4] [com.apple.coreaudio:aqme]  MEDeviceStreamClient.cpp:245   AQME Default-InputOutput: client starting: <CA_UISoundClientBase@0x10c610630>; running count now 1
+2026-12-30 15:37:26.191 Df Ricochlime[6420:5df4] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2849  FetchAndLogFrameSize starting IO deviceID=109, frame size is 512
+2026-12-30 15:37:26.248 Df Ricochlime[6420:5df4] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2818  aqmeio@0x10e852a18, device 109 (iOSSimulatorAudioDevice-6420-0), AudioDeviceStart (err 0)
+2026-12-30 15:37:26.264 Df Ricochlime[6420:5dae] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10012 SetLoudnessFromLM: -> aq@0x10c87d600:
+2026-12-30 15:37:26.265 Df Ricochlime[6420:5dae] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10122 SetLoudnessFromLM: is CoreAudioServices/LoudnessManager enabled? yes
+2026-12-30 15:37:26.266 Df Ricochlime[6420:5dae] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10125 SetLoudnessFromLM: is CoreAudioServices/LoudnessManagerV2 enabled? yes
+2026-12-30 15:37:26.266 Df Ricochlime[6420:5dae] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10128 SetLoudnessFromLM: is CoreAudioServices/lm-disable-hardware-check on? no
+2026-12-30 15:37:26.266 E  Ricochlime[6420:5dae] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1755  ReadPListFile: unable to open stream for LoudnessManager plist
+2026-12-30 15:37:26.267 E  Ricochlime[6420:5dae] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1261  GetHardwarePlatformKey: cannot get acoustic ID
+2026-12-30 15:37:26.267 Df Ricochlime[6420:5dae] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1387  GetHardwarePlatformKey: GetHardwarePlatformKey(): hardware platform key is iPhone
+2026-12-30 15:37:26.267 E  Ricochlime[6420:5dae] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-30 15:37:26.267 Df Ricochlime[6420:5dae] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10131 SetLoudnessFromLM: is hardware supported? no
+2026-12-30 15:37:26.267 E  Ricochlime[6420:5dae] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-30 15:37:26.267 Df Ricochlime[6420:5dae] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10141 SetLoudnessFromLM: hardware not supported, Loudness Manager disabled
+2026-12-30 15:37:26.269 Df Ricochlime[6420:5dae] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1067  Created a new in process converter -> 0x600000c56550, from  1 ch,  44100 Hz, Float32 to  1 ch,  44100 Hz, Float32 (actually:  1 ch,  44100 Hz, Float32)
+2026-12-30 15:37:26.275 Df Ricochlime[6420:5dae] [com.apple.coreaudio:aqme]              AQIONode.cpp:693   client <AudioQueueObject@0x10c87d600; ; [6420]; play> is NOT Now Playing eligible
+2026-12-30 15:37:26.278 Df Ricochlime[6420:5dae] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:5762  ApplyParameters: aq@0x10c87d600 volume 1.000 1.000 1.000 1.000 1.000 1.000, 1.000
+2026-12-30 15:37:26.278 Df Ricochlime[6420:5dae] [com.apple.coreaudio:aqme]  MEDeviceStreamClient.cpp:245   AQME Default-InputOutput: client starting: <AudioQueueObject@0x10c87d600; ; [6420]; play>; running count now 2
+2026-12-30 15:37:26.290 Df Ricochlime[6420:5e2f] [com.apple.coreaudio:default] AQSTL aq(0x10c87d600) start time resolved to: 3443 ioTS st: 3443 ht: 428.889900
+2026-12-30 15:37:26.295 Df Ricochlime[6420:5dae] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-30 15:37:26.296 Df Ricochlime[6420:5dae] frames: display link silent, using timers at 60 Hz
+2026-12-30 15:37:26.296 Df Ricochlime[6420:5dae] frames: display link silent, using timers at 60 Hz
+2026-12-30 15:37:26.298 Df Ricochlime[6420:5dae] droid: window focus -> android.app.Activity$1 (held 495 ms for its threads)
+2026-12-30 15:37:26.298 Df Ricochlime[6420:5dae] droid: window focus -> android.app.Activity$1 (held 495 ms for its threads)
+2026-12-30 15:37:26.298 Df Ricochlime[6420:5dae] droid: SurfaceView surface held 491 ms for the app's threads
+2026-12-30 15:37:26.298 Df Ricochlime[6420:5dae] droid: SurfaceView surface held 491 ms for the app's threads
+2026-12-30 15:37:26.299 Df Ricochlime[6420:5dae] droid: SurfaceView 750x1294 attached, 1 callbacks: surface created
+2026-12-30 15:37:26.299 Df Ricochlime[6420:5dae] droid: SurfaceView 750x1294 attached, 1 callbacks: surface created
+2026-12-30 15:37:26.330 E  Ricochlime[6420:5e0c] [com.apple.UIKit:Assert] Unsupported layout off the main thread for <j_lab_droid_ios_IosExtras$GlView: 0x10c71fea0> with nearest ancestor view controller <j_lab_droid_ios_Controller: 0x10c714770>
+2026-12-30 15:37:26.338 Df Ricochlime[6420:5dae] perf: stall 500 ms = app code (taps, posts) 41 ms (inflating 0 ms, 0 layouts), frame pass 39 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 419 ms
+2026-12-30 15:37:26.338 Df Ricochlime[6420:5dae] perf: stall 500 ms = app code (taps, posts) 41 ms (inflating 0 ms, 0 layouts), frame pass 39 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 419 ms
+2026-12-30 15:37:26.358 Df Ricochlime[6420:5dae] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-12-30 15:37:26.362 Df Ricochlime[6420:5dae] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2026-12-30 15:37:26.363 Df Ricochlime[6420:5e0c] [com.apple.xpc:connection] [0x10c614420] activating connection: mach=true listener=false peer=false name=com.apple.IOSurface.Remote
+2026-12-30 15:37:26.419 E  Ricochlime[6420:5e7c] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-30 15:37:26.419 E  Ricochlime[6420:5e7c] (libCoreFSCache.dylib) Errors found! Invalidating cache...
+2026-12-30 15:37:26.420 Df Ricochlime[6420:5e7c] [com.apple.xpc:connection] [0x10c30e280] activating connection: mach=false listener=false peer=false name=com.apple.MTLCompilerService
+2026-12-30 15:37:26.446 Df Ricochlime[6420:5dae] [com.apple.network:activity] <nw_activity 50:1 [312AC8AB-0286-43A3-90DC-5B71C4EE493D] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 3748ms
+2026-12-30 15:37:26.446 Df Ricochlime[6420:5dae] [com.apple.network:activity] <nw_activity 50:2 [C9A6F8B2-DE62-400C-9672-87480DA1A55D] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 3748ms
+2026-12-30 15:37:26.446 Df Ricochlime[6420:5dae] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [312AC8AB-0286-43A3-90DC-5B71C4EE493D] (global parent) (reporting strategy default) complete (reason success)>
+2026-12-30 15:37:26.446 Df Ricochlime[6420:5dae] [com.apple.network:activity] Unset the global parent activity
+2026-12-30 15:37:26.446 E  Ricochlime[6420:5ded] [com.apple.app_launch_measurement:General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+2026-12-30 15:37:26.500 Df Ricochlime[6420:5dae] perf: 10 frames, main thread stalls 5 over 16.7 ms, 2 over 50 ms, longest 500.3 ms, runtime work 4449 us avg, 39600 us max | so far 1 s drawing, 5 stalls, 2 over 50 ms, longest 500.3 ms, work max 39600 us
+2026-12-30 15:37:26.500 Df Ricochlime[6420:5dae] perf: 10 frames, main thread stalls 5 over 16.7 ms, 2 over 50 ms, longest 500.3 ms, runtime work 4449 us avg, 39600 us max | so far 1 s drawing, 5 stalls, 2 over 50 ms, longest 500.3 ms, work max 39600 us
+2026-12-30 15:37:26.720 Df Ricochlime[6420:5e7c] [com.apple.xpc:connection] [0x10c3237b0] activating connection: mach=false listener=false peer=false name=com.apple.MTLCompilerService
+2026-12-30 15:37:26.720 A  Ricochlime[6420:5df5] (Metal) Metal Compiling Shader
+2026-12-30 15:37:26.720 A  Ricochlime[6420:5ded] (Metal) Metal Compiling Shader
+2026-12-30 15:37:29.420 A  Ricochlime[6420:5df4] (Metal) Metal Compiling Shader
+2026-12-30 15:37:29.425 A  Ricochlime[6420:5ded] (Metal) Metal Compiling Shader
+2026-12-30 15:37:29.431 E  Ricochlime[6420:5e0c] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-30 15:37:29.432 E  Ricochlime[6420:5e0c] (libCoreFSCache.dylib) Errors found! Invalidating cache...
+2026-12-30 15:37:29.433 A  Ricochlime[6420:5ded] (Metal) Metal Compiling Shader
+2026-12-30 15:37:29.455 A  Ricochlime[6420:5ded] (Metal) Metal Compiling Shader
+2026-12-30 15:37:29.566 A  Ricochlime[6420:5ded] (Metal) Metal Compiling Shader
+2026-12-30 15:37:29.571 A  Ricochlime[6420:5ded] (Metal) Metal Compiling Shader
+2026-12-30 15:37:29.573 A  Ricochlime[6420:5ded] (Metal) Metal Compiling Shader
+2026-12-30 15:37:29.583 A  Ricochlime[6420:5df3] (Metal) Metal Compiling Shader
+2026-12-30 15:37:29.583 A  Ricochlime[6420:5ded] (Metal) Metal Compiling Shader
+2026-12-30 15:37:29.777 A  Ricochlime[6420:5ded] (Metal) Metal Compiling Shader
+2026-12-30 15:37:29.782 A  Ricochlime[6420:5df5] (Metal) Metal Compiling Shader
+2026-12-30 15:37:29.785 A  Ricochlime[6420:5ded] (Metal) Metal Compiling Shader
+2026-12-30 15:37:29.788 A  Ricochlime[6420:5ded] (Metal) Metal Compiling Shader
+2026-12-30 15:37:29.811 A  Ricochlime[6420:5ded] (Metal) Metal Compiling Shader
+2026-12-30 15:37:29.817 A  Ricochlime[6420:5ded] (Metal) Metal Compiling Shader
+2026-12-30 15:37:29.817 A  Ricochlime[6420:5df5] (Metal) Metal Compiling Shader
+2026-12-30 15:37:29.981 A  Ricochlime[6420:5df5] (Metal) Metal Compiling Shader
+2026-12-30 15:37:29.985 A  Ricochlime[6420:5df3] (Metal) Metal Compiling Shader
+2026-12-30 15:37:29.987 A  Ricochlime[6420:5df5] (Metal) Metal Compiling Shader
+2026-12-30 15:37:29.990 A  Ricochlime[6420:5df3] (Metal) Metal Compiling Shader
+2026-12-30 15:37:29.998 A  Ricochlime[6420:5ded] (Metal) Metal Compiling Shader
+2026-12-30 15:37:30.046 A  Ricochlime[6420:5ded] (Metal) Metal Compiling Shader
+2026-12-30 15:37:30.133 Df Ricochlime[6420:5df7] perf: warmed fallback fonts in 1275 ms (background), each ms: 270 115 27 36 38 109 0 29 61 7 20 4 15 0 1 0 17 0
+2026-12-30 15:37:30.135 Df Ricochlime[6420:5df7] perf: warmed fallback fonts in 1275 ms (background), each ms: 270 115 27 36 38 109 0 29 61 7 20 4 15 0 1 0 17 0
+2026-12-30 15:37:30.411 Df Ricochlime[6420:5dae] perf: text input warmed in 67 ms
+2026-12-30 15:37:30.411 Df Ricochlime[6420:5dae] perf: text input warmed in 67 ms
+2026-12-30 15:37:30.411 Df Ricochlime[6420:5dae] perf: stall 73 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 73 ms
+2026-12-30 15:37:30.411 Df Ricochlime[6420:5dae] perf: stall 73 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 73 ms
+2026-12-30 15:37:31.497 Df Ricochlime[6420:5f19] D/ProfileInstaller: Installing profile for com.adilhanney.ricochlime
+2026-12-30 15:37:31.498 Df Ricochlime[6420:5f19] D/ProfileInstaller: Installing profile for com.adilhanney.ricochlime
+2026-12-30 15:37:39.825 Df Ricochlime[6420:5dae] perf: startup at 15 s (ms after main): app delegate 161, didFinishLaunching 224, native libraries 246, droid start 399, Application made 399, providers 408, Application.onCreate 493, window 505, MainActivity resumed 981, MainActivity.onCreate 981, text input warmed 5589
+2026-12-30 15:37:39.826 Df Ricochlime[6420:5dae] perf: startup at 15 s (ms after main): app delegate 161, didFinishLaunching 224, native libraries 246, droid start 399, Application made 399, providers 408, Application.onCreate 493, window 505, MainActivity resumed 981, MainActivity.onCreate 981, text input warmed 5589
+2026-12-30 15:37:45.323 Df Ricochlime[6420:5e01] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:118)
+2026-12-30 15:37:45.323 Df Ricochlime[6420:5e01] droid-thread: main RUNNABLE    at org.robovm.apple.uikit.UIApplication.main(Native Method)    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)    at lab.droid.ios.Main.main(Main.java:118)
+2026-12-30 15:37:45.323 Df Ricochlime[6420:5e01] droid-thread: Thread-11 RUNNABLE
+2026-12-30 15:37:45.324 Df Ricochlime[6420:5e01] droid-thread: Thread-11 RUNNABLE
+2026-12-30 15:37:45.324 Df Ricochlime[6420:5e01] droid-thread: flutter-worker-0 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:910)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:37:45.325 Df Ricochlime[6420:5e01] droid-thread: flutter-worker-0 TIMED_WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Thread.parkFor(Thread.java:1199)    at sun.misc.Unsafe.park(Unsafe.java:394)    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java)    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:910)    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java)    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:37:45.325 Df Ricochlime[6420:5e01] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:37:45.325 Df Ricochlime[6420:5e01] droid-thread: FinalizerWatchdogDaemon WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Object.wait(Object.java:37)    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java)    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:37:45.325 Df Ricochlime[6420:5e01] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:488827448)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:65633)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:37:45.326 Df Ricochlime[6420:5e01] droid-thread: lab-threads RUNNABLE    at java.lang.Thread.internalGetStackTrace(Native Method)    at java.lang.Thread.getStackTrace(Thread.java:488827448)    at java.lang.Thread.getAllStackTraces(Thread.java:513)    at lab.droid.Droid$1.run(Droid.java:65633)    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:37:45.329 Df Ricochlime[6420:5e01] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:37:45.335 Df Ricochlime[6420:5e01] droid-thread: ReferenceQueueDaemon WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Object.wait(Object.java:37)    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:37:45.335 Df Ricochlime[6420:5e01] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:149)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:37:45.337 Df Ricochlime[6420:5e01] droid-thread: droid-perf-watchdog TIMED_WAITING    at java.lang.Thread.internalSleep(Native Method)    at java.lang.Thread.sleep(Thread.java:1009)    at java.lang.Thread.sleep(Thread.java)    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)    at lab.droid.ios.IosPerf.access$100(IosPerf.java:149)    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:37:45.338 Df Ricochlime[6420:5e01] droid-thread: flutter-worker-1 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:910)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:37:45.349 Df Ricochlime[6420:5e01] droid-thread: flutter-worker-1 TIMED_WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Thread.parkFor(Thread.java:1199)    at sun.misc.Unsafe.park(Unsafe.java:394)    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java)    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:910)    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java)    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:37:45.356 Df Ricochlime[6420:5e01] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:8213)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:1604)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:37:45.356 Df Ricochlime[6420:5e01] droid-thread: FinalizerDaemon WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Object.wait(Object.java:8213)    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:1604)    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:37:45.357 Df Ricochlime[6420:5e01] droid-thread: Thread-14 RUNNABLE
+2026-12-30 15:37:45.357 Df Ricochlime[6420:5e01] droid-thread: Thread-14 RUNNABLE
+2026-12-30 15:37:55.341 Df Ricochlime[6420:5dae] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-30 15:37:55.342 Df Ricochlime[6420:5dae] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-30 15:38:15.369 Df Ricochlime[6420:5e01] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:118)
+2026-12-30 15:38:15.385 Df Ricochlime[6420:5e01] droid-thread: main RUNNABLE    at org.robovm.apple.uikit.UIApplication.main(Native Method)    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)    at lab.droid.ios.Main.main(Main.java:118)
+2026-12-30 15:38:15.386 Df Ricochlime[6420:5e01] droid-thread: Thread-11 RUNNABLE
+2026-12-30 15:38:15.386 Df Ricochlime[6420:5e01] droid-thread: Thread-11 RUNNABLE
+2026-12-30 15:38:15.386 Df Ricochlime[6420:5e01] droid-thread: flutter-worker-0 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:910)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:38:15.386 Df Ricochlime[6420:5e01] droid-thread: flutter-worker-0 TIMED_WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Thread.parkFor(Thread.java:1199)    at sun.misc.Unsafe.park(Unsafe.java:394)    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java)    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:910)    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java)    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:38:15.387 Df Ricochlime[6420:5e01] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:38:15.387 Df Ricochlime[6420:5e01] droid-thread: FinalizerWatchdogDaemon WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Object.wait(Object.java:37)    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java)    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:38:15.387 Df Ricochlime[6420:5e01] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:488827448)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:65633)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:38:15.387 Df Ricochlime[6420:5e01] droid-thread: lab-threads RUNNABLE    at java.lang.Thread.internalGetStackTrace(Native Method)    at java.lang.Thread.getStackTrace(Thread.java:488827448)    at java.lang.Thread.getAllStackTraces(Thread.java:513)    at lab.droid.Droid$1.run(Droid.java:65633)    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:38:15.387 Df Ricochlime[6420:5e01] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:38:15.387 Df Ricochlime[6420:5e01] droid-thread: ReferenceQueueDaemon WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Object.wait(Object.java:37)    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:38:15.388 Df Ricochlime[6420:5e01] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:149)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:38:15.388 Df Ricochlime[6420:5e01] droid-thread: droid-perf-watchdog TIMED_WAITING    at java.lang.Thread.internalSleep(Native Method)    at java.lang.Thread.sleep(Thread.java:1009)    at java.lang.Thread.sleep(Thread.java)    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)    at lab.droid.ios.IosPerf.access$100(IosPerf.java:149)    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:38:15.388 Df Ricochlime[6420:5e01] droid-thread: flutter-worker-1 TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java)
+    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)
+    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:910)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:38:15.388 Df Ricochlime[6420:5e01] droid-thread: flutter-worker-1 TIMED_WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Thread.parkFor(Thread.java:1199)    at sun.misc.Unsafe.park(Unsafe.java:394)    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)    at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(SynchronousQueue.java)    at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:348)    at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:910)    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java)    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:38:15.388 Df Ricochlime[6420:5e01] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:8213)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:1604)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:38:15.388 Df Ricochlime[6420:5e01] droid-thread: FinalizerDaemon WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Object.wait(Object.java:8213)    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:1604)    at java.lang.Thread.run(Thread.java)
+2026-12-30 15:38:15.388 Df Ricochlime[6420:5e01] droid-thread: Thread-14 RUNNABLE
+2026-12-30 15:38:15.388 Df Ricochlime[6420:5e01] droid-thread: Thread-14 RUNNABLE
+2026-12-30 15:38:29.707 E  Ricochlime[6420:5e31] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
