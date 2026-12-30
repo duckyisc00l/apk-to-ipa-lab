@@ -1,0 +1,610 @@
+{
+ "app": {
+  "package": "org.adaway",
+  "label": "AdAway",
+  "version": "6.1.4",
+  "version_code": "60104",
+  "min_sdk": "26",
+  "target_sdk": "33",
+  "name": "AdAway"
+ },
+ "when": "2026-12-30 02:51 UTC",
+ "run": "https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52665886726",
+ "commit": "87e7c62e9a",
+ "route": "droid (Android-lite)",
+ "coverage_percent": 99.7,
+ "called_missing": [],
+ "called_missing_before_ai": null,
+ "ai_filled_called": [],
+ "reached_not_called": [
+  {
+   "member": "android.view.FrameMetrics.getMetric()",
+   "desc": "(I)J",
+   "callers": [
+    "io.sentry.android.core.internal.util.SentryFrameMetricsCollector.getFrameCpuDuration",
+    "io.sentry.android.core.internal.util.SentryFrameMetricsCollector.getFrameStartTimestamp",
+    "androidx.core.app.FrameMetricsAggregator$FrameMetricsApi24Impl$1.onFrameMetricsAvailable"
+   ]
+  },
+  {
+   "member": "android.view.Window.removeOnFrameMetricsAvailableListener()",
+   "desc": "(Landroid/view/Window$OnFrameMetricsAvailableListener;)V",
+   "callers": [
+    "io.sentry.android.core.internal.util.SentryFrameMetricsCollector$WindowFrameMetricsManager.removeOnFrameMetricsAvailableListener",
+    "androidx.core.app.FrameMetricsAggregator$FrameMetricsApi24Impl.remove",
+    "androidx.core.app.FrameMetricsAggregator$FrameMetricsApi24Impl.stop"
+   ]
+  },
+  {
+   "member": "android.app.Activity.requestDragAndDropPermissions()",
+   "desc": "(Landroid/view/DragEvent;)Landroid/view/DragAndDropPermissions;",
+   "callers": [
+    "androidx.appcompat.widget.AppCompatReceiveContentHelper$OnDropApi24Impl.onDropForTextView",
+    "androidx.appcompat.widget.AppCompatReceiveContentHelper$OnDropApi24Impl.onDropForView"
+   ]
+  },
+  {
+   "member": "android.content.res.Resources.parseBundleExtra()",
+   "desc": "(Ljava/lang/String;Landroid/util/AttributeSet;Landroid/os/Bundle;)V",
+   "callers": [
+    "androidx.appcompat.widget.ResourcesWrapper.parseBundleExtra",
+    "androidx.preference.PreferenceInflater.rInflate"
+   ]
+  },
+  {
+   "member": "android.graphics.Paint.isElegantTextHeight()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.core.text.PrecomputedTextCompat$Params.hashCode",
+    "androidx.core.text.PrecomputedTextCompat$Params.toString"
+   ]
+  },
+  {
+   "member": "android.view.KeyEvent.getKeyData()",
+   "desc": "(Landroid/view/KeyCharacterMap$KeyData;)Z",
+   "callers": [
+    "androidx.appcompat.view.menu.MenuBuilder.findItemWithShortcutForKey",
+    "androidx.appcompat.view.menu.MenuBuilder.findItemsWithShortcutForKey"
+   ]
+  },
+  {
+   "member": "android.widget.TextView.getTextClassifier()",
+   "desc": "()Landroid/view/textclassifier/TextClassifier;",
+   "callers": [
+    "androidx.appcompat.widget.AppCompatTextView.access$501",
+    "androidx.appcompat.widget.AppCompatEditText.access$001"
+   ]
+  },
+  {
+   "member": "android.widget.TextView.setTextClassifier()",
+   "desc": "(Landroid/view/textclassifier/TextClassifier;)V",
+   "callers": [
+    "androidx.appcompat.widget.AppCompatTextView.access$901",
+    "androidx.appcompat.widget.AppCompatEditText.access$101"
+   ]
+  },
+  {
+   "member": "android.app.Activity.onMultiWindowModeChanged()",
+   "desc": "(ZLandroid/content/res/Configuration;)V",
+   "callers": [
+    "androidx.activity.ComponentActivity.onMultiWindowModeChanged"
+   ]
+  },
+  {
+   "member": "android.app.ActivityManager.getProcessesInErrorState()",
+   "desc": "()Ljava/util/List;",
+   "callers": [
+    "io.sentry.android.core.ANRWatchDog.isProcessNotResponding"
+   ]
+  },
+  {
+   "member": "android.app.AppComponentFactory.instantiateActivity()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/String;Landroid/content/Intent;)Landroid/app/Activity;",
+   "callers": [
+    "androidx.core.app.CoreComponentFactory.instantiateActivity"
+   ]
+  },
+  {
+   "member": "android.app.AppComponentFactory.instantiateApplication()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/String;)Landroid/app/Application;",
+   "callers": [
+    "androidx.core.app.CoreComponentFactory.instantiateApplication"
+   ]
+  },
+  {
+   "member": "android.app.AppComponentFactory.instantiateProvider()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/String;)Landroid/content/ContentProvider;",
+   "callers": [
+    "androidx.core.app.CoreComponentFactory.instantiateProvider"
+   ]
+  },
+  {
+   "member": "android.app.AppComponentFactory.instantiateReceiver()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/String;Landroid/content/Intent;)Landroid/content/BroadcastReceiver;",
+   "callers": [
+    "androidx.core.app.CoreComponentFactory.instantiateReceiver"
+   ]
+  },
+  {
+   "member": "android.app.AppComponentFactory.instantiateService()",
+   "desc": "(Ljava/lang/ClassLoader;Ljava/lang/String;Landroid/content/Intent;)Landroid/app/Service;",
+   "callers": [
+    "androidx.core.app.CoreComponentFactory.instantiateService"
+   ]
+  },
+  {
+   "member": "android.app.AppOpsManager.noteProxyOp()",
+   "desc": "(Ljava/lang/String;Ljava/lang/String;)I",
+   "callers": [
+    "androidx.core.app.AppOpsManagerCompat$Api23Impl.noteProxyOp"
+   ]
+  },
+  {
+   "member": "android.app.ApplicationExitInfo.getImportance()",
+   "desc": "()I",
+   "callers": [
+    "io.sentry.android.core.AnrV2Integration$AnrProcessor$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.app.ApplicationExitInfo.getReason()",
+   "desc": "()I",
+   "callers": [
+    "androidx.work.impl.utils.ForceStopRunnable$$ExternalSyntheticApiModelOutline2.m"
+   ]
+  },
+  {
+   "member": "android.app.ApplicationExitInfo.getTimestamp()",
+   "desc": "()J",
+   "callers": [
+    "androidx.work.impl.utils.ForceStopRunnable$$ExternalSyntheticApiModelOutline3.m"
+   ]
+  },
+  {
+   "member": "android.app.ApplicationExitInfo.getTraceInputStream()",
+   "desc": "()Ljava/io/InputStream;",
+   "callers": [
+    "io.sentry.android.core.AnrV2Integration$AnrProcessor$$ExternalSyntheticApiModelOutline2.m"
+   ]
+  },
+  {
+   "member": "android.app.Notification$Builder.setLocusId()",
+   "desc": "(Landroid/content/LocusId;)Landroid/app/Notification$Builder;",
+   "callers": [
+    "androidx.core.app.NotificationCompatBuilder$Api29Impl.setLocusId"
+   ]
+  },
+  {
+   "member": "android.app.SharedElementCallback$OnSharedElementsReadyListener.onSharedElementsReady()",
+   "desc": "()V",
+   "callers": [
+    "androidx.core.app.ActivityCompat$Api23Impl.onSharedElementsReady"
+   ]
+  },
+  {
+   "member": "android.content.res.Resources.getMovie()",
+   "desc": "(I)Landroid/graphics/Movie;",
+   "callers": [
+    "androidx.appcompat.widget.ResourcesWrapper.getMovie"
+   ]
+  },
+  {
+   "member": "android.content.res.Resources.getValue()",
+   "desc": "(Ljava/lang/String;Landroid/util/TypedValue;Z)V",
+   "callers": [
+    "androidx.appcompat.widget.ResourcesWrapper.getValue"
+   ]
+  },
+  {
+   "member": "android.content.res.Resources.getValueForDensity()",
+   "desc": "(IILandroid/util/TypedValue;Z)V",
+   "callers": [
+    "androidx.appcompat.widget.ResourcesWrapper.getValueForDensity"
+   ]
+  },
+  {
+   "member": "android.content.res.Resources.parseBundleExtras()",
+   "desc": "(Landroid/content/res/XmlResourceParser;Landroid/os/Bundle;)V",
+   "callers": [
+    "androidx.appcompat.widget.ResourcesWrapper.parseBundleExtras"
+   ]
+  },
+  {
+   "member": "android.database.AbstractWindowedCursor.hasWindow()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.room.util.DBUtil.query"
+   ]
+  },
+  {
+   "member": "android.database.Cursor.getNotificationUris()",
+   "desc": "()Ljava/util/List;",
+   "callers": [
+    "androidx.sqlite.db.SupportSQLiteCompat$Api29Impl.getNotificationUris"
+   ]
+  },
+  {
+   "member": "android.database.Cursor.setNotificationUris()",
+   "desc": "(Landroid/content/ContentResolver;Ljava/util/List;)V",
+   "callers": [
+    "androidx.sqlite.db.SupportSQLiteCompat$Api29Impl.setNotificationUris"
+   ]
+  },
+  {
+   "member": "android.graphics.Bitmap.createBitmap()",
+   "desc": "(Landroid/graphics/Picture;)Landroid/graphics/Bitmap;",
+   "callers": [
+    "androidx.transition.TransitionUtils$$ExternalSyntheticApiModelOutline0.m"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.AnimatedStateListDrawable.addTransition()",
+   "desc": "(IILandroid/graphics/drawable/Drawable;Z)V",
+   "callers": [
+    "com.google.android.material.checkbox.MaterialCheckBox.setUpDefaultButtonDrawableAnimationIfNeeded"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Drawable.onLayoutDirectionChanged()",
+   "desc": "(I)Z",
+   "callers": [
+    "com.google.android.material.chip.ChipDrawable.onLayoutDirectionChanged"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.createWithAdaptiveBitmapContentUri()",
+   "desc": "(Landroid/net/Uri;)Landroid/graphics/drawable/Icon;",
+   "callers": [
+    "androidx.core.graphics.drawable.IconCompat$Api30Impl.createWithAdaptiveBitmapContentUri"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.getResPackage()",
+   "desc": "()Ljava/lang/String;",
+   "callers": [
+    "androidx.core.graphics.drawable.IconCompat$Api28Impl.getResPackage"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.getUri()",
+   "desc": "()Landroid/net/Uri;",
+   "callers": [
+    "androidx.core.graphics.drawable.IconCompat$Api28Impl.getUri"
+   ]
+  },
+  {
+   "member": "android.graphics.drawable.Icon.setTintMode()",
+   "desc": "(Landroid/graphics/PorterDuff$Mode;)Landroid/graphics/drawable/Icon;",
+   "callers": [
+    "androidx.core.graphics.drawable.IconCompat$Api23Impl.toIcon"
+   ]
+  },
+  {
+   "member": "android.os.Debug.startMethodTracingSampling()",
+   "desc": "(Ljava/lang/String;II)V",
+   "callers": [
+    "io.sentry.android.core.AndroidProfiler.start"
+   ]
+  },
+  {
+   "member": "android.security.KeyChain.createInstallIntent()",
+   "desc": "()Landroid/content/Intent;",
+   "callers": [
+    "org.adaway.util.WebServerUtils.installCertificate"
+   ]
+  },
+  {
+   "member": "android.text.method.MetaKeyKeyListener.adjustMetaAfterKeypress()",
+   "desc": "(Landroid/text/Spannable;)V",
+   "callers": [
+    "androidx.emoji2.text.EmojiProcessor.handleOnKeyDown"
+   ]
+  },
+  {
+   "member": "android.view.DisplayCutout.<init>",
+   "desc": "(Landroid/graphics/Rect;Ljava/util/List;)V",
+   "callers": [
+    "androidx.core.view.DisplayCutoutCompat$Api28Impl.createDisplayCutout"
+   ]
+  },
+  {
+   "member": "android.view.MenuItem.getAlphabeticModifiers()",
+   "desc": "()I",
+   "callers": [
+    "androidx.core.view.MenuItemCompat$Api26Impl.getAlphabeticModifiers"
+   ]
+  },
+  {
+   "member": "android.view.MenuItem.getIconTintList()",
+   "desc": "()Landroid/content/res/ColorStateList;",
+   "callers": [
+    "androidx.core.view.MenuItemCompat$Api26Impl.getIconTintList"
+   ]
+  },
+  {
+   "member": "android.view.MenuItem.getIconTintMode()",
+   "desc": "()Landroid/graphics/PorterDuff$Mode;",
+   "callers": [
+    "androidx.core.view.MenuItemCompat$Api26Impl.getIconTintMode"
+   ]
+  },
+  {
+   "member": "android.view.MenuItem.getNumericModifiers()",
+   "desc": "()I",
+   "callers": [
+    "androidx.core.view.MenuItemCompat$Api26Impl.getNumericModifiers"
+   ]
+  },
+  {
+   "member": "android.view.MenuItem.setAlphabeticShortcut()",
+   "desc": "(CI)Landroid/view/MenuItem;",
+   "callers": [
+    "androidx.core.view.MenuItemCompat$Api26Impl.setAlphabeticShortcut"
+   ]
+  },
+  {
+   "member": "android.view.MenuItem.setNumericShortcut()",
+   "desc": "(CI)Landroid/view/MenuItem;",
+   "callers": [
+    "androidx.core.view.MenuItemCompat$Api26Impl.setNumericShortcut"
+   ]
+  },
+  {
+   "member": "android.view.MenuItem.setShortcut()",
+   "desc": "(CCII)Landroid/view/MenuItem;",
+   "callers": [
+    "androidx.core.view.MenuItemCompat$Api26Impl.setShortcut"
+   ]
+  },
+  {
+   "member": "android.view.PixelCopy.request()",
+   "desc": "(Landroid/view/Window;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V",
+   "callers": [
+    "io.sentry.android.core.internal.util.ScreenshotUtils.takeScreenshot"
+   ]
+  },
+  {
+   "member": "android.view.View.addKeyboardNavigationClusters()",
+   "desc": "(Ljava/util/Collection;I)V",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api26Impl.addKeyboardNavigationClusters"
+   ]
+  },
+  {
+   "member": "android.view.View.cancelDragAndDrop()",
+   "desc": "()V",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api24Impl.cancelDragAndDrop"
+   ]
+  },
+  {
+   "member": "android.view.View.dispatchFinishTemporaryDetach()",
+   "desc": "()V",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api24Impl.dispatchFinishTemporaryDetach"
+   ]
+  },
+  {
+   "member": "android.view.View.dispatchProvideAutofillStructure()",
+   "desc": "(Landroid/view/ViewStructure;I)V",
+   "callers": [
+    "com.google.android.material.textfield.TextInputLayout.dispatchProvideAutofillStructure"
+   ]
+  },
+  {
+   "member": "android.view.View.dispatchStartTemporaryDetach()",
+   "desc": "()V",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api24Impl.dispatchStartTemporaryDetach"
+   ]
+  },
+  {
+   "member": "android.view.View.getNextClusterForwardId()",
+   "desc": "()I",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api26Impl.getNextClusterForwardId"
+   ]
+  },
+  {
+   "member": "android.view.View.isImportantForAutofill()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api26Impl.isImportantForAutofill"
+   ]
+  },
+  {
+   "member": "android.view.View.keyboardNavigationClusterSearch()",
+   "desc": "(Landroid/view/View;I)Landroid/view/View;",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api26Impl.keyboardNavigationClusterSearch"
+   ]
+  },
+  {
+   "member": "android.view.View.onDragEvent()",
+   "desc": "(Landroid/view/DragEvent;)Z",
+   "callers": [
+    "androidx.appcompat.widget.AppCompatEditText.onDragEvent"
+   ]
+  },
+  {
+   "member": "android.view.View.onProvideAutofillStructure()",
+   "desc": "(Landroid/view/ViewStructure;I)V",
+   "callers": [
+    "com.google.android.material.textfield.TextInputLayout.dispatchProvideAutofillStructure"
+   ]
+  },
+  {
+   "member": "android.view.View.onProvideAutofillVirtualStructure()",
+   "desc": "(Landroid/view/ViewStructure;I)V",
+   "callers": [
+    "com.google.android.material.textfield.TextInputLayout.dispatchProvideAutofillStructure"
+   ]
+  },
+  {
+   "member": "android.view.View.restoreDefaultFocus()",
+   "desc": "()Z",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api26Impl.restoreDefaultFocus"
+   ]
+  },
+  {
+   "member": "android.view.View.setNextClusterForwardId()",
+   "desc": "(I)V",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api26Impl.setNextClusterForwardId"
+   ]
+  },
+  {
+   "member": "android.view.View.setNextFocusLeftId()",
+   "desc": "(I)V",
+   "callers": [
+    "com.google.android.material.datepicker.MaterialCalendarGridView.<init>"
+   ]
+  },
+  {
+   "member": "android.view.View.setNextFocusRightId()",
+   "desc": "(I)V",
+   "callers": [
+    "com.google.android.material.datepicker.MaterialCalendarGridView.<init>"
+   ]
+  },
+  {
+   "member": "android.view.View.updateDragShadow()",
+   "desc": "(Landroid/view/View$DragShadowBuilder;)V",
+   "callers": [
+    "androidx.core.view.ViewCompat$Api24Impl.updateDragShadow"
+   ]
+  },
+  {
+   "member": "android.view.ViewGroup.startActionModeForChild()",
+   "desc": "(Landroid/view/View;Landroid/view/ActionMode$Callback;I)Landroid/view/ActionMode;",
+   "callers": [
+    "androidx.appcompat.widget.ActionBarContainer.startActionModeForChild"
+   ]
+  },
+  {
+   "member": "android.view.ViewParent.requestSendAccessibilityEvent()",
+   "desc": "(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)Z",
+   "callers": [
+    "androidx.customview.widget.ExploreByTouchHelper.sendEventForVirtualView"
+   ]
+  },
+  {
+   "member": "android.view.Window$Callback.onPointerCaptureChanged()",
+   "desc": "(Z)V",
+   "callers": [
+    "androidx.appcompat.view.WindowCallbackWrapper$Api26Impl.onPointerCaptureChanged"
+   ]
+  },
+  {
+   "member": "android.view.Window$Callback.onProvideKeyboardShortcuts()",
+   "desc": "(Ljava/util/List;Landroid/view/Menu;I)V",
+   "callers": [
+    "androidx.appcompat.view.WindowCallbackWrapper$Api24Impl.onProvideKeyboardShortcuts"
+   ]
+  },
+  {
+   "member": "android.view.accessibility.AccessibilityNodeInfo.setQueryFromAppProcessEnabled()",
+   "desc": "(Landroid/view/View;Z)V",
+   "callers": [
+    "androidx.core.view.accessibility.AccessibilityNodeInfoCompat$Api34Impl.setQueryFromAppProcessEnabled"
+   ]
+  },
+  {
+   "member": "android.view.textclassifier.TextClassificationManager.getTextClassifier()",
+   "desc": "()Landroid/view/textclassifier/TextClassifier;",
+   "callers": [
+    "androidx.appcompat.widget.AppCompatTextClassifierHelper$Api26Impl.getTextClassifier"
+   ]
+  },
+  {
+   "member": "android.widget.AbsListView.layoutChildren()",
+   "desc": "()V",
+   "callers": [
+    "androidx.appcompat.widget.DropDownListView.setPressedItem"
+   ]
+  },
+  {
+   "member": "android.widget.EditText.onTextContextMenuItem()",
+   "desc": "(I)Z",
+   "callers": [
+    "androidx.appcompat.widget.AppCompatEditText.onTextContextMenuItem"
+   ]
+  },
+  {
+   "member": "android.widget.ImageView.getImageTintMode()",
+   "desc": "()Landroid/graphics/PorterDuff$Mode;",
+   "callers": [
+    "androidx.core.widget.ImageViewCompat$Api21Impl.getImageTintMode"
+   ]
+  },
+  {
+   "member": "android.widget.PopupWindow.setEnterTransition()",
+   "desc": "(Landroid/transition/Transition;)V",
+   "callers": [
+    "androidx.appcompat.widget.MenuPopupWindow$Api23Impl.setEnterTransition"
+   ]
+  },
+  {
+   "member": "android.widget.PopupWindow.setExitTransition()",
+   "desc": "(Landroid/transition/Transition;)V",
+   "callers": [
+    "androidx.appcompat.widget.MenuPopupWindow$Api23Impl.setExitTransition"
+   ]
+  },
+  {
+   "member": "android.widget.TextView.setImeHintLocales()",
+   "desc": "(Landroid/os/LocaleList;)V",
+   "callers": [
+    "com.google.android.material.timepicker.ChipTextInputComboView.updateHintLocales"
+   ]
+  }
+ ],
+ "missing_classes": [
+  "android.view.FrameMetrics (16)",
+  "android.app.ApplicationExitInfo (5)",
+  "android.database.AbstractWindowedCursor (2)",
+  "android.graphics.drawable.AnimatedStateListDrawable (2)",
+  "android.app.ActivityManager$ProcessErrorStateInfo (1)",
+  "android.app.SharedElementCallback$OnSharedElementsReadyListener (1)",
+  "android.security.KeyChain (1)",
+  "android.view.PixelCopy (1)",
+  "android.view.textclassifier.TextClassificationManager (1)",
+  "android.view.textclassifier.TextClassifier (1)"
+ ],
+ "java_gaps": [
+  "backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)"
+ ],
+ "java_used_at_run_time": [],
+ "play_services": [],
+ "native_libraries": [
+  "libc++_shared.so",
+  "libcrypto.so",
+  "libsentry-android.so",
+  "libsentry.so",
+  "libssl.so",
+  "libtcpdump_exec.so",
+  "libwebserver_exec.so"
+ ],
+ "native_translation": [],
+ "native_methods_hit": [],
+ "errors_caught": [],
+ "first_error": "",
+ "hung": [],
+ "bytecode_problems": [],
+ "ai": {
+  "enabled": false,
+  "status": "off"
+ },
+ "ai_classes": [],
+ "ios": null,
+ "became_iphone_parts": [
+  "VPN: an iPhone VPN (a Network Extension packet tunnel that runs the app's own VPN service; it shows in Settings > VPN). PAID ACCOUNT NEEDED: iPhone only switches it on when the IPA is signed with a paid Apple developer account whose profiles have the Network Extensions capability (packet-tunnel-provider) for the app and its .vpn extension. With a free Apple ID (SideStore, AltStore) the app installs but its VPN can't be added. VPN for some apps only (addAllowedApplication) needs a managed iPhone, so every app goes through it. iPhone stops a packet tunnel that uses much over 50 MB of memory, and the tunnel carries its own copy of the app's program (about 45 MB more in the IPA). The app can't bind to its VPN service (it runs in another process); its broadcasts come back to the app about once a second while the VPN is on. A VPN whose code is Go or C (WireGuard, OpenVPN) also needs its native library to translate."
+ ],
+ "iphone_keeps_to_apple": [
+  "Quick settings tile: iPhone's Control Center takes no tiles from this app."
+ ],
+ "summary": "0 Android parts called but not translated; 7 native libraries; 99.7% of Android uses covered",
+ "verdict": "Stopped by: nothing; it ran with no errors and no missing parts on the test run.",
+ "feedback": "APK2IPA missing-parts feedback v1\napp: AdAway | package org.adaway | version 6.1.4 | sdk 26-33\nconverter: 87e7c62e9a | 2026-12-30 02:51 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52665886726\nsummary: 0 Android parts called but not translated; 7 native libraries; 99.7% of Android uses covered\nverdict: Stopped by: nothing; it ran with no errors and no missing parts on the test run.\nreached-not-called:\n  android.view.FrameMetrics.getMetric()\n  android.view.Window.removeOnFrameMetricsAvailableListener()\n  android.app.Activity.requestDragAndDropPermissions()\n  android.content.res.Resources.parseBundleExtra()\n  android.graphics.Paint.isElegantTextHeight()\n  android.view.KeyEvent.getKeyData()\n  android.widget.TextView.getTextClassifier()\n  android.widget.TextView.setTextClassifier()\n  android.app.Activity.onMultiWindowModeChanged()\n  android.app.ActivityManager.getProcessesInErrorState()\n  android.app.AppComponentFactory.instantiateActivity()\n  android.app.AppComponentFactory.instantiateApplication()\n  android.app.AppComponentFactory.instantiateProvider()\n  android.app.AppComponentFactory.instantiateReceiver()\n  android.app.AppComponentFactory.instantiateService()\n  android.app.AppOpsManager.noteProxyOp()\n  android.app.ApplicationExitInfo.getImportance()\n  android.app.ApplicationExitInfo.getReason()\n  android.app.ApplicationExitInfo.getTimestamp()\n  android.app.ApplicationExitInfo.getTraceInputStream()\n  android.app.Notification$Builder.setLocusId()\n  android.app.SharedElementCallback$OnSharedElementsReadyListener.onSharedElementsReady()\n  android.content.res.Resources.getMovie()\n  android.content.res.Resources.getValue()\n  android.content.res.Resources.getValueForDensity()\n  android.content.res.Resources.parseBundleExtras()\n  android.database.AbstractWindowedCursor.hasWindow()\n  android.database.Cursor.getNotificationUris()\n  android.database.Cursor.setNotificationUris()\n  android.graphics.Bitmap.createBitmap()\n  android.graphics.drawable.AnimatedStateListDrawable.addTransition()\n  android.graphics.drawable.Drawable.onLayoutDirectionChanged()\n  android.graphics.drawable.Icon.createWithAdaptiveBitmapContentUri()\n  android.graphics.drawable.Icon.getResPackage()\n  android.graphics.drawable.Icon.getUri()\n  android.graphics.drawable.Icon.setTintMode()\n  android.os.Debug.startMethodTracingSampling()\n  android.security.KeyChain.createInstallIntent()\n  android.text.method.MetaKeyKeyListener.adjustMetaAfterKeypress()\n  android.view.DisplayCutout.<init>\n  ... and 36 more\nmissing-classes:\n  android.view.FrameMetrics (16)\n  android.app.ApplicationExitInfo (5)\n  android.database.AbstractWindowedCursor (2)\n  android.graphics.drawable.AnimatedStateListDrawable (2)\n  android.app.ActivityManager$ProcessErrorStateInfo (1)\n  android.app.SharedElementCallback$OnSharedElementsReadyListener (1)\n  android.security.KeyChain (1)\n  android.view.PixelCopy (1)\n  android.view.textclassifier.TextClassificationManager (1)\n  android.view.textclassifier.TextClassifier (1)\njava:\n  backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)\nnative:\n  libc++_shared.so\n  libcrypto.so\n  libsentry-android.so\n  libsentry.so\n  libssl.so\n  libtcpdump_exec.so\n  libwebserver_exec.so\niphone-parts:\n  VPN\nkept-to-apple:\n  Quick settings tile\nend"
+}
