@@ -44,6 +44,7 @@ final class IWeb implements NWeb {
     // Java side with them: holding this IWeb (and through it the Android WebView and its screen) kept every closed screen
     // with a web view in memory (Dec 29). So they reach it through a weak reference and do nothing once it has gone.
     private void scriptMessage(WKScriptMessage m) {
+        if (TRACE && m.getBody() != null) { String b = m.getBody().toString(); trace("console " + (b.length() > 300 ? b.substring(0, 300) : b)); }
         if (sink == null || m.getBody() == null) return;
         try {
             org.json.JSONObject o = new org.json.JSONObject(m.getBody().toString());
@@ -60,8 +61,13 @@ final class IWeb implements NWeb {
         if (!web) { be.openUrl(url); decide.invoke(WKNavigationActionPolicy.Cancel); return; }
         decide.invoke(WKNavigationActionPolicy.Allow);
     }
-    private void navStarted() { progress = 10; if (sink != null) { sink.started(url()); sink.progress(10); } }
+    /** the lab's Simulator runs (LAB_THREADS): each page load's start, end and failure, and the first call of each JavaScript interface method */
+    private static final boolean TRACE = System.getenv("LAB_THREADS") != null;
+    private final java.util.Set<String> traced = new java.util.HashSet<String>();
+    private void trace(String s) { if (TRACE) Droid.log("droid-web: " + s); }
+    private void navStarted() { trace("started " + url()); progress = 10; if (sink != null) { sink.started(url()); sink.progress(10); } }
     private void navFinished(WKWebView w) {
+        trace("finished " + url());
         progress = 100;
         if (sink != null) { sink.progress(100); String t = w.getTitle(); if (t != null && t.length() > 0) sink.title(t); sink.finished(url()); }
     }
@@ -79,6 +85,7 @@ final class IWeb implements NWeb {
             String r = null;
             try {
                 org.json.JSONObject o = new org.json.JSONObject(msg.substring(BRIDGE.length()));
+                if (TRACE && traced.add(o.optString("o") + "." + o.optString("m"))) trace("first call " + o.optString("o") + "." + o.optString("m") + (sink == null ? " (no app side)" : ""));
                 if (sink != null) r = sink.bridge(o.optString("o"), o.optString("m"), o.optJSONArray("a") == null ? "[]" : o.optJSONArray("a").toString());
             } catch (Throwable t) { Droid.report("JavaScript interface call", t); }
             done.invoke(r == null ? null : new NSString(r));
@@ -123,6 +130,7 @@ final class IWeb implements NWeb {
         top.presentViewController(c, true, null);
     }
     private void fail(NSError e) {
+        trace("failed " + url() + ": " + (e == null ? "?" : e.getCode() + " " + e.getLocalizedDescription()));
         progress = 100;
         if (sink == null || e == null || e.getCode() == -999) return;   // -999: cancelled by a newer load or by override
         sink.failed(url(), (int) e.getCode(), e.getLocalizedDescription());
@@ -136,7 +144,7 @@ final class IWeb implements NWeb {
         return new NSURL(url);
     }
     public void webSink(Sink s) { sink = s; }
-    public void loadHtml(String html, String baseUrl) { appLoad = true; web.loadHTMLString(html == null ? "" : html, baseUrl == null ? null : nsurl(baseUrl)); }
+    public void loadHtml(String html, String baseUrl) { trace("load html, " + (html == null ? 0 : html.length()) + " chars, base " + baseUrl + " -> " + nsurl(baseUrl)); appLoad = true; web.loadHTMLString(html == null ? "" : html, baseUrl == null ? null : nsurl(baseUrl)); }
     public void loadUrl(String url, Map<String, String> headers) {
         NSURL u = nsurl(url); if (u == null) return;
         appLoad = true;
