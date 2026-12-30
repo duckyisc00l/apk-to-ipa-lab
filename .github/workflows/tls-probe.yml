@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       host: { description: "host name, e.g. feeds.simplecast.com", required: true }
+      hello: { description: "optional: a ClientHello record in hex (a tlsprobe: hello line) to send as it is, with variants, and show what the server answers", required: false, default: "" }
 permissions: {}
 jobs:
   probe:
@@ -13,6 +14,8 @@ jobs:
     timeout-minutes: 5
     env: { H: "${{ inputs.host }}" }
     steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: ci/tls }
       - run: |
           case "$H" in *[!A-Za-z0-9.-]*|"") echo "::error::host name only"; exit 1;; esac
           try() { echo "== $1"; shift; timeout 15 openssl s_client -connect "$H:443" "$@" </dev/null 2>&1 | grep -E "Protocol|Cipher is|alert|error|Verify return|Server Temp Key" | head -6; }
@@ -22,3 +25,42 @@ jobs:
           try "TLS 1.2, no SNI" -noservername -tls1_2
           try "TLS 1.1" -servername "$H" -tls1_1 -cipher 'DEFAULT:@SECLEVEL=0'
           try "TLS 1.0" -servername "$H" -tls1 -cipher 'DEFAULT:@SECLEVEL=0'
+      - name: The same from OpenSSL 1.0.1 itself (Ubuntu 14.04's 1.0.1f, MobiVM has 1.0.1e)
+        run: |
+          case "$H" in *[!A-Za-z0-9.-]*|"") exit 1;; esac
+          docker run --rm -e H="$H" ubuntu:14.04 bash -c '
+            openssl version
+            t() { echo "== $1"; shift; timeout 15 openssl s_client -connect "$H:443" "$@" </dev/null 2>&1 | grep -E "Protocol|Cipher is|alert|error|Server Temp Key" | head -4; }
+            t "default (SSLv23 method, all ciphers)" -servername "$H"
+            t "TLS 1.2 method" -servername "$H" -tls1_2
+            t "no session ticket" -servername "$H" -no_ticket
+            t "no SSLv2-compatible hello, TLS1.2 only" -servername "$H" -no_ssl2 -no_ssl3 -no_tls1 -no_tls1_1
+            t "only TLS 1.2 + GCM ciphers" -servername "$H" -no_ssl3 -no_tls1 -no_tls1_1 -cipher ECDHE-RSA-AES256-GCM-SHA384:ECDHE-RSA-AES128-GCM-SHA256
+            t "no weak ciphers" -servername "$H" -no_ssl3 -no_tls1 -no_tls1_1 -cipher "HIGH:!aNULL:!eNULL:!EXPORT:!DES:!RC4:!MD5:!PSK:!SRP:!3DES"
+            t "only P-256 curve? (no option in 1.0.1: shorter cipher list)" -servername "$H" -no_ssl3 -no_tls1 -no_tls1_1 -cipher "ECDHE+AESGCM"
+          '
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "17" }
+      - name: The same from Bouncy Castle's pure-Java TLS (BCJSSE on Bouncy Castle's own crypto provider, as the iPhone runtime could use)
+        run: |
+          case "$H" in *[!A-Za-z0-9.-]*|"") exit 1;; esac
+          M=https://repo1.maven.org/maven2/org/bouncycastle; mkdir -p bc
+          for a in bcprov bctls bcutil; do curl -sSfL --retry 3 -o bc/$a.jar $M/$a-jdk15to18/1.79/$a-jdk15to18-1.79.jar; done
+          cat > P.java <<'J'
+          import javax.net.ssl.*; import java.security.*;
+          public class P { public static void main(String[] a) throws Exception {
+            Provider p = new org.bouncycastle.jsse.provider.BouncyCastleJsseProvider(false, new org.bouncycastle.tls.crypto.impl.jcajce.JcaTlsCryptoProvider().setProvider(new org.bouncycastle.jce.provider.BouncyCastleProvider()));
+            for (String proto : new String[] { "TLS", "TLSv1.2" }) {
+              SSLContext c = SSLContext.getInstance(proto, p); TrustManagerFactory f = TrustManagerFactory.getInstance("PKIX"); f.init((KeyStore) null); c.init(null, f.getTrustManagers(), null);
+              try (SSLSocket s = (SSLSocket) c.getSocketFactory().createSocket(a[0], 443)) { s.startHandshake(); System.out.println("BCJSSE " + proto + ": " + s.getSession().getProtocol() + " " + s.getSession().getCipherSuite()); }
+              catch (Exception e) { System.out.println("BCJSSE " + proto + " FAILED " + e); }
+            } } }
+          J
+          javac -cp "bc/*" P.java && java -cp "bc/*:." P "$H"
+      - name: Replay a ClientHello as it is, and variants of it
+        if: ${{ inputs.hello != '' }}
+        env: { HELLO: "${{ inputs.hello }}" }
+        run: |
+          case "$H" in *[!A-Za-z0-9.-]*|"") exit 1;; esac
+          case "$HELLO" in *[!0-9a-fA-F]*) echo "::error::hello: hex only"; exit 1;; esac
+          python3 -I ci/tls/replay.py "$H" "$HELLO"

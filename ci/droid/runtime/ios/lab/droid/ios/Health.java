@@ -63,17 +63,32 @@ final class Health {
     /** Simulator checks only: a bare TLS handshake with a few servers through the platform's TLS (a podcast feed failed to
      *  load on a real iPhone, Dec 30), logged as "tlsprobe:" lines */
     static void tlsProbe() {
+        // the ClientHello this TLS sends, caught by a local listener and logged in hex (to replay it at a server elsewhere)
+        try {
+            final java.net.ServerSocket ss = new java.net.ServerSocket(0, 1, java.net.InetAddress.getByName("127.0.0.1"));
+            new Thread(new Runnable() { public void run() {
+                try { javax.net.ssl.SSLSocket k = (javax.net.ssl.SSLSocket) javax.net.ssl.SSLSocketFactory.getDefault().createSocket("127.0.0.1", ss.getLocalPort());
+                      k.setSoTimeout(3000); k.startHandshake(); } catch (Throwable ignore) { }
+            } }, "lab-tlsprobe-hello").start();
+            java.net.Socket in = ss.accept(); in.setSoTimeout(3000);
+            java.io.InputStream is = in.getInputStream(); byte[] h = new byte[5]; int n = 0; while (n < 5) { int r = is.read(h, n, 5 - n); if (r < 0) break; n += r; }
+            int len = ((h[3] & 255) << 8) | (h[4] & 255); byte[] body = new byte[len]; int m = 0; while (m < len) { int r = is.read(body, m, len - m); if (r < 0) break; m += r; }
+            StringBuilder hex = new StringBuilder(); for (int i = 0; i < n; i++) hex.append(String.format("%02x", h[i] & 255)); for (int i = 0; i < m; i++) hex.append(String.format("%02x", body[i] & 255));
+            Droid.log("tlsprobe: hello " + hex); in.close(); ss.close();
+        } catch (Throwable e) { Droid.log("tlsprobe: hello not caught " + e); }
         for (String h : new String[] { "itunes.apple.com", "feeds.simplecast.com", "www.google.com" }) {
-            try {
-                javax.net.ssl.SSLSocket k = (javax.net.ssl.SSLSocket) javax.net.ssl.SSLSocketFactory.getDefault().createSocket(h, 443);
-                k.setSoTimeout(15000);
-                Droid.log("tlsprobe: " + h + " enabled " + java.util.Arrays.toString(k.getEnabledProtocols()) + " " + k.getClass().getName());
-                k.startHandshake();
-                Droid.log("tlsprobe: " + h + " OK " + k.getSession().getProtocol() + " " + k.getSession().getCipherSuite());
-                k.close();
-            } catch (Throwable e) {
-                String m = "tlsprobe: " + h + " FAILED " + e; for (Throwable x = e.getCause(); x != null; x = x.getCause()) m += " / " + x;
-                Droid.log(m);
+            for (int wide = 0; wide < 2; wide++) {   // the second try also allows TLS 1.0 and 1.1, so a server's alert is read as one
+                try {
+                    javax.net.ssl.SSLSocket k = (javax.net.ssl.SSLSocket) javax.net.ssl.SSLSocketFactory.getDefault().createSocket(h, 443);
+                    k.setSoTimeout(15000);
+                    if (wide == 1) k.setEnabledProtocols(new String[] { "TLSv1", "TLSv1.1", "TLSv1.2" });
+                    k.startHandshake();
+                    Droid.log("tlsprobe: " + h + (wide == 1 ? " (wide)" : "") + " OK " + k.getSession().getProtocol() + " " + k.getSession().getCipherSuite());
+                    k.close();
+                } catch (Throwable e) {
+                    String m = "tlsprobe: " + h + (wide == 1 ? " (wide)" : "") + " FAILED " + e; for (Throwable x = e.getCause(); x != null; x = x.getCause()) m += " / " + x;
+                    Droid.log(m);
+                }
             }
         }
     }
