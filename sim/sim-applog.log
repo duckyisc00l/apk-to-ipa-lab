@@ -1,0 +1,914 @@
+2026-12-30 15:54:15.736 Df UEHorsePoker[73743:2e8d0] [com.apple.xpc:connection] [0x11c766780] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2026-12-30 15:54:15.900 Df UEHorsePoker[73743:2e8d0] perf: probe on
+2026-12-30 15:54:15.971 A  UEHorsePoker[73743:2e994] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-30 15:54:15.973 Df UEHorsePoker[73743:2e8d0] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-30 15:54:15.989 Df UEHorsePoker[73743:2e995] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2026-12-30 15:54:15.990 Df UEHorsePoker[73743:2e995] [com.apple.xpc:connection] [0x11ce3c000] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-30 15:54:16.009 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
+2026-12-30 15:54:16.009 Df UEHorsePoker[73743:2e8d0] [com.apple.runningboard:connection] Initializing connection
+2026-12-30 15:54:16.009 Df UEHorsePoker[73743:2e8d0] [com.apple.runningboard:process] Removing all cached process handles
+2026-12-30 15:54:16.009 Df UEHorsePoker[73743:2e8d0] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.open
+2026-12-30 15:54:16.009 Df UEHorsePoker[73743:2e996] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-12-30 15:54:16.009 Df UEHorsePoker[73743:2e996] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-12-30 15:54:16.009 Df UEHorsePoker[73743:2e996] [com.apple.xpc:connection] [0x11ce3c140] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-30 15:54:16.011 Df UEHorsePoker[73743:2e8d0] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service
+2026-12-30 15:54:16.012 Df UEHorsePoker[73743:2e8d0] [com.apple.FrontBoard:Common] FBSWorkspace registering source: com.apple.frontboard.systemappservices
+2026-12-30 15:54:16.014 Df UEHorsePoker[73743:2e970] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2026-12-30 15:54:16.014 Df UEHorsePoker[73743:2e970] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2026-12-30 15:54:16.015 Df UEHorsePoker[73743:2e970] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x11ce8c0a0>
+2026-12-30 15:54:16.015 A  UEHorsePoker[73743:2e999] (RunningBoardServices) didChangeInheritances
+2026-12-30 15:54:16.016 Df UEHorsePoker[73743:2e996] [com.apple.runningboard:connection] Handshake succeeded
+2026-12-30 15:54:16.016 Df UEHorsePoker[73743:2e996] [com.apple.runningboard:connection] Identity resolved as app<com.duckyisc00l.uehorsepoker((null))>
+2026-12-30 15:54:16.017 Df UEHorsePoker[73743:2e8d0] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x11ce00b20; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.workspace-service>
+2026-12-30 15:54:16.017 Df UEHorsePoker[73743:2e8d0] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x11cd046e0 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
+2026-12-30 15:54:16.017 Df UEHorsePoker[73743:2e970] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x11ce8c0a0>
+2026-12-30 15:54:16.018 Df UEHorsePoker[73743:2e8d0] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x11cd046e0 com.apple.frontboard.systemappservices> sent handshake
+2026-12-30 15:54:16.018 Df UEHorsePoker[73743:2e970] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x11cce0d00>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1609 (elapsed = 0).
+2026-12-30 15:54:16.018 Df UEHorsePoker[73743:2e8d0] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x11ce00e00>
+2026-12-30 15:54:16.019 Df UEHorsePoker[73743:2e970] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UIApplicationSceneKeyboardSettings on FBSSceneSettings
+2026-12-30 15:54:16.063 Df UEHorsePoker[73743:2e970] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneOcclusionSettings> on FBSSceneSettings
+2026-12-30 15:54:16.064 Df UEHorsePoker[73743:2e970] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneInterfaceProtectionSettings> on FBSSceneSettings
+2026-12-30 15:54:16.064 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x11ce3c3c0> for initial
+2026-12-30 15:54:16.065 Df UEHorsePoker[73743:2e970] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferencesHostSettingsExtension on FBSSceneSettings
+2026-12-30 15:54:16.065 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x11ce3c3c0> for CADisplay KVO
+2026-12-30 15:54:16.067 Df UEHorsePoker[73743:2e970] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneSafeAreaSettingsExtension on FBSSceneSettings
+2026-12-30 15:54:16.067 Df UEHorsePoker[73743:2e8d0] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2026-12-30 15:54:16.068 Df UEHorsePoker[73743:2e8d0] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
+2026-12-30 15:54:16.073 Df UEHorsePoker[73743:2e98a] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-30 15:54:16.073 Df UEHorsePoker[73743:2e970] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferenceClientSettingsExtension on FBSSceneClientSettings
+2026-12-30 15:54:16.074 Df UEHorsePoker[73743:2e970] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIHomeAffordanceHostSceneSettings> on FBSSceneSettings
+2026-12-30 15:54:16.075 Df UEHorsePoker[73743:2e970] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISystemShellSceneHostingEnvironmentSettings on FBSSceneSettings
+2026-12-30 15:54:16.075 Df UEHorsePoker[73743:2e970] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneRenderingEnvironmentSettings on FBSSceneSettings
+2026-12-30 15:54:16.076 Df UEHorsePoker[73743:2e970] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneRenderingEnvironmentClientSettings> on FBSSceneClientSettings
+2026-12-30 15:54:16.076 Df UEHorsePoker[73743:2e970] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneTransitioningHostSettings> on FBSSceneSettings
+2026-12-30 15:54:16.077 Df UEHorsePoker[73743:2e970] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneFocusSystemSettings> on FBSSceneSettings
+2026-12-30 15:54:16.077 Df UEHorsePoker[73743:2e970] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationSettingsExtension on FBSSceneSettings
+2026-12-30 15:54:16.077 Df UEHorsePoker[73743:2e970] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationClientSettingsExtension on FBSSceneClientSettings
+2026-12-30 15:54:16.078 Df UEHorsePoker[73743:2e970] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneWindowingControlClientSettings on FBSSceneClientSettings
+2026-12-30 15:54:16.079 Df UEHorsePoker[73743:2e970] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingContentSizePreferenceClientSettings> on FBSSceneClientSettings
+2026-12-30 15:54:16.079 Df UEHorsePoker[73743:2e970] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneHostingTraitCollectionPropagationSettings on FBSSceneSettings
+2026-12-30 15:54:16.081 Df UEHorsePoker[73743:2e970] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationSettings> on FBSSceneSettings
+2026-12-30 15:54:16.082 Df UEHorsePoker[73743:2e970] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationClientSettings> on FBSSceneClientSettings
+2026-12-30 15:54:16.082 Df UEHorsePoker[73743:2e970] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingEventDeferringSettings> on FBSSceneSettings
+2026-12-30 15:54:16.084 Df UEHorsePoker[73743:2e970] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneSettings
+2026-12-30 15:54:16.084 Df UEHorsePoker[73743:2e970] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneClientSettings
+2026-12-30 15:54:16.085 Df UEHorsePoker[73743:2e98a] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-30 15:54:16.085 Df UEHorsePoker[73743:2e970] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingViewControllerPreferencePropagationClientSettings> on FBSSceneClientSettings
+2026-12-30 15:54:16.086 Df UEHorsePoker[73743:2e970] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneZoomTransitionSettings> on FBSSceneSettings
+2026-12-30 15:54:16.087 Df UEHorsePoker[73743:2e996] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
+2026-12-30 15:54:16.093 Df UEHorsePoker[73743:2e996] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
+2026-12-30 15:54:16.113 Df UEHorsePoker[73743:2e98a] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@1e120450)
+2026-12-30 15:54:16.114 Df UEHorsePoker[73743:2e98a] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@1e120030)
+2026-12-30 15:54:16.420 Df UEHorsePoker[73743:2e98a] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-30 15:54:16.421 Df UEHorsePoker[73743:2e98a] netcheck: KeyStore BKS ok (0 entries)
+2026-12-30 15:54:16.450 Df UEHorsePoker[73743:2e996] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneSettings setting counterpart class: UIApplicationSceneSettings
+2026-12-30 15:54:16.450 Df UEHorsePoker[73743:2e996] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneClientSettings setting counterpart class: UIApplicationSceneClientSettings
+2026-12-30 15:54:16.451 Df UEHorsePoker[73743:2e996] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
+2026-12-30 15:54:16.636 A  UEHorsePoker[73743:2e995] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-30 15:54:16.674 Df UEHorsePoker[73743:2e98a] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-30 15:54:16.676 Df UEHorsePoker[73743:2e8d0] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2026-12-30 15:54:16.677 Df UEHorsePoker[73743:2e8d0] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-30 15:54:16.680 Df UEHorsePoker[73743:2e8d0] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-30 15:54:16.681 Df UEHorsePoker[73743:2e8d0] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-30 15:54:16.681 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:UpdateScheduler] Selected display: name=LCD (PurpleMain), id=1
+2026-12-30 15:54:16.766 Df UEHorsePoker[73743:2e8d0] [com.apple.app_launch_measurement:ApplicationLaunch] alm_acquire_pageins_recording_assertion: acquired pageins recording assertion!
+2026-12-30 15:54:16.769 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: Persistent SceneSession Map Update, expirationHandler: <__NSGlobalBlock__: 0x1e78c84e8>
+2026-12-30 15:54:16.769 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:BackgroundTask] Reusing background assertion <BKSProcessAssertion: 0x11ce8c0a0>
+2026-12-30 15:54:16.769 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x11ce8c0a0>
+2026-12-30 15:54:16.769 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x121214900>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 1610 (elapsed = 0).
+2026-12-30 15:54:16.769 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:Application] Deactivation reason added: 5; deactivation reasons: 1024 -> 1056; animating application lifecycle event: 1
+2026-12-30 15:54:16.770 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x12123fc00> (37F95F6D-D2E4-48FC-8932-EF00058B028D)
+2026-12-30 15:54:16.770 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x12123fc00> (37F95F6D-D2E4-48FC-8932-EF00058B028D)
+2026-12-30 15:54:16.772 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x12123fc00> (37F95F6D-D2E4-48FC-8932-EF00058B028D)
+2026-12-30 15:54:16.772 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifier: 0x121299730>; with scene: <UIWindowScene: 0x12123fc00>
+2026-12-30 15:54:16.772 Df UEHorsePoker[73743:2e8d0] [com.apple.BacklightServices:scenes] 0x11ced3b40 setDelegate:<0x11ced3ab0 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:com.duckyisc00l.uehorsepoker-default
+2026-12-30 15:54:16.773 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x12123fc00> (37F95F6D-D2E4-48FC-8932-EF00058B028D)
+2026-12-30 15:54:16.773 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:EventDeferring] [0x121298c40] Initialized with scene: <UIWindowScene: 0x12123fc00>; behavior: <_UIEventDeferringBehavior_iOS: 0x121241620>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2026-12-30 15:54:16.773 Df UEHorsePoker[73743:2e8d0] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2026-12-30 15:54:16.774 Df UEHorsePoker[73743:2e8d0] [com.apple.xpc:connection] [0x11ce3cc80] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-30 15:54:16.798 Df UEHorsePoker[73743:2e8d0] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x11cc82400; process scope; status: target> was:none
+2026-12-30 15:54:16.798 Df UEHorsePoker[73743:2e970] [com.apple.BackBoard:EventDelivery] BKSHIDEventObserver - connection activation
+2026-12-30 15:54:16.798 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2026-12-30 15:54:16.798 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x12123fc00; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.uehorsepoker-default
+2026-12-30 15:54:16.798 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:EventDeferring] [0x121298c40] Scene target of event deferring environments did update: scene: 0x12123fc00; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-30 15:54:16.798 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x12123fc00; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.uehorsepoker-default
+2026-12-30 15:54:16.798 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:KeyWindow] Stack[KeyWindow] 0x1212cca20: Taking no further action for migration from LastOneWins -> SystemShellManaged as there are no scenes
+2026-12-30 15:54:16.798 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2026-12-30 15:54:16.798 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:KeyWindow] Key window needs update: 0; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x12123fc00; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x0; reason: UIWindowScene: 0x12123fc00: Window scene became target of keyboard environment
+2026-12-30 15:54:16.798 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x12123fc00> (37F95F6D-D2E4-48FC-8932-EF00058B028D)
+2026-12-30 15:54:16.799 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x12123fc00> (37F95F6D-D2E4-48FC-8932-EF00058B028D)
+2026-12-30 15:54:16.799 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x12123fc00> (37F95F6D-D2E4-48FC-8932-EF00058B028D)
+2026-12-30 15:54:16.800 F  UEHorsePoker[73743:2e8d0] [com.apple.runtime-issues:UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-30 15:54:16.800 A  UEHorsePoker[73743:2e8d0] (libsystem_trace.dylib) Activity for state dumps
+2026-12-30 15:54:16.800 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x12123fc00> (37F95F6D-D2E4-48FC-8932-EF00058B028D)
+2026-12-30 15:54:16.816 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.uehorsepoker-default  persistentID: 37F95F6D-D2E4-48FC-8932-EF00058B028D
+2026-12-30 15:54:16.817 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 1056
+2026-12-30 15:54:16.821 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1056 -> 3104; animating application lifecycle event: 1
+2026-12-30 15:54:16.824 Df UEHorsePoker[73743:2e8d0] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-30 15:54:16.828 Df UEHorsePoker[73743:2e8d0] [com.apple.xpc:connection] [0x11ce3d540] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2026-12-30 15:54:16.828 Df UEHorsePoker[73743:2e8d0] (UIKitCore) You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-30 15:54:16.886 Df UEHorsePoker[73743:2e996] [com.apple.xpc:connection] [0x11ce3de00] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2026-12-30 15:54:17.066 Df UEHorsePoker[73743:2e994] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2026-12-30 15:54:17.066 Df UEHorsePoker[73743:2e994] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x11cce0d00>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1609 (elapsed = 1), _expireHandler: (null)
+2026-12-30 15:54:17.067 Df UEHorsePoker[73743:2e994] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x11ce8c0a0> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x11cce0d00>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1609 (elapsed = 1))
+2026-12-30 15:54:17.176 A  UEHorsePoker[73743:2e970] (RunningBoardServices) didChangeInheritances
+2026-12-30 15:54:17.296 Df UEHorsePoker[73743:2e994] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 2
+2026-12-30 15:54:17.296 Df UEHorsePoker[73743:2e994] [com.apple.UIKit:BackgroundTask] Ending task with identifier 2 and description: <_UIBackgroundTaskInfo: 0x121214900>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 1610 (elapsed = 0), _expireHandler: <__NSGlobalBlock__: 0x1e78c84e8>
+2026-12-30 15:54:17.297 Df UEHorsePoker[73743:2e994] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x11ce8c0a0> (used by background task with identifier 2: <_UIBackgroundTaskInfo: 0x121214900>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 1610 (elapsed = 0))
+2026-12-30 15:54:17.297 Df UEHorsePoker[73743:2e994] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x11ce8c0a0> for task identifier: 2
+2026-12-30 15:54:18.014 Df UEHorsePoker[73743:2e8d0] droid: data in this app's own folder
+2026-12-30 15:54:18.052 Df UEHorsePoker[73743:2e8d0] droid: locale en_US
+2026-12-30 15:54:18.052 Df UEHorsePoker[73743:2e8d0] droid: locale en_US
+2026-12-30 15:54:18.054 Df UEHorsePoker[73743:2e8d0] droid: start com.vagabondtours.cardgame density 3.0 screen 1206x2334
+2026-12-30 15:54:18.054 Df UEHorsePoker[73743:2e8d0] droid: start com.vagabondtours.cardgame density 3.0 screen 1206x2334
+2026-12-30 15:54:18.085 Df UEHorsePoker[73743:2e8d0] [com.apple.gamecontroller:Session] Creating the shared game controller session...
+2026-12-30 15:54:18.093 Df UEHorsePoker[73743:2e8d0] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x11cc837e0; process scope; status: target> was:none
+2026-12-30 15:54:18.093 A  UEHorsePoker[73743:2e8d0] (GameController) [GCDeviceSession] Activate
+2026-12-30 15:54:18.104 Df UEHorsePoker[73743:2e8d0] [com.apple.avkit:AVKit] +[AVPictureInPicturePlatformAdapter isPictureInPictureSupported]_block_invoke isPictureInPictureSupported NO
+2026-12-30 15:54:18.109 Df UEHorsePoker[73743:2e994] [com.apple.xpc:connection] [0x12173d2c0] activating connection: mach=true listener=false peer=false name=com.apple.distributed_notifications@1v3
+2026-12-30 15:54:18.110 Df UEHorsePoker[73743:2e8d0] [com.apple.xpc:connection] [0x12173d400] activating connection: mach=true listener=false peer=false name=com.apple.distributed_notifications@1v3
+2026-12-30 15:54:18.113 Df UEHorsePoker[73743:2e8d0] [com.apple.xpc:connection] [0x12173d540] activating connection: mach=true listener=false peer=false name=com.apple.contactsd
+2026-12-30 15:54:18.114 A  UEHorsePoker[73743:2e8d0] (TCC) tcc_send_request_authorization() IPC
+2026-12-30 15:54:18.114 Df UEHorsePoker[73743:2e8d0] [com.apple.xpc:connection] [0x12173d680] activating connection: mach=true listener=false peer=false name=com.apple.tccd
+2026-12-30 15:54:18.122 Df UEHorsePoker[73743:2e8d0] [com.apple.xpc:connection] [0x12173d680] invalidated after the last release of the connection object
+2026-12-30 15:54:18.123 Df UEHorsePoker[73743:2e8d0] [com.apple.contacts:aggregate-store] Adding shared photo decorator (includeSharedPhotoContacts=YES)
+2026-12-30 15:54:18.126 Df UEHorsePoker[73743:2e8d0] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-30 15:54:18.126 Df UEHorsePoker[73743:2e8d0] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-30 15:54:18.135 Df UEHorsePoker[73743:2e8d0] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-30 15:54:18.135 Df UEHorsePoker[73743:2e8d0] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-30 15:54:18.137 Df UEHorsePoker[73743:2e8d0] droid-check: reflection stack arguments ok
+2026-12-30 15:54:18.138 Df UEHorsePoker[73743:2e8d0] droid-check: reflection stack arguments ok
+2026-12-30 15:54:18.140 Df UEHorsePoker[73743:2e8d0] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-30 15:54:18.140 Df UEHorsePoker[73743:2e8d0] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-30 15:54:18.142 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:Orientation] <UIWindowScene: 0x12123fc00> (37F95F6D-D2E4-48FC-8932-EF00058B028D) Scene updated orientation preferences: none -> ( Pu )
+2026-12-30 15:54:18.158 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:KeyWindow] Key window API is scene-level: YES
+2026-12-30 15:54:18.158 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:KeyWindow] UIWindowScene: 0x12123fc00: Window became key in scene: UIWindow: 0x11ce88400; contextId: 0x7941D38A: reason: UIWindowScene: 0x12123fc00: Window requested to become key in scene: 0x11ce88400
+2026-12-30 15:54:18.158 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x12123fc00; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x11ce88400; reason: UIWindowScene: 0x12123fc00: Window requested to become key in scene: 0x11ce88400
+2026-12-30 15:54:18.158 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x11ce88400; contextId: 0x7941D38A; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.uehorsepoker-default
+2026-12-30 15:54:18.159 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:EventDeferring] [0x121298c40] Begin local event deferring requested for token: 0x11cc80ae0; environments: 1; reason: UIWindowScene: 0x12123fc00: Begin event deferring in keyboardFocus for window: 0x11ce88400
+2026-12-30 15:54:18.160 Df UEHorsePoker[73743:2e994] [com.apple.BackBoard:EventDelivery] BKSHIDEventDeliveryManager - connection activation
+2026-12-30 15:54:18.164 Df UEHorsePoker[73743:2e996] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x11cc82400; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.uehorsepoker-default; status: ancestor> was:target
+2026-12-30 15:54:18.164 Df UEHorsePoker[73743:2e8d0] [com.apple.UserNotifications:Connections] [com.duckyisc00l.uehorsepoker] Creating a user notification center
+2026-12-30 15:54:18.165 Df UEHorsePoker[73743:2e8d0] [com.apple.UserNotifications:Connections] [com.duckyisc00l.uehorsepoker] Getting notification settings (async)
+2026-12-30 15:54:18.166 Df UEHorsePoker[73743:2e996] [com.apple.xpc:connection] [0x1217748c0] activating connection: mach=true listener=false peer=false name=com.apple.usernotifications.listener
+2026-12-30 15:54:18.166 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3104 -> 2080; animating application lifecycle event: 1
+2026-12-30 15:54:18.168 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2026-12-30 15:54:18.168 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2026-12-30 15:54:18.168 Df UEHorsePoker[73743:2e8d0] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2026-12-30 15:54:18.171 Df UEHorsePoker[73743:2e994] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-30 15:54:18.171 Df UEHorsePoker[73743:2e994] [com.apple.xpc:session] [0x11ce8e760] Session created.
+2026-12-30 15:54:18.171 Df UEHorsePoker[73743:2e994] [com.apple.xpc:session] [0x11ce8e760] Session created from connection [0x121774f00]
+2026-12-30 15:54:18.171 Df UEHorsePoker[73743:2e994] [com.apple.xpc:connection] [0x121774f00] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-30 15:54:18.172 Df UEHorsePoker[73743:2e994] [com.apple.xpc:session] [0x11ce8e760] Session activated
+2026-12-30 15:54:18.172 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x12123fc00> (37F95F6D-D2E4-48FC-8932-EF00058B028D)
+2026-12-30 15:54:18.191 Df UEHorsePoker[73743:2e996] [com.apple.UserNotifications:Connections] [com.duckyisc00l.uehorsepoker] Got notification settings [ hasResult: 1 hasCompletionHandler: 1 ]
+2026-12-30 15:54:18.244 A  UEHorsePoker[73743:2e994] (RunningBoardServices) didChangeInheritances
+2026-12-30 15:54:18.244 Df UEHorsePoker[73743:2e8d0] [com.apple.xpc:connection] [0x121774280] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2026-12-30 15:54:18.250 A  UEHorsePoker[73743:2e994] (RunningBoardServices) didChangeInheritances
+2026-12-30 15:54:18.273 Df UEHorsePoker[73743:2e8d0] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [2995C922-7BFF-49C5-8D28-08FF4C43983E] (reporting strategy default)>
+2026-12-30 15:54:18.273 Df UEHorsePoker[73743:2e8d0] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [DA5BD7BD-D5A4-4B6D-AA54-92E584C646F5] (reporting strategy default)>
+2026-12-30 15:54:18.273 Df UEHorsePoker[73743:2e8d0] [com.apple.network:activity] Set activity <nw_activity 50:1 [2995C922-7BFF-49C5-8D28-08FF4C43983E] (reporting strategy default)> as the global parent
+2026-12-30 15:54:18.274 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2026-12-30 15:54:18.274 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2026-12-30 15:54:18.274 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-12-30 15:54:18.274 Df UEHorsePoker[73743:2e996] [com.apple.CoreAnalytics:client] No XPC connection in Simulator
+2026-12-30 15:54:18.274 E  UEHorsePoker[73743:2e996] [com.apple.app_launch_measurement:General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-30 15:54:18.275 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.uehorsepoker-default  persistentID: 37F95F6D-D2E4-48FC-8932-EF00058B028D
+2026-12-30 15:54:18.276 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x12123fc00> (37F95F6D-D2E4-48FC-8932-EF00058B028D)
+2026-12-30 15:54:18.379 A  UEHorsePoker[73743:2e994] (RunningBoardServices) didChangeInheritances
+2026-12-30 15:54:18.434 Sd UEHorsePoker[73743:0] (21AB2359-DEEC-3444-94FE-B7257E43BE34) IOHIDManager State
+{
+    DispatchQueue = 0;
+    RunLoop = 1;
+    createOptions = 0;
+    isOpen = 0;
+    openOptions = 0;
+}
+2026-12-30 15:54:18.434 Df UEHorsePoker[73743:2e8d0] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2026-12-30 15:54:18.435 Df UEHorsePoker[73743:2e8d0] health: phone check on (take a screenshot to see the report)
+2026-12-30 15:54:18.435 Df UEHorsePoker[73743:2e8d0] health: phone check on (take a screenshot to see the report)
+2026-12-30 15:54:18.494 Df UEHorsePoker[73743:2e8d0] [com.apple.gamecontroller:Session] Connected devices changed (2 added, 0 removed) -> [2] {(
+    <GCController 0x11cdcc300 'MFi'/'Gamepad'>,
+    <GCKeyboard 0x143084b20 'Generic Keyboard'>
+)}
+2026-12-30 15:54:18.505 Df UEHorsePoker[73743:2e8d0] droid: game controller 10 connected: Gamepad (player 1)
+2026-12-30 15:54:18.505 Df UEHorsePoker[73743:2e8d0] droid: game controller 10 connected: Gamepad (player 1)
+2026-12-30 15:54:18.506 Df UEHorsePoker[73743:2e8d0] [com.apple.gamecontroller:Session] Connected devices changed (0 added, 0 removed) -> [2] {(
+    <GCController 0x11cdcc300 'MFi'/'Gamepad'>,
+    <GCKeyboard 0x143084b20 'Generic Keyboard'>
+)}
+2026-12-30 15:54:18.514 Df UEHorsePoker[73743:2e8d0] [com.apple.gamecontroller:Session] Connected devices changed (0 added, 0 removed) -> [2] {(
+    <GCController 0x11cdcc300 'MFi'/'Gamepad'>,
+    <GCKeyboard 0x143084b20 'Generic Keyboard'>
+)}
+2026-12-30 15:54:18.515 A  UEHorsePoker[73743:2e8d0] (GameControllerFoundation) [HID Event System Client] Activate
+2026-12-30 15:54:18.515 Df UEHorsePoker[73743:2e8d0] frames: display link silent, using timers at 60 Hz
+2026-12-30 15:54:18.515 Df UEHorsePoker[73743:2e8d0] frames: display link silent, using timers at 60 Hz
+2026-12-30 15:54:18.515 Df UEHorsePoker[73743:2e8d0] V/UE: [NetworkChangedManager] Network Available: 100
+2026-12-30 15:54:18.516 Df UEHorsePoker[73743:2e8d0] V/UE: [NetworkChangedManager] Network Available: 100
+2026-12-30 15:54:18.516 Df UEHorsePoker[73743:2e8d0] V/UE: [NetworkChangedManager] No network state set yet, setting naive network state checking connection fully.
+2026-12-30 15:54:18.516 Df UEHorsePoker[73743:2e8d0] V/UE: [NetworkChangedManager] No network state set yet, setting naive network state checking connection fully.
+2026-12-30 15:54:18.516 Df UEHorsePoker[73743:2e8d0] V/UE: [NetworkChangedManager] Network connectivity changed. New connectivity state: CONNECTION_AVAILABLE
+2026-12-30 15:54:18.516 Df UEHorsePoker[73743:2e8d0] V/UE: [NetworkChangedManager] Network connectivity changed. New connectivity state: CONNECTION_AVAILABLE
+2026-12-30 15:54:18.516 Df UEHorsePoker[73743:2e8d0] V/UE: [NetworkChangedManager] Network Capabilities changed, has Internet: true
+2026-12-30 15:54:18.516 Df UEHorsePoker[73743:2e8d0] V/UE: [NetworkChangedManager] Network Capabilities changed, has Internet: true
+2026-12-30 15:54:18.517 Df UEHorsePoker[73743:2eaca] V/UE: [NetworkChangedManager] Verifying internet connection with host: https://example.com/
+2026-12-30 15:54:18.517 Df UEHorsePoker[73743:2eaca] V/UE: [NetworkChangedManager] Verifying internet connection with host: https://example.com/
+2026-12-30 15:54:18.529 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] LIFECYCLE: GameActivity.onCreate() called!, this=com.epicgames.unreal.GameActivity@1d72fa80
+2026-12-30 15:54:18.529 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] LIFECYCLE: GameActivity.onCreate() called!, this=com.epicgames.unreal.GameActivity@1d72fa80
+2026-12-30 15:54:18.530 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Found ProjectName = CardGame
+2026-12-30 15:54:18.530 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Found ProjectName = CardGame
+2026-12-30 15:54:18.530 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Found AppType =
+2026-12-30 15:54:18.530 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Found AppType =
+2026-12-30 15:54:18.530 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] UI hiding set to true
+2026-12-30 15:54:18.531 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] UI hiding set to true
+2026-12-30 15:54:18.531 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] BuildConfiguration set to Development
+2026-12-30 15:54:18.531 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] BuildConfiguration set to Development
+2026-12-30 15:54:18.531 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] UseExternalFilesDir set to true
+2026-12-30 15:54:18.531 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] UseExternalFilesDir set to true
+2026-12-30 15:54:18.531 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] SupportsVulkan set to true
+2026-12-30 15:54:18.531 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] SupportsVulkan set to true
+2026-12-30 15:54:18.537 Df UEHorsePoker[73743:2eaca] [com.apple.network:] networkd_settings_read_from_file_locked initialized networkd settings by reading plist directly
+2026-12-30 15:54:18.538 Df UEHorsePoker[73743:2eace] D/UE: [GameActivity] Using APK commandline
+2026-12-30 15:54:18.538 Df UEHorsePoker[73743:2eace] D/UE: [GameActivity] Using APK commandline
+2026-12-30 15:54:18.538 Df UEHorsePoker[73743:2eace] D/UE: [GameActivity] Parsing commandline: -project="../../../CardGame/CardGame.uproject"
+2026-12-30 15:54:18.540 Df UEHorsePoker[73743:2eace] D/UE: [GameActivity] Parsing commandline: -project="../../../CardGame/CardGame.uproject"
+2026-12-30 15:54:18.545 Df UEHorsePoker[73743:2eacc] droid-gms: client-side Play services check answered by the stand-in (GoogleApiAvailability reports SUCCESS)
+2026-12-30 15:54:18.545 Df UEHorsePoker[73743:2eacc] droid-gms: client-side Play services check answered by the stand-in (GoogleApiAvailability reports SUCCESS)
+2026-12-30 15:54:18.546 Df UEHorsePoker[73743:2eacc] W/ConnectionStatusConfig: Dynamic lookup for intent failed for action: com.google.android.gms.games.internal.connect.service.START
+2026-12-30 15:54:18.546 Df UEHorsePoker[73743:2eacc] W/ConnectionStatusConfig: Dynamic lookup for intent failed for action: com.google.android.gms.games.internal.connect.service.START
+2026-12-30 15:54:18.552 Df UEHorsePoker[73743:2eaca] [com.apple.network:] networkd_settings_read_from_file_locked initialized networkd settings by reading plist directly
+2026-12-30 15:54:18.557 Df UEHorsePoker[73743:2eaca] [com.apple.network:path] nw_path_libinfo_path_check [AD6D4D88-ED53-4A60-8883-3414BAB824F1 Hostname#7c701bd1:0 tcp, legacy-socket, attribution: developer]
+	libinfo check path: satisfied (Path is satisfied), interface: en0
+2026-12-30 15:54:18.577 E  UEHorsePoker[73743:2ead1] [com.apple.locationd.Core:Core] {"msg":"file does not exist... clearing", "file":/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, "error":Error Domain=NSCocoaErrorDomain Code=260 "The file “com.apple.CoreMotion.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSURL=file:///Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS%2026.5.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed%20Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSUnderlyingError=0x143088c00 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}}
+2026-12-30 15:54:18.582 A  UEHorsePoker[73743:2ead1] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-30 15:54:18.621 A  UEHorsePoker[73743:2eac0] (LocationSupport) CL: Sending cached messages to daemon
+2026-12-30 15:54:18.621 Df UEHorsePoker[73743:2eac0] [com.apple.LocationSupport:Connection] {"msg":"Sending cached messages to daemon", "event":activity}
+2026-12-30 15:54:18.621 Df UEHorsePoker[73743:2eac0] [com.apple.xpc:connection] [0x121776080] activating connection: mach=true listener=false peer=false name=com.apple.locationd.registration
+2026-12-30 15:54:18.645 Df UEHorsePoker[73743:2e8d0] E/PermissionHelper: GVRTransition2DActivity.getActivity() failed. Trying to get GameActivity.
+2026-12-30 15:54:18.645 Df UEHorsePoker[73743:2e8d0] E/PermissionHelper: GVRTransition2DActivity.getActivity() failed. Trying to get GameActivity.
+2026-12-30 15:54:18.647 Df UEHorsePoker[73743:2e8d0] D/PermissionHelper: checkPermission: android.permission.CHANGE_WIFI_MULTICAST_STATE has granted
+2026-12-30 15:54:18.647 Df UEHorsePoker[73743:2e8d0] D/PermissionHelper: checkPermission: android.permission.CHANGE_WIFI_MULTICAST_STATE has granted
+2026-12-30 15:54:18.647 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] LIFECYCLE: GameActivity.onCreateBody(), activityContext = com.epicgames.unreal.GameActivity@1d72fa80
+2026-12-30 15:54:18.647 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] LIFECYCLE: GameActivity.onCreateBody(), activityContext = com.epicgames.unreal.GameActivity@1d72fa80
+2026-12-30 15:54:18.649 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Target SDK is 34.  This may cause issues if permissions are denied by the user.
+2026-12-30 15:54:18.650 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Target SDK is 34.  This may cause issues if permissions are denied by the user.
+2026-12-30 15:54:18.650 Df UEHorsePoker[73743:2e8d0] E/PermissionHelper: GVRTransition2DActivity.getActivity() failed. Trying to get GameActivity.
+2026-12-30 15:54:18.650 Df UEHorsePoker[73743:2e8d0] E/PermissionHelper: GVRTransition2DActivity.getActivity() failed. Trying to get GameActivity.
+2026-12-30 15:54:18.650 Df UEHorsePoker[73743:2e8d0] D/PermissionHelper: checkPermission: android.permission.WRITE_EXTERNAL_STORAGE has granted
+2026-12-30 15:54:18.650 Df UEHorsePoker[73743:2e8d0] D/PermissionHelper: checkPermission: android.permission.WRITE_EXTERNAL_STORAGE has granted
+2026-12-30 15:54:18.668 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Vulkan version: 1.2.0
+2026-12-30 15:54:18.668 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Vulkan version: 1.2.0
+2026-12-30 15:54:18.669 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Vulkan level: 1
+2026-12-30 15:54:18.669 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Vulkan level: 1
+2026-12-30 15:54:18.669 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Found DepthBufferPreference = 0
+2026-12-30 15:54:18.669 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Found DepthBufferPreference = 0
+2026-12-30 15:54:18.669 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Found PropagateAlpha = 0
+2026-12-30 15:54:18.669 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Found PropagateAlpha = 0
+2026-12-30 15:54:18.669 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Found bPackageDataInsideApk = 1
+2026-12-30 15:54:18.669 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Found bPackageDataInsideApk = 1
+2026-12-30 15:54:18.670 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Found bHasOBBFiles = 1
+2026-12-30 15:54:18.670 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Found bHasOBBFiles = 1
+2026-12-30 15:54:18.670 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Found bVerifyOBBOnStartUp = false
+2026-12-30 15:54:18.670 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Found bVerifyOBBOnStartUp = false
+2026-12-30 15:54:18.670 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] RoundedEdgeSafeZone set to None
+2026-12-30 15:54:18.670 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] RoundedEdgeSafeZone set to None
+2026-12-30 15:54:18.670 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] PublicLogFiles set to false
+2026-12-30 15:54:18.670 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] PublicLogFiles set to false
+2026-12-30 15:54:18.671 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] AllowIMU set to false
+2026-12-30 15:54:18.671 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] AllowIMU set to false
+2026-12-30 15:54:18.673 Df UEHorsePoker[73743:2ead7] D/UE: [GameActivity] --- memstats: 
+memstat: Used memory:  (updated): 100000
+memstat: VmSize:	 4194304 kB
+memstat: VmHWM:	  262144 kB
+memstat: VmRSS:	  262144 kB
+memstat: VmData:	 1048576 kB
+memstat: VmSwap:	       0 kB
+2026-12-30 15:54:18.673 Df UEHorsePoker[73743:2ead7] D/UE: [GameActivity] --- memstats: memstat: Used memory:  (updated): 100000memstat: VmSize:	 4194304 kBmemstat: VmHWM:	  262144 kBmemstat: VmRSS:	  262144 kBmemstat: VmData:	 1048576 kBmemstat: VmSwap:	       0 kB
+2026-12-30 15:54:18.722 Df UEHorsePoker[73743:2eace] [com.apple.xpc:connection] [0x1217761c0] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-30 15:54:18.739 Df UEHorsePoker[73743:2eace] [com.apple.xpc:connection] [0x121776300] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-30 15:54:18.740 Df UEHorsePoker[73743:2eace] [com.apple.xpc:connection] [0x121776440] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-30 15:54:18.773 Df UEHorsePoker[73743:2eace] droid-gl: OpenGL ES 1.5 drawn through Metal (ANGLE)
+2026-12-30 15:54:18.773 Df UEHorsePoker[73743:2eace] droid-gl: OpenGL ES 1.5 drawn through Metal (ANGLE)
+2026-12-30 15:54:18.779 Df UEHorsePoker[73743:2eace] droid-gl: offscreen surface on Metal, 8x8
+2026-12-30 15:54:18.780 Df UEHorsePoker[73743:2eace] droid-gl: offscreen surface on Metal, 8x8
+2026-12-30 15:54:18.811 Df UEHorsePoker[73743:2eace] D/UE: [GameActivity] failed to get bytes from asset java.io.FileNotFoundException: configrules.bin.png
+2026-12-30 15:54:18.811 Df UEHorsePoker[73743:2eace] D/UE: [GameActivity] failed to get bytes from asset java.io.FileNotFoundException: configrules.bin.png
+2026-12-30 15:54:18.812 Df UEHorsePoker[73743:2eace] D/UE: [GameActivity] $$$ configrules: run config rules
+2026-12-30 15:54:18.812 Df UEHorsePoker[73743:2eace] D/UE: [GameActivity] $$$ configrules: run config rules
+2026-12-30 15:54:18.813 Df UEHorsePoker[73743:2eace] D/UE: [GameActivity] failed to get bytes from asset java.io.FileNotFoundException: configrules.bin.png
+2026-12-30 15:54:18.813 Df UEHorsePoker[73743:2eace] D/UE: [GameActivity] failed to get bytes from asset java.io.FileNotFoundException: configrules.bin.png
+2026-12-30 15:54:18.814 Df UEHorsePoker[73743:2eace] D/UE: [GameActivity] configrulesversion: no data
+2026-12-30 15:54:18.814 Df UEHorsePoker[73743:2eace] D/UE: [GameActivity] configrulesversion: no data
+2026-12-30 15:54:18.814 Df UEHorsePoker[73743:2eace] D/UE: [GameActivity] configrulesversion: no data
+2026-12-30 15:54:18.814 Df UEHorsePoker[73743:2eace] D/UE: [GameActivity] configrulesversion: no data
+2026-12-30 15:54:18.814 Df UEHorsePoker[73743:2eace] D/UE: [GameActivity] configrulesversion: no data
+2026-12-30 15:54:18.814 Df UEHorsePoker[73743:2eace] D/UE: [GameActivity] configrulesversion: no data
+2026-12-30 15:54:18.814 Df UEHorsePoker[73743:2eace] D/UE: [GameActivity] $$$ configrules: start parsing
+2026-12-30 15:54:18.814 Df UEHorsePoker[73743:2eace] D/UE: [GameActivity] $$$ configrules: start parsing
+2026-12-30 15:54:18.815 Df UEHorsePoker[73743:2eace] D/UE: [GameActivity] $$$ configrules: run completed
+2026-12-30 15:54:18.815 Df UEHorsePoker[73743:2eace] D/UE: [GameActivity] $$$ configrules: run completed
+2026-12-30 15:54:18.815 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] $$$ configrules: apply config rules
+2026-12-30 15:54:18.815 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] $$$ configrules: apply config rules
+2026-12-30 15:54:18.815 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] ro.hardware: apple
+2026-12-30 15:54:18.816 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] ro.hardware: apple
+2026-12-30 15:54:18.816 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Hardware: Apple
+2026-12-30 15:54:18.816 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Hardware: Apple
+2026-12-30 15:54:18.816 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Memory: -1 MB
+2026-12-30 15:54:18.816 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Memory: -1 MB
+2026-12-30 15:54:18.816 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] UseAffinity: false
+2026-12-30 15:54:18.816 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] UseAffinity: false
+2026-12-30 15:54:18.816 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] BigCoreMask: 0xffff
+2026-12-30 15:54:18.816 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] BigCoreMask: 0xffff
+2026-12-30 15:54:18.816 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] LittleCoreMask: 0x0
+2026-12-30 15:54:18.816 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] LittleCoreMask: 0x0
+2026-12-30 15:54:18.817 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] $$$ configrules: finish config rules
+2026-12-30 15:54:18.817 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] $$$ configrules: finish config rules
+2026-12-30 15:54:18.817 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] APK path: /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/87C024F6-A2EF-4971-BC01-87399967D6AC/UEHorsePoker.app/droid/base.apk
+2026-12-30 15:54:18.817 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] APK path: /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/87C024F6-A2EF-4971-BC01-87399967D6AC/UEHorsePoker.app/droid/base.apk
+2026-12-30 15:54:18.818 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] OBB in APK: true
+2026-12-30 15:54:18.818 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] OBB in APK: true
+2026-12-30 15:54:18.818 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Android version is 14
+2026-12-30 15:54:18.818 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Android version is 14
+2026-12-30 15:54:18.818 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Android manufacturer is Apple
+2026-12-30 15:54:18.819 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Android manufacturer is Apple
+2026-12-30 15:54:18.819 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Android model is iPhone
+2026-12-30 15:54:18.819 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Android model is iPhone
+2026-12-30 15:54:18.819 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Android build number is android-lite
+2026-12-30 15:54:18.819 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Android build number is android-lite
+2026-12-30 15:54:18.819 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] OS language is set to en_US
+2026-12-30 15:54:18.820 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] OS language is set to en_US
+2026-12-30 15:54:18.820 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Product name is [not set]
+2026-12-30 15:54:18.820 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Product name is [not set]
+2026-12-30 15:54:18.820 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Debugger attached is false
+2026-12-30 15:54:18.820 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Debugger attached is false
+2026-12-30 15:54:18.847 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] === Setting initial thermal status to 0
+2026-12-30 15:54:18.848 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] === Setting initial thermal status to 0
+2026-12-30 15:54:18.848 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] ==============> GameActive.onCreate complete!
+2026-12-30 15:54:18.848 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] ==============> GameActive.onCreate complete!
+2026-12-30 15:54:18.848 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Creating console command broadcast listener
+2026-12-30 15:54:18.848 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] Creating console command broadcast listener
+2026-12-30 15:54:18.849 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] ==================================> Inside onStart function in GameActivity
+2026-12-30 15:54:18.849 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] ==================================> Inside onStart function in GameActivity
+2026-12-30 15:54:18.849 Df UEHorsePoker[73743:2e8d0] V/UE: [GameApp] App in foreground
+2026-12-30 15:54:18.849 Df UEHorsePoker[73743:2e8d0] V/UE: [GameApp] App in foreground
+2026-12-30 15:54:18.849 Df UEHorsePoker[73743:2e8d0] droid: resume com.epicgames.unreal.GameActivity
+2026-12-30 15:54:18.849 Df UEHorsePoker[73743:2e8d0] droid: resume com.epicgames.unreal.GameActivity
+2026-12-30 15:54:18.849 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] === Restoring Transparent Bars ===
+2026-12-30 15:54:18.849 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] === Restoring Transparent Bars ===
+2026-12-30 15:54:18.849 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] ==============> [JAVA] AndroidThunkJava_KeepScreenOn(false) - Enabled screen saver
+2026-12-30 15:54:18.849 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] ==============> [JAVA] AndroidThunkJava_KeepScreenOn(false) - Enabled screen saver
+2026-12-30 15:54:18.850 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] ==============> [JAVA] AndroidThunkJava_DisableScreenCapture(false) - Enabled screen captures
+2026-12-30 15:54:18.850 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] ==============> [JAVA] AndroidThunkJava_DisableScreenCapture(false) - Enabled screen captures
+2026-12-30 15:54:18.850 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] === Restoring Transparent Bars ===
+2026-12-30 15:54:18.850 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] === Restoring Transparent Bars ===
+2026-12-30 15:54:18.850 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] ==============> Resuming main init
+2026-12-30 15:54:18.850 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] ==============> Resuming main init
+2026-12-30 15:54:18.863 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] ==============> GameActive.onResume complete!
+2026-12-30 15:54:18.863 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] ==============> GameActive.onResume complete!
+2026-12-30 15:54:18.864 Df UEHorsePoker[73743:2e8d0] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+2026-12-30 15:54:18.864 Df UEHorsePoker[73743:2e8d0] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+2026-12-30 15:54:18.864 Df UEHorsePoker[73743:2e8d0] droid: SurfaceView 1206x2334 attached, 1 callbacks: surface created
+2026-12-30 15:54:18.864 Df UEHorsePoker[73743:2e8d0] droid: SurfaceView 1206x2334 attached, 1 callbacks: surface created
+2026-12-30 15:54:18.868 Df UEHorsePoker[73743:2e8d0] perf: flat views 8, turned real: children 1, touches 1, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-30 15:54:18.869 Df UEHorsePoker[73743:2e8d0] perf: flat views 8, turned real: children 1, touches 1, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-30 15:54:18.869 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] === Thermal status changed to 0
+2026-12-30 15:54:18.869 Df UEHorsePoker[73743:2e8d0] D/UE: [GameActivity] === Thermal status changed to 0
+2026-12-30 15:54:18.869 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:EventDeferring] [0x121298c40] Scene target of event deferring environments did update: scene: 0x12123fc00; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-30 15:54:18.870 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x12123fc00; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.duckyisc00l.uehorsepoker-default
+2026-12-30 15:54:18.872 Df UEHorsePoker[73743:2eacc] droid-gms: Play services API 1 (com.google.android.gms.games.internal.connect.service.START): not available on iPhone, the app's call fails cleanly
+2026-12-30 15:54:18.873 Df UEHorsePoker[73743:2eacc] droid-gms: Play services API 1 (com.google.android.gms.games.internal.connect.service.START): not available on iPhone, the app's call fails cleanly
+2026-12-30 15:54:18.874 Df UEHorsePoker[73743:2e9d3] perf: warmed the main font in 155 ms (background, from main())
+2026-12-30 15:54:18.874 Df UEHorsePoker[73743:2e9d3] perf: warmed the main font in 155 ms (background, from main())
+2026-12-30 15:54:18.897 Df UEHorsePoker[73743:2eaca] V/UE: [NetworkChangedManager] Unable to connect to: https://example.com/
+2026-12-30 15:54:18.898 Df UEHorsePoker[73743:2eaca] V/UE: [NetworkChangedManager] Unable to connect to: https://example.com/
+2026-12-30 15:54:18.898 Df UEHorsePoker[73743:2eaca] V/UE: [NetworkChangedManager] Verifying internet connection with host: https://google.com/
+2026-12-30 15:54:18.899 Df UEHorsePoker[73743:2eaca] V/UE: [NetworkChangedManager] Verifying internet connection with host: https://google.com/
+2026-12-30 15:54:18.899 Df UEHorsePoker[73743:2eaca] [com.apple.network:path] nw_path_libinfo_path_check [EE23F6BE-2A82-49B7-B04D-7FC8DB96AAA1 Hostname#2ac75559:0 tcp, legacy-socket, attribution: developer]
+	libinfo check path: satisfied (Path is satisfied), interface: en0
+2026-12-30 15:54:18.912 Df UEHorsePoker[73743:2e8d0] [com.apple.FrontBoard:SceneExtension] Realizing settings extension SBUISecureRenderingSettingsExtension on FBSSceneSettings
+2026-12-30 15:54:18.915 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x12123fc00> (37F95F6D-D2E4-48FC-8932-EF00058B028D)
+2026-12-30 15:54:18.916 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x12123fc00> (37F95F6D-D2E4-48FC-8932-EF00058B028D)
+2026-12-30 15:54:18.917 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.duckyisc00l.uehorsepoker-default  persistentID: 37F95F6D-D2E4-48FC-8932-EF00058B028D
+2026-12-30 15:54:18.917 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2026-12-30 15:54:18.918 Df UEHorsePoker[73743:2e8d0] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-12-30 15:54:18.918 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2026-12-30 15:54:18.918 Df UEHorsePoker[73743:2e8d0] droid: app resume (com.epicgames.unreal.GameActivity)
+2026-12-30 15:54:18.919 Df UEHorsePoker[73743:2e8d0] droid: app resume (com.epicgames.unreal.GameActivity)
+2026-12-30 15:54:18.919 A  UEHorsePoker[73743:2e8d0] (GameController) Notify ApplicationDidBecomeActive
+2026-12-30 15:54:18.920 Df UEHorsePoker[73743:2e8d0] [com.apple.contacts:CNTCCVersion2] CNTCCVersion2, app is coming into the foreground. reprompt? 0
+2026-12-30 15:54:18.920 Df UEHorsePoker[73743:2e8d0] [com.apple.contacts:CNTCCVersion2] CNTCCVersion2, app is coming into the foreground. reprompt? 1
+2026-12-30 15:54:18.923 Df UEHorsePoker[73743:2e8d0] perf: first frame 6631 ms after launch, 3024 ms after main()
+2026-12-30 15:54:18.923 Df UEHorsePoker[73743:2e8d0] perf: first frame 6631 ms after launch, 3024 ms after main()
+2026-12-30 15:54:18.924 Df UEHorsePoker[73743:2e8d0] perf: startup (ms after main): app delegate 550, didFinishLaunching 931, native libraries 1992, droid start 2155, Application made 2156, providers 2176, Application.onCreate 2235, window 2262, SplashActivity.onCreate 2629, GameActivity resumed 2964, GameActivity.onCreate 2964, first frame 3024
+2026-12-30 15:54:18.924 Df UEHorsePoker[73743:2e8d0] perf: startup (ms after main): app delegate 550, didFinishLaunching 931, native libraries 1992, droid start 2155, Application made 2156, providers 2176, Application.onCreate 2235, window 2262, SplashActivity.onCreate 2629, GameActivity resumed 2964, GameActivity.onCreate 2964, first frame 3024
+2026-12-30 15:54:18.924 Df UEHorsePoker[73743:2e8d0] perf: stall 488 ms = app code (taps, posts) 354 ms (inflating 0 ms, 1 layouts), frame pass 1 ms (measure+layout 0 ms), drawing 98 ms (9 views), other 34 ms
+2026-12-30 15:54:18.924 Df UEHorsePoker[73743:2e8d0] perf: stall 488 ms = app code (taps, posts) 354 ms (inflating 0 ms, 1 layouts), frame pass 1 ms (measure+layout 0 ms), drawing 98 ms (9 views), other 34 ms
+2026-12-30 15:54:19.016 Df UEHorsePoker[73743:2e8d0] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-30 15:54:19.018 Df UEHorsePoker[73743:2e8d0] perf: stall 94 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 94 ms
+2026-12-30 15:54:19.018 Df UEHorsePoker[73743:2e8d0] perf: stall 94 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 94 ms
+2026-12-30 15:54:19.027 Df UEHorsePoker[73743:2eaca] [com.apple.network:path] nw_path_libinfo_path_check [7589DBE5-0A46-408C-97C2-3C745FFFBDE5 Hostname#e99cad66:0 tcp, legacy-socket, attribution: developer]
+	libinfo check path: satisfied (Path is satisfied), interface: en0
+2026-12-30 15:54:19.058 Df UEHorsePoker[73743:2e8d0] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-12-30 15:54:19.069 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:KeyboardSceneDelegate] forceReloadInputViews
+2026-12-30 15:54:19.069 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:KeyboardSceneDelegate] Reloading input views for key-window scene responder: <(null): 0x0; > force:Y
+2026-12-30 15:54:19.071 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2026-12-30 15:54:19.114 Df UEHorsePoker[73743:2e8d0] [com.apple.network:activity] <nw_activity 50:1 [2995C922-7BFF-49C5-8D28-08FF4C43983E] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 5604ms
+2026-12-30 15:54:19.131 Df UEHorsePoker[73743:2e8d0] [com.apple.network:activity] <nw_activity 50:2 [DA5BD7BD-D5A4-4B6D-AA54-92E584C646F5] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 5620ms
+2026-12-30 15:54:19.131 Df UEHorsePoker[73743:2e8d0] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [2995C922-7BFF-49C5-8D28-08FF4C43983E] (global parent) (reporting strategy default) complete (reason success)>
+2026-12-30 15:54:19.131 Df UEHorsePoker[73743:2e8d0] [com.apple.network:activity] Unset the global parent activity
+2026-12-30 15:54:19.131 Df UEHorsePoker[73743:2e8d0] [com.apple.app_launch_measurement:ApplicationLaunch] alm_release_pageins_recording_assertion: releasing pageins recording assertion
+2026-12-30 15:54:19.131 E  UEHorsePoker[73743:2eac0] [com.apple.app_launch_measurement:General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+2026-12-30 15:54:19.173 Df UEHorsePoker[73743:2eaca] V/UE: [NetworkChangedManager] Connectivity hasn't changed. Current state: CONNECTION_AVAILABLE
+2026-12-30 15:54:19.174 Df UEHorsePoker[73743:2eaca] V/UE: [NetworkChangedManager] Connectivity hasn't changed. Current state: CONNECTION_AVAILABLE
+2026-12-30 15:54:19.174 Df UEHorsePoker[73743:2eaca] V/UE: [NetworkChangedManager] Full network check complete. State: CONNECTION_AVAILABLE
+2026-12-30 15:54:19.174 Df UEHorsePoker[73743:2eaca] V/UE: [NetworkChangedManager] Full network check complete. State: CONNECTION_AVAILABLE
+2026-12-30 15:54:19.370 Df UEHorsePoker[73743:2e8d0] perf: stall 168 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 168 ms
+2026-12-30 15:54:19.370 Df UEHorsePoker[73743:2e8d0] perf: stall 168 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 168 ms
+2026-12-30 15:54:19.436 Df UEHorsePoker[73743:2e8d0] perf: 17 frames, main thread stalls 7 over 16.7 ms, 3 over 50 ms, longest 488.3 ms, runtime work 113 us avg, 1160 us max | so far 1 s drawing, 7 stalls, 3 over 50 ms, longest 488.3 ms, work max 1160 us
+2026-12-30 15:54:19.436 Df UEHorsePoker[73743:2e8d0] perf: 17 frames, main thread stalls 7 over 16.7 ms, 3 over 50 ms, longest 488.3 ms, runtime work 113 us avg, 1160 us max | so far 1 s drawing, 7 stalls, 3 over 50 ms, longest 488.3 ms, work max 1160 us
+2026-12-30 15:54:19.857 Df UEHorsePoker[73743:2e8d0] [com.apple.BackBoard:Display] [FBSDisplaySource 1-1] silently connecting raw configuration: <FBSDisplayConfiguration: 0x11cdccd00; Main; mode: "402x874@3x 60Hz p3 SDR">
+2026-12-30 15:54:19.881 Df UEHorsePoker[73743:2e8d0] perf: flat views 8, turned real: children 1, touches 1, fade or turn 0, moving 0, overlap 1, used directly 0
+2026-12-30 15:54:19.881 Df UEHorsePoker[73743:2e8d0] perf: flat views 8, turned real: children 1, touches 1, fade or turn 0, moving 0, overlap 1, used directly 0
+2026-12-30 15:54:20.369 Df UEHorsePoker[73743:2eae6] perf: warmed 37 view classes in 2 ms (background)
+2026-12-30 15:54:20.369 Df UEHorsePoker[73743:2eae6] perf: warmed 37 view classes in 2 ms (background)
+2026-12-30 15:54:20.437 Df UEHorsePoker[73743:2e8d0] perf: 56 frames, main thread stalls 3 over 16.7 ms, 0 over 50 ms, longest 47.1 ms, runtime work 56 us avg, 294 us max | so far 2 s drawing, 10 stalls, 3 over 50 ms, longest 488.3 ms, work max 1160 us
+2026-12-30 15:54:20.438 Df UEHorsePoker[73743:2e8d0] perf: 56 frames, main thread stalls 3 over 16.7 ms, 0 over 50 ms, longest 47.1 ms, runtime work 56 us avg, 294 us max | so far 2 s drawing, 10 stalls, 3 over 50 ms, longest 488.3 ms, work max 1160 us
+2026-12-30 15:54:20.871 Df UEHorsePoker[73743:2e8d0] droid: window focus -> android.app.Activity$1 (held 2008 ms for its threads)
+2026-12-30 15:54:20.871 Df UEHorsePoker[73743:2e8d0] droid: window focus -> android.app.Activity$1 (held 2008 ms for its threads)
+2026-12-30 15:54:20.871 Df UEHorsePoker[73743:2e8d0] droid: SurfaceView surface held 2007 ms for the app's threads
+2026-12-30 15:54:20.871 Df UEHorsePoker[73743:2e8d0] droid: SurfaceView surface held 2007 ms for the app's threads
+2026-12-30 15:54:20.871 Df UEHorsePoker[73743:2e8d0] droid: SurfaceView 1206x2334 attached, 1 callbacks: surface created
+2026-12-30 15:54:20.871 Df UEHorsePoker[73743:2e8d0] droid: SurfaceView 1206x2334 attached, 1 callbacks: surface created
+2026-12-30 15:54:20.922 Df UEHorsePoker[73743:2e8d0] perf: stall 51 ms = app code (taps, posts) 50 ms (inflating 0 ms, 0 layouts), frame pass 50 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 0 ms
+2026-12-30 15:54:20.923 Df UEHorsePoker[73743:2e8d0] perf: stall 51 ms = app code (taps, posts) 50 ms (inflating 0 ms, 0 layouts), frame pass 50 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 0 ms
+2026-12-30 15:54:21.118 Df UEHorsePoker[73743:2eacf] D/UE: [GameActivity] [JAVA] - SetDesiredViewSize width=656 and height=1280
+2026-12-30 15:54:21.118 Df UEHorsePoker[73743:2eacf] D/UE: [GameActivity] [JAVA] - SetDesiredViewSize width=656 and height=1280
+2026-12-30 15:54:21.119 E  UEHorsePoker[73743:2eacf] [com.apple.UIKit:Assert] Unsupported layout off the main thread for <j_lab_droid_ios_IosExtras$GlView: 0x1211b41c0> with nearest ancestor view controller <j_lab_droid_ios_Controller: 0x11ce88800>
+2026-12-30 15:54:21.371 Df UEHorsePoker[73743:2ec52] V/UE: [NetworkChangedManager] Verifying internet connection with host: https://google.com/
+2026-12-30 15:54:21.371 Df UEHorsePoker[73743:2ec52] V/UE: [NetworkChangedManager] Verifying internet connection with host: https://google.com/
+2026-12-30 15:54:21.439 Df UEHorsePoker[73743:2e8d0] perf: 33 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 51.2 ms, runtime work 1588 us avg, 50950 us max | so far 3 s drawing, 11 stalls, 4 over 50 ms, longest 488.3 ms, work max 50950 us
+2026-12-30 15:54:21.440 Df UEHorsePoker[73743:2e8d0] perf: 33 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 51.2 ms, runtime work 1588 us avg, 50950 us max | so far 3 s drawing, 11 stalls, 4 over 50 ms, longest 488.3 ms, work max 50950 us
+2026-12-30 15:54:21.449 Df UEHorsePoker[73743:2ec52] V/UE: [NetworkChangedManager] Connectivity hasn't changed. Current state: CONNECTION_AVAILABLE
+2026-12-30 15:54:21.450 Df UEHorsePoker[73743:2ec52] V/UE: [NetworkChangedManager] Connectivity hasn't changed. Current state: CONNECTION_AVAILABLE
+2026-12-30 15:54:21.453 Df UEHorsePoker[73743:2ec52] V/UE: [NetworkChangedManager] Full network check complete. State: CONNECTION_AVAILABLE
+2026-12-30 15:54:21.453 Df UEHorsePoker[73743:2ec52] V/UE: [NetworkChangedManager] Full network check complete. State: CONNECTION_AVAILABLE
+2026-12-30 15:54:21.509 Df UEHorsePoker[73743:2eacf] D/UE: [GameControllerManager] scanDevices stage 1, listDeviceId size: 3
+2026-12-30 15:54:21.509 Df UEHorsePoker[73743:2eacf] D/UE: [GameControllerManager] scanDevices stage 1, listDeviceId size: 3
+2026-12-30 15:54:21.509 Df UEHorsePoker[73743:2eacf] D/UE: [GameControllerManager] scanDevices stage 2, listDeviceId size: 3
+2026-12-30 15:54:21.509 Df UEHorsePoker[73743:2eacf] D/UE: [GameControllerManager] scanDevices stage 2, listDeviceId size: 3
+2026-12-30 15:54:21.694 E  UEHorsePoker[73743:2eacf] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-30 15:54:21.694 Df UEHorsePoker[73743:2eacf] (libCoreFSCache.dylib) Invalidating cache
+2026-12-30 15:54:21.695 Df UEHorsePoker[73743:2eacf] [com.apple.xpc:connection] [0x121775a40] activating connection: mach=false listener=false peer=false name=com.apple.MTLCompilerService
+2026-12-30 15:54:21.957 Df UEHorsePoker[73743:2eacf] [com.apple.xpc:connection] [0x121774640] activating connection: mach=false listener=false peer=false name=com.apple.MTLCompilerService
+2026-12-30 15:54:21.957 A  UEHorsePoker[73743:2eac0] (Metal) Metal Compiling Shader
+2026-12-30 15:54:22.860 Df UEHorsePoker[73743:2e9d3] perf: warmed fallback fonts in 955 ms (background), each ms: 321 92 14 14 8 30 0 4 18 25 3 1 6 1 0 0 10 0
+2026-12-30 15:54:22.861 Df UEHorsePoker[73743:2e9d3] perf: warmed fallback fonts in 955 ms (background), each ms: 321 92 14 14 8 30 0 4 18 25 3 1 6 1 0 0 10 0
+2026-12-30 15:54:23.213 Df UEHorsePoker[73743:2e8d0] perf: text input warmed in 38 ms
+2026-12-30 15:54:23.213 Df UEHorsePoker[73743:2e8d0] perf: text input warmed in 38 ms
+2026-12-30 15:54:24.264 Df UEHorsePoker[73743:2edec] D/ProfileInstaller: Installing profile for com.vagabondtours.cardgame
+2026-12-30 15:54:24.264 Df UEHorsePoker[73743:2edec] D/ProfileInstaller: Installing profile for com.vagabondtours.cardgame
+2026-12-30 15:54:25.913 E  UEHorsePoker[73743:2eacf] [com.apple.Metal:Metal Compiler Warning] Warning: Compilation succeeded with: 
+
+program_source:50:1788: warning: unused function 'decompressDXTnBlock' [-Wunused-function]
+static bool isBC1Format(VkFormat format) { return format == VK_FORMAT_BC1_RGB_UNORM_BLOCK || format == VK_FORMAT_BC1_RGB_SRGB_BLOCK || format == VK_FORMAT_BC1_RGBA_UNORM_BLOCK || format == VK_FORMAT_BC1_RGBA_SRGB_BLOCK; } static bool isBC2Format(VkFormat format) { return format == VK_FORMAT_BC2_UNORM_BLOCK || format == VK_FORMAT_BC2_SRGB_BLOCK; } static bool isBC3Format(VkFormat format) { return format == VK_FORMAT_BC3_UNORM_BLOCK || format == VK_FORMAT_BC3_SRGB_BLOCK; } static bool isSRGBFormat(VkFormat format) { return format == VK_FORMAT_BC1_RGB_SRGB_BLOCK || format == VK_FORMAT_BC1_RGBA_SRGB_BLOCK || format == VK_FORMAT_BC2_SRGB_BLOCK || format == VK_FORMAT_BC3_SRGB_BLOCK; } static void buildDXTnColourTable(uint16_t colour0, uint16_t colour1, thread float3* pColourTable, VkFormat format) { pColourTable[0] = unpack_unorm565_to_float(colour0); pColourTable[1] = unpack_unorm565_to<…>
+2026-12-30 15:54:26.340 Df UEHorsePoker[73743:2eefc] [com.apple.xpc:connection] [0x11ce3ef80] activating connection: mach=true listener=false peer=false name=com.apple.IOSurface.Remote
+2026-12-30 15:54:26.432 Df UEHorsePoker[73743:2eacf] D/UE: [GameActivity] ==============> GetDeviceOrientation new orientation : 1
+2026-12-30 15:54:26.432 Df UEHorsePoker[73743:2eacf] D/UE: [GameActivity] ==============> GetDeviceOrientation new orientation : 1
+2026-12-30 15:54:26.436 E  UEHorsePoker[73743:2eac0] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-30 15:54:26.544 Df UEHorsePoker[73743:2eac0] (libCoreFSCache.dylib) Invalidating cache
+2026-12-30 15:54:26.545 A  UEHorsePoker[73743:2e994] (Metal) Metal Compiling Shader
+2026-12-30 15:54:27.223 A  UEHorsePoker[73743:2e994] (Metal) Metal Compiling Shader
+2026-12-30 15:54:27.418 A  UEHorsePoker[73743:2e994] (Metal) Metal Compiling Shader
+2026-12-30 15:54:27.578 Df UEHorsePoker[73743:2eacf] D/UE: [GameActivity] [JAVA] audiomanager.framesPerBuffer = 256
+2026-12-30 15:54:27.578 Df UEHorsePoker[73743:2eacf] D/UE: [GameActivity] [JAVA] audiomanager.framesPerBuffer = 256
+2026-12-30 15:54:27.581 Df UEHorsePoker[73743:2eacf] D/UE: [GameActivity] [JAVA] audiomanager.optimalSampleRate = 48000
+2026-12-30 15:54:27.581 Df UEHorsePoker[73743:2eacf] D/UE: [GameActivity] [JAVA] audiomanager.optimalSampleRate = 48000
+2026-12-30 15:54:27.581 Df UEHorsePoker[73743:2eacf] D/UE: [GameActivity] [JAVA] audiomanager.framesPerBuffer = 256
+2026-12-30 15:54:27.581 Df UEHorsePoker[73743:2eacf] D/UE: [GameActivity] [JAVA] audiomanager.framesPerBuffer = 256
+2026-12-30 15:54:27.593 Df UEHorsePoker[73743:2e996] [com.apple.audio.caulk:alloc] Registered notify signal com.apple.caulk.alloc.rtdump (0)
+2026-12-30 15:54:27.594 Df UEHorsePoker[73743:2eacf] [com.apple.coreaudio:AudioConverter]        ACv2Workarounds.mm:51    com.duckyisc00l.uehorsepoker: fix84702776_86723525_86479548_89800354_SinglePacketDesc: false
+2026-12-30 15:54:27.598 Df UEHorsePoker[73743:2eacf] [com.apple.audio.caulk:alloc] Registered notify signal com.apple.caulk.alloc.audiodump (0)
+2026-12-30 15:54:27.599 Df UEHorsePoker[73743:2eacf] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1077  Created a new in process converter -> 0x155977450, from  2 ch,  48000 Hz, Int16, interleaved to  2 ch,  48000 Hz, Float32, deinterleaved
+2026-12-30 15:54:27.600 Df UEHorsePoker[73743:2eacf] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:488   AudioQueueObject: aq@0x1431b1400: New output; format  2 ch,  48000 Hz, Int16, interleaved (passthrough? no)
+2026-12-30 15:54:27.739 Df UEHorsePoker[73743:2e996] (CoreAudio)   HALPlugInManagement.cpp:443    HALPlugInManagement::RegisterPlugIns: loading in-process plug-ins
+2026-12-30 15:54:27.741 E  UEHorsePoker[73743:2e996] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x1210579c0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-30 15:54:27.839 Df UEHorsePoker[73743:2e996] [com.apple.coreaudio:ddagg]        AggregateDevice.mm:887   Creating DefaultDeviceAggregate
+2026-12-30 15:54:27.867 Df UEHorsePoker[73743:2e996] [com.apple.coreaudio:ddagg]        AggregateDevice.mm:688   Built valid aggregate 110
+2026-12-30 15:54:27.871 Df UEHorsePoker[73743:2e996] [com.apple.coreaudio:aqme]           AQMixEngine.cpp:735   AQMEDevice (0x1430e8358) has neither a defaultOutStreamClient nor a defaultInStreamClient
+2026-12-30 15:54:28.010 Df UEHorsePoker[73743:2e996] [com.apple.extensionkit:NSExtension] Class EXGetExtensionClass(void) returning EXConcreteExtension
+2026-12-30 15:54:28.010 Df UEHorsePoker[73743:2e996] [com.apple.xpc:connection] [0x11ce3fd40] activating connection: mach=true listener=false peer=false name=com.apple.pluginkit.pkd
+2026-12-30 15:54:28.010 A  UEHorsePoker[73743:2e996] (PlugInKit) continuous-discovery
+2026-12-30 15:54:28.010 Df UEHorsePoker[73743:2e996] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x11cc82d00> created discovery driver
+2026-12-30 15:54:28.011 Df UEHorsePoker[73743:2e996] [com.apple.PlugInKit:discovery] [d E628AA4D-E89D-4096-B135-32BC6C5537B6] <PKHost:0x11cf22900> Beginning discovery for flags: 0, point: com.apple.AudioUnit
+2026-12-30 15:54:28.016 Df UEHorsePoker[73743:2ef8d] [com.apple.PlugInKit:discovery] [d E628AA4D-E89D-4096-B135-32BC6C5537B6] <PKHost:0x11cf22900> Completed discovery. Final # of matches: 0
+2026-12-30 15:54:28.016 Df UEHorsePoker[73743:2e999] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x11cc82d00> delivering update to host (0 plugins)
+2026-12-30 15:54:28.016 A  UEHorsePoker[73743:2e999] (ExtensionFoundation) discovering extensions
+2026-12-30 15:54:28.016 Df UEHorsePoker[73743:2e999] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit";
+}, extensionSet {(
+)}
+2026-12-30 15:54:28.016 Df UEHorsePoker[73743:2e999] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x11cc82d00> installing watchers for continuous discovery
+2026-12-30 15:54:28.017 A  UEHorsePoker[73743:2e996] (PlugInKit) continuous-discovery
+2026-12-30 15:54:28.017 Df UEHorsePoker[73743:2e996] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x11cc80420> created discovery driver
+2026-12-30 15:54:28.017 Df UEHorsePoker[73743:2e999] [com.apple.launchservices:appinstallation] registering for distributed notification com.apple.LaunchServices.pluginsregistered in this process
+2026-12-30 15:54:28.017 Df UEHorsePoker[73743:2e996] [com.apple.PlugInKit:discovery] [d 84E53411-BFDB-489E-A174-6946365ADD96] <PKHost:0x11cf22900> Beginning discovery for flags: 0, point: com.apple.AudioUnit-UI
+2026-12-30 15:54:28.017 Df UEHorsePoker[73743:2e999] [com.apple.launchservices:appinstallation] registering for distributed notification com.apple.LaunchServices.pluginsunregistered in this process
+2026-12-30 15:54:28.021 Df UEHorsePoker[73743:2e999] [com.apple.launchservices:progress] Establishing xpc connection to lsd
+2026-12-30 15:54:28.021 Df UEHorsePoker[73743:2e999] [com.apple.xpc:connection] [0x11ce3ca00] activating connection: mach=true listener=false peer=false name=com.apple.lsd.xpc
+2026-12-30 15:54:28.022 Df UEHorsePoker[73743:2e999] [com.apple.launchservices:progress] Received LSWorkspaceObserverPing, xpc connection established
+2026-12-30 15:54:28.024 Df UEHorsePoker[73743:2e999] [com.apple.PlugInKit:discovery] [d 84E53411-BFDB-489E-A174-6946365ADD96] <PKHost:0x11cf22900> Completed discovery. Final # of matches: 0
+2026-12-30 15:54:28.024 Df UEHorsePoker[73743:2e999] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x11cc80420> delivering update to host (0 plugins)
+2026-12-30 15:54:28.024 A  UEHorsePoker[73743:2e999] (ExtensionFoundation) discovering extensions
+2026-12-30 15:54:28.024 Df UEHorsePoker[73743:2e999] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit-UI";
+}, extensionSet {(
+)}
+2026-12-30 15:54:28.024 Df UEHorsePoker[73743:2e999] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x11cc80420> installing watchers for continuous discovery
+2026-12-30 15:54:28.026 A  UEHorsePoker[73743:2e996] (PlugInKit) continuous-discovery
+2026-12-30 15:54:28.026 Df UEHorsePoker[73743:2e996] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x11cc80180> created discovery driver
+2026-12-30 15:54:28.027 Df UEHorsePoker[73743:2e996] [com.apple.PlugInKit:discovery] [d B9B87AA5-5208-4D65-B081-AB878C0B8BEC] <PKHost:0x11cf22900> Beginning discovery for flags: 0, point: com.apple.AudioUnit-Speech
+2026-12-30 15:54:28.030 Df UEHorsePoker[73743:2ef8d] [com.apple.PlugInKit:discovery] [d B9B87AA5-5208-4D65-B081-AB878C0B8BEC] <PKHost:0x11cf22900> Completed discovery. Final # of matches: 4
+2026-12-30 15:54:28.031 Df UEHorsePoker[73743:2e999] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x11cc80180> delivering update to host (4 plugins)
+2026-12-30 15:54:28.031 A  UEHorsePoker[73743:2e999] (ExtensionFoundation) discovering extensions
+2026-12-30 15:54:28.035 Df UEHorsePoker[73743:2e999] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit-Speech";
+}, extensionSet {(
+    <EXConcreteExtension: 0x1559f7800> {id = com.apple.texttospeech.SiriAUSP},
+    <EXConcreteExtension: 0x1559f78e0> {id = com.apple.ax.KonaTTSSupport.KonaSynthesizer},
+    <EXConcreteExtension: 0x1559f79c0> {id = com.apple.speech.MacinTalkFramework.MacinTalkAUSP},
+    <EXConcreteExtension: 0x1559f7aa0> {id = com.apple.ax.MauiTTSSupport.MauiAUSP}
+)}
+2026-12-30 15:54:28.035 Df UEHorsePoker[73743:2ef8d] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x11cc80180> installing watchers for continuous discovery
+2026-12-30 15:54:28.045 Df UEHorsePoker[73743:2e996] [com.apple.coreaudio:EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:244   EnhanceDialogueProcessor() - Product does not support Enhance Dialogue
+2026-12-30 15:54:28.046 Df UEHorsePoker[73743:2e996] [com.apple.coreaudio:EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:244   EnhanceDialogueProcessor() - Product does not support Enhance Dialogue
+2026-12-30 15:54:28.046 Df UEHorsePoker[73743:2e996] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1077  Created a new in process converter -> 0x155a0d0b0, from  2 ch,  48000 Hz, Float32, deinterleaved to  2 ch,  48000 Hz, Float32, interleaved
+2026-12-30 15:54:28.051 Df UEHorsePoker[73743:2ef8d] [com.apple.coreaudio:SpatialMgr] SpatializationManager.cpp:1461  Could not load preset file, invalid model/product name!
+2026-12-30 15:54:28.051 Df UEHorsePoker[73743:2ef8d] [com.apple.coreaudio:aqme]        MEMixerChannel.cpp:3273  2-channel audiovisual content is NOT eligible for spatialization
+2026-12-30 15:54:28.052 Df UEHorsePoker[73743:2ef8d] [com.apple.coreaudio:aqme]  MEDeviceStreamClient.cpp:245   AQME Default-InputOutput: client starting: <CA_UISoundClientBase@0x15583aa00>; running count now 1
+2026-12-30 15:54:28.052 Df UEHorsePoker[73743:2ef8d] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2857  FetchAndLogFrameSize starting IO deviceID=110, frame size is 512
+2026-12-30 15:54:28.074 Df UEHorsePoker[73743:2ef8d] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2826  aqmeio@0x121082a18, device 110 (iOSSimulatorAudioDevice-73743-0), AudioDeviceStart (err 0)
+2026-12-30 15:54:28.086 Df UEHorsePoker[73743:2eacf] [com.apple.coreaudio:aqme]              AQIONode.cpp:744   client <AudioQueueObject@0x1431b1400; ; [73743]; play> is NOT Now Playing eligible
+2026-12-30 15:54:28.086 Df UEHorsePoker[73743:2eacf] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:3224  CheckSpatialization: aq@0x1431b1400 automatic spatialization check: spatialize=0
+2026-12-30 15:54:28.086 Df UEHorsePoker[73743:2eacf] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:3252  CheckSpatialization: aq@0x1431b1400 CheckSpatialization mAutomaticSpatialization=1, mSpatializationEnabled=0 mContentRequiresAUSpatialMixer=0 mHasMetadata=0 mIsOffline=0 STSLabel valid:0 is stereo: 1
+2026-12-30 15:54:28.086 Df UEHorsePoker[73743:2eacf] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10030 SetLoudnessFromLM: -> aq@0x1431b1400:
+2026-12-30 15:54:28.086 Df UEHorsePoker[73743:2eacf] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10148 SetLoudnessFromLM: is CoreAudioServices/LoudnessManager enabled? yes
+2026-12-30 15:54:28.087 Df UEHorsePoker[73743:2eacf] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10151 SetLoudnessFromLM: is CoreAudioServices/LoudnessManagerV2 enabled? yes
+2026-12-30 15:54:28.087 Df UEHorsePoker[73743:2eacf] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10154 SetLoudnessFromLM: is CoreAudioServices/lm-disable-hardware-check on? no
+2026-12-30 15:54:28.087 E  UEHorsePoker[73743:2eacf] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1755  ReadPListFile: unable to open stream for LoudnessManager plist
+2026-12-30 15:54:28.087 E  UEHorsePoker[73743:2eacf] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1261  GetHardwarePlatformKey: cannot get acoustic ID
+2026-12-30 15:54:28.087 Df UEHorsePoker[73743:2eacf] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1387  GetHardwarePlatformKey: GetHardwarePlatformKey(): hardware platform key is iPhone
+2026-12-30 15:54:28.087 E  UEHorsePoker[73743:2eacf] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-30 15:54:28.087 Df UEHorsePoker[73743:2eacf] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10157 SetLoudnessFromLM: is hardware supported? no
+2026-12-30 15:54:28.087 E  UEHorsePoker[73743:2eacf] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-30 15:54:28.087 Df UEHorsePoker[73743:2eacf] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10167 SetLoudnessFromLM: hardware not supported, Loudness Manager disabled
+2026-12-30 15:54:28.089 Df UEHorsePoker[73743:2eacf] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1077  Created a new in process converter -> 0x155a0d200, from  2 ch,  48000 Hz, Int16, interleaved to  2 ch,  48000 Hz, Float32, deinterleaved
+2026-12-30 15:54:28.089 Df UEHorsePoker[73743:2eacf] [com.apple.coreaudio:aqme]              AQIONode.cpp:744   client <AudioQueueObject@0x1431b1400; ; [73743]; play> is NOT Now Playing eligible
+2026-12-30 15:54:28.090 Df UEHorsePoker[73743:2eacf] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:5764  ApplyParameters: aq@0x1431b1400 volume 1.000 1.000 1.000 1.000 1.000 1.000, 1.000
+2026-12-30 15:54:28.090 Df UEHorsePoker[73743:2eacf] [com.apple.coreaudio:aqme]  MEDeviceStreamClient.cpp:245   AQME Default-InputOutput: client starting: <AudioQueueObject@0x1431b1400; ; [73743]; play>; running count now 2
+2026-12-30 15:54:28.105 Df UEHorsePoker[73743:2ef6e] [com.apple.coreaudio:default] AQSTL aq(0x1431b1400) start time resolved to: 2752 ioTS st: 2752 ht: 1621.787282
+2026-12-30 15:54:28.266 A  UEHorsePoker[73743:2e994] (Metal) Metal Compiling Shader
+2026-12-30 15:54:28.272 A  UEHorsePoker[73743:2e999] (Metal) Metal Compiling Shader
+2026-12-30 15:54:28.326 A  UEHorsePoker[73743:2e994] (Metal) Metal Compiling Shader
+2026-12-30 15:54:28.429 A  UEHorsePoker[73743:2ef9b] (Metal) Metal Compiling Shader
+2026-12-30 15:54:28.445 Df UEHorsePoker[73743:2eacf] D/UE: [GameActivity] Registering volume receiver
+2026-12-30 15:54:28.445 Df UEHorsePoker[73743:2eacf] D/UE: [GameActivity] Registering volume receiver
+2026-12-30 15:54:28.445 Df UEHorsePoker[73743:2eacf] D/UE: [GameActivity] startVolumeReceiver: 10
+2026-12-30 15:54:28.445 Df UEHorsePoker[73743:2eacf] D/UE: [GameActivity] startVolumeReceiver: 10
+2026-12-30 15:54:28.445 Df UEHorsePoker[73743:2eacf] D/UE: [GameActivity] Registering battery receiver
+2026-12-30 15:54:28.446 Df UEHorsePoker[73743:2eacf] D/UE: [GameActivity] Registering battery receiver
+2026-12-30 15:54:28.446 Df UEHorsePoker[73743:2eacf] D/UE: [GameActivity] Registering headset receiver
+2026-12-30 15:54:28.447 Df UEHorsePoker[73743:2eacf] D/UE: [GameActivity] Registering headset receiver
+2026-12-30 15:54:28.451 Df UEHorsePoker[73743:2eacf] D/UE: [GameActivity] startHeadsetReceiver: 0
+2026-12-30 15:54:28.451 Df UEHorsePoker[73743:2eacf] D/UE: [GameActivity] startHeadsetReceiver: 0
+2026-12-30 15:54:28.456 Df UEHorsePoker[73743:2e8d0] perf: 1 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 177 us avg, 177 us max | so far 4 s drawing, 12 stalls, 4 over 50 ms, longest 488.3 ms, work max 50950 us
+2026-12-30 15:54:28.456 Df UEHorsePoker[73743:2e8d0] perf: 1 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 177 us avg, 177 us max | so far 4 s drawing, 12 stalls, 4 over 50 ms, longest 488.3 ms, work max 50950 us
+2026-12-30 15:54:28.479 A  UEHorsePoker[73743:2ef9b] (Metal) Metal Compiling Shader
+2026-12-30 15:54:28.504 A  UEHorsePoker[73743:2ef9b] (Metal) Metal Compiling Shader
+2026-12-30 15:54:28.516 A  UEHorsePoker[73743:2e996] (Metal) Metal Compiling Shader
+2026-12-30 15:54:28.529 A  UEHorsePoker[73743:2ef8d] (Metal) Metal Compiling Shader
+2026-12-30 15:54:28.545 A  UEHorsePoker[73743:2ef8d] (Metal) Metal Compiling Shader
+2026-12-30 15:54:28.552 A  UEHorsePoker[73743:2ef8d] (Metal) Metal Compiling Shader
+2026-12-30 15:54:28.564 A  UEHorsePoker[73743:2ef8d] (Metal) Metal Compiling Shader
+2026-12-30 15:54:28.586 A  UEHorsePoker[73743:2e994] (Metal) Metal Compiling Shader
+2026-12-30 15:54:28.647 A  UEHorsePoker[73743:2ef8d] (Metal) Metal Compiling Shader
+2026-12-30 15:54:28.697 A  UEHorsePoker[73743:2e994] (Metal) Metal Compiling Shader
+2026-12-30 15:54:28.731 A  UEHorsePoker[73743:2ef8d] (Metal) Metal Compiling Shader
+2026-12-30 15:54:29.499 A  UEHorsePoker[73743:2e999] (Metal) Metal Compiling Shader
+2026-12-30 15:54:29.501 A  UEHorsePoker[73743:2ef8d] (Metal) Metal Compiling Shader
+2026-12-30 15:54:29.929 A  UEHorsePoker[73743:2ef8d] (Metal) Metal Compiling Shader
+2026-12-30 15:54:29.934 A  UEHorsePoker[73743:2e999] (Metal) Metal Compiling Shader
+2026-12-30 15:54:30.193 A  UEHorsePoker[73743:2e996] (Metal) Metal Compiling Shader
+2026-12-30 15:54:30.193 A  UEHorsePoker[73743:2e999] (Metal) Metal Compiling Shader
+2026-12-30 15:54:30.212 A  UEHorsePoker[73743:2e996] (Metal) Metal Compiling Shader
+2026-12-30 15:54:30.414 A  UEHorsePoker[73743:2e996] (Metal) Metal Compiling Shader
+2026-12-30 15:54:30.414 A  UEHorsePoker[73743:2ef9b] (Metal) Metal Compiling Shader
+2026-12-30 15:54:30.424 A  UEHorsePoker[73743:2ef8d] (Metal) Metal Compiling Shader
+2026-12-30 15:54:30.510 A  UEHorsePoker[73743:2e999] (Metal) Metal Compiling Shader
+2026-12-30 15:54:30.522 A  UEHorsePoker[73743:2ef9b] (Metal) Metal Compiling Shader
+2026-12-30 15:54:30.523 A  UEHorsePoker[73743:2e999] (Metal) Metal Compiling Shader
+2026-12-30 15:54:30.542 A  UEHorsePoker[73743:2ef9b] (Metal) Metal Compiling Shader
+2026-12-30 15:54:30.596 A  UEHorsePoker[73743:2ef8d] (Metal) Metal Compiling Shader
+2026-12-30 15:54:30.597 A  UEHorsePoker[73743:2e999] (Metal) Metal Compiling Shader
+2026-12-30 15:54:30.599 A  UEHorsePoker[73743:2ef8d] (Metal) Metal Compiling Shader
+2026-12-30 15:54:30.696 A  UEHorsePoker[73743:2e999] (Metal) Metal Compiling Shader
+2026-12-30 15:54:30.696 A  UEHorsePoker[73743:2ef9b] (Metal) Metal Compiling Shader
+2026-12-30 15:54:30.819 A  UEHorsePoker[73743:2e996] (Metal) Metal Compiling Shader
+2026-12-30 15:54:30.820 A  UEHorsePoker[73743:2ef9b] (Metal) Metal Compiling Shader
+2026-12-30 15:54:30.900 Df UEHorsePoker[73743:2e8d0] perf: startup at 15 s (ms after main): app delegate 550, didFinishLaunching 931, native libraries 1992, droid start 2155, Application made 2156, providers 2176, Application.onCreate 2235, window 2262, SplashActivity.onCreate 2629, GameActivity resumed 2964, GameActivity.onCreate 2964, text input warmed 7314
+2026-12-30 15:54:30.901 Df UEHorsePoker[73743:2e8d0] perf: startup at 15 s (ms after main): app delegate 550, didFinishLaunching 931, native libraries 1992, droid start 2155, Application made 2156, providers 2176, Application.onCreate 2235, window 2262, SplashActivity.onCreate 2629, GameActivity resumed 2964, GameActivity.onCreate 2964, text input warmed 7314
+2026-12-30 15:54:31.183 A  UEHorsePoker[73743:2e999] (Metal) Metal Compiling Shader
+2026-12-30 15:54:31.200 A  UEHorsePoker[73743:2e996] (Metal) Metal Compiling Shader
+2026-12-30 15:54:31.201 A  UEHorsePoker[73743:2e999] (Metal) Metal Compiling Shader
+2026-12-30 15:54:31.206 A  UEHorsePoker[73743:2e996] (Metal) Metal Compiling Shader
+2026-12-30 15:54:31.271 A  UEHorsePoker[73743:2e999] (Metal) Metal Compiling Shader
+2026-12-30 15:54:31.291 A  UEHorsePoker[73743:2e999] (Metal) Metal Compiling Shader
+2026-12-30 15:54:31.683 A  UEHorsePoker[73743:2e999] (Metal) Metal Compiling Shader
+2026-12-30 15:54:31.683 A  UEHorsePoker[73743:2e996] (Metal) Metal Compiling Shader
+2026-12-30 15:54:31.695 A  UEHorsePoker[73743:2e996] (Metal) Metal Compiling Shader
+2026-12-30 15:54:31.752 A  UEHorsePoker[73743:2e999] (Metal) Metal Compiling Shader
+2026-12-30 15:54:31.905 A  UEHorsePoker[73743:2e996] (Metal) Metal Compiling Shader
+2026-12-30 15:54:31.912 A  UEHorsePoker[73743:2e996] (Metal) Metal Compiling Shader
+2026-12-30 15:54:32.056 A  UEHorsePoker[73743:2e999] (Metal) Metal Compiling Shader
+2026-12-30 15:54:32.068 Df UEHorsePoker[73743:2eacf] droid-missing: android.view.InputDevice.getVibratorManager()
+2026-12-30 15:54:32.068 Df UEHorsePoker[73743:2eacf] droid-missing: android.view.InputDevice.getVibratorManager()
+2026-12-30 15:54:32.106 A  UEHorsePoker[73743:2e999] (Metal) Metal Compiling Shader
+2026-12-30 15:54:32.190 A  UEHorsePoker[73743:2e999] (Metal) Metal Compiling Shader
+2026-12-30 15:54:32.336 A  UEHorsePoker[73743:2ef9b] (Metal) Metal Compiling Shader
+2026-12-30 15:54:32.336 A  UEHorsePoker[73743:2e999] (Metal) Metal Compiling Shader
+2026-12-30 15:54:32.338 A  UEHorsePoker[73743:2ef9b] (Metal) Metal Compiling Shader
+2026-12-30 15:54:32.567 A  UEHorsePoker[73743:2e999] (Metal) Metal Compiling Shader
+2026-12-30 15:54:32.568 A  UEHorsePoker[73743:2ef9b] (Metal) Metal Compiling Shader
+2026-12-30 15:54:32.805 A  UEHorsePoker[73743:2ef9b] (Metal) Metal Compiling Shader
+2026-12-30 15:54:32.806 A  UEHorsePoker[73743:2e996] (Metal) Metal Compiling Shader
+2026-12-30 15:54:33.063 A  UEHorsePoker[73743:2e999] (Metal) Metal Compiling Shader
+2026-12-30 15:54:33.072 A  UEHorsePoker[73743:2e994] (Metal) Metal Compiling Shader
+2026-12-30 15:54:38.146 Df UEHorsePoker[73743:2eaa2] droid-thread: MemoryUsageThread TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:10378)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:2051)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:192)
+    at android.os.Looper.loop(Looper.java)
+    at android.os.HandlerThread.run(HandlerThread.java:12)
+2026-12-30 15:54:38.146 Df UEHorsePoker[73743:2eaa2] droid-thread: MemoryUsageThread TIMED_WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Thread.parkFor(Thread.java:1199)    at sun.misc.Unsafe.park(Unsafe.java:10378)    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:2051)    at java.util.concurrent.DelayQueue.take(DelayQueue.java:192)    at android.os.Looper.loop(Looper.java)    at android.os.HandlerThread.run(HandlerThread.java:12)
+2026-12-30 15:54:38.146 Df UEHorsePoker[73743:2eaa2] droid-thread: OkHttp ConnectionPool TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:10378)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:2051)
+    at java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:433)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:1)
+    at java.lang.Thread.run(Thread.java:0)
+2026-12-30 15:54:38.146 Df UEHorsePoker[73743:2eaa2] droid-thread: OkHttp ConnectionPool TIMED_WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Thread.parkFor(Thread.java:1199)    at sun.misc.Unsafe.park(Unsafe.java:10378)    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:2051)    at java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:433)    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:1)    at java.lang.Thread.run(Thread.java:0)
+2026-12-30 15:54:38.146 Df UEHorsePoker[73743:2eaa2] droid-thread: PSOPrecompilePool #0 RUNNABLE
+2026-12-30 15:54:38.147 Df UEHorsePoker[73743:2eaa2] droid-thread: PSOPrecompilePool #0 RUNNABLE
+2026-12-30 15:54:38.147 Df UEHorsePoker[73743:2eaa2] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:213)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:0)
+    at java.lang.Thread.run(Thread.java:0)
+2026-12-30 15:54:38.147 Df UEHorsePoker[73743:2eaa2] droid-thread: FinalizerWatchdogDaemon WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Object.wait(Object.java:213)    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:0)    at java.lang.Thread.run(Thread.java:0)
+2026-12-30 15:54:38.151 Df UEHorsePoker[73743:2eaa2] droid-thread: Thread-27 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:10378)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java)
+    at com.epicgames.unreal.GameControllerThread.run(Unknown Source)
+2026-12-30 15:54:38.155 Df UEHorsePoker[73743:2eaa2] droid-thread: Thread-27 WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Thread.parkFor(Thread.java:1199)    at sun.misc.Unsafe.park(Unsafe.java:10378)    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)    at android.os.Looper.loop(Looper.java)    at com.epicgames.unreal.GameControllerThread.run(Unknown Source)
+2026-12-30 15:54:38.156 Df UEHorsePoker[73743:2eaa2] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:118)
+2026-12-30 15:54:38.156 Df UEHorsePoker[73743:2eaa2] droid-thread: main RUNNABLE    at org.robovm.apple.uikit.UIApplication.main(Native Method)    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)    at lab.droid.ios.Main.main(Main.java:118)
+2026-12-30 15:54:38.156 Df UEHorsePoker[73743:2eaa2] droid-thread: RenderThread RUNNABLE
+2026-12-30 15:54:38.156 Df UEHorsePoker[73743:2eaa2] droid-thread: RenderThread RUNNABLE
+2026-12-30 15:54:38.156 Df UEHorsePoker[73743:2eaa2] droid-thread: Background Worker #0 RUNNABLE
+2026-12-30 15:54:38.156 Df UEHorsePoker[73743:2eaa2] droid-thread: Background Worker #0 RUNNABLE
+2026-12-30 15:54:38.157 Df UEHorsePoker[73743:2eaa2] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:213)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java:0)
+2026-12-30 15:54:38.157 Df UEHorsePoker[73743:2eaa2] droid-thread: ReferenceQueueDaemon WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Object.wait(Object.java:213)    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)    at java.lang.Thread.run(Thread.java:0)
+2026-12-30 15:54:38.157 Df UEHorsePoker[73743:2eaa2] droid-thread: Foreground Worker (Standby #0) RUNNABLE
+2026-12-30 15:54:38.158 Df UEHorsePoker[73743:2eaa2] droid-thread: Foreground Worker (Standby #0) RUNNABLE
+2026-12-30 15:54:38.158 Df UEHorsePoker[73743:2eaa2] droid-thread: BackgroundThreadPool #1 RUNNABLE
+2026-12-30 15:54:38.158 Df UEHorsePoker[73743:2eaa2] droid-thread: BackgroundThreadPool #1 RUNNABLE
+2026-12-30 15:54:38.160 Df UEHorsePoker[73743:2eaa2] droid-thread: RHIThread RUNNABLE
+2026-12-30 15:54:38.162 Df UEHorsePoker[73743:2eaa2] droid-thread: RHIThread RUNNABLE
+2026-12-30 15:54:38.162 Df UEHorsePoker[73743:2eaa2] droid-thread: EventWorker RUNNABLE
+2026-12-30 15:54:38.162 Df UEHorsePoker[73743:2eaa2] droid-thread: EventWorker RUNNABLE
+2026-12-30 15:54:38.162 Df UEHorsePoker[73743:2eaa2] droid-thread: Background Worker (Standby #0) RUNNABLE
+2026-12-30 15:54:38.163 Df UEHorsePoker[73743:2eaa2] droid-thread: Background Worker (Standby #0) RUNNABLE
+2026-12-30 15:54:38.163 Df UEHorsePoker[73743:2eaa2] droid-thread: GameThread RUNNABLE
+2026-12-30 15:54:38.164 Df UEHorsePoker[73743:2eaa2] droid-thread: GameThread RUNNABLE
+2026-12-30 15:54:38.164 Df UEHorsePoker[73743:2eaa2] droid-thread: Foreground Worker #0 RUNNABLE
+2026-12-30 15:54:38.165 Df UEHorsePoker[73743:2eaa2] droid-thread: Foreground Worker #0 RUNNABLE
+2026-12-30 15:54:38.165 Df UEHorsePoker[73743:2eaa2] droid-thread: BackgroundThreadPool #0 RUNNABLE
+2026-12-30 15:54:38.165 Df UEHorsePoker[73743:2eaa2] droid-thread: BackgroundThreadPool #0 RUNNABLE
+2026-12-30 15:54:38.165 Df UEHorsePoker[73743:2eaa2] droid-thread: Thread-11 RUNNABLE
+2026-12-30 15:54:38.165 Df UEHorsePoker[73743:2eaa2] droid-thread: Thread-11 RUNNABLE
+2026-12-30 15:54:38.165 Df UEHorsePoker[73743:2eaa2] droid-thread: GoogleApiHandler WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:10378)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java)
+    at android.os.HandlerThread.run(HandlerThread.java:12)
+2026-12-30 15:54:38.166 Df UEHorsePoker[73743:2eaa2] droid-thread: GoogleApiHandler WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Thread.parkFor(Thread.java:1199)    at sun.misc.Unsafe.park(Unsafe.java:10378)    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)    at android.os.Looper.loop(Looper.java)    at android.os.HandlerThread.run(HandlerThread.java:12)
+2026-12-30 15:54:38.166 Df UEHorsePoker[73743:2eaa2] droid-thread: IoDispatcher RUNNABLE
+2026-12-30 15:54:38.166 Df UEHorsePoker[73743:2eaa2] droid-thread: IoDispatcher RUNNABLE
+2026-12-30 15:54:38.166 Df UEHorsePoker[73743:2eaa2] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java:0)
+2026-12-30 15:54:38.166 Df UEHorsePoker[73743:2eaa2] droid-thread: FinalizerDaemon WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Object.wait(Object.java:85)    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java)    at java.lang.Thread.run(Thread.java:0)
+2026-12-30 15:54:38.167 Df UEHorsePoker[73743:2eaa2] droid-thread: PSOPrecompilePool #1 RUNNABLE
+2026-12-30 15:54:38.167 Df UEHorsePoker[73743:2eaa2] droid-thread: PSOPrecompilePool #1 RUNNABLE
+2026-12-30 15:54:38.167 Df UEHorsePoker[73743:2eaa2] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:1702864392)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java)
+    at java.lang.Thread.run(Thread.java:0)
+2026-12-30 15:54:38.167 Df UEHorsePoker[73743:2eaa2] droid-thread: lab-threads RUNNABLE    at java.lang.Thread.internalGetStackTrace(Native Method)    at java.lang.Thread.getStackTrace(Thread.java:1702864392)    at java.lang.Thread.getAllStackTraces(Thread.java:513)    at lab.droid.Droid$1.run(Droid.java)    at java.lang.Thread.run(Thread.java:0)
+2026-12-30 15:54:38.167 Df UEHorsePoker[73743:2eaa2] droid-thread: AudioMixerRenderThread(1) RUNNABLE
+2026-12-30 15:54:38.167 Df UEHorsePoker[73743:2eaa2] droid-thread: AudioMixerRenderThread(1) RUNNABLE
+2026-12-30 15:54:38.168 Df UEHorsePoker[73743:2eaa2] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:37)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:0)
+2026-12-30 15:54:38.168 Df UEHorsePoker[73743:2eaa2] droid-thread: droid-perf-watchdog TIMED_WAITING    at java.lang.Thread.internalSleep(Native Method)    at java.lang.Thread.sleep(Thread.java:1009)    at java.lang.Thread.sleep(Thread.java)    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)    at lab.droid.ios.IosPerf.access$100(IosPerf.java:37)    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)    at java.lang.Thread.run(Thread.java:0)
+2026-12-30 15:54:41.797 Df UEHorsePoker[73743:2eac0] (libAudioDSP.dylib) cannot migrate AudioUnit assets for current process
+2026-12-30 15:54:48.145 Df UEHorsePoker[73743:2e8d0] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-30 15:54:48.146 Df UEHorsePoker[73743:2e8d0] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-30 15:54:49.060 E  UEHorsePoker[73743:2ef70] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-30 15:55:08.177 Df UEHorsePoker[73743:2eaa2] droid-thread: MemoryUsageThread TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:10378)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:2051)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:192)
+    at android.os.Looper.loop(Looper.java)
+    at android.os.HandlerThread.run(HandlerThread.java:12)
+2026-12-30 15:55:08.179 Df UEHorsePoker[73743:2eaa2] droid-thread: MemoryUsageThread TIMED_WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Thread.parkFor(Thread.java:1199)    at sun.misc.Unsafe.park(Unsafe.java:10378)    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:2051)    at java.util.concurrent.DelayQueue.take(DelayQueue.java:192)    at android.os.Looper.loop(Looper.java)    at android.os.HandlerThread.run(HandlerThread.java:12)
+2026-12-30 15:55:08.182 Df UEHorsePoker[73743:2eaa2] droid-thread: OkHttp ConnectionPool TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:10378)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:2051)
+    at java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:433)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:1)
+    at java.lang.Thread.run(Thread.java:0)
+2026-12-30 15:55:08.184 Df UEHorsePoker[73743:2eaa2] droid-thread: OkHttp ConnectionPool TIMED_WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Thread.parkFor(Thread.java:1199)    at sun.misc.Unsafe.park(Unsafe.java:10378)    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:196)    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:2051)    at java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:433)    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:1)    at java.lang.Thread.run(Thread.java:0)
+2026-12-30 15:55:08.185 Df UEHorsePoker[73743:2eaa2] droid-thread: PSOPrecompilePool #0 RUNNABLE
+2026-12-30 15:55:08.185 Df UEHorsePoker[73743:2eaa2] droid-thread: PSOPrecompilePool #0 RUNNABLE
+2026-12-30 15:55:08.186 Df UEHorsePoker[73743:2eaa2] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:213)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:0)
+    at java.lang.Thread.run(Thread.java:0)
+2026-12-30 15:55:08.188 Df UEHorsePoker[73743:2eaa2] droid-thread: FinalizerWatchdogDaemon WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Object.wait(Object.java:213)    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java:227)    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:0)    at java.lang.Thread.run(Thread.java:0)
+2026-12-30 15:55:08.192 Df UEHorsePoker[73743:2eaa2] droid-thread: Thread-27 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:10378)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java)
+    at com.epicgames.unreal.GameControllerThread.run(Unknown Source)
+2026-12-30 15:55:08.194 Df UEHorsePoker[73743:2eaa2] droid-thread: Thread-27 WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Thread.parkFor(Thread.java:1199)    at sun.misc.Unsafe.park(Unsafe.java:10378)    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)    at android.os.Looper.loop(Looper.java)    at com.epicgames.unreal.GameControllerThread.run(Unknown Source)
+2026-12-30 15:55:08.195 Df UEHorsePoker[73743:2eaa2] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:118)
+2026-12-30 15:55:08.196 Df UEHorsePoker[73743:2eaa2] droid-thread: main RUNNABLE    at org.robovm.apple.uikit.UIApplication.main(Native Method)    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)    at lab.droid.ios.Main.main(Main.java:118)
+2026-12-30 15:55:08.196 Df UEHorsePoker[73743:2eaa2] droid-thread: RenderThread RUNNABLE
+2026-12-30 15:55:08.196 Df UEHorsePoker[73743:2eaa2] droid-thread: RenderThread RUNNABLE
+2026-12-30 15:55:08.196 Df UEHorsePoker[73743:2eaa2] droid-thread: Background Worker #0 RUNNABLE
+2026-12-30 15:55:08.197 Df UEHorsePoker[73743:2eaa2] droid-thread: Background Worker #0 RUNNABLE
+2026-12-30 15:55:08.198 Df UEHorsePoker[73743:2eaa2] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:213)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java:0)
+2026-12-30 15:55:08.199 Df UEHorsePoker[73743:2eaa2] droid-thread: ReferenceQueueDaemon WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Object.wait(Object.java:213)    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)    at java.lang.Thread.run(Thread.java:0)
+2026-12-30 15:55:08.199 Df UEHorsePoker[73743:2eaa2] droid-thread: Foreground Worker (Standby #0) RUNNABLE
+2026-12-30 15:55:08.199 Df UEHorsePoker[73743:2eaa2] droid-thread: Foreground Worker (Standby #0) RUNNABLE
+2026-12-30 15:55:08.200 Df UEHorsePoker[73743:2eaa2] droid-thread: BackgroundThreadPool #1 RUNNABLE
+2026-12-30 15:55:08.200 Df UEHorsePoker[73743:2eaa2] droid-thread: BackgroundThreadPool #1 RUNNABLE
+2026-12-30 15:55:08.200 Df UEHorsePoker[73743:2eaa2] droid-thread: RHIThread RUNNABLE
+2026-12-30 15:55:08.201 Df UEHorsePoker[73743:2eaa2] droid-thread: RHIThread RUNNABLE
+2026-12-30 15:55:08.201 Df UEHorsePoker[73743:2eaa2] droid-thread: EventWorker RUNNABLE
+2026-12-30 15:55:08.201 Df UEHorsePoker[73743:2eaa2] droid-thread: EventWorker RUNNABLE
+2026-12-30 15:55:08.201 Df UEHorsePoker[73743:2eaa2] droid-thread: Background Worker (Standby #0) RUNNABLE
+2026-12-30 15:55:08.202 Df UEHorsePoker[73743:2eaa2] droid-thread: Background Worker (Standby #0) RUNNABLE
+2026-12-30 15:55:08.202 Df UEHorsePoker[73743:2eaa2] droid-thread: GameThread RUNNABLE
+2026-12-30 15:55:08.203 Df UEHorsePoker[73743:2eaa2] droid-thread: GameThread RUNNABLE
+2026-12-30 15:55:08.203 Df UEHorsePoker[73743:2eaa2] droid-thread: Foreground Worker #0 RUNNABLE
+2026-12-30 15:55:08.203 Df UEHorsePoker[73743:2eaa2] droid-thread: Foreground Worker #0 RUNNABLE
+2026-12-30 15:55:08.204 Df UEHorsePoker[73743:2eaa2] droid-thread: BackgroundThreadPool #0 RUNNABLE
+2026-12-30 15:55:08.204 Df UEHorsePoker[73743:2eaa2] droid-thread: BackgroundThreadPool #0 RUNNABLE
+2026-12-30 15:55:08.204 Df UEHorsePoker[73743:2eaa2] droid-thread: Thread-11 RUNNABLE
+2026-12-30 15:55:08.205 Df UEHorsePoker[73743:2eaa2] droid-thread: Thread-11 RUNNABLE
+2026-12-30 15:55:08.205 Df UEHorsePoker[73743:2eaa2] droid-thread: GoogleApiHandler WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:10378)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java)
+    at android.os.HandlerThread.run(HandlerThread.java:12)
+2026-12-30 15:55:08.205 Df UEHorsePoker[73743:2eaa2] droid-thread: GoogleApiHandler WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Thread.parkFor(Thread.java:1199)    at sun.misc.Unsafe.park(Unsafe.java:10378)    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)    at android.os.Looper.loop(Looper.java)    at android.os.HandlerThread.run(HandlerThread.java:12)
+2026-12-30 15:55:08.206 Df UEHorsePoker[73743:2eaa2] droid-thread: IoDispatcher RUNNABLE
+2026-12-30 15:55:08.218 Df UEHorsePoker[73743:2eaa2] droid-thread: IoDispatcher RUNNABLE
+2026-12-30 15:55:08.219 Df UEHorsePoker[73743:2eaa2] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java)
+    at java.lang.Thread.run(Thread.java:0)
+2026-12-30 15:55:08.220 Df UEHorsePoker[73743:2eaa2] droid-thread: FinalizerDaemon WAITING    at java.lang.Object.wait(Native Method)    at java.lang.Object.wait(Object.java:85)    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java)    at java.lang.Thread.run(Thread.java:0)
+2026-12-30 15:55:08.220 Df UEHorsePoker[73743:2eaa2] droid-thread: PSOPrecompilePool #1 RUNNABLE
+2026-12-30 15:55:08.221 Df UEHorsePoker[73743:2eaa2] droid-thread: PSOPrecompilePool #1 RUNNABLE
+2026-12-30 15:55:08.221 Df UEHorsePoker[73743:2eaa2] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:1702864392)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java)
+    at java.lang.Thread.run(Thread.java:0)
+2026-12-30 15:55:08.221 Df UEHorsePoker[73743:2eaa2] droid-thread: lab-threads RUNNABLE    at java.lang.Thread.internalGetStackTrace(Native Method)    at java.lang.Thread.getStackTrace(Thread.java:1702864392)    at java.lang.Thread.getAllStackTraces(Thread.java:513)    at lab.droid.Droid$1.run(Droid.java)    at java.lang.Thread.run(Thread.java:0)
+2026-12-30 15:55:08.222 Df UEHorsePoker[73743:2eaa2] droid-thread: AudioMixerRenderThread(1) RUNNABLE
+2026-12-30 15:55:08.222 Df UEHorsePoker[73743:2eaa2] droid-thread: AudioMixerRenderThread(1) RUNNABLE
+2026-12-30 15:55:08.222 Df UEHorsePoker[73743:2eaa2] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:37)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java:0)
+2026-12-30 15:55:08.222 Df UEHorsePoker[73743:2eaa2] droid-thread: droid-perf-watchdog TIMED_WAITING    at java.lang.Thread.internalSleep(Native Method)    at java.lang.Thread.sleep(Thread.java:1009)    at java.lang.Thread.sleep(Thread.java)    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)    at lab.droid.ios.IosPerf.access$100(IosPerf.java:37)    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)    at java.lang.Thread.run(Thread.java:0)
+2026-12-30 15:57:23.682 Df UEHorsePoker[73743:2e8d0] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.duckyisc00l.uehorsepoker-default
+2026-12-30 15:57:23.684 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x155a87800; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:57:23.685 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:57:23.685 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x11ce88400>; contextId: 0x7941D38A
+2026-12-30 15:57:23.699 Df UEHorsePoker[73743:2e8d0] perf: touch on android.widget.FrameLayout, which took it
+2026-12-30 15:57:23.699 Df UEHorsePoker[73743:2e8d0] perf: touch on android.widget.FrameLayout, which took it
+2026-12-30 15:57:23.732 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x155a87800; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:57:23.732 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:57:23.732 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x11ce88400>; contextId: 0x7941D38A
+2026-12-30 15:57:23.749 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x155a87800; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-30 15:57:24.036 Df UEHorsePoker[73743:2e8d0] perf: tap redrew nothing in the runtime within 300 ms (#ffffffff: a native control, or nothing to change)
+2026-12-30 15:57:24.036 Df UEHorsePoker[73743:2e8d0] perf: tap redrew nothing in the runtime within 300 ms (#ffffffff: a native control, or nothing to change)
+2026-12-30 15:57:42.920 Df UEHorsePoker[73743:2e8d0] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.duckyisc00l.uehorsepoker-default
+2026-12-30 15:57:42.920 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x155a87800; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:57:42.920 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:57:42.920 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x11ce88400>; contextId: 0x7941D38A
+2026-12-30 15:57:42.921 Df UEHorsePoker[73743:2e8d0] perf: touch on android.widget.FrameLayout, which took it
+2026-12-30 15:57:42.921 Df UEHorsePoker[73743:2e8d0] perf: touch on android.widget.FrameLayout, which took it
+2026-12-30 15:57:42.957 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x155a87800; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:57:42.958 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:57:42.958 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x11ce88400>; contextId: 0x7941D38A
+2026-12-30 15:57:42.971 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x155a87800; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-30 15:57:43.261 Df UEHorsePoker[73743:2e8d0] perf: tap redrew nothing in the runtime within 300 ms (#ffffffff: a native control, or nothing to change)
+2026-12-30 15:57:43.262 Df UEHorsePoker[73743:2e8d0] perf: tap redrew nothing in the runtime within 300 ms (#ffffffff: a native control, or nothing to change)
+2026-12-30 15:58:05.463 Df UEHorsePoker[73743:2e8d0] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.duckyisc00l.uehorsepoker-default
+2026-12-30 15:58:05.463 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x155a87800; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:58:05.463 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:58:05.463 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x11ce88400>; contextId: 0x7941D38A
+2026-12-30 15:58:05.466 Df UEHorsePoker[73743:2e8d0] perf: touch on android.widget.FrameLayout, which took it
+2026-12-30 15:58:05.466 Df UEHorsePoker[73743:2e8d0] perf: touch on android.widget.FrameLayout, which took it
+2026-12-30 15:58:05.515 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x155a87800; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-30 15:58:05.515 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-30 15:58:05.515 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x11ce88400>; contextId: 0x7941D38A
+2026-12-30 15:58:05.531 Df UEHorsePoker[73743:2e8d0] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x155a87800; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-30 15:58:05.819 Df UEHorsePoker[73743:2e8d0] perf: tap redrew nothing in the runtime within 300 ms (#ffffffff: a native control, or nothing to change)
+2026-12-30 15:58:05.819 Df UEHorsePoker[73743:2e8d0] perf: tap redrew nothing in the runtime within 300 ms (#ffffffff: a native control, or nothing to change)
+2026-12-30 15:58:10.303 E  UEHorsePoker[73743:2ef70] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
