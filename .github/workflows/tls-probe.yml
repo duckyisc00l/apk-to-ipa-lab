@@ -36,3 +36,21 @@ jobs:
             t "no weak ciphers" -servername "$H" -no_ssl3 -no_tls1 -no_tls1_1 -cipher "HIGH:!aNULL:!eNULL:!EXPORT:!DES:!RC4:!MD5:!PSK:!SRP:!3DES"
             t "only P-256 curve? (no option in 1.0.1: shorter cipher list)" -servername "$H" -no_ssl3 -no_tls1 -no_tls1_1 -cipher "ECDHE+AESGCM"
           '
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "17" }
+      - name: The same from Bouncy Castle's pure-Java TLS (BCJSSE with its own lightweight crypto, as the iPhone runtime could use)
+        run: |
+          case "$H" in *[!A-Za-z0-9.-]*|"") exit 1;; esac
+          M=https://repo1.maven.org/maven2/org/bouncycastle; mkdir -p bc
+          for a in bcprov bctls bcutil; do curl -sSfL --retry 3 -o bc/$a.jar $M/$a-jdk15to18/1.79/$a-jdk15to18-1.79.jar; done
+          cat > P.java <<'J'
+          import javax.net.ssl.*; import java.security.*;
+          public class P { public static void main(String[] a) throws Exception {
+            Provider p = new org.bouncycastle.jsse.provider.BouncyCastleJsseProvider(new org.bouncycastle.tls.crypto.impl.bc.BcTlsCryptoProvider());
+            for (String proto : new String[] { "TLS", "TLSv1.2" }) {
+              SSLContext c = SSLContext.getInstance(proto, p); TrustManagerFactory f = TrustManagerFactory.getInstance("PKIX"); f.init((KeyStore) null); c.init(null, f.getTrustManagers(), null);
+              try (SSLSocket s = (SSLSocket) c.getSocketFactory().createSocket(a[0], 443)) { s.startHandshake(); System.out.println("BCJSSE " + proto + ": " + s.getSession().getProtocol() + " " + s.getSession().getCipherSuite()); }
+              catch (Exception e) { System.out.println("BCJSSE " + proto + " FAILED " + e); }
+            } } }
+          J
+          javac -cp "bc/*" P.java && java -cp "bc/*:." P "$H"
