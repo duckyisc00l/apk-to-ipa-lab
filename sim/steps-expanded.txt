@@ -1,0 +1,431 @@
+# AntennaPod for a long run: a podcast subscribed and downloaded, then about 35 minutes of moving between its screens
+# and scrolling, away and back every round, memory watched throughout (mem.txt and sim.md's memory line); then a
+# restart and an update over the top: the subscription and the downloaded episode must still be there.
+# norecord
+# env: LAB_LEAKS=1
+serve fixtures/podcast 8765
+wait 12
+trytap Allow
+expect Subscriptions
+tapon Subscriptions
+wait 2
+tapon Add podcast
+wait 3
+tapon Add podcast by RSS address
+wait 2
+trytap RSS address
+type http://127.0.0.1:8765/feed.xml
+wait 1
+tapon Confirm
+wait 15
+tapon Subscribe
+wait 6
+trytap Download
+wait 10
+shot subscribed
+tapon Home
+wait 2
+memory start
+# round 1 of 12
+tapon Queue
+wait 2
+tapon Inbox
+wait 2
+swipe 50% 75% 50% 35%
+wait 1
+tapon Subscriptions
+wait 2
+trytap Lab Test Cast
+wait 3
+swipe 50% 75% 50% 35%
+wait 1
+tapon Home
+wait 2
+tapon More
+wait 2
+tapon Settings
+wait 3
+swipe 50% 80% 50% 25%
+wait 1
+key escape
+wait 2
+trytap Navigate up
+wait 2
+tapon Home
+wait 90
+memory round
+away
+wait 8
+back
+wait 3
+# round 2 of 12
+tapon Queue
+wait 2
+tapon Inbox
+wait 2
+swipe 50% 75% 50% 35%
+wait 1
+tapon Subscriptions
+wait 2
+trytap Lab Test Cast
+wait 3
+swipe 50% 75% 50% 35%
+wait 1
+tapon Home
+wait 2
+tapon More
+wait 2
+tapon Settings
+wait 3
+swipe 50% 80% 50% 25%
+wait 1
+key escape
+wait 2
+trytap Navigate up
+wait 2
+tapon Home
+wait 90
+memory round
+away
+wait 8
+back
+wait 3
+# round 3 of 12
+tapon Queue
+wait 2
+tapon Inbox
+wait 2
+swipe 50% 75% 50% 35%
+wait 1
+tapon Subscriptions
+wait 2
+trytap Lab Test Cast
+wait 3
+swipe 50% 75% 50% 35%
+wait 1
+tapon Home
+wait 2
+tapon More
+wait 2
+tapon Settings
+wait 3
+swipe 50% 80% 50% 25%
+wait 1
+key escape
+wait 2
+trytap Navigate up
+wait 2
+tapon Home
+wait 90
+memory round
+away
+wait 8
+back
+wait 3
+# round 4 of 12
+tapon Queue
+wait 2
+tapon Inbox
+wait 2
+swipe 50% 75% 50% 35%
+wait 1
+tapon Subscriptions
+wait 2
+trytap Lab Test Cast
+wait 3
+swipe 50% 75% 50% 35%
+wait 1
+tapon Home
+wait 2
+tapon More
+wait 2
+tapon Settings
+wait 3
+swipe 50% 80% 50% 25%
+wait 1
+key escape
+wait 2
+trytap Navigate up
+wait 2
+tapon Home
+wait 90
+memory round
+away
+wait 8
+back
+wait 3
+# round 5 of 12
+tapon Queue
+wait 2
+tapon Inbox
+wait 2
+swipe 50% 75% 50% 35%
+wait 1
+tapon Subscriptions
+wait 2
+trytap Lab Test Cast
+wait 3
+swipe 50% 75% 50% 35%
+wait 1
+tapon Home
+wait 2
+tapon More
+wait 2
+tapon Settings
+wait 3
+swipe 50% 80% 50% 25%
+wait 1
+key escape
+wait 2
+trytap Navigate up
+wait 2
+tapon Home
+wait 90
+memory round
+away
+wait 8
+back
+wait 3
+# round 6 of 12
+tapon Queue
+wait 2
+tapon Inbox
+wait 2
+swipe 50% 75% 50% 35%
+wait 1
+tapon Subscriptions
+wait 2
+trytap Lab Test Cast
+wait 3
+swipe 50% 75% 50% 35%
+wait 1
+tapon Home
+wait 2
+tapon More
+wait 2
+tapon Settings
+wait 3
+swipe 50% 80% 50% 25%
+wait 1
+key escape
+wait 2
+trytap Navigate up
+wait 2
+tapon Home
+wait 90
+memory round
+away
+wait 8
+back
+wait 3
+# round 7 of 12
+tapon Queue
+wait 2
+tapon Inbox
+wait 2
+swipe 50% 75% 50% 35%
+wait 1
+tapon Subscriptions
+wait 2
+trytap Lab Test Cast
+wait 3
+swipe 50% 75% 50% 35%
+wait 1
+tapon Home
+wait 2
+tapon More
+wait 2
+tapon Settings
+wait 3
+swipe 50% 80% 50% 25%
+wait 1
+key escape
+wait 2
+trytap Navigate up
+wait 2
+tapon Home
+wait 90
+memory round
+away
+wait 8
+back
+wait 3
+# round 8 of 12
+tapon Queue
+wait 2
+tapon Inbox
+wait 2
+swipe 50% 75% 50% 35%
+wait 1
+tapon Subscriptions
+wait 2
+trytap Lab Test Cast
+wait 3
+swipe 50% 75% 50% 35%
+wait 1
+tapon Home
+wait 2
+tapon More
+wait 2
+tapon Settings
+wait 3
+swipe 50% 80% 50% 25%
+wait 1
+key escape
+wait 2
+trytap Navigate up
+wait 2
+tapon Home
+wait 90
+memory round
+away
+wait 8
+back
+wait 3
+# round 9 of 12
+tapon Queue
+wait 2
+tapon Inbox
+wait 2
+swipe 50% 75% 50% 35%
+wait 1
+tapon Subscriptions
+wait 2
+trytap Lab Test Cast
+wait 3
+swipe 50% 75% 50% 35%
+wait 1
+tapon Home
+wait 2
+tapon More
+wait 2
+tapon Settings
+wait 3
+swipe 50% 80% 50% 25%
+wait 1
+key escape
+wait 2
+trytap Navigate up
+wait 2
+tapon Home
+wait 90
+memory round
+away
+wait 8
+back
+wait 3
+# round 10 of 12
+tapon Queue
+wait 2
+tapon Inbox
+wait 2
+swipe 50% 75% 50% 35%
+wait 1
+tapon Subscriptions
+wait 2
+trytap Lab Test Cast
+wait 3
+swipe 50% 75% 50% 35%
+wait 1
+tapon Home
+wait 2
+tapon More
+wait 2
+tapon Settings
+wait 3
+swipe 50% 80% 50% 25%
+wait 1
+key escape
+wait 2
+trytap Navigate up
+wait 2
+tapon Home
+wait 90
+memory round
+away
+wait 8
+back
+wait 3
+# round 11 of 12
+tapon Queue
+wait 2
+tapon Inbox
+wait 2
+swipe 50% 75% 50% 35%
+wait 1
+tapon Subscriptions
+wait 2
+trytap Lab Test Cast
+wait 3
+swipe 50% 75% 50% 35%
+wait 1
+tapon Home
+wait 2
+tapon More
+wait 2
+tapon Settings
+wait 3
+swipe 50% 80% 50% 25%
+wait 1
+key escape
+wait 2
+trytap Navigate up
+wait 2
+tapon Home
+wait 90
+memory round
+away
+wait 8
+back
+wait 3
+# round 12 of 12
+tapon Queue
+wait 2
+tapon Inbox
+wait 2
+swipe 50% 75% 50% 35%
+wait 1
+tapon Subscriptions
+wait 2
+trytap Lab Test Cast
+wait 3
+swipe 50% 75% 50% 35%
+wait 1
+tapon Home
+wait 2
+tapon More
+wait 2
+tapon Settings
+wait 3
+swipe 50% 80% 50% 25%
+wait 1
+key escape
+wait 2
+trytap Navigate up
+wait 2
+tapon Home
+wait 90
+memory round
+away
+wait 8
+back
+wait 3
+memory end
+shot after-run
+expect Home
+relaunch
+wait 15
+tapon Subscriptions
+wait 3
+shot relaunched
+expect Lab Test Cast
+update
+wait 15
+tapon Subscriptions
+wait 3
+shot updated
+expect Lab Test Cast
+trytap Lab Test Cast
+wait 3
+shot episodes-after-update
+expect Episode one
