@@ -303,6 +303,7 @@ public class TextView extends View {
     public void setAllCaps(boolean c) { if (c == mAllCaps) return; mAllCaps = c; lab$pushText(); requestLayout(); }
     public boolean isAllCaps() { return mAllCaps; }
     private float mSpacingAdd, mSpacingMult = 1f;
+    private static boolean lab$tightLogged;
     /** as Android: each line but the last is followed by (height x (mult - 1) + add) */
     public void setLineSpacing(float add, float mult) { if (add == mSpacingAdd && mult == mSpacingMult) return; mSpacingAdd = add; mSpacingMult = mult; mLineHeightPx = -1; lab$pushStyle(); requestLayout(); }
     public float getLineSpacingExtra() { return mSpacingAdd; }
@@ -310,8 +311,12 @@ public class TextView extends View {
     /** lab: the space after each line but the last, in px */
     float lab$lineExtra() {
         float base = mTextSizePx * lab.droid.Painter.LINE;
-        if (mLineHeightPx > 0) return mLineHeightPx - base;
-        return base * (mSpacingMult - 1) + mSpacingAdd;
+        float x = mLineHeightPx > 0 ? mLineHeightPx - base : base * (mSpacingMult - 1) + mSpacingAdd;
+        // a step under half a line draws lines over each other (AntennaPod's long episode titles, Dec 30): no app means
+        // that, so it's a value read wrong somewhere; plain lines instead, and the first one is logged with its source
+        // shortcut: hides the misread value rather than fixing where it comes from; remove once the log names that place
+        if (base + x < base * 0.5f) { if (!lab$tightLogged) { lab$tightLogged = true; Droid.log("droid: line height " + mLineHeightPx + " px, spacing +" + mSpacingAdd + " x" + mSpacingMult + " for " + mTextSizePx + " px text ignored (lines would overlap)\n" + android.util.Log.getStackTraceString(new Throwable())); } return 0; }
+        return x;
     }
     /** lab: a height measured with plain lines, with the line spacing added between them */
     private float lab$spaced(float h) {
@@ -453,7 +458,7 @@ public class TextView extends View {
     public int getLineCount() { return Math.max(1, Math.round((getHeight() - getPaddingTop() - getPaddingBottom()) / Math.max(1f, getLineHeight()))); }
     private int mLineHeightPx = -1;
     public int getLineHeight() { return mLineHeightPx > 0 ? mLineHeightPx : mSpacingAdd == 0 && mSpacingMult == 1f ? Math.round(mTextSizePx * 1.2f) : Math.round(mTextSizePx * 1.2f * mSpacingMult + mSpacingAdd); }
-    public void setLineHeight(int px) { if (px == mLineHeightPx) return; mLineHeightPx = px; lab$pushStyle(); requestLayout(); }
+    public void setLineHeight(int px) { if (px == mLineHeightPx) return; mLineHeightPx = px; if (px > 0 && px < mTextSizePx * 0.6f) Droid.log("droid: setLineHeight(" + px + ") for " + mTextSizePx + " px text\n" + android.util.Log.getStackTraceString(new Throwable())); lab$pushStyle(); requestLayout(); }
     public void setLineHeight(int unit, float size) { setLineHeight(Math.round(TypedValue.applyDimension(unit, size, getResources().getDisplayMetrics()))); }
     /** the text's layout from the last measure (line count and widths from the platform's own text measuring) */
     private android.text.Layout mLabLayout;
