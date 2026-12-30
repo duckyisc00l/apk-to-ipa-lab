@@ -93,6 +93,13 @@ public final class Droid {
             Object r = m.invoke(null, "a", "b", "c", "d", "e", "f", 7, 8L, true, false, (short) -11, 12);
             log("droid-check: reflection stack arguments " + ("7 8 true false -11 12".equals(r) ? "ok" : "WRONG: " + r));
         } catch (Throwable x) { log("droid-check: reflection stack arguments threw " + x); }
+        // a page's call to a JavaScript interface method that returns nothing still runs it (android.webkit.WebView.lab$call)
+        try {
+            final boolean[] ran = new boolean[1];
+            Runnable r = new Runnable() { public void run() { ran[0] = true; } };
+            android.webkit.WebView.lab$call(Runnable.class.getMethod("run"), r, new Object[0]);
+            log("droid-check: web page call to a void method " + (ran[0] ? "ok" : "WRONG: not run"));
+        } catch (Throwable x) { log("droid-check: web page call to a void method threw " + x); }
         Thread t = new Thread(new Runnable() { public void run() {
             for (int s : new int[] { 20, 30 }) {
                 try { Thread.sleep(s * 1000L); } catch (InterruptedException e) { return; }

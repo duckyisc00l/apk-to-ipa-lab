@@ -252,6 +252,12 @@ public class WebView extends AbsoluteLayout {
         synchronized (lab$all) { for (int i = lab$all.size() - 1; i >= 0; i--) { WebView w = lab$all.get(i).get(); if (w != null && w.mJs.containsKey(object)) return w.lab$bridge(object, method, argsJson); } }
         return "no web view has " + object;
     }
+    /** a page's call to a JavaScript interface method, its answer as JSON. The method always runs: from Dec 22 to 30 a
+     *  method returning void (Unity Ads' handleInvocation) was skipped, so Unity's ads never started (Capybara). */
+    public static String lab$call(java.lang.reflect.Method m, Object o, Object[] a) throws Exception {
+        Object rv = m.invoke(o, a);
+        return Json.of(m.getReturnType() == void.class ? null : rv, m.getReturnType() == void.class);
+    }
     private String lab$bridge(String object, String method, String argsJson) {
         {
             Object o = mJs.get(object);
@@ -268,7 +274,7 @@ public class WebView extends AbsoluteLayout {
             Object[] a = new Object[types.length];
             for (int i = 0; i < a.length; i++) a[i] = Json.as(args.get(i), types[i]);
             if (tr) Droid.log("droid-web: " + object + "." + method + " is " + best + " on " + o.getClass().getName());
-            try { Object rv = best.invoke(o, a); if (tr) Droid.log("droid-web: " + method + " returned " + rv); return Json.of(best.getReturnType() == void.class ? null : rv, best.getReturnType() == void.class); }
+            try { String rv = lab$call(best, o, a); if (tr) Droid.log("droid-web: " + method + " returned " + rv); return rv; }
             catch (java.lang.reflect.InvocationTargetException e) { Droid.report("WebView JavaScript interface " + object + "." + method, e.getCause()); }
             catch (Exception e) { Droid.report("WebView JavaScript interface " + object + "." + method, e); }
             return null;
