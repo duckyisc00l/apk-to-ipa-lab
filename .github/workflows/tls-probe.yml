@@ -38,7 +38,7 @@ jobs:
           '
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: "17" }
-      - name: The same from Bouncy Castle's pure-Java TLS (BCJSSE with its own lightweight crypto, as the iPhone runtime could use)
+      - name: The same from Bouncy Castle's pure-Java TLS (BCJSSE on Bouncy Castle's own crypto provider, as the iPhone runtime could use)
         run: |
           case "$H" in *[!A-Za-z0-9.-]*|"") exit 1;; esac
           M=https://repo1.maven.org/maven2/org/bouncycastle; mkdir -p bc
@@ -46,7 +46,7 @@ jobs:
           cat > P.java <<'J'
           import javax.net.ssl.*; import java.security.*;
           public class P { public static void main(String[] a) throws Exception {
-            Provider p = new org.bouncycastle.jsse.provider.BouncyCastleJsseProvider(new org.bouncycastle.tls.crypto.impl.bc.BcTlsCryptoProvider());
+            Provider p = new org.bouncycastle.jsse.provider.BouncyCastleJsseProvider(false, new org.bouncycastle.tls.crypto.impl.jcajce.JcaTlsCryptoProvider().setProvider(new org.bouncycastle.jce.provider.BouncyCastleProvider()));
             for (String proto : new String[] { "TLS", "TLSv1.2" }) {
               SSLContext c = SSLContext.getInstance(proto, p); TrustManagerFactory f = TrustManagerFactory.getInstance("PKIX"); f.init((KeyStore) null); c.init(null, f.getTrustManagers(), null);
               try (SSLSocket s = (SSLSocket) c.getSocketFactory().createSocket(a[0], 443)) { s.startHandshake(); System.out.println("BCJSSE " + proto + ": " + s.getSession().getProtocol() + " " + s.getSession().getCipherSuite()); }
