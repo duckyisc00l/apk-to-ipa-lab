@@ -1,0 +1,1048 @@
+2026-12-30 14:12:06.735 CapybaraC[10367:33478] perf: probe on
+2026-12-30 14:12:06.913 CapybaraC[10367:33584] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-30 14:12:06.914 CapybaraC[10367:33584] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-30 14:12:06.917 CapybaraC[10367:33584] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@14cfb180)
+2026-12-30 14:12:06.917 CapybaraC[10367:33584] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@14d04d50)
+2026-12-30 14:12:06.919 CapybaraC[10367:33478] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+I/IL2CPP: JNI_OnLoad
+lx: JNI_OnLoad libil2cpp.so -> 0x10006
+lx: JNI_OnLoad libmain.so -> 0x10006
+lx: JNI_OnLoad libunity.so -> 0x10006
+lx: 4 translated libraries started
+lx: lib_burst_generated.so code at 0x1065dc000, data at 0x10c5f0000
+lx: libil2cpp.so code at 0x1065f8000, data at 0x10c5f4000
+lx: libmain.so code at 0x10a160000, data at 0x10ccdc000
+lx: libunity.so code at 0x10a164000, data at 0x10cce0000
+2026-12-30 14:12:07.008 CapybaraC[10367:33584] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-30 14:12:07.009 CapybaraC[10367:33584] netcheck: KeyStore BKS ok (0 entries)
+2026-12-30 14:12:07.230 CapybaraC[10367:33584] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-30 14:12:07.744 CapybaraC[10367:33478] droid: data in this app's own folder
+2026-12-30 14:12:07.776 CapybaraC[10367:33478] droid: locale en_US
+2026-12-30 14:12:07.778 CapybaraC[10367:33478] droid: start com.Revenko.org.CapybaraAdventure density 2.0 screen 1334x750
+2026-12-30 14:12:07.863 CapybaraC[10367:33478] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-30 14:12:07.869 CapybaraC[10367:33478] droid-check: Locale methods: forLanguageTag toLanguageTag getScript | of 37 | toLanguageTag() = en-US
+2026-12-30 14:12:07.869 CapybaraC[10367:33478] droid-check: reflection stack arguments ok
+2026-12-30 14:12:07.870 CapybaraC[10367:33478] droid: content frame 0,0 667x375 of 667x375 points
+2026-12-30 14:12:07.951 CapybaraC[10367:33478] health: phone check on (take a screenshot to see the report)
+2026-12-30 14:12:07.975 CapybaraC[10367:33478] droid: game controller 10 connected: Gamepad (player 1)
+I/lx-jni: native first called: load(Ljava/lang/String;)Z
+I/IL2CPP: JNI_OnLoad
+I/lx-jni: native first called: initJni(Landroid/content/Context;)V
+I/lx-jni: native first called: initCamera2Jni()V
+I/lx-jni: native first called: initHFPStatusJni()V
+2026-12-30 14:12:07.985 CapybaraC[10367:33478] droid: resume com.unity3d.player.UnityPlayerActivity
+I/lx-jni: native first called: nativeRestartActivityIndicator()V
+I/lx-jni: native first called: nativeUpdateOrientationLockState(I)V
+2026-12-30 14:12:07.986 CapybaraC[10367:33478] droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+2026-12-30 14:12:07.987 CapybaraC[10367:33478] droid: SurfaceView 1334x750 attached, 1 callbacks: surface created
+2026-12-30 14:12:08.003 CapybaraC[10367:33478] droid: app resume (com.unity3d.player.UnityPlayerActivity)
+2026-12-30 14:12:08.004 CapybaraC[10367:33478] perf: first frame 5365 ms after launch, 1269 ms after main()
+2026-12-30 14:12:08.005 CapybaraC[10367:33478] perf: startup (ms after main): app delegate 148, didFinishLaunching 186, native libraries 238, window 338, droid start 1043, Application made 1044, providers 1044, Application.onCreate 1132, UnityPlayerActivity resumed 1250, UnityPlayerActivity.onCreate 1251, first frame 1269
+2026-12-30 14:12:08.005 CapybaraC[10367:33478] perf: stall 60 ms = app code (taps, posts) 9 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 44 ms (7 views), other 6 ms
+2026-12-30 14:12:08.005 CapybaraC[10367:33478] perf: flat views 3, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-30 14:12:08.043 CapybaraC[10367:33600] perf: warmed the main font in 413 ms (background, from main())
+2026-12-30 14:12:08.156 CapybaraC[10367:33478] droid: window focus -> android.app.Activity$1
+I/lx-jni: native first called: nativeResume()V
+2026-12-30 14:12:08.156 CapybaraC[10367:33478] droid: SurfaceView 1334x750 attached, 1 callbacks: surface created
+I/lx-jni: native first called: nativeRecreateGfxState(ILandroid/view/Surface;)V
+I/lx: ANativeWindow from a Surface: 1334x750
+I/lx-jni: native first called: nativeFocusChanged(Z)V
+I/lx-jni: native first called: nativeSendSurfaceChangedEvent()V
+I/lx-jni: native first called: nativeRender()Z
+lx: /proc/cpuinfo written for a 64-bit app
+I/Unity: MemoryManager: Using 'Dynamic Heap' Allocator.
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/70685e3aacb7b7e14a16ad7c34f2ebdc: No such file or directory
+lx-jni: Java exception seen by native code: java.io.FileNotFoundException: /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/Android/obb/com.Revenko.org.CapybaraAdventure/main.10.com.Revenko.org.CapybaraAdventure.obb: open failed: ENOENT (No such file or directory)
+I/lx-jni: native first called: invoke(JLjava/lang/Class;Ljava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;
+I/Unity: SystemInfo CPU = ARM64 FP ASIMD AES, Cores = 3, Memory = 7168mb
+
+I/Unity: SystemInfo ARM big.LITTLE configuration: 3 big (mask: 0x7), 0 little (mask: 0x0)
+
+I/Unity: ApplicationInfo com.Revenko.org.CapybaraAdventure version 1.1.4
+
+I/Unity: Built from '2021.3/staging' branch, Version '2021.3.16f1 (4016570cf34f)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Enabled'
+
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/il2cpp/unity.ver: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/il2cpp/unity.ver: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/il2cpp: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/il2cpp: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/il2cpp/Resources: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/il2cpp/Resources/Newtonsoft.Json.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/il2cpp/Resources/Newtonsoft.Json.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/il2cpp/Resources/Newtonsoft.Json.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/il2cpp/Metadata: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/il2cpp/Resources/Newtonsoft.Json.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/il2cpp/Resources/Newtonsoft.Json.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/il2cpp/Resources/System.Data.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/il2cpp/Resources/mscorlib.dll-resources.dat: No such file or directory
+lx: rename /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/il2cpp/Metadata/global-metadata.dat: No such file or directory
+2026-12-30 14:12:08.293 CapybaraC[10367:33478] frames: display link silent, using timers at 60 Hz
+lx: stat assets/bin/Data/data.unity3d: No such file or directory
+lx: stat assets/bin/Data/data.unity3d: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/D8B3D649-ED7A-43D7-9943-F83B311B4AC7/CapybaraC.app/droid/base.apk/assets/bin/Data/globalgamemanagers.resG: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/D8B3D649-ED7A-43D7-9943-F83B311B4AC7/CapybaraC.app/droid/base.apk/assets/bin/Data/globalgamemanagers.res: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/D8B3D649-ED7A-43D7-9943-F83B311B4AC7/CapybaraC.app/droid/base.apk/assets/bin/Data/globalgamemanagers.resS: Not a directory
+lx: stat assets/bin/Data/data.unity3d: No such file or directory
+I/Unity: Company Name: Revenko.org
+I/Unity: Product Name: Capybara Adventure
+I/lx: Vulkan: the app opened libvulkan.so
+lx: dlsym(libvulkan.so, vkGetInstanceProcAddr) -> found
+lx: dlsym(libvulkan.so, vkGetInstanceProcAddr) -> found
+I/lx: Vulkan: not in this app (no library asked for it), so engines use OpenGL ES
+I/lx: EGL: OpenGL ES drawn through Metal (ANGLE)
+I/lx: EGL: ANGLE 1.5 on Metal (1.5 (ANGLE 2.1.1 git hash: d39da9a2abc4))
+I/lx: EGL: ANGLE gave an OpenGL ES 3.0 context
+I/lx: EGL: window surface on Metal, 1334x750
+lx: dlsym glFramebufferTexture3D: not found
+lx: dlsym glGetTexLevelParameterfv: not found
+lx: dlsym glGetTexLevelParameteriv: not found
+lx: dlsym glTexImage2DMultisample: not found
+lx: dlsym glFramebufferTexture: not found
+lx: dlsym glProgramUniform1fv: not found
+lx: dlsym glProgramUniform1iv: not found
+lx: dlsym glProgramUniform2fv: not found
+lx: dlsym glProgramUniform2iv: not found
+lx: dlsym glProgramUniform3fv: not found
+lx: dlsym glProgramUniform3iv: not found
+lx: dlsym glProgramUniform4fv: not found
+lx: dlsym glProgramUniform4iv: not found
+lx: dlsym glProgramUniformMatrix2fv: not found
+lx: dlsym glProgramUniformMatrix3fv: not found
+lx: dlsym glProgramUniformMatrix4fv: not found
+lx: dlsym glProgramUniformMatrix2x3fv: not found
+lx: dlsym glProgramUniformMatrix3x2fv: not found
+lx: dlsym glProgramUniformMatrix2x4fv: not found
+lx: dlsym glProgramUniformMatrix4x2fv: not found
+lx: dlsym glProgramUniformMatrix3x4fv: not found
+lx: dlsym glProgramUniformMatrix4x3fv: not found
+lx: dlsym glProgramUniform1uiv: not found
+lx: dlsym glProgramUniform2uiv: not found
+W/lx: GL function glTexImage2DMultisample isn't in ANGLE
+D/Unity:  GL_AMD_performance_monitor GL_ANGLE_blob_cache GL_ANGLE_client_arrays GL_ANGLE_clip_cull_distance GL_ANGLE_compressed_texture_etc GL_ANGLE_depth_texture GL_ANGLE_framebuffer_blit GL_ANGLE_framebuffer_multisample GL_ANGLE_get_serialized_context_string GL_ANGLE_get_tex_level_parameter GL_ANGLE_instanced_arrays GL_ANGLE_memory_size GL_ANGLE_pack_reverse_row_order GL_ANGLE_polygon_mode GL_ANGLE_program_binary_readiness_query GL_ANGLE_program_cache_control GL_ANGLE_provoking_vertex GL_ANGLE_renderability_validation GL_ANGLE_request_extension GL_ANGLE_rgbx_internal_format GL_ANGLE_robust_client_memory GL_ANGLE_shader_pixel_local_storage GL_ANGLE_shader_pixel_local_storage_coherent GL_ANGLE_stencil_texturing GL_ANGLE_translated_shader_source GL_ANGLE_trim_memory GL_APPLE_clip_distance GL_ARM_rgba8 GL_CHROMIUM_bind_generates_resource GL_CHROMIUM_bind_uniform_location GL_CHROMIUM_copy_texture GL_CHROMIUM_lose_context GL_EXT_blend_func_extended GL_EXT_blend_minmax GL_EXT_clip_control GL_EXT_color_buffer_float GL_EXT_
+D/Unity: color_buffer_half_float GL_EXT_compressed_ETC1_RGB8_sub_texture GL_EXT_conservative_depth GL_EXT_debug_label GL_EXT_debug_marker GL_EXT_depth_clamp GL_EXT_discard_framebuffer GL_EXT_disjoint_timer_query GL_EXT_draw_buffers GL_EXT_draw_buffers_indexed GL_EXT_frag_depth GL_EXT_instanced_arrays GL_EXT_map_buffer_range GL_EXT_occlusion_query_boolean GL_EXT_polygon_offset_clamp GL_EXT_read_format_bgra GL_EXT_render_snorm GL_EXT_robustness GL_EXT_sRGB GL_EXT_shader_texture_lod GL_EXT_texture_filter_anisotropic GL_EXT_texture_format_BGRA8888 GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm16 GL_EXT_texture_rg GL_EXT_texture_shadow_lod GL_EXT_texture_storage GL_KHR_debug GL_KHR_parallel_shader_compile GL_KHR_robustness GL_KHR_texture_compression_astc_ldr GL_MESA_framebuffer_flip_y GL_NV_fence GL_NV_framebuffer_blit GL_NV_pixel_buffer_object GL_NV_shader_noperspective_interpolation GL_OES_EGL_image GL_OES_EGL_sync GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth24 GL_OES_depth32 GL_OES_depth_texture GL_OES_dra
+D/Unity: w_buffers_indexed GL_OES_element_index_uint GL_OES_fbo_render_mipmap GL_OES_get_program_binary GL_OES_mapbuffer GL_OES_packed_depth_stencil GL_OES_required_internalformat GL_OES_rgb8_rgba8 GL_OES_sample_variables GL_OES_standard_derivatives GL_OES_surfaceless_context GL_OES_texture_3D GL_OES_texture_float GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_texture_npot GL_OES_texture_stencil8 GL_OES_vertex_array_object
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/d4d54e240fbd48785ab5143993ab9bfa: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/cache/UnityShaderCache/: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/cache/UnityShaderCache/: No such file or directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/D8B3D649-ED7A-43D7-9943-F83B311B4AC7/CapybaraC.app/droid/base.apk/assets/bin/Data/unity default resources.resG: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/D8B3D649-ED7A-43D7-9943-F83B311B4AC7/CapybaraC.app/droid/base.apk/assets/bin/Data/unity default resources.res: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/D8B3D649-ED7A-43D7-9943-F83B311B4AC7/CapybaraC.app/droid/base.apk/assets/bin/Data/unity default resources.resS: Not a directory
+I/lx-jni: native first called: fmodGetInfo(I)I
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/D8B3D649-ED7A-43D7-9943-F83B311B4AC7/CapybaraC.app/droid/base.apk/assets/bin/Data/globalgamemanagers.assets.resG: Not a directory
+lx: stat /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Bundle/Application/D8B3D649-ED7A-43D7-9943-F83B311B4AC7/CapybaraC.app/droid/base.apk/assets/bin/Data/globalgamemanagers.assets.res: Not a directory
+lx: stat assets/bin/Data/data.unity3d: No such file or directory
+lx: stat assets/bin/Data/data.unity3d: No such file or directory
+I/IL2CPP: Locale en-US
+2026-12-30 14:12:08.947 CapybaraC[10367:33478] perf: 11 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 60.0 ms, runtime work 81 us avg, 625 us max | so far 1 s drawing, 1 stalls, 1 over 50 ms, longest 60.0 ms, work max 625 us
+2026-12-30 14:12:09.218 CapybaraC[10367:34092] perf: audio session ready in 383 ms (off the main thread)
+I/lx-jni: native first called: fmodProcess(Ljava/nio/ByteBuffer;)I
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/cache/UnityShaderCache/15eba25636e9ef87fe763a3f2d58e6a3: No such file or directory
+2026-12-30 14:12:11.852 CapybaraC[10367:33600] perf: warmed fallback fonts in 806 ms (background), each ms: 132 62 53 9 3 12 0 45 8 6 2 3 2 0 3 0 10 0
+2026-12-30 14:12:12.140 CapybaraC[10367:33478] perf: text input warmed in 54 ms
+2026-12-30 14:12:12.146 CapybaraC[10367:33478] perf: stall 62 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 62 ms
+I/lx: EGL: frame 1 shown on Metal (1334x750), middle pixel 35,31,32,255
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/Unity/682f5e4a-a509-4dfa-94eb-16692bf81e3e/Analytics/values: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/Unity/682f5e4a-a509-4dfa-94eb-16692bf81e3e/Analytics/values: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/Unity/682f5e4a-a509-4dfa-94eb-16692bf81e3e/Analytics/config: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/files/Unity/682f5e4a-a509-4dfa-94eb-16692bf81e3e/Analytics/values: No such file or directory
+I/lx-jni: native first called: nativeSetInputArea(IIII)V
+I/lx-jni: native first called: nativeSetKeyboardIsVisible(Z)V
+2026-12-30 14:12:13.036 CapybaraC[10367:33478] perf: flat views 3, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 1, used directly 0
+lx: open /system/app/Superuser.apk: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/cache/UnityShaderCache/f0d98ed222fb6021dd65c13471ae9c04: No such file or directory
+2026-12-30 14:12:13.957 CapybaraC[10367:33478] perf: 54 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.6 ms, runtime work 91 us avg, 652 us max | so far 2 s drawing, 4 stalls, 2 over 50 ms, longest 60.0 ms, work max 652 us
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/cache/UnityShaderCache/86bd676d8c643b1fbc9784a02c3bccd0: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/cache/UnityShaderCache/2ab99fd240be70af95c57f80c4c928f1: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/cache/UnityShaderCache/8ed5ebc4840489a57fabfcc302306155: No such file or directory
+2026-12-30 14:12:14.960 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.3 ms, runtime work 73 us avg, 196 us max | so far 3 s drawing, 4 stalls, 2 over 50 ms, longest 60.0 ms, work max 652 us
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/cache/UnityShaderCache/0cf87a7848d804431b82a5a63fb9e7f7: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/cache/UnityShaderCache/16c190da3657ec4d91b7e714e18b7d0d: No such file or directory
+2026-12-30 14:12:15.962 CapybaraC[10367:33478] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.9 ms, runtime work 90 us avg, 396 us max | so far 4 s drawing, 4 stalls, 2 over 50 ms, longest 60.0 ms, work max 652 us
+I/lx: EGL: frame 30 shown on Metal (1334x750), middle pixel 56,41,43,255
+2026-12-30 14:12:16.965 CapybaraC[10367:33478] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 35.1 ms, runtime work 66 us avg, 251 us max | so far 5 s drawing, 5 stalls, 2 over 50 ms, longest 60.0 ms, work max 652 us
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/cache/UnityShaderCache/118a9a8d383b187f902dbb0832513c39: No such file or directory
+I/lx: EGL: 95 frames in 5.0 s (18.9 fps) through Metal, longest gap 1663 ms
+2026-12-30 14:12:17.967 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.9 ms, runtime work 69 us avg, 325 us max | so far 6 s drawing, 5 stalls, 2 over 50 ms, longest 60.0 ms, work max 652 us
+2026-12-30 14:12:18.969 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.5 ms, runtime work 71 us avg, 265 us max | so far 7 s drawing, 5 stalls, 2 over 50 ms, longest 60.0 ms, work max 652 us
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/cache/UnityShaderCache/bbf69c8a65467901944f7658acb1cf29: No such file or directory
+2026-12-30 14:12:19.974 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 17.1 ms, runtime work 61 us avg, 300 us max | so far 8 s drawing, 6 stalls, 2 over 50 ms, longest 60.0 ms, work max 652 us
+2026-12-30 14:12:20.976 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 9.5 ms, runtime work 64 us avg, 150 us max | so far 9 s drawing, 6 stalls, 2 over 50 ms, longest 60.0 ms, work max 652 us
+2026-12-30 14:12:21.739 CapybaraC[10367:33478] perf: startup at 15 s (ms after main): app delegate 148, didFinishLaunching 186, native libraries 238, window 338, droid start 1043, Application made 1044, providers 1044, Application.onCreate 1132, UnityPlayerActivity resumed 1250, UnityPlayerActivity.onCreate 1251, text input warmed 5405
+2026-12-30 14:12:21.976 CapybaraC[10367:33478] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.8 ms, runtime work 70 us avg, 433 us max | so far 10 s drawing, 6 stalls, 2 over 50 ms, longest 60.0 ms, work max 652 us
+I/lx: EGL: frame 300 shown on Metal (1334x750), middle pixel 68,109,171,255
+I/lx: EGL: 242 frames in 5.0 s (48.3 fps) through Metal, longest gap 193 ms
+2026-12-30 14:12:22.978 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.4 ms, runtime work 64 us avg, 169 us max | so far 11 s drawing, 6 stalls, 2 over 50 ms, longest 60.0 ms, work max 652 us
+2026-12-30 14:12:23.584 CapybaraC[10367:33825] D/UnityAds: com.unity3d.services.core.misc.Utilities.writeFile() (line:-1) :: Wrote file: /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/files/UnityAdsStorage-public-data.json
+2026-12-30 14:12:23.585 CapybaraC[10367:33825] D/UnityAds: com.unity3d.services.core.misc.Utilities.writeFile() (line:-1) :: Wrote file: /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/files/UnityAdsStorage-private-data.json
+2026-12-30 14:12:23.586 CapybaraC[10367:33825] D/UnityAds: com.unity3d.services.core.misc.Utilities.writeFile() (line:-1) :: Wrote file: /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/files/UnityAdsStorage-public-data.json
+2026-12-30 14:12:23.587 CapybaraC[10367:33825] D/UnityAds: com.unity3d.services.core.device.Storage.sendEvent() (line:-1) :: Couldn't send storage event to WebApp
+2026-12-30 14:12:23.589 CapybaraC[10367:33825] D/UnityAds: com.unity3d.services.core.misc.Utilities.writeFile() (line:-1) :: Wrote file: /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/files/UnityAdsStorage-public-data.json
+2026-12-30 14:12:23.589 CapybaraC[10367:33825] D/UnityAds: com.unity3d.services.core.device.Storage.sendEvent() (line:-1) :: Couldn't send storage event to WebApp
+2026-12-30 14:12:23.590 CapybaraC[10367:33825] D/UnityAds: com.unity3d.services.ads.UnityAdsImplementation.initialize() (line:-1) :: ENTERED METHOD
+2026-12-30 14:12:23.591 CapybaraC[10367:33825] D/UnityAds: com.unity3d.services.UnityServices.initialize() (line:-1) :: ENTERED METHOD
+I/lx-jni: native first called: nativeProxyInvoke(JLjava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+2026-12-30 14:12:23.593 CapybaraC[10367:33825] I/UnityAds: com.unity3d.services.UnityServices.initialize() (line:-1) :: Initializing Unity Services 4.4.2 (4420) with game id 5253776 in production mode
+2026-12-30 14:12:23.597 CapybaraC[10367:33825] I/UnityAds: com.unity3d.services.UnityServices.initialize() (line:-1) :: Unity Services environment check OK
+2026-12-30 14:12:23.602 CapybaraC[10367:35113] droid-gms: advertising ID asked for: none on iPhone, answered as a deleted one (zeros, tracking limited)
+2026-12-30 14:12:23.608 CapybaraC[10367:35113] I/UnityAds: com.unity3d.services.core.configuration.InitializeThread$InitializeStateConfig.execute() (line:-1) :: Unity Ads init: load configuration from https://configv2.unityads.unity3d.com/webview/4.4.2/release/config.json
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/cache/UnityShaderCache/6c692e53e9d157e3a6ec271b613bce82: No such file or directory
+lx: open /Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/cache/UnityShaderCache/be9c595094b419d7449161784c19e2ce: No such file or directory
+2026-12-30 14:12:23.861 CapybaraC[10367:35113] droid-missing: android.net.ConnectivityManager.getBackgroundDataSetting()
+2026-12-30 14:12:23.981 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 7.3 ms, runtime work 71 us avg, 248 us max | so far 12 s drawing, 6 stalls, 2 over 50 ms, longest 60.0 ms, work max 652 us
+2026-12-30 14:12:24.336 CapybaraC[10367:35113] W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+2026-12-30 14:12:24.336 CapybaraC[10367:35113] W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+2026-12-30 14:12:24.337 CapybaraC[10367:35113] W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+2026-12-30 14:12:24.338 CapybaraC[10367:35113] I/UnityAds: com.unity3d.services.core.configuration.InitializeThread$InitializeStateLoadWeb.execute() (line:-1) :: Unity Ads init: loading webapp from https://webview.unityads.unity3d.com/webview_test/4.0.0/a16db2e695545c16680062eb83fb5fa9f59bbc0b/release/index.html
+2026-12-30 14:12:24.712 CapybaraC[10367:33478] W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+2026-12-30 14:12:24.712 CapybaraC[10367:33478] W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+2026-12-30 14:12:25.189 CapybaraC[10367:33478] droid-missing: android.webkit.WebSettings.setLightTouchEnabled()
+2026-12-30 14:12:25.191 CapybaraC[10367:33478] W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+2026-12-30 14:12:25.191 CapybaraC[10367:33478] W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+2026-12-30 14:12:25.192 CapybaraC[10367:33478] droid-web: load html, 2461596 chars, base file:///Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/cache/UnityAdsCache/UnityAdsWebApp.html?platform=android&origin=https%3A%2F%2Fwebview.unityads.unity3d.com%2Fwebview_test%2F4.0.0%2Fa16db2e695545c16680062eb83fb5fa9f59bbc0b%2Frelease%2Findex.html&version=a16db2e695545c16680062eb83fb5fa9f59bbc0b&isNativeCollectingMetrics=false -> file:///Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/cache/UnityAdsCache/UnityAdsWebApp.html?platform=android&origin=https%3A%2F%2Fwebview.unityads.unity3d.com%2Fwebview_test%2F4.0.0%2Fa16db2e695545c16680062eb83fb5fa9f59bbc0b%2Frelease%2Findex.html&version=a16db2e695545c16680062eb83fb5fa9f59bbc0b&isNativeCollectingMetrics=false
+2026-12-30 14:12:25.283 CapybaraC[10367:33478] perf: stall 571 ms = app code (taps, posts) 509 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 62 ms
+2026-12-30 14:12:25.283 CapybaraC[10367:33478] perf: 42 frames, main thread stalls 2 over 16.7 ms, 1 over 50 ms, longest 571.6 ms, runtime work 71 us avg, 171 us max | so far 13 s drawing, 8 stalls, 3 over 50 ms, longest 571.6 ms, work max 652 us
+2026-12-30 14:12:26.283 CapybaraC[10367:33478] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 17.0 ms, runtime work 62 us avg, 147 us max | so far 14 s drawing, 9 stalls, 3 over 50 ms, longest 571.6 ms, work max 652 us
+2026-12-30 14:12:27.322 CapybaraC[10367:33478] perf: stall 78 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 78 ms
+2026-12-30 14:12:27.323 CapybaraC[10367:33478] perf: 56 frames, main thread stalls 1 over 16.7 ms, 1 over 50 ms, longest 78.4 ms, runtime work 84 us avg, 510 us max | so far 15 s drawing, 10 stalls, 4 over 50 ms, longest 571.6 ms, work max 652 us
+I/lx: EGL: 117 frames in 5.0 s (23.3 fps) through Metal, longest gap 1557 ms
+2026-12-30 14:12:27.873 CapybaraC[10367:33805] droid-thread: Thread-16 RUNNABLE
+2026-12-30 14:12:27.874 CapybaraC[10367:33805] droid-thread: Thread-15 RUNNABLE
+2026-12-30 14:12:27.877 CapybaraC[10367:33805] droid-thread: Thread-9 RUNNABLE
+2026-12-30 14:12:27.877 CapybaraC[10367:33805] droid-thread: UnityMain RUNNABLE
+    at com.unity3d.player.UnityPlayer.nativeRender(Native Method)
+    at com.unity3d.player.UnityPlayer.access$300(Unknown Source)
+    at com.unity3d.player.UnityPlayer$e$1.handleMessage(Unknown Source)
+    at android.os.Handler.dispatchMessage(Handler.java:82)
+    at android.os.Handler$Task.run(Handler.java)
+    at android.os.Looper.loop(Looper.java:43)
+    at com.unity3d.player.UnityPlayer$e.run(Unknown Source)
+2026-12-30 14:12:27.878 CapybaraC[10367:33805] droid-thread: Thread-19 RUNNABLE
+2026-12-30 14:12:27.878 CapybaraC[10367:33805] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:0)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:98)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 14:12:27.878 CapybaraC[10367:33805] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 14:12:27.879 CapybaraC[10367:33805] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:37)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 14:12:27.879 CapybaraC[10367:33805] droid-thread: Thread-33 RUNNABLE
+2026-12-30 14:12:27.879 CapybaraC[10367:33805] droid-thread: Thread-34 RUNNABLE
+2026-12-30 14:12:27.879 CapybaraC[10367:33805] droid-thread: FMODAudioDevice TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at lab.droid.ios.IosAudio$IPcm.write(IosAudio.java:304)
+    at android.media.AudioTrack.out(AudioTrack.java:65649)
+    at android.media.AudioTrack.write(AudioTrack.java)
+    at android.media.AudioTrack.write(AudioTrack.java:116)
+    at org.fmod.FMODAudioDevice.run(Unknown Source)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 14:12:27.879 CapybaraC[10367:33805] droid-thread: FinalizerWatchdogDaemon TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.sleepFor(Daemons.java:0)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForFinalization(Daemons.java:546605169)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:546605169)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 14:12:27.880 CapybaraC[10367:33805] droid-thread: UnityChoreographer WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at android.os.HandlerThread.run(HandlerThread.java)
+2026-12-30 14:12:27.880 CapybaraC[10367:33805] droid-thread: UnityAdsInitializeThread TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at android.os.ConditionVariable.block(ConditionVariable.java:20)
+    at com.unity3d.services.core.webview.WebViewApp.create(Unknown Source)
+    at com.unity3d.services.core.configuration.InitializeThread$InitializeStateCreate.execute(Unknown Source)
+    at com.unity3d.services.core.configuration.InitializeThread.run(Unknown Source)
+2026-12-30 14:12:27.880 CapybaraC[10367:33805] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:118)
+2026-12-30 14:12:27.881 CapybaraC[10367:33805] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 14:12:27.881 CapybaraC[10367:33805] droid-thread: Thread-17 RUNNABLE
+2026-12-30 14:12:27.881 CapybaraC[10367:33805] droid-thread: Thread-18 RUNNABLE
+2026-12-30 14:12:27.881 CapybaraC[10367:33805] droid-thread: OkHttp ConnectionPool TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:2051)
+    at java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:433)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 14:12:28.324 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 18.4 ms, runtime work 60 us avg, 134 us max | so far 16 s drawing, 11 stalls, 4 over 50 ms, longest 571.6 ms, work max 652 us
+2026-12-30 14:12:28.349 CapybaraC[10367:33478] droid-web: started file:///Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/cache/UnityAdsCache/UnityAdsWebApp.html?platform=android&origin=https%3A%2F%2Fwebview.unityads.unity3d.com%2Fwebview_test%2F4.0.0%2Fa16db2e695545c16680062eb83fb5fa9f59bbc0b%2Frelease%2Findex.html&version=a16db2e695545c16680062eb83fb5fa9f59bbc0b&isNativeCollectingMetrics=false
+2026-12-30 14:12:28.759 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:28.774 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:28.775 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Sdk\",\"loadComplete\",[],\"1\"]]"] -> null in 15 ms
+2026-12-30 14:12:28.778 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["1","OK",["5253776",false,"com.Revenko.org.CapybaraAdventure","1.1.4",4420,"4.4.2",false,"https:\/\/configv2.unityads.unity3d.com\/webview\/4.4.2\/relea...
+2026-12-30 14:12:28.784 CapybaraC[10367:33478] droid-web: finished file:///Users/runner/Library/Developer/CoreSimulator/Devices/223EC9CF-EABB-42DE-BEB3-C4F77EDC478F/data/Containers/Data/Application/E081DDA2-8A58-4639-A189-7C204FDC835C/Documents/droid-data/external/cache/UnityAdsCache/UnityAdsWebApp.html?platform=android&origin=https%3A%2F%2Fwebview.unityads.unity3d.com%2Fwebview_test%2F4.0.0%2Fa16db2e695545c16680062eb83fb5fa9f59bbc0b%2Frelease%2Findex.html&version=a16db2e695545c16680062eb83fb5fa9f59bbc0b&isNativeCollectingMetrics=false
+2026-12-30 14:12:28.786 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:28.786 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:28.786 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Cache\",\"setProgressInterval\",[250],\"2\"]]"] -> null in 0 ms
+2026-12-30 14:12:28.787 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["2","OK",[]]]);
+2026-12-30 14:12:28.814 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:28.822 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:28.822 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Storage\",\"get\",[\"PUBLIC\",\"caching.pause.value\"],\"3\"],[\"com.unity3d.services.core.api.Request\",\"setKeepAliveTime\",[10000],\"4\"],[\"com.unity3d.services... -> null in 8 ms
+2026-12-30 14:12:28.822 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["3","ERROR",["COULDNT_GET_VALUE","caching.pause.value"]],["4","OK",[]],["5","OK",[]],["6","ERROR",["COULDNT_GET_VALUE","user.nonbehavioral.value"]],["7"...
+2026-12-30 14:12:28.827 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:28.828 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:28.828 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Storage\",\"get\",[\"PUBLIC\",\"user.nonBehavioral.value\"],\"31\"]]"] -> null in 0 ms
+2026-12-30 14:12:28.833 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["31","ERROR",["COULDNT_GET_VALUE","user.nonBehavioral.value"]]]);
+2026-12-30 14:12:28.838 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:28.841 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:28.841 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Preferences\",\"getString\",[\"unityads-installinfo\",\"unityads-idfi\"],\"32\"],[\"com.unity3d.services.core.api.DeviceInfo\",\"getOpenAdvertisingTrackingId\",[],\... -> null in 2 ms
+2026-12-30 14:12:28.841 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["32","OK",["a30d97b8-9f7e-4647-bd56-216d3b985a08"]],["33","OK",[null]],["34","OK",[34]],["35","OK",[2147483647]],["36","OK",[2147483647]],["37","OK",["A...
+2026-12-30 14:12:28.847 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:28.848 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:28.848 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Preferences\",\"getString\",[\"supersonic_shared_preferen\",\"auid\"],\"53\"]]"] -> null in 0 ms
+2026-12-30 14:12:28.848 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["53","ERROR",["COULDNT_GET_VALUE","supersonic_shared_preferen","auid"]]]);
+2026-12-30 14:12:28.855 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:28.857 CapybaraC[10367:33478] W/UnityAds: com.unity3d.services.core.api.Sdk.logWarning() (line:-1) :: {"message":"model: DeviceInfo key: openAdvertisingTrackingId with value: null: null is not in: string,undefined","name":"CheckValueError"}
+2026-12-30 14:12:28.857 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:28.858 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Sdk\",\"logWarning\",[\"{\\\"message\\\":\\\"model: DeviceInfo key: openAdvertisingTrackingId with value: null: null is not in: string,undefined\\\",\\\"name\\\":\\... -> null in 2 ms
+2026-12-30 14:12:28.858 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["54","OK",[]]]);
+2026-12-30 14:12:28.860 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:28.861 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:28.861 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Preferences\",\"getString\",[\"supersonic_shared_preferen\",\"unityads-idfi\"],\"55\"]]"] -> null in 0 ms
+2026-12-30 14:12:28.861 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["55","ERROR",["COULDNT_GET_VALUE","supersonic_shared_preferen","unityads-idfi"]]]);
+2026-12-30 14:12:28.865 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:28.866 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:28.866 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Preferences\",\"setString\",[\"supersonic_shared_preferen\",\"unityads-idfi\",\"a30d97b8-9f7e-4647-bd56-216d3b985a08\"],\"56\"]]"] -> null in 1 ms
+2026-12-30 14:12:28.867 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["56","OK",[]]]);
+2026-12-30 14:12:28.869 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:28.870 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:28.870 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.DeviceInfo\",\"getNetworkOperator\",[],\"57\"]]"] -> null in 0 ms
+2026-12-30 14:12:28.870 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["57","OK",[""]]]);
+2026-12-30 14:12:28.873 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:28.874 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:28.874 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Connectivity\",\"setConnectionMonitoring\",[true],\"58\"]]"] -> null in 1 ms
+2026-12-30 14:12:28.875 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["58","OK",[]]]);
+2026-12-30 14:12:28.880 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:28.881 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:28.881 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Broadcast\",\"addBroadcastListener\",[\"screenListener\",[\"android.intent.action.SCREEN_ON\"]],\"59\"],[\"com.unity3d.services.core.api.Lifecycle\",\"register\",[[... -> null in 0 ms
+2026-12-30 14:12:28.886 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["59","OK",[]],["60","OK",[]],["61","OK",["cellular"]],["62","OK",[750]],["63","OK",[1334]],["64","OK",[["version","name"]]],["65","OK",[[]]],["66","OK",...
+2026-12-30 14:12:28.890 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:28.890 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:28.891 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Storage\",\"set\",[\"PRIVATE\",\"configuration.hasInitialized\",true],\"73\"]]"] -> null in 0 ms
+2026-12-30 14:12:28.891 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["73","OK",["configuration.hasInitialized"]]]);
+2026-12-30 14:12:28.894 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:28.895 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:28.895 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Storage\",\"write\",[\"PRIVATE\"],\"74\"],[\"com.unity3d.services.core.api.Storage\",\"get\",[\"PUBLIC\",\"framework.name.value\"],\"75\"],[\"com.unity3d.services.c... -> null in 1 ms
+2026-12-30 14:12:28.895 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["74","OK",["PRIVATE"]],["75","OK",["Unity"]],["76","OK",["2021.3.16f1"]],["77","OK",["Packman"]],["78","OK",["4.4.2"]],["79","OK",[[]]]]);
+2026-12-30 14:12:28.900 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:28.901 CapybaraC[10367:33478] I/UnityAds: com.unity3d.services.core.api.Sdk.logInfo() (line:-1) :: Requesting configuration from https://configv2.unityads.unity3d.com/games/5253776/configuration?deviceMake=Apple&screenDensity=320&screenSize=2&idfi=a30d97b8-9f7e-4647-bd56-216d3b985a08&auid=&advertisingTrackingId=00000000-0000-0000-0000-000000000000&limitAdTracking=true&installationId=ceb2726ea70c764e98064807c398a76d&connectionType=cellular&screenHeight=750&screenWidth=1334&usePerPlacementLoad=true&bundleId=com.Revenko.org.CapybaraAdventure&encrypted=true&rooted=false&platform=android&sdkVersion=4420&osVersion=14&deviceModel=iPhone&language=en_US&test=false&analyticsUserId=ceb2726ea70c764e98064807c398a76d&analyticsSessionId=7118281435706600758&first=true&framework=%5Bobject%20Object%5D&adapter=%5Bobject%20Object%5D&userLevelFlagDetected=false&stateId=a30d97b8-9f7e-4647-bd56-216d3b985a08&callType=state
+2026-12-30 14:12:28.901 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:28.901 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Sdk\",\"logInfo\",[\"Requesting configuration from https:\/\/configv2.unityads.unity3d.com\/games\/5253776\/configuration?deviceMake=Apple&screenDensity=320&screenS... -> null in 0 ms
+2026-12-30 14:12:28.901 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["80","OK",[]]]);
+2026-12-30 14:12:28.904 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:28.920 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:28.920 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Request\",\"get\",[\"1\",\"https:\/\/configv2.unityads.unity3d.com\/games\/5253776\/configuration?deviceMake=Apple&screenDensity=320&screenSize=2&idfi=a30d97b8-9f7e... -> null in 16 ms
+2026-12-30 14:12:28.922 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["81","OK",["1"]]]);
+2026-12-30 14:12:29.010 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleEvent(["REQUEST","COMPLETE","1","https:\/\/configv2.unityads.unity3d.com\/games\/5253776\/configuration?deviceMake=Apple&screenDensity=320&screenSize=2&idfi=a30d97...
+2026-12-30 14:12:29.017 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.018 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.018 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Storage\",\"set\",[\"PRIVATE\",\"privacy.spm.value\",\"None\"],\"82\"]]"] -> null in 0 ms
+2026-12-30 14:12:29.018 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["82","OK",["privacy.spm.value"]]]);
+2026-12-30 14:12:29.040 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.041 CapybaraC[10367:33478] I/UnityAds: com.unity3d.services.core.api.Sdk.logInfo() (line:-1) :: Received configuration for token eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhYmciOjcsImFwcCI6MzIsImFwcExldmVsQ29wcGEiOmZhbHNlLCJhdHQiOjAsImF1YyI6MSwiYXVpIjoxODksImF6cCI6IjY4MmY1ZTRhLWE1MDktNGRmYS05NGViLTE2NjkyYmY4MWUzZSIsImJzdCI6NjgsImNhbGN1bGF0ZWRDb3BwYSI6ZmFsc2UsImNvbnNlbnQiOmZhbHNlLCJjb250ZXh0dWFsT25seSI6ZmFsc2UsImNvdW50cnkiOiJVUyIsImNwaSI6MTkzLCJjcmVhdGVkIjoxNzk4NjM5OTQ0MDAwLCJkbHQiOjAsImR0IjowLCJldHQiOm51bGwsImV4cCI6MTc5OTg0OTU0OSwiaWFwIjoxMjIsImlhdCI6MTc5ODYzOTk0OSwiaWciOiJFSWFlL284QnF6TXdFdGp6ejRHOXgxSGNDZWlCM3U0Z2pwUUY2RkdzZmNzVG5CcngrT2JheXo4OVZZZklmc2g2VDFxY0hnPT0iLCJpbnN0YWxsYXRpb25JZCI6ImNlYjI3MjZlYTcwYzc2NGU5ODA2NDgwN2MzOThhNzZkIiwiaXIiOiJXQ3UraFkyNGEzbHovTVovNDdVUlVXZ296akIzc0RxQUIxTDNnRU9nRWpFc0JuR3RPWTAyck9WUmxGR2pkc1BwNWhVKzVCTnhBSm1rUTlVS2hpcDdtUT09IiwiaXNzIjoiYWRzLXNkay1jb25maWd1cmF0aW9uLnVuaXR5YWRzLnVuaXR5M2QuY29tIiwibGVnYWxUZXJyaXRvcnkiOjIsImxnbGYiOiJjY3BhIiwibHR2IjoyMSwibWl4ZWQiOmZhbHNlLCJwcm8iOjIzNiwicHJveGllZCI6ZmFsc2UsInNiZHZzIjoiQ0EiLCJzcyI6ImEyMmE0MjcyLTQ1YzQtNDQ1Mi1iNTYxLTY0YTZjMjEyZDgyYSIsInN1YiI6IlJqZmYwYlgyTDcvOWppOG1ZalZ2eXJucjlvMC94ajBXWVJOUmhRTStxUVZQMm5zcjlJQ2NzRzF2b0ZUWXRVQjNUS1dPK3c9PSIsInRndCI6OTAsInRtIjowLCJ1Z2lkIjoicXdaRkNjRE45WS8xdUx2YUxTMWdIS0N1ZzBEcG1GSWwxdU4rbHc4WXV1eDdxelJNZmE2emxhOEFScVl6MFRWQ2M5YzV2UlRQWVhWOVlzY3o0NVNjVFE9PSIsInVnaXQiOjE3OTg2Mzk5NDQwMDAsInhwciI6MjUxfQ.CgAiK49N5cAVQVNCaeectzYCMKQU6rVRaGO0TIQpwAg (A/B group 0)
+2026-12-30 14:12:29.042 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.042 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Storage\",\"set\",[\"PRIVATE\",\"configuration.store\",\"EoEGEv4Fssu_JoilKZWtlMQvNslCzUezmv3EvTL_Xjso9hAmyS1S-eqPEAdST6GvFKVIOVbPQSxq7c-32cJxxfIHrzxHVBozYMyEaKpfdWu... -> null in 2 ms
+2026-12-30 14:12:29.045 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["83","OK",["configuration.store"]],["84","OK",["privacy.spm.value"]],["85","OK",[]],["86","OK",[[]]],["87","ERROR",["COULDNT_GET_VALUE","caching.speeds"...
+2026-12-30 14:12:29.046 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.047 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.047 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Storage\",\"write\",[\"PRIVATE\"],\"96\"]]"] -> null in 0 ms
+2026-12-30 14:12:29.047 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["96","OK",["PRIVATE"]]]);
+2026-12-30 14:12:29.050 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.051 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.051 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Storage\",\"write\",[\"PRIVATE\"],\"97\"]]"] -> null in 1 ms
+2026-12-30 14:12:29.051 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["97","OK",["PRIVATE"]]]);
+2026-12-30 14:12:29.055 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.056 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.056 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Storage\",\"write\",[\"PRIVATE\"],\"98\"],[\"com.unity3d.services.core.api.DeviceInfo\",\"getUniqueEventId\",[],\"99\"],[\"com.unity3d.services.core.api.Storage\",\... -> null in 2 ms
+2026-12-30 14:12:29.058 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["98","OK",["PRIVATE"]],["99","OK",["9e0c02ad-7991-445c-8b91-43a8e5f7acec"]],["100","OK",["analytics.appstartinfo"]],["101","OK",["PRIVATE"]],["102","OK"...
+2026-12-30 14:12:29.061 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.062 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.062 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Storage\",\"set\",[\"PRIVATE\",\"analytics.userid\",\"9e0c02ad7991445c8b9143a8e5f7acec\"],\"104\"]]"] -> null in 0 ms
+2026-12-30 14:12:29.062 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["104","OK",["analytics.userid"]]]);
+2026-12-30 14:12:29.066 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.067 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.067 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Storage\",\"set\",[\"PRIVATE\",\"analytics.sessionid\",143871905521],\"105\"],[\"com.unity3d.services.core.api.Storage\",\"write\",[\"PRIVATE\"],\"106\"],[\"com.uni... -> null in 1 ms
+2026-12-30 14:12:29.067 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["105","OK",["analytics.sessionid"]],["106","OK",["PRIVATE"]],["107","OK",["analytics.appversion"]],["108","OK",["analytics.osversion"]],["109","OK",["PR...
+2026-12-30 14:12:29.069 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.070 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.070 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Storage\",\"get\",[\"PRIVATE\",\"unifiedconfig.data\"],\"112\"]]"] -> null in 0 ms
+2026-12-30 14:12:29.070 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["112","OK",[{"gameSessionId":143871905521}]]]);
+2026-12-30 14:12:29.071 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.072 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.072 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Storage\",\"getKeys\",[\"PUBLIC\",\"mediation\",false],\"113\"]]"] -> null in 0 ms
+2026-12-30 14:12:29.072 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["113","OK",[[]]]]);
+2026-12-30 14:12:29.073 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.073 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.073 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Storage\",\"set\",[\"PRIVATE\",\"unifiedconfig.data\",{\"gameSessionId\":53598028467468}],\"114\"]]"] -> null in 0 ms
+2026-12-30 14:12:29.073 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["114","OK",["unifiedconfig.data"]]]);
+2026-12-30 14:12:29.076 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.076 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.076 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Storage\",\"get\",[\"PRIVATE\",\"privacy.agegateunderagelimit\"],\"115\"]]"] -> null in 0 ms
+2026-12-30 14:12:29.076 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["115","ERROR",["COULDNT_GET_VALUE","privacy.agegateunderagelimit"]]]);
+2026-12-30 14:12:29.079 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.079 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.079 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Storage\",\"get\",[\"PUBLIC\",\"privacy.consent.value\"],\"116\"]]"] -> null in 0 ms
+2026-12-30 14:12:29.079 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["116","ERROR",["COULDNT_GET_VALUE","privacy.consent.value"]]]);
+2026-12-30 14:12:29.081 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.082 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.082 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Storage\",\"write\",[\"PRIVATE\"],\"117\"]]"] -> null in 0 ms
+2026-12-30 14:12:29.082 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["117","OK",["PRIVATE"]]]);
+2026-12-30 14:12:29.084 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.084 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.084 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Storage\",\"get\",[\"PUBLIC\",\"gdpr.consent.value\"],\"118\"]]"] -> null in 0 ms
+2026-12-30 14:12:29.084 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["118","ERROR",["COULDNT_GET_VALUE","gdpr.consent.value"]]]);
+2026-12-30 14:12:29.087 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.087 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.087 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.banners.api.Banner\",\"setRefreshRate\",[\"Banner_Android\",30],\"119\"]]"] -> null in 0 ms
+2026-12-30 14:12:29.087 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["119","OK",[]]]);
+2026-12-30 14:12:29.094 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.095 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.095 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.banners.api.Banner\",\"setRefreshRate\",[\"Automatic_Banner\",30],\"120\"],[\"com.unity3d.services.core.api.Storage\",\"getKeys\",[\"PUBLIC\",\"player\",false],\"121\"],[\"c... -> null in 0 ms
+2026-12-30 14:12:29.095 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["120","OK",[]],["121","OK",[[]]],["122","OK",[[]]],["123","OK",[0]],["124","OK",[2147483647]]]);
+2026-12-30 14:12:29.096 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.097 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.097 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.DeviceInfo\",\"getScreenWidth\",[],\"125\"]]"] -> null in 0 ms
+2026-12-30 14:12:29.097 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["125","OK",[1334]]]);
+2026-12-30 14:12:29.102 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.103 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.103 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.DeviceInfo\",\"getScreenHeight\",[],\"126\"],[\"com.unity3d.services.core.api.DeviceInfo\",\"getConnectionType\",[],\"127\"],[\"com.unity3d.services.core.api.Device... -> null in 1 ms
+2026-12-30 14:12:29.103 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["126","OK",[750]],["127","OK",["cellular"]],["128","OK",[0]],["129","OK",[""]],["130","OK",[""]],["131","OK",[false]],["132","OK",[7]],["133","OK",[3]],...
+2026-12-30 14:12:29.112 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.112 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.112 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Storage\",\"getKeys\",[\"PUBLIC\",\"mediation\",false],\"158\"]]"] -> null in 0 ms
+2026-12-30 14:12:29.112 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["158","OK",[[]]]]);
+2026-12-30 14:12:29.115 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.115 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.115 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Request\",\"post\",[\"2\",\"https:\/\/auction-load.unityads.unity3d.com\/v6\/games\/5253776\/requests?idfi=a30d97b8-9f7e-4647-bd56-216d3b985a08&auid=&advertisingTra... -> null in 0 ms
+2026-12-30 14:12:29.115 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["159","OK",["2"]]]);
+2026-12-30 14:12:29.236 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleEvent(["REQUEST","COMPLETE","2","https:\/\/auction-load.unityads.unity3d.com\/v6\/games\/5253776\/requests?idfi=a30d97b8-9f7e-4647-bd56-216d3b985a08&auid=&advertis...
+2026-12-30 14:12:29.242 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.242 CapybaraC[10367:33478] I/UnityAds: com.unity3d.services.core.api.Sdk.logInfo() (line:-1) :: Setting new header bidding token
+2026-12-30 14:12:29.242 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.242 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Sdk\",\"logInfo\",[\"Setting new header bidding token\"],\"160\"]]"] -> null in 0 ms
+2026-12-30 14:12:29.242 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["160","OK",[]]]);
+2026-12-30 14:12:29.253 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.254 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.254 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.ads.api.Token\",\"createTokens\",[[\"CoQcMWxRT0hWVlU0QnlyeUM3ckd6bmI5ZzUwM204WmY4RGwwYmZmUTZZakc3cWVUY2todUFoa0pGYjZmMUJ4Qi8yZ29qWERYZ3FqbDFlS1BwWlpNNzUyMC9tVjlLTGNXR2hZMVY1... -> null in 1 ms
+2026-12-30 14:12:29.254 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["161","OK",[]],["162","OK",[]]]);
+2026-12-30 14:12:29.257 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.257 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.257 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Storage\",\"getKeys\",[\"PRIVATE\",\"session\",false],\"163\"]]"] -> null in 0 ms
+2026-12-30 14:12:29.257 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["163","OK",[[]]]]);
+2026-12-30 14:12:29.258 CapybaraC[10367:35113] W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+2026-12-30 14:12:29.260 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.260 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.260 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Preferences\",\"getString\",[\"com.Revenko.org.CapybaraAdventure_preferences\",\"IABTCF_CmpSdkVersion\"],\"164\"]]"] -> null in 0 ms
+2026-12-30 14:12:29.261 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["164","ERROR",["COULDNT_GET_VALUE","com.Revenko.org.CapybaraAdventure_preferences","IABTCF_CmpSdkVersion"]]]);
+2026-12-30 14:12:29.262 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.263 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.263 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Preferences\",\"getString\",[\"com.Revenko.org.CapybaraAdventure_preferences\",\"IABTCF_TCString\"],\"165\"],[\"com.unity3d.services.core.api.Preferences\",\"getStr... -> null in 0 ms
+2026-12-30 14:12:29.263 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["165","ERROR",["COULDNT_GET_VALUE","com.Revenko.org.CapybaraAdventure_preferences","IABTCF_TCString"]],["166","ERROR",["COULDNT_GET_VALUE","com.Revenko....
+2026-12-30 14:12:29.265 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.265 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.265 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Storage\",\"set\",[\"PRIVATE\",\"unifiedconfig.pii\",{\"advertisingTrackingId\":\"00000000-0000-0000-0000-000000000000\"}],\"167\"]]"] -> null in 0 ms
+2026-12-30 14:12:29.265 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["167","OK",["unifiedconfig.pii"]]]);
+2026-12-30 14:12:29.266 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.266 CapybaraC[10367:33478] I/UnityAds: com.unity3d.services.core.api.Sdk.logInfo() (line:-1) :: Webview started using the latest version
+2026-12-30 14:12:29.267 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.267 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Storage\",\"get\",[\"PRIVATE\",\"user.hasSentAvailabilityFeatures\"],\"168\"],[\"com.unity3d.services.core.api.Storage\",\"getKeys\",[\"PUBLIC\",\"mediation\",false... -> null in 0 ms
+2026-12-30 14:12:29.267 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["168","ERROR",["COULDNT_GET_VALUE","user.hasSentAvailabilityFeatures"]],["169","OK",[[]]],["170","OK",[]],["171","ERROR",["COULDNT_GET_VALUE","user.nonb...
+2026-12-30 14:12:29.268 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.269 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.269 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Storage\",\"get\",[\"PUBLIC\",\"user.nonBehavioral.value\"],\"172\"]]"] -> null in 0 ms
+2026-12-30 14:12:29.269 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["172","ERROR",["COULDNT_GET_VALUE","user.nonBehavioral.value"]]]);
+2026-12-30 14:12:29.271 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.272 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.272 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.DeviceInfo\",\"getConnectionType\",[],\"173\"],[\"com.unity3d.services.core.api.DeviceInfo\",\"getNetworkType\",[],\"174\"],[\"com.unity3d.services.core.api.DeviceI... -> null in 1 ms
+2026-12-30 14:12:29.273 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["173","OK",["cellular"]],["174","OK",[0]],["175","OK",[""]],["176","OK",[""]],["177","OK",[false]],["178","OK",[7]],["179","OK",[1334]],["180","OK",[750...
+2026-12-30 14:12:29.274 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.274 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.274 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.DeviceInfo\",\"getFreeSpace\",[\"EXTERNAL\"],\"186\"]]"] -> null in 0 ms
+2026-12-30 14:12:29.275 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["186","OK",[2147483647]]]);
+2026-12-30 14:12:29.278 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.278 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.278 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.DeviceInfo\",\"getRingerMode\",[],\"187\"]]"] -> null in 0 ms
+2026-12-30 14:12:29.278 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["187","OK",[2]]]);
+2026-12-30 14:12:29.294 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.294 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.294 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Request\",\"post\",[\"3\",\"https:\/\/httpkafka.unityads.unity3d.com\/v1\/events\",\"{\\\"common\\\":{\\\"client\\\":{\\\"gameId\\\":\\\"5253776\\\",\\\"testMode\\\... -> null in 0 ms
+2026-12-30 14:12:29.296 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["188","OK",["3"]]]);
+I/Unity: Initialized successfully!
+
+2026-12-30 14:12:29.327 CapybaraC[10367:33478] perf: 55 frames, main thread stalls 3 over 16.7 ms, 0 over 50 ms, longest 30.1 ms, runtime work 84 us avg, 411 us max | so far 17 s drawing, 14 stalls, 4 over 50 ms, longest 571.6 ms, work max 652 us
+2026-12-30 14:12:29.425 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleEvent(["REQUEST","COMPLETE","3","https:\/\/httpkafka.unityads.unity3d.com\/v1\/events","",200,[["X-Android-Selected-Transport","http\/1.1"],["Alt-Svc","h3=\":443\"...
+2026-12-30 14:12:29.427 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.427 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.428 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Storage\",\"set\",[\"PRIVATE\",\"user.hasSentAvailabilityFeatures\",true],\"189\"]]"] -> null in 0 ms
+2026-12-30 14:12:29.428 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["189","OK",["user.hasSentAvailabilityFeatures"]]]);
+2026-12-30 14:12:29.430 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:29.430 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:29.430 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Storage\",\"write\",[\"PRIVATE\"],\"190\"]]"] -> null in 0 ms
+2026-12-30 14:12:29.430 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["190","OK",["PRIVATE"]]]);
+2026-12-30 14:12:30.280 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:30.281 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:30.285 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Storage\",\"set\",[\"PRIVATE\",\"session.0becf3ea-8cf6-440a-9814-377421c5d132.ts\",1798639949239],\"191\"]]"] -> null in 4 ms
+2026-12-30 14:12:30.286 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["191","OK",["session.0becf3ea-8cf6-440a-9814-377421c5d132.ts"]]]);
+2026-12-30 14:12:30.292 CapybaraC[10367:33478] droid-web: webviewbridge.handleInvocation is public void com.unity3d.services.core.webview.bridge.WebViewBridgeInterface.handleInvocation(java.lang.String) throws org.json.JSONException on com.unity3d.services.core.webview.bridge.WebViewBridgeInterface
+2026-12-30 14:12:30.294 CapybaraC[10367:33478] droid-web: handleInvocation returned null
+2026-12-30 14:12:30.298 CapybaraC[10367:33478] droid-web: call webviewbridge.handleInvocation ["[[\"com.unity3d.services.core.api.Storage\",\"write\",[\"PRIVATE\"],\"192\"]]"] -> null in 6 ms
+2026-12-30 14:12:30.298 CapybaraC[10367:33478] droid-web: evaluate javascript:window.nativebridge.handleCallback([["192","OK",["PRIVATE"]]]);
+2026-12-30 14:12:30.327 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.2 ms, runtime work 63 us avg, 284 us max | so far 18 s drawing, 14 stalls, 4 over 50 ms, longest 571.6 ms, work max 652 us
+2026-12-30 14:12:31.332 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.4 ms, runtime work 68 us avg, 321 us max | so far 19 s drawing, 14 stalls, 4 over 50 ms, longest 571.6 ms, work max 652 us
+2026-12-30 14:12:32.335 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 25.6 ms, runtime work 65 us avg, 224 us max | so far 20 s drawing, 15 stalls, 4 over 50 ms, longest 571.6 ms, work max 652 us
+I/lx: EGL: 204 frames in 5.0 s (40.7 fps) through Metal, longest gap 231 ms
+2026-12-30 14:12:33.339 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 18.9 ms, runtime work 64 us avg, 148 us max | so far 21 s drawing, 16 stalls, 4 over 50 ms, longest 571.6 ms, work max 652 us
+lx: a condition wait has lasted 10 s; thread 0x16bf4b000 calls:
+lx:   at 0x104ba6b58 (not translated code: lxs_pthread_cond_wait+0x1f4 in CapybaraC)
+lx:   at libil2cpp.so+0xd69000
+lx:   stack libil2cpp.so+0xd69000
+lx:   stack libil2cpp.so+0xd26428
+lx:   stack libil2cpp.so+0xd263c0
+lx:   stack libil2cpp.so+0xd61260
+lx:   stack libil2cpp.so+0xd7de74
+lx:   stack libil2cpp.so+0xd2e27c
+2026-12-30 14:12:34.343 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.2 ms, runtime work 68 us avg, 187 us max | so far 22 s drawing, 16 stalls, 4 over 50 ms, longest 571.6 ms, work max 652 us
+2026-12-30 14:12:35.346 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 20.4 ms, runtime work 64 us avg, 144 us max | so far 23 s drawing, 17 stalls, 4 over 50 ms, longest 571.6 ms, work max 652 us
+2026-12-30 14:12:36.347 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 18.4 ms, runtime work 75 us avg, 437 us max | so far 24 s drawing, 18 stalls, 4 over 50 ms, longest 571.6 ms, work max 652 us
+2026-12-30 14:12:37.351 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 12.8 ms, runtime work 54 us avg, 90 us max | so far 25 s drawing, 18 stalls, 4 over 50 ms, longest 571.6 ms, work max 652 us
+I/lx: EGL: 240 frames in 5.0 s (47.8 fps) through Metal, longest gap 124 ms
+2026-12-30 14:12:37.888 CapybaraC[10367:33478] ax: check ok, 0 views hold painted text, 0 elements
+2026-12-30 14:12:38.353 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 17.5 ms, runtime work 67 us avg, 190 us max | so far 26 s drawing, 19 stalls, 4 over 50 ms, longest 571.6 ms, work max 652 us
+2026-12-30 14:12:39.354 CapybaraC[10367:33478] perf: 58 frames, main thread stalls 2 over 16.7 ms, 0 over 50 ms, longest 38.0 ms, runtime work 68 us avg, 203 us max | so far 27 s drawing, 21 stalls, 4 over 50 ms, longest 571.6 ms, work max 652 us
+2026-12-30 14:12:40.355 CapybaraC[10367:33478] perf: 58 frames, main thread stalls 2 over 16.7 ms, 0 over 50 ms, longest 17.5 ms, runtime work 92 us avg, 928 us max | so far 28 s drawing, 23 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:12:41.359 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 26.9 ms, runtime work 69 us avg, 336 us max | so far 29 s drawing, 24 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:12:42.365 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 17.6 ms, runtime work 67 us avg, 152 us max | so far 30 s drawing, 25 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+I/lx: EGL: 222 frames in 5.0 s (44.2 fps) through Metal, longest gap 197 ms
+2026-12-30 14:12:43.372 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 24.6 ms, runtime work 68 us avg, 189 us max | so far 31 s drawing, 26 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:12:44.376 CapybaraC[10367:33478] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 13.1 ms, runtime work 61 us avg, 140 us max | so far 32 s drawing, 26 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:12:45.381 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 17.5 ms, runtime work 61 us avg, 155 us max | so far 33 s drawing, 27 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:12:46.385 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 17.3 ms, runtime work 56 us avg, 116 us max | so far 34 s drawing, 28 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:12:47.389 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 17.7 ms, runtime work 79 us avg, 357 us max | so far 35 s drawing, 29 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+I/lx: EGL: 240 frames in 5.0 s (47.9 fps) through Metal, longest gap 113 ms
+2026-12-30 14:12:48.390 CapybaraC[10367:33478] perf: 58 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.0 ms, runtime work 57 us avg, 147 us max | so far 36 s drawing, 29 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:12:49.392 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 5 over 16.7 ms, 0 over 50 ms, longest 24.4 ms, runtime work 78 us avg, 877 us max | so far 37 s drawing, 34 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:12:50.395 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 2 over 16.7 ms, 0 over 50 ms, longest 23.5 ms, runtime work 58 us avg, 345 us max | so far 38 s drawing, 36 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:12:51.396 CapybaraC[10367:33478] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 17.3 ms, runtime work 60 us avg, 126 us max | so far 39 s drawing, 37 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:12:52.401 CapybaraC[10367:33478] perf: 58 frames, main thread stalls 2 over 16.7 ms, 0 over 50 ms, longest 37.4 ms, runtime work 57 us avg, 444 us max | so far 40 s drawing, 39 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+I/lx: EGL: 221 frames in 5.0 s (44.0 fps) through Metal, longest gap 114 ms
+2026-12-30 14:12:53.404 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 19.5 ms, runtime work 59 us avg, 133 us max | so far 41 s drawing, 40 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:12:54.412 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 2 over 16.7 ms, 0 over 50 ms, longest 21.6 ms, runtime work 72 us avg, 380 us max | so far 42 s drawing, 42 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:12:55.415 CapybaraC[10367:33478] perf: 58 frames, main thread stalls 3 over 16.7 ms, 0 over 50 ms, longest 18.3 ms, runtime work 64 us avg, 434 us max | so far 43 s drawing, 45 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:12:56.417 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 15.3 ms, runtime work 61 us avg, 252 us max | so far 44 s drawing, 45 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:12:57.422 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 20.4 ms, runtime work 45 us avg, 119 us max | so far 45 s drawing, 46 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+I/lx: EGL: 241 frames in 5.0 s (48.2 fps) through Metal, longest gap 75 ms
+2026-12-30 14:12:57.883 CapybaraC[10367:33805] droid-thread: pool-6-thread-7 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 14:12:57.883 CapybaraC[10367:33805] droid-thread: pool-6-thread-1 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 14:12:57.883 CapybaraC[10367:33805] droid-thread: pool-6-thread-8 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 14:12:57.884 CapybaraC[10367:33805] droid-thread: Thread-9 RUNNABLE
+2026-12-30 14:12:57.884 CapybaraC[10367:33805] droid-thread: UnityMain RUNNABLE
+    at com.unity3d.player.UnityPlayer.nativeRender(Native Method)
+    at com.unity3d.player.UnityPlayer.access$300(Unknown Source)
+    at com.unity3d.player.UnityPlayer$e$1.handleMessage(Unknown Source)
+    at android.os.Handler.dispatchMessage(Handler.java:82)
+    at android.os.Handler$Task.run(Handler.java)
+    at android.os.Looper.loop(Looper.java:43)
+    at com.unity3d.player.UnityPlayer$e.run(Unknown Source)
+2026-12-30 14:12:57.884 CapybaraC[10367:33805] droid-thread: Thread-19 RUNNABLE
+2026-12-30 14:12:57.884 CapybaraC[10367:33805] droid-thread: lab-threads RUNNABLE
+    at java.lang.Thread.internalGetStackTrace(Native Method)
+    at java.lang.Thread.getStackTrace(Thread.java:0)
+    at java.lang.Thread.getAllStackTraces(Thread.java:513)
+    at lab.droid.Droid$1.run(Droid.java:98)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 14:12:57.885 CapybaraC[10367:33805] droid-thread: pool-6-thread-2 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 14:12:57.885 CapybaraC[10367:33805] droid-thread: FinalizerDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:100)
+    at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:73)
+    at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:171)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 14:12:57.885 CapybaraC[10367:33805] droid-thread: droid-perf-watchdog TIMED_WAITING
+    at java.lang.Thread.internalSleep(Native Method)
+    at java.lang.Thread.sleep(Thread.java:1009)
+    at java.lang.Thread.sleep(Thread.java)
+    at lab.droid.ios.IosPerf.watch(IosPerf.java:45)
+    at lab.droid.ios.IosPerf.access$100(IosPerf.java:37)
+    at lab.droid.ios.IosPerf$2.run(IosPerf.java:35)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 14:12:57.885 CapybaraC[10367:33805] droid-thread: Thread-33 RUNNABLE
+2026-12-30 14:12:57.886 CapybaraC[10367:33805] droid-thread: Thread-34 RUNNABLE
+2026-12-30 14:12:57.886 CapybaraC[10367:33805] droid-thread: pool-6-thread-6 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 14:12:57.886 CapybaraC[10367:33805] droid-thread: FMODAudioDevice TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:37)
+    at lab.droid.ios.IosAudio$IPcm.write(IosAudio.java:304)
+    at android.media.AudioTrack.out(AudioTrack.java:65649)
+    at android.media.AudioTrack.write(AudioTrack.java)
+    at android.media.AudioTrack.write(AudioTrack.java:116)
+    at org.fmod.FMODAudioDevice.run(Unknown Source)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 14:12:57.886 CapybaraC[10367:33805] droid-thread: FinalizerWatchdogDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.waitForObject(Daemons.java)
+    at java.lang.Daemons$FinalizerWatchdogDaemon.run(Daemons.java:546605169)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 14:12:57.887 CapybaraC[10367:33805] droid-thread: UnityChoreographer WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.DelayQueue.take(DelayQueue.java:188)
+    at android.os.Looper.loop(Looper.java:43)
+    at android.os.HandlerThread.run(HandlerThread.java)
+2026-12-30 14:12:57.887 CapybaraC[10367:33805] droid-thread: main RUNNABLE
+    at org.robovm.apple.uikit.UIApplication.main(Native Method)
+    at org.robovm.apple.uikit.UIApplication.main(UIApplication.java:437)
+    at lab.droid.ios.Main.main(Main.java:118)
+2026-12-30 14:12:57.887 CapybaraC[10367:33805] droid-thread: pool-6-thread-3 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 14:12:57.887 CapybaraC[10367:33805] droid-thread: pool-6-thread-5 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 14:12:57.888 CapybaraC[10367:33805] droid-thread: ReferenceQueueDaemon WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Object.wait(Object.java:85)
+    at java.lang.Daemons$ReferenceQueueDaemon.run(Daemons.java:129)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 14:12:57.888 CapybaraC[10367:33805] droid-thread: Thread-17 RUNNABLE
+2026-12-30 14:12:57.888 CapybaraC[10367:33805] droid-thread: Thread-18 RUNNABLE
+2026-12-30 14:12:57.892 CapybaraC[10367:33805] droid-thread: OkHttp ConnectionPool TIMED_WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:2051)
+    at java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:433)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 14:12:57.892 CapybaraC[10367:33805] droid-thread: pool-6-thread-4 WAITING
+    at java.lang.Object.wait(Native Method)
+    at java.lang.Thread.parkFor(Thread.java:1199)
+    at sun.misc.Unsafe.park(Unsafe.java:394)
+    at java.util.concurrent.locks.LockSupport.park(LockSupport.java:157)
+    at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2017)
+    at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java)
+    at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1035)
+    at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1125)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java)
+    at java.lang.Thread.run(Thread.java)
+2026-12-30 14:12:58.427 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 2 over 16.7 ms, 0 over 50 ms, longest 17.9 ms, runtime work 55 us avg, 175 us max | so far 46 s drawing, 48 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:12:59.431 CapybaraC[10367:33478] perf: 58 frames, main thread stalls 3 over 16.7 ms, 0 over 50 ms, longest 33.6 ms, runtime work 64 us avg, 600 us max | so far 47 s drawing, 51 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:13:00.432 CapybaraC[10367:33478] perf: 58 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 17.1 ms, runtime work 60 us avg, 356 us max | so far 48 s drawing, 52 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:13:01.437 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 5 over 16.7 ms, 0 over 50 ms, longest 18.9 ms, runtime work 74 us avg, 334 us max | so far 49 s drawing, 57 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:13:02.440 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 14.5 ms, runtime work 51 us avg, 231 us max | so far 50 s drawing, 57 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+I/lx: EGL: 213 frames in 5.0 s (42.6 fps) through Metal, longest gap 152 ms
+2026-12-30 14:13:03.442 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 18.4 ms, runtime work 46 us avg, 145 us max | so far 51 s drawing, 58 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:13:04.447 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 19.1 ms, runtime work 52 us avg, 141 us max | so far 52 s drawing, 59 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:13:05.447 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 0 over 16.7 ms, 0 over 50 ms, longest 15.7 ms, runtime work 70 us avg, 567 us max | so far 53 s drawing, 59 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:13:06.451 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 6 over 16.7 ms, 0 over 50 ms, longest 21.9 ms, runtime work 57 us avg, 159 us max | so far 54 s drawing, 65 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:13:07.455 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 17.5 ms, runtime work 62 us avg, 206 us max | so far 55 s drawing, 66 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+I/lx: EGL: 231 frames in 5.0 s (46.2 fps) through Metal, longest gap 109 ms
+2026-12-30 14:13:08.459 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 7 over 16.7 ms, 0 over 50 ms, longest 20.1 ms, runtime work 73 us avg, 606 us max | so far 56 s drawing, 73 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:13:09.465 CapybaraC[10367:33478] perf: 60 frames, main thread stalls 7 over 16.7 ms, 0 over 50 ms, longest 26.2 ms, runtime work 61 us avg, 184 us max | so far 57 s drawing, 80 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:13:10.470 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 5 over 16.7 ms, 0 over 50 ms, longest 21.4 ms, runtime work 60 us avg, 236 us max | so far 58 s drawing, 85 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:13:11.476 CapybaraC[10367:33478] perf: 60 frames, main thread stalls 2 over 16.7 ms, 0 over 50 ms, longest 20.2 ms, runtime work 52 us avg, 215 us max | so far 59 s drawing, 87 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:13:12.480 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 6 over 16.7 ms, 0 over 50 ms, longest 23.5 ms, runtime work 53 us avg, 144 us max | so far 60 s drawing, 93 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+I/lx: EGL: 221 frames in 5.0 s (44.0 fps) through Metal, longest gap 117 ms
+2026-12-30 14:13:13.481 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 3 over 16.7 ms, 0 over 50 ms, longest 17.6 ms, runtime work 59 us avg, 306 us max | so far 61 s drawing, 96 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:13:14.481 CapybaraC[10367:33478] perf: 60 frames, main thread stalls 6 over 16.7 ms, 0 over 50 ms, longest 21.8 ms, runtime work 46 us avg, 121 us max | so far 62 s drawing, 102 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:13:15.483 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 4 over 16.7 ms, 0 over 50 ms, longest 20.5 ms, runtime work 49 us avg, 126 us max | so far 63 s drawing, 106 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:13:16.500 CapybaraC[10367:33478] perf: 61 frames, main thread stalls 3 over 16.7 ms, 0 over 50 ms, longest 23.5 ms, runtime work 54 us avg, 157 us max | so far 64 s drawing, 109 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+2026-12-30 14:13:17.522 CapybaraC[10367:33478] perf: 60 frames, main thread stalls 16 over 16.7 ms, 0 over 50 ms, longest 33.2 ms, runtime work 71 us avg, 213 us max | so far 65 s drawing, 125 stalls, 4 over 50 ms, longest 571.6 ms, work max 928 us
+I/lx: EGL: 220 frames in 5.0 s (43.9 fps) through Metal, longest gap 121 ms
+2026-12-30 14:13:18.522 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 8 over 16.7 ms, 0 over 50 ms, longest 27.0 ms, runtime work 112 us avg, 1618 us max | so far 66 s drawing, 133 stalls, 4 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:18.812 CapybaraC[10367:33478] perf: stall 244 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 244 ms
+2026-12-30 14:13:19.303 CapybaraC[10367:33478] perf: stall 221 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 221 ms
+2026-12-30 14:13:19.529 CapybaraC[10367:33478] perf: 33 frames, main thread stalls 5 over 16.7 ms, 2 over 50 ms, longest 244.4 ms, runtime work 60 us avg, 138 us max | so far 67 s drawing, 138 stalls, 6 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:20.540 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 13 over 16.7 ms, 0 over 50 ms, longest 28.9 ms, runtime work 71 us avg, 362 us max | so far 68 s drawing, 151 stalls, 6 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:21.543 CapybaraC[10367:33478] perf: 60 frames, main thread stalls 14 over 16.7 ms, 0 over 50 ms, longest 32.8 ms, runtime work 84 us avg, 823 us max | so far 69 s drawing, 165 stalls, 6 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:22.181 CapybaraC[10367:33478] perf: stall 140 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 140 ms
+2026-12-30 14:13:22.544 CapybaraC[10367:33478] perf: 52 frames, main thread stalls 7 over 16.7 ms, 1 over 50 ms, longest 140.4 ms, runtime work 54 us avg, 172 us max | so far 70 s drawing, 172 stalls, 7 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 186 frames in 5.0 s (37.2 fps) through Metal, longest gap 243 ms
+2026-12-30 14:13:23.547 CapybaraC[10367:33478] perf: 60 frames, main thread stalls 16 over 16.7 ms, 0 over 50 ms, longest 26.5 ms, runtime work 67 us avg, 288 us max | so far 71 s drawing, 188 stalls, 7 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:24.549 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 10 over 16.7 ms, 0 over 50 ms, longest 27.6 ms, runtime work 51 us avg, 124 us max | so far 72 s drawing, 198 stalls, 7 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:25.556 CapybaraC[10367:33478] perf: 61 frames, main thread stalls 16 over 16.7 ms, 0 over 50 ms, longest 28.8 ms, runtime work 66 us avg, 157 us max | so far 73 s drawing, 214 stalls, 7 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: frame 3000 shown on Metal (1334x750), middle pixel 41,95,121,255
+2026-12-30 14:13:26.562 CapybaraC[10367:33478] perf: 60 frames, main thread stalls 7 over 16.7 ms, 0 over 50 ms, longest 23.4 ms, runtime work 60 us avg, 175 us max | so far 74 s drawing, 221 stalls, 7 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:27.564 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 1 over 16.7 ms, 0 over 50 ms, longest 21.7 ms, runtime work 41 us avg, 103 us max | so far 75 s drawing, 222 stalls, 7 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:27.897 CapybaraC[10367:33805] droid-threads: 24 {FMODAudioDevice=1, FinalizerDaemon=1, FinalizerWatchdogDaemon=1, OkHttp ConnectionPool=1, ReferenceQueueDaemon=1, Thread-#=6, UnityChoreographer=1, UnityMain=1, droid-perf-watchdog=1, lab-threads=1, main=1, pool-#-thread-#=8}
+I/lx: EGL: 200 frames in 5.0 s (40.0 fps) through Metal, longest gap 162 ms
+2026-12-30 14:13:28.570 CapybaraC[10367:33478] perf: 60 frames, main thread stalls 6 over 16.7 ms, 0 over 50 ms, longest 24.9 ms, runtime work 47 us avg, 241 us max | so far 76 s drawing, 228 stalls, 7 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:29.345 CapybaraC[10367:33478] perf: stall 411 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 411 ms
+2026-12-30 14:13:29.512 CapybaraC[10367:33478] perf: stall 167 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 166 ms
+2026-12-30 14:13:29.571 CapybaraC[10367:33478] perf: 26 frames, main thread stalls 7 over 16.7 ms, 2 over 50 ms, longest 411.2 ms, runtime work 47 us avg, 120 us max | so far 77 s drawing, 235 stalls, 9 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:30.572 CapybaraC[10367:33478] perf: 57 frames, main thread stalls 6 over 16.7 ms, 0 over 50 ms, longest 26.0 ms, runtime work 49 us avg, 95 us max | so far 78 s drawing, 241 stalls, 9 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:30.844 CapybaraC[10367:33478] perf: stall 55 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 54 ms
+2026-12-30 14:13:31.191 CapybaraC[10367:33478] perf: stall 279 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 279 ms
+2026-12-30 14:13:31.587 CapybaraC[10367:33478] perf: 39 frames, main thread stalls 11 over 16.7 ms, 2 over 50 ms, longest 279.9 ms, runtime work 52 us avg, 124 us max | so far 79 s drawing, 252 stalls, 11 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:32.590 CapybaraC[10367:33478] perf: 56 frames, main thread stalls 19 over 16.7 ms, 0 over 50 ms, longest 39.0 ms, runtime work 112 us avg, 1010 us max | so far 80 s drawing, 271 stalls, 11 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 148 frames in 5.0 s (29.3 fps) through Metal, longest gap 446 ms
+2026-12-30 14:13:33.604 CapybaraC[10367:33478] perf: 58 frames, main thread stalls 20 over 16.7 ms, 0 over 50 ms, longest 38.9 ms, runtime work 57 us avg, 104 us max | so far 81 s drawing, 291 stalls, 11 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:33.870 CapybaraC[10367:33478] perf: stall 51 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 51 ms
+2026-12-30 14:13:34.819 CapybaraC[10367:33478] perf: stall 286 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 286 ms
+2026-12-30 14:13:34.819 CapybaraC[10367:33478] perf: 53 frames, main thread stalls 11 over 16.7 ms, 2 over 50 ms, longest 286.2 ms, runtime work 56 us avg, 225 us max | so far 82 s drawing, 302 stalls, 13 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:35.820 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 14 over 16.7 ms, 0 over 50 ms, longest 43.7 ms, runtime work 56 us avg, 171 us max | so far 83 s drawing, 316 stalls, 13 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:36.948 CapybaraC[10367:33478] perf: stall 428 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 428 ms
+2026-12-30 14:13:36.949 CapybaraC[10367:33478] perf: 42 frames, main thread stalls 16 over 16.7 ms, 1 over 50 ms, longest 428.8 ms, runtime work 61 us avg, 208 us max | so far 84 s drawing, 332 stalls, 14 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:37.953 CapybaraC[10367:33478] perf: 60 frames, main thread stalls 14 over 16.7 ms, 0 over 50 ms, longest 24.9 ms, runtime work 53 us avg, 182 us max | so far 85 s drawing, 346 stalls, 14 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 132 frames in 5.0 s (26.3 fps) through Metal, longest gap 439 ms
+2026-12-30 14:13:39.335 CapybaraC[10367:33478] perf: stall 393 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 393 ms
+2026-12-30 14:13:39.335 CapybaraC[10367:33478] perf: 60 frames, main thread stalls 8 over 16.7 ms, 1 over 50 ms, longest 393.5 ms, runtime work 48 us avg, 146 us max | so far 86 s drawing, 354 stalls, 15 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:40.340 CapybaraC[10367:33478] perf: 60 frames, main thread stalls 16 over 16.7 ms, 0 over 50 ms, longest 32.7 ms, runtime work 64 us avg, 144 us max | so far 87 s drawing, 370 stalls, 15 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:41.347 CapybaraC[10367:33478] perf: 61 frames, main thread stalls 18 over 16.7 ms, 0 over 50 ms, longest 32.1 ms, runtime work 66 us avg, 346 us max | so far 88 s drawing, 388 stalls, 15 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:42.090 CapybaraC[10367:33478] perf: stall 369 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 369 ms
+2026-12-30 14:13:42.350 CapybaraC[10367:33478] perf: 40 frames, main thread stalls 19 over 16.7 ms, 1 over 50 ms, longest 369.9 ms, runtime work 92 us avg, 277 us max | so far 89 s drawing, 407 stalls, 16 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 140 frames in 5.1 s (27.4 fps) through Metal, longest gap 533 ms
+2026-12-30 14:13:43.355 CapybaraC[10367:33478] perf: 61 frames, main thread stalls 23 over 16.7 ms, 0 over 50 ms, longest 30.3 ms, runtime work 66 us avg, 159 us max | so far 90 s drawing, 430 stalls, 16 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:44.363 CapybaraC[10367:33478] perf: 62 frames, main thread stalls 22 over 16.7 ms, 0 over 50 ms, longest 43.5 ms, runtime work 70 us avg, 169 us max | so far 91 s drawing, 452 stalls, 16 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:45.368 CapybaraC[10367:33478] perf: 60 frames, main thread stalls 19 over 16.7 ms, 0 over 50 ms, longest 32.9 ms, runtime work 73 us avg, 205 us max | so far 92 s drawing, 471 stalls, 16 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:46.369 CapybaraC[10367:33478] perf: 61 frames, main thread stalls 22 over 16.7 ms, 0 over 50 ms, longest 39.1 ms, runtime work 63 us avg, 321 us max | so far 93 s drawing, 493 stalls, 16 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:47.371 CapybaraC[10367:33478] perf: 59 frames, main thread stalls 16 over 16.7 ms, 0 over 50 ms, longest 28.1 ms, runtime work 71 us avg, 368 us max | so far 94 s drawing, 509 stalls, 16 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 216 frames in 5.0 s (43.1 fps) through Metal, longest gap 165 ms
+2026-12-30 14:13:48.384 CapybaraC[10367:33478] perf: 62 frames, main thread stalls 25 over 16.7 ms, 0 over 50 ms, longest 35.4 ms, runtime work 75 us avg, 417 us max | so far 95 s drawing, 534 stalls, 16 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:49.387 CapybaraC[10367:33478] perf: 61 frames, main thread stalls 20 over 16.7 ms, 0 over 50 ms, longest 29.9 ms, runtime work 62 us avg, 155 us max | so far 96 s drawing, 554 stalls, 16 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:50.397 CapybaraC[10367:33478] perf: 61 frames, main thread stalls 20 over 16.7 ms, 0 over 50 ms, longest 29.8 ms, runtime work 63 us avg, 136 us max | so far 97 s drawing, 574 stalls, 16 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:51.414 CapybaraC[10367:33478] perf: 63 frames, main thread stalls 20 over 16.7 ms, 0 over 50 ms, longest 28.1 ms, runtime work 65 us avg, 179 us max | so far 98 s drawing, 594 stalls, 16 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:52.436 CapybaraC[10367:33478] perf: 62 frames, main thread stalls 22 over 16.7 ms, 0 over 50 ms, longest 34.9 ms, runtime work 67 us avg, 257 us max | so far 99 s drawing, 616 stalls, 16 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 216 frames in 5.0 s (43.2 fps) through Metal, longest gap 179 ms
+2026-12-30 14:13:53.438 CapybaraC[10367:33478] perf: 61 frames, main thread stalls 19 over 16.7 ms, 0 over 50 ms, longest 30.5 ms, runtime work 64 us avg, 206 us max | so far 100 s drawing, 635 stalls, 16 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:54.452 CapybaraC[10367:33478] perf: 62 frames, main thread stalls 23 over 16.7 ms, 0 over 50 ms, longest 25.5 ms, runtime work 61 us avg, 210 us max | so far 101 s drawing, 658 stalls, 16 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:55.470 CapybaraC[10367:33478] perf: 63 frames, main thread stalls 26 over 16.7 ms, 0 over 50 ms, longest 38.1 ms, runtime work 63 us avg, 148 us max | so far 102 s drawing, 684 stalls, 16 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:56.475 CapybaraC[10367:33478] perf: 62 frames, main thread stalls 22 over 16.7 ms, 0 over 50 ms, longest 31.0 ms, runtime work 69 us avg, 263 us max | so far 103 s drawing, 706 stalls, 16 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:57.481 CapybaraC[10367:33478] perf: 62 frames, main thread stalls 29 over 16.7 ms, 0 over 50 ms, longest 46.7 ms, runtime work 71 us avg, 249 us max | so far 104 s drawing, 735 stalls, 16 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:57.904 CapybaraC[10367:33805] droid-threads: 25 {FMODAudioDevice=1, FinalizerDaemon=1, FinalizerWatchdogDaemon=1, ReferenceQueueDaemon=1, Thread-#=8, UnityChoreographer=1, UnityMain=1, droid-perf-watchdog=1, lab-threads=1, main=1, pool-#-thread-#=8}
+I/lx: EGL: 215 frames in 5.0 s (42.8 fps) through Metal, longest gap 149 ms
+2026-12-30 14:13:58.487 CapybaraC[10367:33478] perf: 62 frames, main thread stalls 25 over 16.7 ms, 0 over 50 ms, longest 34.9 ms, runtime work 58 us avg, 163 us max | so far 105 s drawing, 760 stalls, 16 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:13:59.490 CapybaraC[10367:33478] perf: 61 frames, main thread stalls 18 over 16.7 ms, 0 over 50 ms, longest 29.6 ms, runtime work 66 us avg, 285 us max | so far 106 s drawing, 778 stalls, 16 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:00.060 CapybaraC[10367:33478] perf: stall 70 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 70 ms
+2026-12-30 14:14:00.505 CapybaraC[10367:33478] perf: 62 frames, main thread stalls 23 over 16.7 ms, 1 over 50 ms, longest 70.7 ms, runtime work 63 us avg, 106 us max | so far 107 s drawing, 801 stalls, 17 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:01.523 CapybaraC[10367:33478] perf: 63 frames, main thread stalls 26 over 16.7 ms, 0 over 50 ms, longest 39.6 ms, runtime work 77 us avg, 494 us max | so far 108 s drawing, 827 stalls, 17 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:02.526 CapybaraC[10367:33478] perf: 61 frames, main thread stalls 22 over 16.7 ms, 0 over 50 ms, longest 34.8 ms, runtime work 68 us avg, 242 us max | so far 109 s drawing, 849 stalls, 17 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 209 frames in 5.0 s (41.7 fps) through Metal, longest gap 224 ms
+2026-12-30 14:14:03.536 CapybaraC[10367:33478] perf: 62 frames, main thread stalls 19 over 16.7 ms, 0 over 50 ms, longest 33.7 ms, runtime work 62 us avg, 198 us max | so far 110 s drawing, 868 stalls, 17 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:04.554 CapybaraC[10367:33478] perf: 62 frames, main thread stalls 28 over 16.7 ms, 0 over 50 ms, longest 31.5 ms, runtime work 66 us avg, 334 us max | so far 111 s drawing, 896 stalls, 17 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:05.565 CapybaraC[10367:33478] perf: 62 frames, main thread stalls 26 over 16.7 ms, 0 over 50 ms, longest 39.1 ms, runtime work 72 us avg, 360 us max | so far 112 s drawing, 922 stalls, 17 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:05.983 CapybaraC[10367:33478] perf: stall 207 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 207 ms
+2026-12-30 14:14:06.574 CapybaraC[10367:33478] perf: 49 frames, main thread stalls 19 over 16.7 ms, 1 over 50 ms, longest 207.9 ms, runtime work 62 us avg, 188 us max | so far 113 s drawing, 941 stalls, 18 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:07.582 CapybaraC[10367:33478] perf: 62 frames, main thread stalls 26 over 16.7 ms, 0 over 50 ms, longest 41.9 ms, runtime work 79 us avg, 786 us max | so far 114 s drawing, 967 stalls, 18 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 195 frames in 5.0 s (38.6 fps) through Metal, longest gap 384 ms
+2026-12-30 14:14:08.602 CapybaraC[10367:33478] perf: 62 frames, main thread stalls 27 over 16.7 ms, 0 over 50 ms, longest 30.0 ms, runtime work 67 us avg, 131 us max | so far 115 s drawing, 994 stalls, 18 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:09.614 CapybaraC[10367:33478] perf: 63 frames, main thread stalls 29 over 16.7 ms, 0 over 50 ms, longest 34.7 ms, runtime work 70 us avg, 197 us max | so far 116 s drawing, 1023 stalls, 18 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:09.862 CapybaraC[10367:33478] perf: stall 248 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 248 ms
+2026-12-30 14:14:10.631 CapybaraC[10367:33478] perf: 50 frames, main thread stalls 29 over 16.7 ms, 1 over 50 ms, longest 248.5 ms, runtime work 68 us avg, 160 us max | so far 117 s drawing, 1052 stalls, 19 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:11.633 CapybaraC[10367:33478] perf: 61 frames, main thread stalls 25 over 16.7 ms, 0 over 50 ms, longest 30.7 ms, runtime work 61 us avg, 179 us max | so far 118 s drawing, 1077 stalls, 19 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:12.642 CapybaraC[10367:33478] perf: 62 frames, main thread stalls 29 over 16.7 ms, 0 over 50 ms, longest 26.9 ms, runtime work 59 us avg, 203 us max | so far 119 s drawing, 1106 stalls, 19 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 196 frames in 5.1 s (38.6 fps) through Metal, longest gap 276 ms
+2026-12-30 14:14:13.652 CapybaraC[10367:33478] perf: 63 frames, main thread stalls 27 over 16.7 ms, 0 over 50 ms, longest 32.6 ms, runtime work 65 us avg, 247 us max | so far 120 s drawing, 1133 stalls, 19 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:14.655 CapybaraC[10367:33478] perf: 62 frames, main thread stalls 25 over 16.7 ms, 0 over 50 ms, longest 30.1 ms, runtime work 53 us avg, 88 us max | so far 121 s drawing, 1158 stalls, 19 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:15.664 CapybaraC[10367:33478] perf: 62 frames, main thread stalls 25 over 16.7 ms, 0 over 50 ms, longest 31.0 ms, runtime work 60 us avg, 325 us max | so far 122 s drawing, 1183 stalls, 19 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:16.677 CapybaraC[10367:33478] perf: 62 frames, main thread stalls 22 over 16.7 ms, 0 over 50 ms, longest 36.1 ms, runtime work 66 us avg, 213 us max | so far 123 s drawing, 1205 stalls, 19 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:17.687 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 31 over 16.7 ms, 0 over 50 ms, longest 33.2 ms, runtime work 61 us avg, 140 us max | so far 124 s drawing, 1236 stalls, 19 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 237 frames in 5.0 s (47.3 fps) through Metal, longest gap 112 ms
+2026-12-30 14:14:18.748 CapybaraC[10367:33478] perf: stall 130 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 130 ms
+2026-12-30 14:14:18.749 CapybaraC[10367:33478] perf: 60 frames, main thread stalls 25 over 16.7 ms, 1 over 50 ms, longest 130.6 ms, runtime work 69 us avg, 177 us max | so far 125 s drawing, 1261 stalls, 20 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:19.761 CapybaraC[10367:33478] perf: 62 frames, main thread stalls 23 over 16.7 ms, 0 over 50 ms, longest 37.4 ms, runtime work 57 us avg, 217 us max | so far 126 s drawing, 1284 stalls, 20 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:20.764 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 30 over 16.7 ms, 0 over 50 ms, longest 38.7 ms, runtime work 72 us avg, 220 us max | so far 127 s drawing, 1314 stalls, 20 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:21.767 CapybaraC[10367:33478] perf: 62 frames, main thread stalls 34 over 16.7 ms, 0 over 50 ms, longest 30.3 ms, runtime work 72 us avg, 583 us max | so far 128 s drawing, 1348 stalls, 20 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:22.777 CapybaraC[10367:33478] perf: 63 frames, main thread stalls 31 over 16.7 ms, 0 over 50 ms, longest 43.7 ms, runtime work 59 us avg, 111 us max | so far 129 s drawing, 1379 stalls, 20 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 210 frames in 5.0 s (41.6 fps) through Metal, longest gap 196 ms
+2026-12-30 14:14:23.790 CapybaraC[10367:33478] perf: 63 frames, main thread stalls 27 over 16.7 ms, 0 over 50 ms, longest 34.5 ms, runtime work 69 us avg, 156 us max | so far 130 s drawing, 1406 stalls, 20 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:24.800 CapybaraC[10367:33478] perf: 65 frames, main thread stalls 33 over 16.7 ms, 0 over 50 ms, longest 44.9 ms, runtime work 81 us avg, 311 us max | so far 131 s drawing, 1439 stalls, 20 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:25.802 CapybaraC[10367:33478] perf: 62 frames, main thread stalls 27 over 16.7 ms, 0 over 50 ms, longest 44.3 ms, runtime work 69 us avg, 271 us max | so far 132 s drawing, 1466 stalls, 20 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:26.807 CapybaraC[10367:33478] perf: 62 frames, main thread stalls 26 over 16.7 ms, 0 over 50 ms, longest 38.6 ms, runtime work 67 us avg, 201 us max | so far 133 s drawing, 1492 stalls, 20 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:27.822 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 32 over 16.7 ms, 0 over 50 ms, longest 36.3 ms, runtime work 76 us avg, 349 us max | so far 134 s drawing, 1524 stalls, 20 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:27.912 CapybaraC[10367:33805] droid-threads: 24 {FMODAudioDevice=1, FinalizerDaemon=1, FinalizerWatchdogDaemon=1, ReferenceQueueDaemon=1, Thread-#=7, UnityChoreographer=1, UnityMain=1, droid-perf-watchdog=1, lab-threads=1, main=1, pool-#-thread-#=8}
+I/lx: EGL: 194 frames in 5.0 s (38.5 fps) through Metal, longest gap 187 ms
+2026-12-30 14:14:28.830 CapybaraC[10367:33478] perf: 63 frames, main thread stalls 30 over 16.7 ms, 0 over 50 ms, longest 48.5 ms, runtime work 63 us avg, 163 us max | so far 135 s drawing, 1554 stalls, 20 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:29.832 CapybaraC[10367:33478] perf: 63 frames, main thread stalls 25 over 16.7 ms, 0 over 50 ms, longest 39.6 ms, runtime work 58 us avg, 205 us max | so far 136 s drawing, 1579 stalls, 20 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:30.025 CapybaraC[10367:33478] perf: stall 162 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 161 ms
+2026-12-30 14:14:30.865 CapybaraC[10367:33478] perf: stall 255 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 255 ms
+2026-12-30 14:14:30.866 CapybaraC[10367:33478] perf: 43 frames, main thread stalls 22 over 16.7 ms, 2 over 50 ms, longest 255.6 ms, runtime work 72 us avg, 246 us max | so far 137 s drawing, 1601 stalls, 22 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:31.895 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 34 over 16.7 ms, 0 over 50 ms, longest 45.8 ms, runtime work 89 us avg, 715 us max | so far 138 s drawing, 1635 stalls, 22 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:32.909 CapybaraC[10367:33478] perf: 63 frames, main thread stalls 26 over 16.7 ms, 0 over 50 ms, longest 33.7 ms, runtime work 56 us avg, 153 us max | so far 139 s drawing, 1661 stalls, 22 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 194 frames in 5.0 s (38.7 fps) through Metal, longest gap 237 ms
+2026-12-30 14:14:33.909 CapybaraC[10367:33478] perf: 60 frames, main thread stalls 23 over 16.7 ms, 0 over 50 ms, longest 24.7 ms, runtime work 46 us avg, 122 us max | so far 140 s drawing, 1684 stalls, 22 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:34.915 CapybaraC[10367:33478] perf: 62 frames, main thread stalls 16 over 16.7 ms, 0 over 50 ms, longest 27.0 ms, runtime work 51 us avg, 138 us max | so far 141 s drawing, 1700 stalls, 22 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:35.931 CapybaraC[10367:33478] perf: 63 frames, main thread stalls 24 over 16.7 ms, 0 over 50 ms, longest 29.6 ms, runtime work 55 us avg, 135 us max | so far 142 s drawing, 1724 stalls, 22 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:36.931 CapybaraC[10367:33478] perf: 62 frames, main thread stalls 22 over 16.7 ms, 0 over 50 ms, longest 23.8 ms, runtime work 53 us avg, 199 us max | so far 143 s drawing, 1746 stalls, 22 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:37.937 CapybaraC[10367:33478] perf: 61 frames, main thread stalls 23 over 16.7 ms, 0 over 50 ms, longest 32.6 ms, runtime work 60 us avg, 342 us max | so far 144 s drawing, 1769 stalls, 22 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 243 frames in 5.0 s (48.2 fps) through Metal, longest gap 117 ms
+2026-12-30 14:14:38.941 CapybaraC[10367:33478] perf: 63 frames, main thread stalls 30 over 16.7 ms, 0 over 50 ms, longest 35.4 ms, runtime work 54 us avg, 164 us max | so far 145 s drawing, 1799 stalls, 22 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:39.498 CapybaraC[10367:33478] perf: stall 102 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 102 ms
+2026-12-30 14:14:39.950 CapybaraC[10367:33478] perf: 57 frames, main thread stalls 21 over 16.7 ms, 1 over 50 ms, longest 102.7 ms, runtime work 58 us avg, 172 us max | so far 146 s drawing, 1820 stalls, 23 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:41.009 CapybaraC[10367:33478] perf: stall 251 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 251 ms
+2026-12-30 14:14:41.009 CapybaraC[10367:33478] perf: 52 frames, main thread stalls 20 over 16.7 ms, 1 over 50 ms, longest 251.4 ms, runtime work 50 us avg, 139 us max | so far 147 s drawing, 1840 stalls, 24 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:42.023 CapybaraC[10367:33478] perf: 63 frames, main thread stalls 26 over 16.7 ms, 0 over 50 ms, longest 27.9 ms, runtime work 53 us avg, 175 us max | so far 148 s drawing, 1866 stalls, 24 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: frame 6000 shown on Metal (1334x750), middle pixel 41,95,121,255
+2026-12-30 14:14:43.035 CapybaraC[10367:33478] perf: 62 frames, main thread stalls 28 over 16.7 ms, 0 over 50 ms, longest 32.9 ms, runtime work 63 us avg, 284 us max | so far 149 s drawing, 1894 stalls, 24 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 175 frames in 5.0 s (34.9 fps) through Metal, longest gap 318 ms
+2026-12-30 14:14:44.038 CapybaraC[10367:33478] perf: 63 frames, main thread stalls 32 over 16.7 ms, 0 over 50 ms, longest 46.7 ms, runtime work 79 us avg, 278 us max | so far 150 s drawing, 1926 stalls, 24 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:45.042 CapybaraC[10367:33478] perf: 63 frames, main thread stalls 33 over 16.7 ms, 0 over 50 ms, longest 39.6 ms, runtime work 62 us avg, 140 us max | so far 151 s drawing, 1959 stalls, 24 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:46.045 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 29 over 16.7 ms, 0 over 50 ms, longest 42.1 ms, runtime work 71 us avg, 547 us max | so far 152 s drawing, 1988 stalls, 24 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:47.052 CapybaraC[10367:33478] perf: 62 frames, main thread stalls 26 over 16.7 ms, 0 over 50 ms, longest 49.4 ms, runtime work 65 us avg, 626 us max | so far 153 s drawing, 2014 stalls, 24 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:48.057 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 31 over 16.7 ms, 0 over 50 ms, longest 36.6 ms, runtime work 64 us avg, 195 us max | so far 154 s drawing, 2045 stalls, 24 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 200 frames in 5.0 s (40.0 fps) through Metal, longest gap 218 ms
+2026-12-30 14:14:49.076 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 29 over 16.7 ms, 0 over 50 ms, longest 46.2 ms, runtime work 64 us avg, 200 us max | so far 155 s drawing, 2074 stalls, 24 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:50.084 CapybaraC[10367:33478] perf: 65 frames, main thread stalls 32 over 16.7 ms, 0 over 50 ms, longest 44.8 ms, runtime work 68 us avg, 184 us max | so far 156 s drawing, 2106 stalls, 24 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:50.350 CapybaraC[10367:33478] perf: stall 52 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 52 ms
+2026-12-30 14:14:50.868 CapybaraC[10367:33478] perf: stall 51 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 50 ms
+2026-12-30 14:14:51.097 CapybaraC[10367:33478] perf: 63 frames, main thread stalls 34 over 16.7 ms, 2 over 50 ms, longest 52.5 ms, runtime work 75 us avg, 221 us max | so far 157 s drawing, 2140 stalls, 26 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:51.610 CapybaraC[10367:33478] perf: stall 50 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 50 ms
+2026-12-30 14:14:52.101 CapybaraC[10367:33478] perf: 62 frames, main thread stalls 30 over 16.7 ms, 1 over 50 ms, longest 50.4 ms, runtime work 65 us avg, 152 us max | so far 158 s drawing, 2170 stalls, 27 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:52.898 CapybaraC[10367:33478] perf: stall 57 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 56 ms
+2026-12-30 14:14:53.087 CapybaraC[10367:33478] perf: stall 59 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 58 ms
+2026-12-30 14:14:53.122 CapybaraC[10367:33478] perf: 62 frames, main thread stalls 29 over 16.7 ms, 2 over 50 ms, longest 59.2 ms, runtime work 76 us avg, 197 us max | so far 159 s drawing, 2199 stalls, 29 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:53.284 CapybaraC[10367:33478] perf: stall 61 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 61 ms
+2026-12-30 14:14:53.394 CapybaraC[10367:33478] perf: stall 69 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 69 ms
+I/lx: EGL: 168 frames in 5.0 s (33.3 fps) through Metal, longest gap 681 ms
+2026-12-30 14:14:54.125 CapybaraC[10367:33478] perf: 61 frames, main thread stalls 27 over 16.7 ms, 2 over 50 ms, longest 69.7 ms, runtime work 73 us avg, 236 us max | so far 160 s drawing, 2226 stalls, 31 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:55.132 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 30 over 16.7 ms, 0 over 50 ms, longest 44.8 ms, runtime work 76 us avg, 788 us max | so far 161 s drawing, 2256 stalls, 31 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:55.427 CapybaraC[10367:33478] perf: stall 55 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 54 ms
+2026-12-30 14:14:56.141 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 30 over 16.7 ms, 1 over 50 ms, longest 55.1 ms, runtime work 74 us avg, 178 us max | so far 162 s drawing, 2286 stalls, 32 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:57.168 CapybaraC[10367:33478] perf: 66 frames, main thread stalls 33 over 16.7 ms, 0 over 50 ms, longest 40.4 ms, runtime work 80 us avg, 746 us max | so far 163 s drawing, 2319 stalls, 32 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:14:57.927 CapybaraC[10367:33805] droid-threads: 24 {FMODAudioDevice=1, FinalizerDaemon=1, FinalizerWatchdogDaemon=1, ReferenceQueueDaemon=1, Thread-#=7, UnityChoreographer=1, UnityMain=1, droid-perf-watchdog=1, lab-threads=1, main=1, pool-#-thread-#=8}
+2026-12-30 14:14:58.180 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 33 over 16.7 ms, 0 over 50 ms, longest 42.5 ms, runtime work 63 us avg, 231 us max | so far 164 s drawing, 2352 stalls, 32 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 193 frames in 5.0 s (38.5 fps) through Metal, longest gap 316 ms
+2026-12-30 14:14:59.188 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 28 over 16.7 ms, 0 over 50 ms, longest 32.7 ms, runtime work 55 us avg, 139 us max | so far 165 s drawing, 2380 stalls, 32 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:00.213 CapybaraC[10367:33478] perf: stall 181 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 180 ms
+2026-12-30 14:15:00.214 CapybaraC[10367:33478] perf: 60 frames, main thread stalls 24 over 16.7 ms, 1 over 50 ms, longest 181.3 ms, runtime work 57 us avg, 144 us max | so far 166 s drawing, 2404 stalls, 33 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:00.409 CapybaraC[10367:33478] perf: stall 60 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 59 ms
+2026-12-30 14:15:01.218 CapybaraC[10367:33478] perf: 63 frames, main thread stalls 30 over 16.7 ms, 1 over 50 ms, longest 60.6 ms, runtime work 76 us avg, 215 us max | so far 167 s drawing, 2434 stalls, 34 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:02.228 CapybaraC[10367:33478] perf: 65 frames, main thread stalls 29 over 16.7 ms, 0 over 50 ms, longest 42.0 ms, runtime work 81 us avg, 379 us max | so far 168 s drawing, 2463 stalls, 34 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:03.241 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 29 over 16.7 ms, 0 over 50 ms, longest 44.7 ms, runtime work 72 us avg, 305 us max | so far 169 s drawing, 2492 stalls, 34 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 200 frames in 5.0 s (39.7 fps) through Metal, longest gap 156 ms
+2026-12-30 14:15:04.249 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 28 over 16.7 ms, 0 over 50 ms, longest 35.6 ms, runtime work 55 us avg, 142 us max | so far 170 s drawing, 2520 stalls, 34 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:05.259 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 30 over 16.7 ms, 0 over 50 ms, longest 34.9 ms, runtime work 58 us avg, 156 us max | so far 171 s drawing, 2550 stalls, 34 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:05.959 CapybaraC[10367:33478] perf: stall 50 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 50 ms
+2026-12-30 14:15:06.036 CapybaraC[10367:33478] perf: stall 77 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 76 ms
+2026-12-30 14:15:06.267 CapybaraC[10367:33478] perf: 61 frames, main thread stalls 29 over 16.7 ms, 2 over 50 ms, longest 77.0 ms, runtime work 59 us avg, 137 us max | so far 172 s drawing, 2579 stalls, 36 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:07.277 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 26 over 16.7 ms, 0 over 50 ms, longest 30.0 ms, runtime work 62 us avg, 293 us max | so far 173 s drawing, 2605 stalls, 36 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:08.148 CapybaraC[10367:33478] perf: stall 364 ms = app code (taps, posts) 3 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 360 ms
+2026-12-30 14:15:08.281 CapybaraC[10367:33478] perf: 43 frames, main thread stalls 19 over 16.7 ms, 1 over 50 ms, longest 364.0 ms, runtime work 51 us avg, 117 us max | so far 174 s drawing, 2624 stalls, 37 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 213 frames in 5.0 s (42.5 fps) through Metal, longest gap 357 ms
+2026-12-30 14:15:09.286 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 26 over 16.7 ms, 0 over 50 ms, longest 28.5 ms, runtime work 63 us avg, 301 us max | so far 175 s drawing, 2650 stalls, 37 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:10.299 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 31 over 16.7 ms, 0 over 50 ms, longest 32.8 ms, runtime work 52 us avg, 109 us max | so far 176 s drawing, 2681 stalls, 37 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:11.323 CapybaraC[10367:33478] perf: 65 frames, main thread stalls 22 over 16.7 ms, 0 over 50 ms, longest 35.6 ms, runtime work 48 us avg, 95 us max | so far 177 s drawing, 2703 stalls, 37 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:12.027 CapybaraC[10367:33478] perf: stall 422 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 422 ms
+2026-12-30 14:15:12.343 CapybaraC[10367:33478] perf: 39 frames, main thread stalls 18 over 16.7 ms, 1 over 50 ms, longest 422.9 ms, runtime work 68 us avg, 595 us max | so far 178 s drawing, 2721 stalls, 38 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:13.025 CapybaraC[10367:33478] perf: stall 363 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 363 ms
+2026-12-30 14:15:13.352 CapybaraC[10367:33478] perf: 43 frames, main thread stalls 20 over 16.7 ms, 1 over 50 ms, longest 363.6 ms, runtime work 60 us avg, 179 us max | so far 179 s drawing, 2741 stalls, 39 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 197 frames in 5.0 s (39.3 fps) through Metal, longest gap 422 ms
+2026-12-30 14:15:14.364 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 31 over 16.7 ms, 0 over 50 ms, longest 43.9 ms, runtime work 59 us avg, 148 us max | so far 180 s drawing, 2772 stalls, 39 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:15.364 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 28 over 16.7 ms, 0 over 50 ms, longest 45.7 ms, runtime work 52 us avg, 163 us max | so far 181 s drawing, 2800 stalls, 39 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:16.375 CapybaraC[10367:33478] perf: 65 frames, main thread stalls 23 over 16.7 ms, 0 over 50 ms, longest 34.7 ms, runtime work 54 us avg, 196 us max | so far 182 s drawing, 2823 stalls, 39 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:17.388 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 34 over 16.7 ms, 0 over 50 ms, longest 46.9 ms, runtime work 62 us avg, 256 us max | so far 183 s drawing, 2857 stalls, 39 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:18.401 CapybaraC[10367:33478] perf: 65 frames, main thread stalls 32 over 16.7 ms, 0 over 50 ms, longest 36.4 ms, runtime work 57 us avg, 381 us max | so far 184 s drawing, 2889 stalls, 39 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 230 frames in 5.0 s (45.9 fps) through Metal, longest gap 98 ms
+2026-12-30 14:15:19.408 CapybaraC[10367:33478] perf: 63 frames, main thread stalls 33 over 16.7 ms, 0 over 50 ms, longest 39.7 ms, runtime work 61 us avg, 363 us max | so far 185 s drawing, 2922 stalls, 39 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:20.387 CapybaraC[10367:33478] perf: stall 60 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 59 ms
+2026-12-30 14:15:20.424 CapybaraC[10367:33478] perf: 65 frames, main thread stalls 32 over 16.7 ms, 1 over 50 ms, longest 60.4 ms, runtime work 70 us avg, 344 us max | so far 186 s drawing, 2954 stalls, 40 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:21.433 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 29 over 16.7 ms, 0 over 50 ms, longest 35.5 ms, runtime work 58 us avg, 204 us max | so far 187 s drawing, 2983 stalls, 40 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:22.457 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 33 over 16.7 ms, 0 over 50 ms, longest 44.7 ms, runtime work 60 us avg, 158 us max | so far 188 s drawing, 3016 stalls, 40 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:23.464 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 28 over 16.7 ms, 0 over 50 ms, longest 49.2 ms, runtime work 69 us avg, 405 us max | so far 189 s drawing, 3044 stalls, 40 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 216 frames in 5.0 s (43.1 fps) through Metal, longest gap 103 ms
+2026-12-30 14:15:24.479 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 30 over 16.7 ms, 0 over 50 ms, longest 40.5 ms, runtime work 62 us avg, 312 us max | so far 190 s drawing, 3074 stalls, 40 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:25.494 CapybaraC[10367:33478] perf: 65 frames, main thread stalls 31 over 16.7 ms, 0 over 50 ms, longest 47.6 ms, runtime work 59 us avg, 137 us max | so far 191 s drawing, 3105 stalls, 40 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:26.507 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 29 over 16.7 ms, 0 over 50 ms, longest 28.1 ms, runtime work 46 us avg, 114 us max | so far 192 s drawing, 3134 stalls, 40 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:27.525 CapybaraC[10367:33478] perf: 65 frames, main thread stalls 28 over 16.7 ms, 0 over 50 ms, longest 31.4 ms, runtime work 53 us avg, 163 us max | so far 193 s drawing, 3162 stalls, 40 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:27.932 CapybaraC[10367:33805] droid-threads: 25 {FMODAudioDevice=1, FinalizerDaemon=1, FinalizerWatchdogDaemon=1, ReferenceQueueDaemon=1, Thread-#=8, UnityChoreographer=1, UnityMain=1, droid-perf-watchdog=1, lab-threads=1, main=1, pool-#-thread-#=8}
+2026-12-30 14:15:28.534 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 25 over 16.7 ms, 0 over 50 ms, longest 40.5 ms, runtime work 55 us avg, 136 us max | so far 194 s drawing, 3187 stalls, 40 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 228 frames in 5.0 s (45.5 fps) through Metal, longest gap 96 ms
+2026-12-30 14:15:29.555 CapybaraC[10367:33478] perf: 66 frames, main thread stalls 29 over 16.7 ms, 0 over 50 ms, longest 37.9 ms, runtime work 59 us avg, 265 us max | so far 195 s drawing, 3216 stalls, 40 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:30.557 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 23 over 16.7 ms, 0 over 50 ms, longest 28.2 ms, runtime work 49 us avg, 183 us max | so far 196 s drawing, 3239 stalls, 40 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:31.572 CapybaraC[10367:33478] perf: 65 frames, main thread stalls 29 over 16.7 ms, 0 over 50 ms, longest 36.1 ms, runtime work 53 us avg, 130 us max | so far 197 s drawing, 3268 stalls, 40 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:32.579 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 20 over 16.7 ms, 0 over 50 ms, longest 30.7 ms, runtime work 42 us avg, 118 us max | so far 198 s drawing, 3288 stalls, 40 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:33.141 CapybaraC[10367:33478] perf: stall 123 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 122 ms
+I/lx: EGL: 226 frames in 5.0 s (45.2 fps) through Metal, longest gap 132 ms
+2026-12-30 14:15:33.587 CapybaraC[10367:33478] perf: 57 frames, main thread stalls 27 over 16.7 ms, 1 over 50 ms, longest 123.0 ms, runtime work 53 us avg, 129 us max | so far 199 s drawing, 3315 stalls, 41 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:34.622 CapybaraC[10367:33478] perf: 65 frames, main thread stalls 28 over 16.7 ms, 0 over 50 ms, longest 45.4 ms, runtime work 55 us avg, 140 us max | so far 200 s drawing, 3343 stalls, 41 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:35.018 CapybaraC[10367:33478] perf: stall 58 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 58 ms
+2026-12-30 14:15:35.639 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 32 over 16.7 ms, 1 over 50 ms, longest 58.6 ms, runtime work 60 us avg, 151 us max | so far 201 s drawing, 3375 stalls, 42 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:36.038 CapybaraC[10367:33478] perf: stall 322 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 322 ms
+2026-12-30 14:15:36.643 CapybaraC[10367:33478] perf: 46 frames, main thread stalls 16 over 16.7 ms, 1 over 50 ms, longest 322.8 ms, runtime work 51 us avg, 170 us max | so far 202 s drawing, 3391 stalls, 43 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:37.650 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 22 over 16.7 ms, 0 over 50 ms, longest 24.7 ms, runtime work 63 us avg, 633 us max | so far 203 s drawing, 3413 stalls, 43 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 216 frames in 5.0 s (43.1 fps) through Metal, longest gap 315 ms
+2026-12-30 14:15:38.652 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 24 over 16.7 ms, 0 over 50 ms, longest 31.8 ms, runtime work 48 us avg, 163 us max | so far 204 s drawing, 3437 stalls, 43 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:39.656 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 25 over 16.7 ms, 0 over 50 ms, longest 42.9 ms, runtime work 51 us avg, 146 us max | so far 205 s drawing, 3462 stalls, 43 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:40.666 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 29 over 16.7 ms, 0 over 50 ms, longest 39.8 ms, runtime work 54 us avg, 159 us max | so far 206 s drawing, 3491 stalls, 43 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:41.298 CapybaraC[10367:33478] perf: stall 55 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 54 ms
+2026-12-30 14:15:41.682 CapybaraC[10367:33478] perf: 65 frames, main thread stalls 30 over 16.7 ms, 1 over 50 ms, longest 55.0 ms, runtime work 53 us avg, 158 us max | so far 207 s drawing, 3521 stalls, 44 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:42.697 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 27 over 16.7 ms, 0 over 50 ms, longest 32.5 ms, runtime work 48 us avg, 104 us max | so far 208 s drawing, 3548 stalls, 44 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 234 frames in 5.0 s (46.7 fps) through Metal, longest gap 83 ms
+2026-12-30 14:15:43.708 CapybaraC[10367:33478] perf: 65 frames, main thread stalls 26 over 16.7 ms, 0 over 50 ms, longest 40.2 ms, runtime work 55 us avg, 374 us max | so far 209 s drawing, 3574 stalls, 44 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:44.725 CapybaraC[10367:33478] perf: 65 frames, main thread stalls 25 over 16.7 ms, 0 over 50 ms, longest 29.7 ms, runtime work 45 us avg, 136 us max | so far 210 s drawing, 3599 stalls, 44 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:45.732 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 31 over 16.7 ms, 0 over 50 ms, longest 38.7 ms, runtime work 54 us avg, 195 us max | so far 211 s drawing, 3630 stalls, 44 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:46.736 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 29 over 16.7 ms, 0 over 50 ms, longest 39.1 ms, runtime work 48 us avg, 135 us max | so far 212 s drawing, 3659 stalls, 44 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:47.755 CapybaraC[10367:33478] perf: 65 frames, main thread stalls 23 over 16.7 ms, 0 over 50 ms, longest 35.4 ms, runtime work 47 us avg, 103 us max | so far 213 s drawing, 3682 stalls, 44 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 236 frames in 5.0 s (47.1 fps) through Metal, longest gap 71 ms
+2026-12-30 14:15:48.770 CapybaraC[10367:33478] perf: 65 frames, main thread stalls 22 over 16.7 ms, 0 over 50 ms, longest 28.2 ms, runtime work 43 us avg, 110 us max | so far 214 s drawing, 3704 stalls, 44 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:49.323 CapybaraC[10367:33478] perf: stall 67 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 66 ms
+2026-12-30 14:15:49.778 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 30 over 16.7 ms, 1 over 50 ms, longest 67.0 ms, runtime work 69 us avg, 371 us max | so far 215 s drawing, 3734 stalls, 45 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:50.793 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 32 over 16.7 ms, 0 over 50 ms, longest 41.7 ms, runtime work 53 us avg, 126 us max | so far 216 s drawing, 3766 stalls, 45 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:51.420 CapybaraC[10367:33478] perf: stall 394 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 394 ms
+2026-12-30 14:15:51.804 CapybaraC[10367:33478] perf: 41 frames, main thread stalls 16 over 16.7 ms, 1 over 50 ms, longest 394.4 ms, runtime work 39 us avg, 69 us max | so far 217 s drawing, 3782 stalls, 46 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:52.805 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 22 over 16.7 ms, 0 over 50 ms, longest 37.3 ms, runtime work 44 us avg, 140 us max | so far 218 s drawing, 3804 stalls, 46 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 179 frames in 5.0 s (35.7 fps) through Metal, longest gap 392 ms
+2026-12-30 14:15:53.900 CapybaraC[10367:33478] perf: stall 123 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 123 ms
+2026-12-30 14:15:53.900 CapybaraC[10367:33478] perf: 63 frames, main thread stalls 29 over 16.7 ms, 1 over 50 ms, longest 123.6 ms, runtime work 48 us avg, 180 us max | so far 219 s drawing, 3833 stalls, 47 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: frame 9000 shown on Metal (1334x750), middle pixel 41,95,121,255
+2026-12-30 14:15:54.907 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 31 over 16.7 ms, 0 over 50 ms, longest 47.3 ms, runtime work 50 us avg, 156 us max | so far 220 s drawing, 3864 stalls, 47 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:55.238 CapybaraC[10367:33478] perf: stall 57 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 56 ms
+2026-12-30 14:15:55.291 CapybaraC[10367:33478] perf: stall 53 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 53 ms
+2026-12-30 14:15:55.853 CapybaraC[10367:33478] perf: stall 52 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 51 ms
+2026-12-30 14:15:55.911 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 26 over 16.7 ms, 3 over 50 ms, longest 57.7 ms, runtime work 73 us avg, 378 us max | so far 221 s drawing, 3890 stalls, 50 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:55.974 CapybaraC[10367:33478] perf: stall 51 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 51 ms
+2026-12-30 14:15:56.529 CapybaraC[10367:33478] perf: stall 51 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 50 ms
+2026-12-30 14:15:56.916 CapybaraC[10367:33478] perf: 63 frames, main thread stalls 28 over 16.7 ms, 2 over 50 ms, longest 51.5 ms, runtime work 62 us avg, 125 us max | so far 222 s drawing, 3918 stalls, 52 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:57.929 CapybaraC[10367:33478] perf: 65 frames, main thread stalls 30 over 16.7 ms, 0 over 50 ms, longest 42.0 ms, runtime work 52 us avg, 167 us max | so far 223 s drawing, 3948 stalls, 52 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:57.937 CapybaraC[10367:33805] droid-threads: 25 {FMODAudioDevice=1, FinalizerDaemon=1, FinalizerWatchdogDaemon=1, ReferenceQueueDaemon=1, Thread-#=8, UnityChoreographer=1, UnityMain=1, droid-perf-watchdog=1, lab-threads=1, main=1, pool-#-thread-#=8}
+I/lx: EGL: 199 frames in 5.0 s (39.4 fps) through Metal, longest gap 290 ms
+2026-12-30 14:15:58.942 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 27 over 16.7 ms, 0 over 50 ms, longest 36.5 ms, runtime work 47 us avg, 146 us max | so far 224 s drawing, 3975 stalls, 52 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:15:59.944 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 30 over 16.7 ms, 0 over 50 ms, longest 47.2 ms, runtime work 53 us avg, 127 us max | so far 225 s drawing, 4005 stalls, 52 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:16:00.357 CapybaraC[10367:33478] perf: stall 61 ms = app code (taps, posts) 1 ms (inflating 0 ms, 0 layouts), frame pass 1 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 58 ms
+2026-12-30 14:16:00.410 CapybaraC[10367:33478] perf: stall 53 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 53 ms
+2026-12-30 14:16:01.038 CapybaraC[10367:33478] perf: stall 244 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 244 ms
+2026-12-30 14:16:01.038 CapybaraC[10367:33478] perf: 55 frames, main thread stalls 27 over 16.7 ms, 3 over 50 ms, longest 244.3 ms, runtime work 73 us avg, 937 us max | so far 226 s drawing, 4032 stalls, 55 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:16:02.049 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 23 over 16.7 ms, 0 over 50 ms, longest 29.9 ms, runtime work 46 us avg, 128 us max | so far 227 s drawing, 4055 stalls, 55 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:16:03.052 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 27 over 16.7 ms, 0 over 50 ms, longest 29.8 ms, runtime work 41 us avg, 108 us max | so far 228 s drawing, 4082 stalls, 55 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 220 frames in 5.0 s (43.9 fps) through Metal, longest gap 256 ms
+2026-12-30 14:16:04.080 CapybaraC[10367:33478] perf: 66 frames, main thread stalls 32 over 16.7 ms, 0 over 50 ms, longest 40.8 ms, runtime work 51 us avg, 140 us max | so far 229 s drawing, 4114 stalls, 55 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:16:04.339 CapybaraC[10367:33478] perf: stall 55 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 54 ms
+2026-12-30 14:16:05.098 CapybaraC[10367:33478] perf: 65 frames, main thread stalls 29 over 16.7 ms, 1 over 50 ms, longest 55.1 ms, runtime work 81 us avg, 1411 us max | so far 230 s drawing, 4143 stalls, 56 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:16:05.918 CapybaraC[10367:33478] perf: stall 359 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 359 ms
+2026-12-30 14:16:05.969 CapybaraC[10367:33478] perf: stall 51 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 51 ms
+2026-12-30 14:16:06.025 CapybaraC[10367:33478] perf: stall 55 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 54 ms
+2026-12-30 14:16:06.134 CapybaraC[10367:33478] perf: 44 frames, main thread stalls 21 over 16.7 ms, 3 over 50 ms, longest 359.6 ms, runtime work 64 us avg, 115 us max | so far 231 s drawing, 4164 stalls, 59 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:16:07.157 CapybaraC[10367:33478] perf: 66 frames, main thread stalls 32 over 16.7 ms, 0 over 50 ms, longest 49.4 ms, runtime work 66 us avg, 722 us max | so far 232 s drawing, 4196 stalls, 59 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:16:08.159 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 36 over 16.7 ms, 0 over 50 ms, longest 45.6 ms, runtime work 51 us avg, 127 us max | so far 233 s drawing, 4232 stalls, 59 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 206 frames in 5.0 s (40.9 fps) through Metal, longest gap 348 ms
+2026-12-30 14:16:09.163 CapybaraC[10367:33478] perf: 63 frames, main thread stalls 32 over 16.7 ms, 0 over 50 ms, longest 47.9 ms, runtime work 49 us avg, 145 us max | so far 234 s drawing, 4264 stalls, 59 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:16:10.178 CapybaraC[10367:33478] perf: 65 frames, main thread stalls 29 over 16.7 ms, 0 over 50 ms, longest 47.2 ms, runtime work 47 us avg, 137 us max | so far 235 s drawing, 4293 stalls, 59 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:16:10.418 CapybaraC[10367:33478] perf: stall 53 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 52 ms
+2026-12-30 14:16:11.183 CapybaraC[10367:33478] perf: 63 frames, main thread stalls 30 over 16.7 ms, 1 over 50 ms, longest 53.1 ms, runtime work 56 us avg, 112 us max | so far 236 s drawing, 4323 stalls, 60 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:16:12.183 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 30 over 16.7 ms, 1 over 50 ms, longest 60.9 ms, runtime work 73 us avg, 307 us max | so far 237 s drawing, 4353 stalls, 61 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:16:13.219 CapybaraC[10367:33478] perf: 60 frames, main thread stalls 29 over 16.7 ms, 3 over 50 ms, longest 139.8 ms, runtime work 56 us avg, 179 us max | so far 238 s drawing, 4382 stalls, 64 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 227 frames in 5.0 s (45.4 fps) through Metal, longest gap 130 ms
+2026-12-30 14:16:14.223 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 31 over 16.7 ms, 0 over 50 ms, longest 44.3 ms, runtime work 46 us avg, 103 us max | so far 239 s drawing, 4413 stalls, 64 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:16:15.233 CapybaraC[10367:33478] perf: 65 frames, main thread stalls 33 over 16.7 ms, 0 over 50 ms, longest 28.6 ms, runtime work 47 us avg, 154 us max | so far 240 s drawing, 4446 stalls, 64 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:16:16.245 CapybaraC[10367:33478] perf: 54 frames, main thread stalls 25 over 16.7 ms, 1 over 50 ms, longest 192.4 ms, runtime work 47 us avg, 129 us max | so far 241 s drawing, 4471 stalls, 65 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:16:17.259 CapybaraC[10367:33478] perf: 65 frames, main thread stalls 34 over 16.7 ms, 0 over 50 ms, longest 26.2 ms, runtime work 44 us avg, 162 us max | so far 242 s drawing, 4505 stalls, 65 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:16:18.268 CapybaraC[10367:33478] perf: 65 frames, main thread stalls 29 over 16.7 ms, 0 over 50 ms, longest 36.2 ms, runtime work 45 us avg, 132 us max | so far 243 s drawing, 4534 stalls, 65 over 50 ms, longest 571.6 ms, work max 1618 us
+I/lx: EGL: 212 frames in 5.0 s (42.4 fps) through Metal, longest gap 181 ms
+2026-12-30 14:16:19.274 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 31 over 16.7 ms, 0 over 50 ms, longest 41.2 ms, runtime work 45 us avg, 119 us max | so far 244 s drawing, 4565 stalls, 65 over 50 ms, longest 571.6 ms, work max 1618 us
+2026-12-30 14:16:20.279 CapybaraC[10367:33478] perf: 64 frames, main thread stalls 28 over 16.7 ms, 0 over 50 ms, longest 43.4 ms, runtime work 46 us avg, 101 us max | so far 245 s drawing, 4593 stalls, 65 over 50 ms, longest 571.6 ms, work max 1618 us
