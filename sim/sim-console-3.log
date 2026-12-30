@@ -1,0 +1,42 @@
+2026-12-30 00:35:57.512 LifeCheck[67729:387814] perf: probe on
+2026-12-30 00:35:57.656 LifeCheck[67729:387861] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-30 00:35:57.656 LifeCheck[67729:387861] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-30 00:35:57.658 LifeCheck[67729:387861] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@7340540)
+2026-12-30 00:35:57.658 LifeCheck[67729:387861] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@7340120)
+2026-12-30 00:35:57.695 LifeCheck[67729:387861] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-30 00:35:57.696 LifeCheck[67729:387861] netcheck: KeyStore BKS ok (0 entries)
+2026-12-30 00:35:57.986 LifeCheck[67729:387814] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-30 00:35:58.128 LifeCheck[67729:387861] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-30 00:35:58.139 LifeCheck[67729:387814] droid: data in this app's own folder
+2026-12-30 00:35:58.152 LifeCheck[67729:387814] droid: locale en_US
+2026-12-30 00:35:58.153 LifeCheck[67729:387814] droid: start lab.lifecheck density 3.0 screen 1206x2334
+2026-12-30 00:35:58.201 LifeCheck[67729:387814] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-30 00:35:58.207 LifeCheck[67729:387814] droid-check: Locale methods: toLanguageTag | of 19 | toLanguageTag() = en-US
+2026-12-30 00:35:58.207 LifeCheck[67729:387814] droid-check: reflection stack arguments ok
+2026-12-30 00:35:58.209 LifeCheck[67729:387814] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-30 00:35:58.458 LifeCheck[67729:387814] droid: game controller 10 connected: Gamepad (player 1)
+2026-12-30 00:35:58.461 LifeCheck[67729:387814] I/lifecheck: life: created
+2026-12-30 00:35:58.461 LifeCheck[67729:387814] lifecheck: life: created
+2026-12-30 00:35:58.474 LifeCheck[67729:387814] I/lifecheck: launch 4; saved data ok (settings 3, file 3, database 3, external file 3, colour teal)
+2026-12-30 00:35:58.474 LifeCheck[67729:387814] lifecheck: launch 4; saved data ok (settings 3, file 3, database 3, external file 3, colour teal)
+2026-12-30 00:35:58.495 LifeCheck[67729:387814] I/lifecheck: life: started
+2026-12-30 00:35:58.495 LifeCheck[67729:387814] lifecheck: life: started
+2026-12-30 00:35:58.495 LifeCheck[67729:387814] droid: resume lab.lifecheck.MainActivity
+2026-12-30 00:35:58.495 LifeCheck[67729:387814] I/lifecheck: life: resumed
+2026-12-30 00:35:58.495 LifeCheck[67729:387814] lifecheck: life: resumed
+2026-12-30 00:35:58.499 LifeCheck[67729:387814] perf: first text measure on the main thread 0 ms
+2026-12-30 00:35:58.505 LifeCheck[67729:387875] perf: warmed the main font in 174 ms (background, from main())
+2026-12-30 00:35:58.586 LifeCheck[67729:387814] droid: app resume (lab.lifecheck.MainActivity)
+2026-12-30 00:35:58.590 LifeCheck[67729:387814] perf: first frame 2481499 ms after launch, 1077 ms after main()
+2026-12-30 00:35:58.590 LifeCheck[67729:387814] perf: startup (ms after main): app delegate 265, didFinishLaunching 475, native libraries 563, droid start 641, Application made 642, providers 642, Application.onCreate 694, window 714, MainActivity resumed 983, MainActivity.onCreate 985, first frame 1077
+2026-12-30 00:35:58.590 LifeCheck[67729:387814] perf: stall 154 ms = app code (taps, posts) 40 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 1 ms), drawing 21 ms (16 views), other 92 ms
+2026-12-30 00:35:58.590 LifeCheck[67729:387814] perf: flat views 15, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-30 00:35:58.687 LifeCheck[67729:387814] droid: window focus -> android.app.Activity$1
+objc[67729]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10d908310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10d134398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-30 00:35:59.069 LifeCheck[67729:387880] droid-mem: weak check: removed weak-map entry 200 of 200 still alive, dropped holding reference 200 of 200 still alive, cleared holding reference 200 of 200 still alive, plain weak reference 1 of 200 still alive
+2026-12-30 00:35:59.122 LifeCheck[67729:387814] perf: stall 84 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 84 ms
+2026-12-30 00:35:59.437 LifeCheck[67729:387814] perf: 4 frames, main thread stalls 6 over 16.7 ms, 2 over 50 ms, longest 154.4 ms, runtime work 94 us avg, 259 us max | so far 1 s drawing, 6 stalls, 2 over 50 ms, longest 154.4 ms, work max 259 us
+2026-12-30 00:36:00.713 LifeCheck[67729:387814] ax: check ok, 2 views hold painted text, 17 elements
+2026-12-30 00:36:02.222 LifeCheck[67729:387875] perf: warmed fallback fonts in 714 ms (background), each ms: 106 52 11 6 4 9 0 14 5 7 1 0 1 58 0 0 0 0
+2026-12-30 00:36:03.258 LifeCheck[67729:387814] perf: text input warmed in 17 ms
+2026-12-30 00:36:06.334 LifeCheck[67729:387814] ax: first ask from accessibility, 3 elements

@@ -1,0 +1,192 @@
+# Life Check (ci/droid/lifecheck): everyday use on iPhone. Saved data across a restart and an update over the top,
+# Android's lifecycle order when the app goes to the background and comes back, iPhone's notification and camera
+# prompts (one allowed, one refused: the app must hear each answer), a notification tapped from the background opening
+# the app on its screen, then a 30-minute run (screens opened and closed every second, pictures drawn, files and rows
+# written) with the app sent away and back every 5 minutes, memory watched throughout (mem.txt, sim.md's memory line).
+# norecord
+# env: LAB_LEAKS=1
+wait 3
+shot start
+expect Launch 1
+expect Saved data: first launch
+expect Life order: ok
+# iPhone's notification prompt (Android 13's permission): Allow
+tapon Ask notifications
+wait 3
+shot notification-prompt
+ui notification-prompt
+trytap Allow
+wait 3
+# (once more, in case the Simulator refused the first tap: nothing happens if the prompt has gone)
+trytap Allow
+wait 2
+expect Notifications permission: granted
+logexpect notifications prompt answered: allowed
+# the camera prompt: Don't Allow (the curly apostrophe of iPhone's button is matched by the rest of its words)
+tapon Ask camera
+wait 3
+shot camera-prompt
+trytap t Allow
+wait 3
+trytap t Allow
+wait 2
+expect Camera permission: not granted
+logexpect camera prompt answered: not allowed
+expect Life order: ok
+# to the background and back: onPause, onStop, the screen-hidden memory trim, then onRestart, onStart, onResume
+away
+wait 8
+back
+wait 3
+shot back
+expect Life order: ok
+expect restarted 1
+expect Trim memory: 1 times, last level 20
+logexpect life: stopped
+logexpect life: restarted
+# a notification, tapped while the app is in front: iPhone shows the banner over the app, its tap runs the content intent
+tapon Notify
+wait 1
+shot banner-inapp
+# the banner sits just under the status bar (about 10% down on an iPhone 17)
+tap 50% 10%
+wait 3
+logexpect : tap -> activity
+expect Opened from notification: yes, 1 time
+# and from the background: posted 3 s after the tap, so it comes while Settings is in front
+tapon Notify soon
+away
+wait 4
+shot banner
+tap 50% 10%
+wait 1
+tap 50% 10%
+wait 4
+shot opened
+expect Opened from notification: yes, 2 times
+logexpect : tap -> activity
+# quit and start again: everything saved is still there
+relaunch
+wait 8
+shot relaunched
+expect Launch 2
+expect Saved data: ok
+expect Notifications permission: granted
+expect Camera permission: not granted
+# a newer version installed over it (as an update does): still there
+update
+wait 8
+shot updated
+expect Launch 3
+expect Saved data: ok
+expect Life order: ok
+# the long run: about 30 minutes, away and back every 5
+memory before-churn
+tapon Start churn
+wait 5
+# round 1 of 6
+# round 1 of 5
+wait 58
+# round 2 of 5
+wait 58
+# round 3 of 5
+wait 58
+# round 4 of 5
+wait 58
+# round 5 of 5
+wait 58
+memory churn
+away
+wait 10
+back
+wait 3
+# round 2 of 6
+# round 1 of 5
+wait 58
+# round 2 of 5
+wait 58
+# round 3 of 5
+wait 58
+# round 4 of 5
+wait 58
+# round 5 of 5
+wait 58
+memory churn
+away
+wait 10
+back
+wait 3
+# round 3 of 6
+# round 1 of 5
+wait 58
+# round 2 of 5
+wait 58
+# round 3 of 5
+wait 58
+# round 4 of 5
+wait 58
+# round 5 of 5
+wait 58
+memory churn
+away
+wait 10
+back
+wait 3
+# round 4 of 6
+# round 1 of 5
+wait 58
+# round 2 of 5
+wait 58
+# round 3 of 5
+wait 58
+# round 4 of 5
+wait 58
+# round 5 of 5
+wait 58
+memory churn
+away
+wait 10
+back
+wait 3
+# round 5 of 6
+# round 1 of 5
+wait 58
+# round 2 of 5
+wait 58
+# round 3 of 5
+wait 58
+# round 4 of 5
+wait 58
+# round 5 of 5
+wait 58
+memory churn
+away
+wait 10
+back
+wait 3
+# round 6 of 6
+# round 1 of 5
+wait 58
+# round 2 of 5
+wait 58
+# round 3 of 5
+wait 58
+# round 4 of 5
+wait 58
+# round 5 of 5
+wait 58
+memory churn
+away
+wait 10
+back
+wait 3
+shot after-churn
+ui after-churn
+expect Churn:
+expect Life order: ok
+memory end
+# and once more after all that: the saved data
+relaunch
+wait 8
+expect Launch 4
+expect Saved data: ok

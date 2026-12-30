@@ -1,0 +1,45 @@
+2026-12-30 00:01:27.570 LifeCheck[34089:95957] perf: probe on
+2026-12-30 00:01:27.673 LifeCheck[34089:96025] Loading class 'java.util.logging.ConsoleHandler' failed
+2026-12-30 00:01:27.674 LifeCheck[34089:96025] java.lang.ClassNotFoundException: java.util.logging.ConsoleHandler
+2026-12-30 00:01:27.688 LifeCheck[34089:96025] netcheck: CertPathValidator PKIX ok (java.security.cert.CertPathValidator@b73f180)
+2026-12-30 00:01:27.688 LifeCheck[34089:96025] netcheck: CertificateFactory X509 ok (java.security.cert.CertificateFactory@b745d50)
+2026-12-30 00:01:27.784 LifeCheck[34089:96025] netcheck: KeyStore AndroidCAStore ok (161 entries)
+2026-12-30 00:01:27.784 LifeCheck[34089:96025] netcheck: KeyStore BKS ok (0 entries)
+2026-12-30 00:01:27.871 LifeCheck[34089:95957] You've implemented -[<UIApplicationDelegate> application:didReceiveRemoteNotification:fetchCompletionHandler:], but you still need to add "remote-notification" to the list of your supported UIBackgroundModes in your Info.plist.
+2026-12-30 00:01:27.949 LifeCheck[34089:96025] netcheck: trust manager com.android.org.conscrypt.TrustManagerImpl issuers=161
+2026-12-30 00:01:28.002 LifeCheck[34089:95957] droid: data in this app's own folder
+2026-12-30 00:01:28.013 LifeCheck[34089:95957] droid: locale en_US
+2026-12-30 00:01:28.014 LifeCheck[34089:95957] droid: start lab.lifecheck density 3.0 screen 1206x2334
+2026-12-30 00:01:28.062 LifeCheck[34089:95957] droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+2026-12-30 00:01:28.069 LifeCheck[34089:95957] droid-check: Locale methods: toLanguageTag | of 19 | toLanguageTag() = en-US
+2026-12-30 00:01:28.069 LifeCheck[34089:95957] droid-check: reflection stack arguments ok
+2026-12-30 00:01:28.070 LifeCheck[34089:95957] droid: content frame 0,62 402x778 of 402x874 points
+2026-12-30 00:01:28.306 LifeCheck[34089:95957] droid: game controller 10 connected: Gamepad (player 1)
+2026-12-30 00:01:28.310 LifeCheck[34089:95957] I/lifecheck: life: created
+2026-12-30 00:01:28.310 LifeCheck[34089:95957] lifecheck: life: created
+2026-12-30 00:01:28.321 LifeCheck[34089:95957] I/lifecheck: launch 2; saved data ok (settings 1, file 1, database 1, external file 1, colour teal)
+2026-12-30 00:01:28.322 LifeCheck[34089:95957] lifecheck: launch 2; saved data ok (settings 1, file 1, database 1, external file 1, colour teal)
+2026-12-30 00:01:28.343 LifeCheck[34089:95957] I/lifecheck: life: started
+2026-12-30 00:01:28.343 LifeCheck[34089:95957] lifecheck: life: started
+2026-12-30 00:01:28.343 LifeCheck[34089:95957] droid: resume lab.lifecheck.MainActivity
+2026-12-30 00:01:28.344 LifeCheck[34089:95957] I/lifecheck: life: resumed
+2026-12-30 00:01:28.344 LifeCheck[34089:95957] lifecheck: life: resumed
+2026-12-30 00:01:28.348 LifeCheck[34089:95957] perf: first text measure on the main thread 0 ms
+2026-12-30 00:01:28.380 LifeCheck[34089:96043] perf: warmed the main font in 86 ms (background, from main())
+2026-12-30 00:01:28.424 LifeCheck[34089:95957] droid: app resume (lab.lifecheck.MainActivity)
+2026-12-30 00:01:28.427 LifeCheck[34089:95957] perf: first frame 411337 ms after launch, 858 ms after main()
+2026-12-30 00:01:28.427 LifeCheck[34089:95957] perf: startup (ms after main): app delegate 89, didFinishLaunching 303, native libraries 378, droid start 445, Application made 445, providers 445, Application.onCreate 499, window 513, MainActivity resumed 775, MainActivity.onCreate 776, first frame 858
+2026-12-30 00:01:28.427 LifeCheck[34089:95957] perf: stall 143 ms = app code (taps, posts) 41 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 1 ms), drawing 22 ms (16 views), other 79 ms
+2026-12-30 00:01:28.427 LifeCheck[34089:95957] perf: flat views 15, turned real: children 1, touches 0, fade or turn 0, moving 0, overlap 0, used directly 0
+2026-12-30 00:01:28.511 LifeCheck[34089:95957] perf: stall 59 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 59 ms
+2026-12-30 00:01:28.512 LifeCheck[34089:95957] droid: window focus -> android.app.Activity$1
+objc[34089]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x111578310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x111600398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-30 00:01:28.926 LifeCheck[34089:96048] droid-mem: weak check: removed weak-map entry 200 of 200 still alive, dropped holding reference 200 of 200 still alive, cleared holding reference 200 of 200 still alive, plain weak reference 1 of 200 still alive
+2026-12-30 00:01:28.950 LifeCheck[34089:95957] perf: stall 94 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 94 ms
+2026-12-30 00:01:29.286 LifeCheck[34089:95957] perf: 3 frames, main thread stalls 5 over 16.7 ms, 3 over 50 ms, longest 143.5 ms, runtime work 80 us avg, 149 us max | so far 1 s drawing, 5 stalls, 3 over 50 ms, longest 143.5 ms, work max 149 us
+2026-12-30 00:01:30.573 LifeCheck[34089:95957] ax: check ok, 2 views hold painted text, 17 elements
+2026-12-30 00:01:31.968 LifeCheck[34089:96043] perf: warmed fallback fonts in 584 ms (background), each ms: 71 44 8 7 2 6 1 7 5 11 1 1 3 1 0 0 3 0
+2026-12-30 00:01:33.103 LifeCheck[34089:95957] perf: text input warmed in 15 ms
+2026-12-30 00:01:39.232 LifeCheck[34089:95957] perf: stall 366 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 366 ms
+2026-12-30 00:01:39.293 LifeCheck[34089:95957] ax: first ask from accessibility, 3 elements
+2026-12-30 00:01:39.493 LifeCheck[34089:95957] perf: stall 190 ms = app code (taps, posts) 0 ms (inflating 0 ms, 0 layouts), frame pass 0 ms (measure+layout 0 ms), drawing 0 ms (0 views), other 190 ms
