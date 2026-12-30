@@ -1,0 +1,73 @@
+APK2IPA missing-parts feedback v1
+app: AdAway | package org.adaway | version 6.1.4 | sdk 26-33
+converter: 87e7c62e9a | 2026-12-30 02:51 UTC | https://github.com/duckyisc00l/apk-to-ipa-lab/actions/runs/52665886726
+summary: 0 Android parts called but not translated; 7 native libraries; 99.7% of Android uses covered; IPA built
+verdict: Stopped by: nothing; it ran with no errors and no missing parts on the test run.
+reached-not-called:
+  android.view.FrameMetrics.getMetric()
+  android.view.Window.removeOnFrameMetricsAvailableListener()
+  android.app.Activity.requestDragAndDropPermissions()
+  android.content.res.Resources.parseBundleExtra()
+  android.graphics.Paint.isElegantTextHeight()
+  android.view.KeyEvent.getKeyData()
+  android.widget.TextView.getTextClassifier()
+  android.widget.TextView.setTextClassifier()
+  android.app.Activity.onMultiWindowModeChanged()
+  android.app.ActivityManager.getProcessesInErrorState()
+  android.app.AppComponentFactory.instantiateActivity()
+  android.app.AppComponentFactory.instantiateApplication()
+  android.app.AppComponentFactory.instantiateProvider()
+  android.app.AppComponentFactory.instantiateReceiver()
+  android.app.AppComponentFactory.instantiateService()
+  android.app.AppOpsManager.noteProxyOp()
+  android.app.ApplicationExitInfo.getImportance()
+  android.app.ApplicationExitInfo.getReason()
+  android.app.ApplicationExitInfo.getTimestamp()
+  android.app.ApplicationExitInfo.getTraceInputStream()
+  android.app.Notification$Builder.setLocusId()
+  android.app.SharedElementCallback$OnSharedElementsReadyListener.onSharedElementsReady()
+  android.content.res.Resources.getMovie()
+  android.content.res.Resources.getValue()
+  android.content.res.Resources.getValueForDensity()
+  android.content.res.Resources.parseBundleExtras()
+  android.database.AbstractWindowedCursor.hasWindow()
+  android.database.Cursor.getNotificationUris()
+  android.database.Cursor.setNotificationUris()
+  android.graphics.Bitmap.createBitmap()
+  android.graphics.drawable.AnimatedStateListDrawable.addTransition()
+  android.graphics.drawable.Drawable.onLayoutDirectionChanged()
+  android.graphics.drawable.Icon.createWithAdaptiveBitmapContentUri()
+  android.graphics.drawable.Icon.getResPackage()
+  android.graphics.drawable.Icon.getUri()
+  android.graphics.drawable.Icon.setTintMode()
+  android.os.Debug.startMethodTracingSampling()
+  android.security.KeyChain.createInstallIntent()
+  android.text.method.MetaKeyKeyListener.adjustMetaAfterKeypress()
+  android.view.DisplayCutout.<init>
+  ... and 36 more
+missing-classes:
+  android.view.FrameMetrics (16)
+  android.app.ApplicationExitInfo (5)
+  android.database.AbstractWindowedCursor (2)
+  android.graphics.drawable.AnimatedStateListDrawable (2)
+  android.app.ActivityManager$ProcessErrorStateInfo (1)
+  android.app.SharedElementCallback$OnSharedElementsReadyListener (1)
+  android.security.KeyChain (1)
+  android.view.PixelCopy (1)
+  android.view.textclassifier.TextClassificationManager (1)
+  android.view.textclassifier.TextClassifier (1)
+java:
+  backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+native:
+  libc++_shared.so
+  libcrypto.so
+  libsentry-android.so
+  libsentry.so
+  libssl.so
+  libtcpdump_exec.so
+  libwebserver_exec.so
+iphone-parts:
+  VPN
+kept-to-apple:
+  Quick settings tile
+end

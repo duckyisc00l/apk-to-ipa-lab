@@ -1,0 +1,37 @@
+RoboVM has detected that you are running on a slow HDD. Please consider mounting a RAM disk.
+To create a 2GB RAM disk, run this in your terminal:
+SIZE=2048 ; diskutil erasevolume HFS+ 'RoboVM RAM Disk' `hdiutil attach -nomount ram://$((SIZE * 2048))`
+See http://docs.robovm.com/ for more info
+Warning: android.view.DragAndDropPermissions is a phantom class!
+Warning: android.view.textclassifier.TextClassification is a phantom class!
+Warning: android.view.textclassifier.TextClassification$Request is a phantom class!
+Warning: android.view.textclassifier.TextLanguage is a phantom class!
+Warning: android.view.textclassifier.TextLanguage$Request is a phantom class!
+Warning: android.view.textclassifier.TextLinks is a phantom class!
+Warning: android.view.textclassifier.TextLinks$Request is a phantom class!
+Warning: android.view.textclassifier.SelectionEvent is a phantom class!
+Warning: android.view.textclassifier.TextClassifierEvent is a phantom class!
+Warning: android.view.textclassifier.ConversationActions is a phantom class!
+Warning: android.view.textclassifier.ConversationActions$Request is a phantom class!
+Warning: android.view.textclassifier.TextSelection is a phantom class!
+Warning: android.view.textclassifier.TextSelection$Request is a phantom class!
+Warning: android.app.ApplicationExitInfo$AnrInfo is a phantom class!
+Warning: android.app.SharedElementCallback is a phantom class!
+Warning: android.graphics.drawable.DrawableContainer$DrawableContainerState is a phantom class!
+Warning: android.security.KeyChainAliasCallback is a phantom class!
+Warning: android.security.AppUriAuthenticationPolicy is a phantom class!
+Warning: android.security.KeyChainException is a phantom class!
+Warning: android.view.PixelCopy$Request is a phantom class!
+Warning: android.view.PixelCopy$Result is a phantom class!
+Warning: android.view.textclassifier.TextClassificationContext is a phantom class!
+Warning: android.view.textclassifier.TextClassificationSessionFactory is a phantom class!
+Warning: android.view.textclassifier.TextClassifier$EntityConfig is a phantom class!
+Warning: android.annotation.SuppressLint is a phantom class!
+Warning: io.sentry.compose.viewhierarchy.ComposeViewHierarchyExporter is a phantom class!
+Warning: io.sentry.compose.gestures.ComposeGestureTargetLocator is a phantom class!
+Warning: org.conscrypt.ConscryptHostnameVerifier is a phantom class!
+Warning: org.bouncycastle.jsse.BCSSLParameters is a phantom class!
+Warning: org.bouncycastle.jsse.BCSSLSocket is a phantom class!
+Warning: org.bouncycastle.jsse.provider.BouncyCastleJsseProvider is a phantom class!
+Warning: org.openjsse.net.ssl.OpenJSSE is a phantom class!
+ld: warning: ignoring duplicate libraries: '-lsqlite3'
