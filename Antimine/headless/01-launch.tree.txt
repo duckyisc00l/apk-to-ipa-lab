@@ -1,0 +1,74 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffffbfe
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view ConstraintLayout [0,0 1170x2289]
+              scroll ScrollView [48,113 1074x2063]
+                view LinearLayout [0,0 1074x2063]
+                  label MaterialTextView [60,96 368x71] "ANTIMINE"
+                    image [12,5 60x60] img=mine.png tint=#ff49454f
+                  view MaterialCardView #new_game_card [48,215 978x300]
+                    view LinearLayout [0,0 978x300]
+                      button MaterialButton #continueGame [12,12 954x144] "START"
+                        image [60,42 60x60] img=play.png tint=#ffffffff
+                      button MaterialButton #newGameShow [0,156 978x144] "NEW GAME"
+                        image [60,42 60x60] img=more.png tint=#ff6750a4
+                  view Space [48,515 978x36]
+                  view MaterialCardView #settings_card [48,551 978x432]
+                    view LinearLayout [0,0 978x432]
+                      view FrameLayout [0,0 978x144]
+                        button MaterialButton #themes [0,0 978x144] "THEMES"
+                          image [60,42 60x60] img=themes.png tint=#ff6750a4
+                        image AppCompatImageView #newThemesIcon [810,36 168x72] img=new_icon.png tint=#ff49454f
+                      button MaterialButton #controls [0,144 978x144] "CONTROLS"
+                        image [60,42 60x60] img=controls.png tint=#ff6750a4
+                      button MaterialButton #settings [0,288 978x144] "SETTINGS"
+                        image [60,42 60x60] img=settings.png tint=#ff6750a4
+                  view Space [48,983 978x36]
+                  view MaterialCardView #history_card [48,1019 978x288]
+                    view LinearLayout [0,0 978x288]
+                      button MaterialButton #stats [0,0 978x144] "STATISTICS"
+                        image [60,42 60x60] img=stats.png tint=#ff6750a4
+                      button MaterialButton #previousGames [0,144 978x144] "PREVIOUS GAMES"
+                        image [60,42 60x60] img=old_games.png tint=#ff6750a4
+                  view Space [48,1307 978x36]
+                  view MaterialCardView #other_card [48,1343 978x576]
+                    view LinearLayout [0,0 978x576]
+                      view FrameLayout #removeAdsRoot [0,0 978x144]
+                        button MaterialButton #removeAds [0,0 978x144] "DONATION"
+                          image [60,42 60x60] img=remove_ads.png tint=#ff6750a4
+                      button MaterialButton #tutorial [0,144 978x144] "TUTORIAL"
+                        image [60,42 60x60] img=tutorial.png tint=#ff6750a4
+                      button MaterialButton #language [0,288 978x144] "LANGUAGE"
+                        image [60,42 60x60] img=translate.png tint=#ff6750a4
+                      button MaterialButton #about [0,432 978x144] "ABOUT"
+                        image [60,42 60x60] img=info.png tint=#ff6750a4
+
+# drawn (screen position and size)
+text 'ANTIMINE' [192,205 282x60]
+image [120,214 60x60]
+text 'START' [252,379 132x42]
+image [168,382 60x60]
+text 'NEW GAME' [240,523 219x42]
+image [156,526 60x60]
+text 'THEMES' [240,703 167x42]
+image [156,706 60x60]
+image [954,700 72x72]
+text 'CONTROLS' [240,847 215x42]
+image [156,850 60x60]
+text 'SETTINGS' [240,991 198x42]
+image [156,994 60x60]
+text 'STATISTICS' [240,1171 233x42]
+image [156,1174 60x60]
+text 'PREVIOUS GAMES' [240,1315 352x42]
+image [156,1318 60x60]
+text 'DONATION' [240,1500 210x42]
+image [156,1498 60x60]
+text 'TUTORIAL' [240,1639 196x42]
+image [156,1642 60x60]
+text 'LANGUAGE' [240,1783 218x42]
+image [156,1786 60x60]
+text 'ABOUT' [240,1927 137x42]
+image [156,1930 60x60]
