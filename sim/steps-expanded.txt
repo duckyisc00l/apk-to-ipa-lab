@@ -1,0 +1,19 @@
+# Capybara Adventure (Unity 2021.3 il2cpp, landscape). The title screen has HERO at about 31% across and PLAY at
+# about 69%, both 80% down (Dec 23 run 33: the tap at 31% opened HERO UPGRADE). Press PLAY, then tap to jump.
+landscape
+area app
+wait 20
+shot 0-start
+tap 69% 80%
+wait 6
+shot 1-after-play
+tap 50% 50%
+wait 2
+tap 50% 50%
+wait 2
+tap 50% 50%
+wait 2
+shot 2-jumping
+moving 3
+wait 5
+shot 3-later
