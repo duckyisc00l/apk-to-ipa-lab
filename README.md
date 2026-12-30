@@ -19,7 +19,7 @@ _Last updated 2026-12-30. Not yet confirmed on a real iPhone: every number here 
 
 - **Android apps (Java/Kotlin):** of 210 open-source apps tried on the Linux test bench, 196 show their first screen (93%) and 186 run with no error logged (89%). Median tap response 2 ms, 60 fps (the bench's own timing, not an iPhone's).
 - Flutter: 8 of 9 test apps run in the iPhone Simulator. React Native: 5 of 5.
-- Unity: converted by the one-tap converter (Dec 30). All 6 test games start in the iPhone Simulator from it: Pendulum, Jump Ball and Capybara Adventure play, the 32-bit Flappy Bird reaches its Get Ready screen, and Charades and Sandwired were only watched starting. Capybara quits after about 5 minutes when its ads keep failing.
+- Unity: converted by the one-tap converter (Dec 30). All 6 test games start in the iPhone Simulator from it: Pendulum, Jump Ball and Capybara Adventure play, the 32-bit Flappy Bird reaches its Get Ready screen, and Charades and Sandwired were only watched starting. Capybara keeps playing past Game Over (18 minutes watched) now that its ads start.
 - Unreal Engine 5: converted by the one-tap converter (Dec 30). Horse Poker plays a full hand in the iPhone Simulator from it; USPSA Match starts there and plays on the Linux test bench.
 - Godot: Dice Roller and Merge 2048 play in the iPhone Simulator. Godot, GameMaker and LÖVE games are converted by the one-tap converter.
 - Unity games now draw through Metal in the Simulator: 26 to 55 fps there (Pendulum 26, Charades and Sandwired about 53, Flappy Bird 51). Godot and other engines still draw only a few frames a second in the Simulator; real speed needs a real iPhone.
