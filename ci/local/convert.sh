@@ -8,7 +8,7 @@
 #   AI_API_KEY turns on the optional AI fill-in (Java/Kotlin apps; off unless set). The key is never written to disk.
 #   OFFLINE=1 makes the app run with no internet, as a phone in airplane mode (Java/Kotlin apps; licence and sign-in
 #   checks still fail, as they would offline)
-# Writes <out>/<Name>.ipa, and for Java/Kotlin apps <out>/<Name>-missing-parts.md. Lines starting "PROGRESS <0-100>"
+# Writes <out>/<Name>.ipa, and for Java/Kotlin apps <out>/<Name>-missing-parts.md (and <Name>-report-for-developer.txt, the part one may choose to share). Lines starting "PROGRESS <0-100>"
 # and "STEPS <n>" are for the apps' progress bar; on failure, "PROBLEM <title>" and "FIX <what to do>" say what went
 # wrong in plain words (ci/local/explain.py, rules in ci/local/problems.json). Exit 0: IPA made; 3: this kind of app needs the online converter (the
 # reason is printed on a line starting "ONLINE"); anything else: it failed (see <out>/<Name>-log.txt).
@@ -85,6 +85,7 @@ droid() {
   "$LAB/ci/droid/build.sh" "" "$N" "$W/out" gaps-ios > /dev/null 2>&1 || "$LAB/ci/droid/build.sh" "" "$N" "$W/out" gaps > /dev/null 2>&1 || true
   cp "$IPA" "$DEST/$N.ipa"
   [ -f "$W/out/gaps.md" ] && cp "$W/out/gaps.md" "$DEST/$N-missing-parts.md"
+  python3 "$LAB/ci/report/share.py" "$W/out" "$DEST/$N-report-for-developer.txt" > /dev/null 2>&1 || true   # what the person may choose to share
   [ -f "$W/out/ai-fill.md" ] && cp "$W/out/ai-fill.md" "$DEST/$N-ai-fill.md"
   cp "$W/out/robovm-ipa.log" "$DEST/$N-iphone-compile.log" 2>/dev/null || true
 }

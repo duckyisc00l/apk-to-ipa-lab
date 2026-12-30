@@ -1,0 +1,23 @@
+# AntennaPod with a real HTTPS podcast feed (feeds.simplecast.com failed on a real iPhone with an SSL handshake error,
+# Dec 30): add it by its address, then look at the feed page and its cover pictures. Health builds also log
+# "tlsprobe:" handshakes (Health.tlsProbe).
+wait 12
+trytap Allow
+shot home
+tapon Subscriptions
+wait 2
+tapon Add podcast
+wait 3
+tapon Add podcast by RSS address
+wait 2
+trytap RSS address
+type https://feeds.simplecast.com/qm_9xx0g
+wait 1
+tapon Confirm
+wait 20
+shot feed
+ui feed
+trytap Subscribe
+wait 10
+shot subscribed
+ui subscribed

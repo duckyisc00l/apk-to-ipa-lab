@@ -1,0 +1,27 @@
+name: test-release
+run-name: "Phone test IPAs from run ${{ inputs.run }}"
+# Puts the IPAs a run left as artifacts (natives-batch's ipa-NAME) on one release, so a phone can download them with a
+# plain link: the artifacts themselves need a GitHub sign-in and come zipped.
+on:
+  workflow_dispatch:
+    inputs:
+      run: { description: "id of the run whose ipa-* artifacts to publish", required: true }
+      tag: { default: "iphone-test", description: "release to put them on (made if missing; files of the same name are replaced)" }
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: { GH_TOKEN: "${{ github.token }}", RUN: "${{ inputs.run }}", TAG: "${{ inputs.tag }}", REPO: "${{ github.repository }}" }
+    steps:
+      - run: |
+          set -e
+          case "$RUN" in *[!0-9]*|"") echo "::error::run must be a number"; exit 1;; esac
+          case "$TAG" in *[!A-Za-z0-9._-]*|"") echo "::error::tag: letters, digits, . _ - only"; exit 1;; esac
+          mkdir -p out && gh run download "$RUN" -R "$REPO" -p 'ipa-*' -D out
+          ls out/*/*.ipa
+          gh release view "$TAG" -R "$REPO" >/dev/null 2>&1 || gh release create "$TAG" -R "$REPO" --prerelease --title "iPhone test builds" --notes "Unsigned test IPAs with the phone check (take a screenshot while using one). Sideload with SideStore or LiveContainer."
+          gh release upload "$TAG" -R "$REPO" --clobber out/*/*.ipa
+          gh release view "$TAG" -R "$REPO" --json assets --jq '.assets[] | "\(.name)  \(.url)"' >> "$GITHUB_STEP_SUMMARY"

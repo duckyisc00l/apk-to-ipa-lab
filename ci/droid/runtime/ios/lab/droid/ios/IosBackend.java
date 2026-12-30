@@ -66,7 +66,10 @@ public final class IosBackend implements Backend {
         NSNotificationCenter.getDefaultCenter().addObserver(new NSString("NSProcessInfoThermalStateDidChangeNotification"), null, NSOperationQueue.getMainQueue(), new org.robovm.objc.block.VoidBlock1<NSNotification>() { public void invoke(NSNotification n) { heat(); } });
         // test builds only (droid/lab-health.txt): the class itself isn't touched otherwise, as loading it binds the C
         // library by name (0.8 s on the main thread before the first frame, AntennaPod on a CI Simulator, Dec 28)
-        if (!keyboard && new File(bundle, "lab-health.txt").isFile()) org.robovm.apple.foundation.NSOperationQueue.getMainQueue().addOperation(new Runnable() { public void run() { Health.start(IosBackend.this); } });
+        if (!keyboard && new File(bundle, "lab-health.txt").isFile()) {
+            Health.logToFile();
+            org.robovm.apple.foundation.NSOperationQueue.getMainQueue().addOperation(new Runnable() { public void run() { Health.start(IosBackend.this); } });
+        }
     }
     /** how hot the iPhone is, for games that turn their quality down by it (android.os.PowerManager) */
     static void heat() {
@@ -221,7 +224,8 @@ public final class IosBackend implements Backend {
     public File dataDir() { return data; }
     public File bundleDir() { return bundle; }
     public void setOnBack(Runnable r) { back = r; }
-    public void log(String line) { Foundation.log("%@", new NSString(line)); }
+    static volatile boolean logErr;   // test builds: stderr is Documents/lab-log.txt (Health.logToFile)
+    public void log(String line) { Foundation.log("%@", new NSString(line)); if (logErr) System.err.println(line); }
 
     public float[] measureText(String text, float sizePx, int font, int maxW, int maxLines) { return Painter.measure(text, sizePx, font, maxW, maxLines, WIDTH); }
     final Painter.Width WIDTH = new Painter.Width() { public float width(String s, float z, int b) { return CgCanvas.width(s, z, b, density); } };

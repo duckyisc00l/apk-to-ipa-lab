@@ -48,6 +48,7 @@ rtadd() {   # members Android's Java library has and MobiVM's lacks, added to it
   # compiled copies of these classes from before that (a restored cache) are made again
   [ -d ~/.robovm/cache ] && [ -f "$n" ] && (cd "$HERE/rtadd" && find . -name 'Lab*.java' | sed 's|^\./||; s|\.java$||') | while read -r c; do
     find ~/.robovm/cache \( -path "*/$c.class*" -o -path "*/$(dirname "$c")/$(basename "$c" | sed 's/^Lab//').class*" \) ! -newer "$n" -delete 2>/dev/null || true; done
+  [ -d ~/.robovm/cache ] && [ -f "$n" ] && { find ~/.robovm/cache -path "*/org/robovm/rt/bro/Runtime.class*" ! -newer "$n" -delete 2>/dev/null || true; }   # changed by RtAdd (lock)
   return 0
 }
 sqlitejdbc() {   # SQLite for the Linux test bench (on iPhone the app uses the system's libsqlite3)

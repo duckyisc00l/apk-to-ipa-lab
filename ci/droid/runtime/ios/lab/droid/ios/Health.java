@@ -27,6 +27,16 @@ final class Health {
     static { org.robovm.rt.bro.Bro.bind(Health.class); }
     @Bridge(symbol = "clock", optional = true) private static native long clock();
     @Bridge(symbol = "os_proc_available_memory", optional = true) private static native long os_proc_available_memory();
+    @Bridge(symbol = "creat", optional = true) private static native int creat(org.robovm.rt.bro.ptr.BytePtr path, int mode);
+    @Bridge(symbol = "dup2", optional = true) private static native int dup2(int from, int to);
+    /** test builds: everything the app logs (Java and translated native code) also goes to Documents/lab-log.txt, which the
+     *  Files app shows (plistextra.py shares Documents), so a real-iPhone problem with nothing on screen still leaves a log to send */
+    static void logToFile() {
+        try {
+            int fd = creat(org.robovm.rt.bro.ptr.BytePtr.toBytePtrAsciiZ(new File(System.getenv("HOME"), "Documents/lab-log.txt").getPath()), 0644);
+            if (fd >= 0 && dup2(fd, 2) >= 0) IosBackend.logErr = true;
+        } catch (Throwable t) { }
+    }
     static boolean on;
     private static long t0, cpu0, wall0, lastCpu, lastWall, lastFrames, lastNative, freeMin = Long.MAX_VALUE;
     private static float batt0 = -1; private static long battAt; private static int heatMax, heat0;
@@ -48,6 +58,24 @@ final class Health {
         later(new Runnable() { public void run() { sample(); later(this, 10000); } }, 10000);
         later(new Runnable() { boolean run = true; public void run() { run = !run; prev = 0; vsync.link.setPaused(!run); later(this, run ? 2000 : 18000); } }, 5000);
         Droid.log("health: phone check on (take a screenshot to see the report)");
+        if (System.getenv("SIMULATOR_DEVICE_NAME") != null) new Thread(new Runnable() { public void run() { tlsProbe(); } }, "lab-tlsprobe").start();
+    }
+    /** Simulator checks only: a bare TLS handshake with a few servers through the platform's TLS (a podcast feed failed to
+     *  load on a real iPhone, Dec 30), logged as "tlsprobe:" lines */
+    static void tlsProbe() {
+        for (String h : new String[] { "itunes.apple.com", "feeds.simplecast.com", "www.google.com" }) {
+            try {
+                javax.net.ssl.SSLSocket k = (javax.net.ssl.SSLSocket) javax.net.ssl.SSLSocketFactory.getDefault().createSocket(h, 443);
+                k.setSoTimeout(15000);
+                Droid.log("tlsprobe: " + h + " enabled " + java.util.Arrays.toString(k.getEnabledProtocols()) + " " + k.getClass().getName());
+                k.startHandshake();
+                Droid.log("tlsprobe: " + h + " OK " + k.getSession().getProtocol() + " " + k.getSession().getCipherSuite());
+                k.close();
+            } catch (Throwable e) {
+                String m = "tlsprobe: " + h + " FAILED " + e; for (Throwable x = e.getCause(); x != null; x = x.getCause()) m += " / " + x;
+                Droid.log(m);
+            }
+        }
     }
     private static void later(Runnable r, long ms) { be.post(r, ms); }
     private static long cpu() { try { return clock(); } catch (Throwable t) { return 0; } }

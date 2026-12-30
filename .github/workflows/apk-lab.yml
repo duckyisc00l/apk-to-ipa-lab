@@ -309,6 +309,22 @@ jobs:
               fi
             } > /tmp/head.md
           fi
+          # the report cut down to what the person may choose to share with the developer (ci/report/share.py): put on
+          # the release for the apps, and a link on this page that opens a filled-in issue they read and submit themselves
+          SHARE=""
+          if python3 ci/report/share.py gaps "gaps/$N-report-for-developer.txt" > /dev/null; then
+            if [ -n "$URL" ] && gh release upload "$TAG" "gaps/$N-report-for-developer.txt" --clobber -R "$REPO"; then
+              SHARE=$(gh api "repos/$REPO/releases/tags/$TAG" --jq '[.assets[] | select(.name | endswith("-report-for-developer.txt"))][0].browser_download_url // empty')
+            fi
+            if [ "$REPO" != duckyisc00l/apk-to-ipa-lab ]; then
+              LINK=$(python3 ci/report/share.py --url "gaps/$N-report-for-developer.txt")
+              { echo; echo "### Share this report with the developer (optional)"; echo
+                echo "Nothing is sent unless you choose to. [This link]($LINK) opens a new issue on duckyisc00l/apk-to-ipa-lab"
+                echo "with the report filled in (no links, emails or user names in it). Read it there, then press Submit, or just close"
+                echo "the page. Issues there are public and show your GitHub name."; } >> /tmp/head.md
+            fi
+          fi
+          export SHARE
           cat /tmp/head.md >> "$GITHUB_STEP_SUMMARY"
           cat /tmp/head.md
           # one machine-readable line for scripts and AI agents (agent/apk2ipa.py reads it from the check run's annotations)
@@ -318,7 +334,8 @@ jobs:
           r = {"ok": bool(e.get("IPA_URL")), "name": e["N"], "format": e.get("FMT", ""), "engine": e.get("ENGINE", ""),
                "route": e.get("ROUTE", ""), "route_result": e.get("ROUTE_RESULT", ""), "tag": e["TAG"], "ipa_url": e.get("IPA_URL", ""),
                "release_url": f"https://github.com/{e['REPO']}/releases/tag/{e['TAG']}" if e.get("IPA_URL") else "",
-               "obb_inside": bool(e.get("OBB")) and bool(e.get("IPA_URL"))}
+               "obb_inside": bool(e.get("OBB")) and bool(e.get("IPA_URL")),
+               "report_for_developer_url": e.get("SHARE", "")}
           try:
               g = json.load(open("gaps/gaps.json"))
           except (OSError, ValueError):

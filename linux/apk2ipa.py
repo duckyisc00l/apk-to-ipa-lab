@@ -17,6 +17,7 @@ from pathlib import Path
 LAB = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(LAB / "agent"))
 sys.path.insert(0, str(LAB / "ci/local"))
+sys.path.insert(0, str(LAB / "ci/report"))
 H = Path(os.environ.get("APK2IPA_HOME", Path.home() / ".apk2ipa"))
 CONF = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "apk2ipa"
 # a fine-grained token with Actions and Contents (read and write) filled in; GitHub can't pre-pick the repository, so
@@ -301,7 +302,7 @@ class Lab:
         Path(out).mkdir(parents=True, exist_ok=True)
         ipa = None
         for a in rel.get("assets", []):
-            if not (a["name"].endswith(".ipa") or a["name"].endswith("-missing-parts.md")):
+            if not a["name"].endswith((".ipa", "-missing-parts.md", "-report-for-developer.txt")):
                 continue
             req = urllib.request.Request(f"{self.g.API}/repos/{self.repo}/releases/assets/{a['id']}", headers={
                 "Authorization": f"Bearer {os.environ['GH_TOKEN']}", "Accept": "application/octet-stream", "User-Agent": "apk2ipa"})
@@ -722,6 +723,7 @@ def window():
     mode = tk.StringVar(value="online" if st.get("online") else "pc")
     quick = tk.BooleanVar(value=bool(st.get("quick")))
     offline = tk.BooleanVar(value=bool(st.get("offline")))
+    share = tk.BooleanVar(value=bool(st.get("share")))   # off unless the person turns it on
     remember = tk.BooleanVar(value=bool(secret_get("ai_key")))
     prov = tk.StringVar()
     v["out"].set(st.out_dir)
@@ -880,6 +882,12 @@ def window():
     entry(row, v["out"]).pack(side="left", fill="x", expand=True, padx=(0, 8))
     Pill(row, "Change…", lambda: v["out"].set(filedialog.askdirectory(initialdir=v["out"].get()) or v["out"].get())).pack(side="right")
 
+    c = card(right, "Sharing reports", "Help the converter's developer fill in what's missing.")
+    Toggle(c.body, "Offer to share each report with the developer", share).pack(fill="x")
+    label(c.body, "Off unless you turn it on. When it's on, you see the report first, and sharing it opens a GitHub issue "
+                  "on duckyisc00l/apk-to-ipa-lab with it filled in, for you to submit or close. Only the report goes: no "
+                  "app, IPA, token, links or user names. Issues there are public.", small=True).pack(fill="x", pady=(6, 0))
+
     show_page("main")
 
     # ---- behaviour ----
@@ -1018,6 +1026,7 @@ def window():
         st.set("out_dir", v["out"].get())
         st.set("quick", quick.get())
         st.set("offline", offline.get())
+        st.set("share", share.get())
         st.set("online", mode.get() == "online")
         s, _ = ai_spec()
         if s:
@@ -1203,6 +1212,33 @@ def window():
         show_status()
         if shots["dir"] is None and messagebox.askyesno("APK to IPA", Path(ipa).name + " is ready (unsigned: install it with SideStore, AltStore, LiveContainer or TrollStore).\n\nOpen the folder?"):
             opendir(Path(ipa).parent)
+        rep = report_for_developer(ipa)
+        if shots["dir"] is None and share.get() and rep:
+            share_window(rep)
+
+    def report_for_developer(ipa):
+        f = Path(ipa).with_name(Path(ipa).stem + "-report-for-developer.txt")
+        return f if f.is_file() else None
+
+    def share_window(f):
+        """The report exactly as it would be shared; nothing goes anywhere unless they open GitHub and submit it there."""
+        from share import url_for
+        text = f.read_text(errors="replace")
+        w = tk.Toplevel(root, bg=T["bg"])
+        w.title("Share the report with the developer?")
+        body = tk.Frame(w, bg=T["bg"], padx=18, pady=16)
+        body.pack(fill="both", expand=True)
+        label(body, "This is all that would be shared. \"Open on GitHub\" fills in a new issue on duckyisc00l/apk-to-ipa-lab "
+                    "with it; read it there and press Submit, or close the page. Issues there are public and show your GitHub name.",
+              wrap=560).pack(fill="x")
+        box = tk.Text(body, height=18, width=80, wrap="none", bg=T["field"], fg=T["text"], relief="flat", font=F["small"],
+                      highlightthickness=1, highlightbackground=T["fborder"])
+        box.insert("1.0", text)
+        box.configure(state="disabled")
+        box.pack(fill="both", expand=True, pady=(10, 12))
+        btnrow(body, Pill(body, "Open on GitHub", lambda: (opendir(url_for(text)), w.destroy()), kind="primary"),
+               Pill(body, "Not now", w.destroy)).pack(fill="x")
+        return w
 
     def do_convert(demo_done=None):
         s, problem = ai_spec()
@@ -1331,6 +1367,14 @@ def window():
 
         def s6(ipa):
             shot("6-done")
+            rep = ipa and report_for_developer(ipa)
+            if rep:   # the share window, as it shows with the switch on (nothing is opened or sent here)
+                w = share_window(rep)
+                root.update()
+                w.update()
+                subprocess.run(["import", "-window", w.wm_frame(), str(Path(shots["dir"]) / "9-share.png")], capture_output=True)
+                print(f"share check: {rep.name}, link {len(__import__('share').url_for(rep.read_text()))} characters")
+                w.destroy()
             shots["rc"] = 0 if ipa else 1
             # what a problem looks like: a file that isn't an Android app (a text file named .apk)
             bad = Path(shots["dir"]).parent / "Holiday photos.apk"

@@ -312,6 +312,7 @@ public sealed class Settings
     public string AiKeyProtected { get; set; }
     public bool Quick { get; set; }
     public bool Offline { get; set; }
+    public bool Share { get; set; }   // offer to share each report with the developer: off unless turned on
 
     static string FilePath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "APK2IPA", "settings.json");
 

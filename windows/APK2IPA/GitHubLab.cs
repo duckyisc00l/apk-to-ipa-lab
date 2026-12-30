@@ -173,7 +173,7 @@ public sealed class GitHubLab
         foreach (var a in rel["assets"]!.AsArray())
         {
             string n = a!["name"]!.GetValue<string>();
-            if (!n.EndsWith(".ipa") && !n.EndsWith("-missing-parts.md")) continue;
+            if (!n.EndsWith(".ipa") && !n.EndsWith("-missing-parts.md") && !n.EndsWith("-report-for-developer.txt")) continue;
             using var req = new HttpRequestMessage(HttpMethod.Get, $"/repos/{Repo}/releases/assets/{a["id"]}");
             req.Headers.Accept.Clear(); req.Headers.Accept.ParseAdd("application/octet-stream");
             using var resp = await http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead);

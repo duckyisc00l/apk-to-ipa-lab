@@ -69,6 +69,7 @@ public sealed class MainForm : Form
     readonly Btn remove = new("Remove converter", Btn.Kinds.Secondary, "");
     readonly TextBox outDir = new();
     readonly Btn outPick = new("Change…", Btn.Kinds.Secondary);
+    readonly Toggle shareOn = new("Offer to share each report with the developer");   // off unless the person turns it on
 
     readonly Page main, settings;
     static readonly string[] Provs = { "Off", "Claude", "OpenAI", "Gemini", "OpenRouter", "Custom" };
@@ -115,16 +116,19 @@ public sealed class MainForm : Form
             .Add(Note("Converting on this PC uses its own small Linux (WSL, Ubuntu 24.04, named APK2IPA) with the lab's translator and tools in it: about 1.3 GB. It doesn't touch any Linux you already have. Windows on Intel or AMD (x64) only."), true, 10);
         var outCard = new Card("Saving", "Where finished IPAs and their reports go.")
             .Add(new Row(new Field(outDir, 340), outPick), true, 4);
+        var shareCard = new Card("Sharing reports", "Help the converter's developer fill in what's missing.")
+            .Add(shareOn, true, 4)
+            .Add(Note("Off unless you turn it on. When it's on, you see the report first, and sharing it opens a GitHub issue on " + ShareForm.Developer + " with it filled in, for you to submit or close. Only the report goes: no app, IPA, token, links or user names. Issues there are public."), true, 10);
         settings = new Page("Settings", null, back) { Visible = false };
-        settings.AddLeft(gitCard, pcCard); settings.AddRight(aiCard, outCard);
-        settings.OneColumn(gitCard, aiCard, pcCard, outCard);
+        settings.AddLeft(gitCard, pcCard); settings.AddRight(aiCard, outCard, shareCard);
+        settings.OneColumn(gitCard, aiCard, pcCard, outCard, shareCard);
 
         Controls.Add(settings); Controls.Add(main);
 
         aiProv.Items.AddRange(Provs);
         LoadAi();
         outDir.Text = st.ResolvedOutDir;
-        quick.Checked = st.Quick; offline.Checked = st.Offline;
+        quick.Checked = st.Quick; offline.Checked = st.Offline; shareOn.Checked = st.Share;
         where.Selected = st.Online ? 1 : 0;
         remember.Checked = !string.IsNullOrEmpty(st.AiKeyProtected);
         aiKey.Text = st.GetKey();
@@ -328,7 +332,7 @@ public sealed class MainForm : Form
 
     void SaveSettings()
     {
-        st.OutDir = outDir.Text; st.Quick = quick.Checked; st.Offline = offline.Checked; st.Online = Online;
+        st.OutDir = outDir.Text; st.Quick = quick.Checked; st.Offline = offline.Checked; st.Share = shareOn.Checked; st.Online = Online;
         string spec = AiSpec(out _); if (spec != null) st.AiSpec = spec;
         st.SetKey(remember.Checked ? aiKey.Text.Trim() : null);
         try { st.Save(); } catch { }
@@ -556,6 +560,8 @@ public sealed class MainForm : Form
         if (MessageBox.Show(this, Path.GetFileName(ipa) + " is ready (unsigned: install it with SideStore, AltStore, LiveContainer or TrollStore).\n\nOpen the folder?",
                 "APK to IPA", MessageBoxButtons.YesNo) == DialogResult.Yes)
             Process.Start(new ProcessStartInfo("explorer.exe", "/select,\"" + ipa + "\"") { UseShellExecute = true });
+        string rep = ShareForm.ReportFor(ipa);
+        if (shareOn.Checked && rep != null) new ShareForm(File.ReadAllText(rep)).ShowDialog(this);
     }
 
     // ---- Pictures of the window, for the README and for checking it on a Windows machine with nobody at it ----
@@ -602,6 +608,15 @@ public sealed class MainForm : Form
         log.Clear();
         var r = await ConvertHere("off");
         await Task.Delay(800); Shot("6-done");
+        if (r?.Ipa != null && ShareForm.ReportFor(r.Ipa) is string rep)
+        {   // the share window, as it shows with the switch on (nothing is opened or sent here)
+            using var f = new ShareForm(File.ReadAllText(rep)) { StartPosition = FormStartPosition.Manual, Location = new Point(40, 40) };
+            f.Show(this); await Task.Delay(800);
+            try { using var b = new Bitmap(f.Width, f.Height); f.DrawToBitmap(b, new Rectangle(0, 0, f.Width, f.Height)); b.Save(Path.Combine(shots, "9-share.png"), System.Drawing.Imaging.ImageFormat.Png); }
+            catch (Exception e) { Log("picture 9-share: " + e.Message); }
+            Log($"(share check: {Path.GetFileName(rep)}, link {ShareForm.Link(File.ReadAllText(rep)).Length} characters)");
+            f.Close();
+        }
         // what a problem looks like: a file that isn't an Android app (a text file named .apk)
         string bad = Path.Combine(Path.GetTempPath(), "Holiday photos.apk");
         File.WriteAllText(bad, "This is a text file, not an app.");
@@ -612,5 +627,44 @@ public sealed class MainForm : Form
         ShowSettings(true); await Task.Delay(800); Shot("7-settings");
         Environment.ExitCode = r?.ExitCode == 0 && r2?.ExitCode != 0 && prob != null && prob.Title.Contains("isn't an Android app") ? 0 : 1;
         Close();
+    }
+}
+
+/// <summary>The report exactly as it would be shared with the developer (ci/report/share.py made it: line 1 the
+/// title, the rest the body). Nothing goes anywhere unless they open GitHub and press Submit there themselves.</summary>
+sealed class ShareForm : Form
+{
+    public const string Developer = "duckyisc00l/apk-to-ipa-lab";
+    readonly string text;
+
+    public static string ReportFor(string ipa)
+    {
+        string f = Path.Combine(Path.GetDirectoryName(ipa) ?? "", Path.GetFileNameWithoutExtension(ipa) + "-report-for-developer.txt");
+        return File.Exists(f) ? f : null;
+    }
+
+    public static string Link(string text)
+    {
+        int nl = text.IndexOf('\n');
+        string title = nl < 0 ? text : text[..nl], body = nl < 0 ? "" : text[(nl + 1)..].TrimStart();
+        return $"https://github.com/{Developer}/issues/new?title={Uri.EscapeDataString(title.Trim())}&body={Uri.EscapeDataString(body)}";
+    }
+
+    public ShareForm(string text)
+    {
+        this.text = text;
+        Text = "Share the report with the developer?"; Width = 760; Height = 600; BackColor = Theme.Bg; ForeColor = Theme.Text; Font = Theme.Body;
+        StartPosition = FormStartPosition.CenterParent; MinimizeBox = false; ShowInTaskbar = false;
+        var note = new Label { Dock = DockStyle.Top, Height = 64, Padding = new Padding(16, 14, 16, 0), ForeColor = Theme.Sub,
+            Text = "This is all that would be shared. \"Open on GitHub\" fills in a new issue on " + Developer + " with it; read it there and press Submit, or close the page. Issues there are public and show your GitHub name." };
+        var box = new TextBox { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Both, WordWrap = false, Text = text.Replace("\r", "").Replace("\n", "\r\n") };
+        var field = new Field(box, 700, 380) { Dock = DockStyle.Fill };
+        var open = new Btn("Open on GitHub", Btn.Kinds.Primary); var later = new Btn("Not now", Btn.Kinds.Secondary);
+        open.Click += (_, _) => { Process.Start(new ProcessStartInfo(Link(this.text)) { UseShellExecute = true }); Close(); };
+        later.Click += (_, _) => Close();
+        var row = new Row(open, later) { Dock = DockStyle.Bottom, Height = 76, Padding = new Padding(16, 12, 16, 8), BackColor = Theme.Bg };
+        Shown += (_, _) => { box.SelectionLength = 0; open.Focus(); };   // a read-only box still selects all when it gets focus
+        var mid = new Panel { Dock = DockStyle.Fill, Padding = new Padding(16, 8, 16, 0) }; mid.Controls.Add(field);
+        Controls.Add(mid); Controls.Add(row); Controls.Add(note);
     }
 }

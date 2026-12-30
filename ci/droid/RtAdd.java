@@ -30,6 +30,7 @@ public class RtAdd {
             byte[] b = read(z.getInputStream(en));
             if (c != null && help.containsKey(c)) { if (Arrays.equals(b, help.get(c))) same++; continue; }
             if (c != null && add.containsKey(c)) { int[] k = new int[1]; b = patch(b, c, add.get(c), k); added += k[0]; seen.add(c); }
+            if ("org/robovm/rt/bro/Runtime".equals(c)) { int[] k = new int[1]; b = lock(b, k); added += k[0]; }
             ZipEntry ne = new ZipEntry(n); ne.setTime(en.getTime()); out.putNextEntry(ne); out.write(b); out.closeEntry();
         }
         long t = jar.lastModified();
@@ -62,6 +63,35 @@ public class RtAdd {
             }
         }, 0);
         return w.toByteArray();
+    }
+    // MobiVM's native-library lookup keeps its search paths in a plain ArrayList that addSearchPath changes unlocked while
+    // getHandle (locked on its handle map only) walks it: two threads binding at once (an app's background database thread
+    // and the main thread, Jump Ball on a real iPhone) threw ConcurrentModificationException. The list becomes a
+    // CopyOnWriteArrayList in Runtime's static block; the methods themselves stay as they are (making them synchronized
+    // changed their compiled names and broke the link).
+    static byte[] lock(byte[] in, final int[] k) {
+        boolean has = false; try { has = new String(in, "ISO-8859-1").contains("java/util/concurrent/CopyOnWriteArrayList"); } catch (UnsupportedEncodingException e) { }
+        final boolean cow = !has;
+        ClassReader r = new ClassReader(in); ClassWriter w = new ClassWriter(ClassWriter.COMPUTE_MAXS);
+        r.accept(new ClassVisitor(Opcodes.ASM9, w) {
+            @Override public MethodVisitor visitMethod(int acc, String n, String d, String s, String[] ex) {
+                // a jar patched by the Dec 30 try (methods made synchronized) can come back from a build cache: undone here
+                if ((acc & Opcodes.ACC_SYNCHRONIZED) != 0 && (n.equals("addSearchPath") || n.equals("getHandle") || n.equals("loadLibrary"))) { acc &= ~Opcodes.ACC_SYNCHRONIZED; k[0]++; }
+                MethodVisitor v = super.visitMethod(acc, n, d, s, ex);
+                if (!cow || !n.equals("<clinit>")) return v;
+                return new MethodVisitor(Opcodes.ASM9, v) {
+                    @Override public void visitFieldInsn(int op, String o, String f, String fd) {
+                        if (op == Opcodes.PUTSTATIC && f.equals("searchPaths") && fd.equals("Ljava/util/List;")) {
+                            String c = "java/util/concurrent/CopyOnWriteArrayList";   // list -> new CopyOnWriteArrayList(list)
+                            super.visitTypeInsn(Opcodes.NEW, c); super.visitInsn(Opcodes.DUP_X1); super.visitInsn(Opcodes.SWAP);
+                            super.visitMethodInsn(Opcodes.INVOKESPECIAL, c, "<init>", "(Ljava/util/Collection;)V", false); k[0]++;
+                        }
+                        super.visitFieldInsn(op, o, f, fd);
+                    }
+                };
+            }
+        }, 0);
+        return k[0] > 0 ? w.toByteArray() : in;
     }
     static void walk(File d, String at, Map<String, byte[]> o) throws IOException {
         File[] l = d.listFiles(); if (l == null) return;

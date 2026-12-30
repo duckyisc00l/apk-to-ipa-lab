@@ -465,3 +465,4 @@ jobs:
           head -3 out/sim/sim.md 2>/dev/null >> "$GITHUB_STEP_SUMMARY" || true
           TAG="${{ inputs.tag }}"
           if [ -n "$TAG" ] && [ -f out/gaps.md ]; then cp out/gaps.md "out/$NAME-missing-parts.md"; gh release upload "$TAG" "out/$NAME-missing-parts.md" --clobber -R "${{ github.repository }}"; fi
+          if [ -n "$TAG" ] && python3 ci/report/share.py out "out/$NAME-report-for-developer.txt" > /dev/null; then gh release upload "$TAG" "out/$NAME-report-for-developer.txt" --clobber -R "${{ github.repository }}" || true; fi

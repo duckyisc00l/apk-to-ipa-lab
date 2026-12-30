@@ -82,6 +82,15 @@ Every run comes with a report of what didn't translate: Android parts the runtim
 native code, and Google services. Its first line says in plain words what stopped the app, if anything. It can be
 emailed to you, and it ends with a block of text you can send back so those parts get added.
 
+**Sharing a report with the developer (optional, off by default):** to help get the missing parts into the translator,
+turn on **Offer to share each report with the developer** in the app's Settings (Windows, Linux or APK Lab for
+iPhone). After a conversion the app shows the report exactly as it would go, and **Open on GitHub** fills in a new
+issue on [duckyisc00l/apk-to-ipa-lab](https://github.com/duckyisc00l/apk-to-ipa-lab/issues) for you to read and
+submit yourself, or close. Only that text goes: the app's name, package and the parts list, with links, email
+addresses and user names taken out. Your app, the IPA and your tokens never do. Issues are public and show your
+GitHub name. Runs started from the Actions tab of your own copy have the same link at the bottom of the run's page.
+The text is in `<Name>-report-for-developer.txt` next to the IPA, made by `ci/report/share.py`.
+
 **AI fill-in (optional, off by default):** the conversion never uses AI. If you want, a model of your choice can write
 the missing parts for your build, with your own API key in a secret named `AI_API_KEY`. See
 [TUTORIAL.md](TUTORIAL.md#optional-ai-fill-in).
