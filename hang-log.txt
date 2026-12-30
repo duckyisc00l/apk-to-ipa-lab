@@ -1,0 +1,121 @@
+--- the app's last log lines before the hang
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x961db0; 2.25 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x961db0; 2.50 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x961db0; 2.75 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x961db0; 3.00 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x961db0; 3.25 GB in all
+lx-jni: Java exception seen by native code: java.nio.file.NoSuchFileException: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/Android/obb/com.Revenko.org.CapybaraAdventure/main.10.com.Revenko.org.CapybaraAdventure.obb
+I/lx-jni: native first called: invoke(JLjava/lang/Class;Ljava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;
+I/Unity: SystemInfo CPU = ARM64 FP ASIMD AES, Cores = 4, Memory = 15941mb
+
+I/Unity: SystemInfo ARM big.LITTLE configuration: 4 big (mask: 0xf), 0 little (mask: 0x0)
+
+I/Unity: ApplicationInfo com.Revenko.org.CapybaraAdventure version 1.1.4
+
+I/Unity: Built from '2021.3/staging' branch, Version '2021.3.16f1 (4016570cf34f)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Enabled'
+
+I/Unity: Company Name: Revenko.org
+I/Unity: Product Name: Capybara Adventure
+I/lx: Vulkan: the app opened libvulkan.so
+lx: dlsym(libvulkan.so, vkGetInstanceProcAddr) -> found
+lx: dlsym(libvulkan.so, vkGetInstanceProcAddr) -> found
+I/lx: Vulkan: not in this app (no library asked for it), so engines use OpenGL ES
+I/lx: the app asks for OpenGL ES 3.2; iPhones stop at 3.0
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x961db0; 3.50 GB in all
+lx: dlsym glFramebufferTexture3D: not found
+lx: dlsym glGetTexLevelParameterfv: not found
+lx: dlsym glGetTexLevelParameteriv: not found
+lx: dlsym glTexImage2DMultisample: not found
+lx: dlsym glFramebufferTexture: not found
+lx: dlsym glProgramUniform1fv: not found
+lx: dlsym glProgramUniform1iv: not found
+lx: dlsym glProgramUniform2fv: not found
+lx: dlsym glProgramUniform2iv: not found
+lx: dlsym glProgramUniform3fv: not found
+lx: dlsym glProgramUniform3iv: not found
+lx: dlsym glProgramUniform4fv: not found
+lx: dlsym glProgramUniform4iv: not found
+lx: dlsym glProgramUniformMatrix2fv: not found
+lx: dlsym glProgramUniformMatrix3fv: not found
+lx: dlsym glProgramUniformMatrix4fv: not found
+lx: dlsym glProgramUniformMatrix2x3fv: not found
+lx: dlsym glProgramUniformMatrix3x2fv: not found
+lx: dlsym glProgramUniformMatrix2x4fv: not found
+lx: dlsym glProgramUniformMatrix4x2fv: not found
+lx: dlsym glProgramUniformMatrix3x4fv: not found
+lx: dlsym glProgramUniformMatrix4x3fv: not found
+lx: dlsym glProgramUniform1uiv: not found
+lx: dlsym glProgramUniform2uiv: not found
+lx: eglGetProcAddress glDebugMessageControl: not on iPhone
+lx: eglGetProcAddress glDebugMessageCallback: not on iPhone
+lx: eglGetProcAddress glDebugMessageInsert: not on iPhone
+lx: eglGetProcAddress glObjectLabel: not on iPhone
+lx: eglGetProcAddress glGetObjectLabel: not on iPhone
+lx: eglGetProcAddress glPushDebugGroup: not on iPhone
+lx: eglGetProcAddress glPopDebugGroup: not on iPhone
+lx: eglGetProcAddress glTexBuffer: not on iPhone
+lx: eglGetProcAddress glTexImage2DMultisample: not on iPhone
+lx: eglGetProcAddress glTexStorage2DMultisample: not on iPhone
+D/Unity:  GL_OES_standard_derivatives GL_EXT_color_buffer_half_float GL_EXT_debug_label GL_EXT_read_format_bgra GL_EXT_separate_shader_objects GL_EXT_shader_framebuffer_fetch GL_EXT_shadow_samplers GL_EXT_texture_filter_anisotropic
+lx: eglGetProcAddress eglGetNextFrameIdANDROID: not on iPhone
+lx: eglGetProcAddress eglGetFrameTimestampsANDROID: not on iPhone
+I/lx-jni: native first called: fmodGetInfo(I)I
+audio: pcm stream 24000 Hz, 2 ch, buffer 2048 frames
+I/lx-jni: native first called: fmodProcess(Ljava/nio/ByteBuffer;)I
+audio: pcm peak 0.0 after 3 writes
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x961db0; 3.75 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x961db0; 4.00 GB in all
+I/IL2CPP: Locale en
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x961db0; 4.25 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x961db0; 4.50 GB in all
+bench: first frame, 2289x1170
+audio: pcm peak 0.0 after 30 writes
+I/lx-jni: native first called: nativeSetInputArea(IIII)V
+I/lx-jni: native first called: nativeSetKeyboardIsVisible(Z)V
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x961db0; 4.75 GB in all
+audio: pcm peak 0.0 after 300 writes
+D/UnityAds: com.unity3d.services.core.misc.Utilities.writeFile() (line:-1) :: Wrote file: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/files/UnityAdsStorage-public-data.json
+D/UnityAds: com.unity3d.services.core.misc.Utilities.writeFile() (line:-1) :: Wrote file: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/files/UnityAdsStorage-private-data.json
+D/UnityAds: com.unity3d.services.core.misc.Utilities.writeFile() (line:-1) :: Wrote file: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/files/UnityAdsStorage-public-data.json
+D/UnityAds: com.unity3d.services.core.device.Storage.sendEvent() (line:-1) :: Couldn't send storage event to WebApp
+D/UnityAds: com.unity3d.services.core.misc.Utilities.writeFile() (line:-1) :: Wrote file: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/files/UnityAdsStorage-public-data.json
+D/UnityAds: com.unity3d.services.core.device.Storage.sendEvent() (line:-1) :: Couldn't send storage event to WebApp
+D/UnityAds: com.unity3d.services.ads.UnityAdsImplementation.initialize() (line:-1) :: ENTERED METHOD
+D/UnityAds: com.unity3d.services.UnityServices.initialize() (line:-1) :: ENTERED METHOD
+I/lx-jni: native first called: nativeProxyInvoke(JLjava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+I/UnityAds: com.unity3d.services.UnityServices.initialize() (line:-1) :: Initializing Unity Services 4.4.2 (4420) with game id 5253776 in production mode
+I/UnityAds: com.unity3d.services.UnityServices.initialize() (line:-1) :: Unity Services environment check OK
+droid-gms: advertising ID asked for: none on iPhone, answered as a deleted one (zeros, tracking limited)
+I/UnityAds: com.unity3d.services.core.configuration.InitializeThread$InitializeStateConfig.execute() (line:-1) :: Unity Ads init: load configuration from https://configv2.unityads.unity3d.com/webview/4.4.2/release/config.json
+droid-missing: android.net.ConnectivityManager.getBackgroundDataSetting()
+W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+I/UnityAds: com.unity3d.services.core.configuration.InitializeThread$InitializeStateLoadWeb.execute() (line:-1) :: Unity Ads init: loading webapp from https://webview.unityads.unity3d.com/webview_test/4.0.0/a16db2e695545c16680062eb83fb5fa9f59bbc0b/release/index.html
+W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+droid-missing: android.webkit.WebSettings.setLightTouchEnabled()
+W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+I/lx-jni: native first called: nativeInjectEvent(Landroid/view/InputEvent;)Z
+W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+lx: a condition wait has lasted 10 s (thread 3755 "GC Finalizer")
+lx:   from libil2cpp.so+0xd68ffc
+lx:   from libil2cpp.so+0xd68e7c
+lx:   from libil2cpp.so+0xd26424
+lx:   from libil2cpp.so+0xd263bc
+lx:   from libil2cpp.so+0xd6125c (BrotliEncoderVersion+0x31d0)
+lx:   from libil2cpp.so+0xd7de70
+lx:   from libil2cpp.so+0xd2e278 (JNI_OnUnload+0x34dc)
+lx:   from libil2cpp.so+0xd2e258 (JNI_OnUnload+0x34bc)
+I/Unity: Ad's load error: TIMEOUT - [UnityAds] Timeout while loading Rewarded_Android
+
+E/UnityAds: com.unity3d.services.core.configuration.InitializeThread$InitializeStateCreate.execute() (line:-1) :: Unity Ads WebApp creation failed
+E/UnityAds: com.unity3d.services.core.configuration.InitializeThread$InitializeStateError.execute() (line:-1) :: Unity Ads init: halting init in create_webview_timeout: Unity Ads WebApp creation failed
+E/UnityAds: com.unity3d.services.core.configuration.InitializationNotificationCenter.triggerOnSdkInitializationFailed() (line:-1) :: SDK Failed to Initialize due to Unity Ads failed to initialize due to internal error
+I/Unity: Initialization Error: INTERNAL_ERROR - Unity Ads failed to initialize due to internal error
+
+I/Unity: Ad's load error: INITIALIZE_FAILED - [UnityAds] SDK Initialization Failure
+
+I/lx-jni: native first called: nativeProxyFinalize(J)V
+2026-12-30 07:37:45

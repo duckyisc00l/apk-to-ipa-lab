@@ -1,0 +1,71 @@
+== threads at 150 s
+"main" TIMED_WAITING
+	at java.base@17.0.21.1/java.lang.Thread.sleep(Native Method)
+	at lab.droid.headless.HeadlessBackend.runReal(HeadlessBackend.java:163)
+	at lab.droid.headless.HeadlessBackend.run0(HeadlessBackend.java:133)
+	at lab.droid.headless.HeadlessBackend.run(HeadlessBackend.java:127)
+	at lab.droid.headless.Main.main(Main.java:78)
+
+"Java2D Disposer" WAITING
+	at java.base@17.0.21.1/java.lang.Object.wait(Native Method)
+	at java.base@17.0.21.1/java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:155)
+	at java.base@17.0.21.1/java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:176)
+	at java.desktop@17.0.21.1/sun.java2d.Disposer.run(Disposer.java:145)
+	at java.base@17.0.21.1/java.lang.Thread.run(Thread.java:840)
+
+"Reference Handler" RUNNABLE
+	at java.base@17.0.21.1/java.lang.ref.Reference.waitForReferencePendingList(Native Method)
+	at java.base@17.0.21.1/java.lang.ref.Reference.processPendingReferences(Reference.java:253)
+	at java.base@17.0.21.1/java.lang.ref.Reference$ReferenceHandler.run(Reference.java:215)
+
+"Signal Dispatcher" RUNNABLE
+
+"FMODAudioDevice" TIMED_WAITING
+	at java.base@17.0.21.1/java.lang.Thread.sleep(Native Method)
+	at lab.droid.headless.HeadlessAudio$1.write(HeadlessAudio.java:30)
+	at android.media.AudioTrack.out(AudioTrack.java:113)
+	at android.media.AudioTrack.write(AudioTrack.java:125)
+	at android.media.AudioTrack.write(AudioTrack.java:116)
+	at org.fmod.FMODAudioDevice.run(Unknown Source)
+	at java.base@17.0.21.1/java.lang.Thread.run(Thread.java:840)
+
+"droid-watch" TIMED_WAITING
+	at java.base@17.0.21.1/java.lang.Thread.sleep(Native Method)
+	at lab.droid.headless.Main$3.run(Main.java:353)
+	at java.base@17.0.21.1/java.lang.Thread.run(Thread.java:840)
+
+"UnityMain" RUNNABLE
+	at com.unity3d.player.UnityPlayer.nativeRender(Native Method)
+	at com.unity3d.player.UnityPlayer.access$300(Unknown Source)
+	at com.unity3d.player.UnityPlayer$e$1.handleMessage(Unknown Source)
+	at android.os.Handler.dispatchMessage(Handler.java:83)
+	at android.os.Handler$Task.run(Handler.java:38)
+	at android.os.Looper.loop(Looper.java:45)
+	at com.unity3d.player.UnityPlayer$e.run(Unknown Source)
+
+"Common-Cleaner" TIMED_WAITING
+	at java.base@17.0.21.1/java.lang.Object.wait(Native Method)
+	at java.base@17.0.21.1/java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:155)
+	at java.base@17.0.21.1/jdk.internal.ref.CleanerImpl.run(CleanerImpl.java:140)
+	at java.base@17.0.21.1/java.lang.Thread.run(Thread.java:840)
+	at java.base@17.0.21.1/jdk.internal.misc.InnocuousThread.run(InnocuousThread.java:162)
+
+"Finalizer" WAITING
+	at java.base@17.0.21.1/java.lang.Object.wait(Native Method)
+	at java.base@17.0.21.1/java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:155)
+	at java.base@17.0.21.1/java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:176)
+	at java.base@17.0.21.1/java.lang.ref.Finalizer$FinalizerThread.run(Finalizer.java:172)
+
+"Notification Thread" RUNNABLE
+
+"UnityChoreographer" WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(LockSupport.java:341)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:506)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3465)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3436)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1630)
+	at java.base@17.0.21.1/java.util.concurrent.DelayQueue.take(DelayQueue.java:217)
+	at android.os.Looper.loop(Looper.java:45)
+	at android.os.HandlerThread.run(HandlerThread.java:14)
+

@@ -1,0 +1,330 @@
+OpenJDK 64-Bit Server VM warning: Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "lab.droid.headless.BenchLoader"). To use archived non-system classes, this property must not be set
+bench: 4 of the app's libraries in memory
+bench: 4 native libraries; 0 native methods bound by name, 0 without a Java side here
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x961db0; 0.50 GB in all
+I/IL2CPP: JNI_OnLoad
+lx: JNI_OnLoad libil2cpp.so -> 0x10006
+lx: JNI_OnLoad libmain.so -> 0x10006
+lx: JNI_OnLoad libunity.so -> 0x10006
+lx: 4 translated libraries started
+lx: lib_burst_generated.so code at 0xffcb650f0000, data at 0xffcb6510a000
+lx: libil2cpp.so code at 0xffcaf3bd0000, data at 0xffcaf7717000
+lx: libmain.so code at 0xffcb8641f000, data at 0xffcb86421000
+lx: libunity.so code at 0xffcaf9ba0000, data at 0xffcafacb5000
+bench: 3 libraries had a JNI_OnLoad
+droid: start com.Revenko.org.CapybaraAdventure density 3.0 screen 1170x2289
+droid-gms: Play services stand-in ready (location, push, sign-in, billing on Apple's services)
+I/lx-jni: native first called: load(Ljava/lang/String;)Z
+I/IL2CPP: JNI_OnLoad
+I/lx-jni: native first called: initJni(Landroid/content/Context;)V
+I/lx-jni: native first called: initCamera2Jni()V
+I/lx-jni: native first called: initHFPStatusJni()V
+I/lx-jni: native first called: nativeRestartActivityIndicator()V
+I/lx-jni: native first called: nativeUpdateOrientationLockState(I)V
+droid: SurfaceView 0x0 attached, 1 callbacks: surface not yet
+droid: SurfaceView 2289x1170 attached, 1 callbacks: surface created
+droid: SurfaceView 2289x1170 attached, 1 callbacks: surface created
+I/lx-jni: native first called: nativeResume()V
+I/lx-jni: native first called: nativeRecreateGfxState(ILandroid/view/Surface;)V
+I/lx: ANativeWindow from a Surface: 2289x1170
+I/lx-jni: native first called: nativeFocusChanged(Z)V
+I/lx-jni: native first called: nativeSendSurfaceChangedEvent()V
+I/lx-jni: native first called: nativeRender()Z
+lx: /proc/cpuinfo written for a 64-bit app
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x961db0; 0.75 GB in all
+I/Unity: MemoryManager: Using 'Dynamic Heap' Allocator.
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x961db0; 1.00 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x961db0; 1.25 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x961db0; 1.50 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x961db0; 1.75 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x961db0; 2.00 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x961db0; 2.25 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x961db0; 2.50 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x961db0; 2.75 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x961db0; 3.00 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x961db0; 3.25 GB in all
+lx-jni: Java exception seen by native code: java.nio.file.NoSuchFileException: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/external/Android/obb/com.Revenko.org.CapybaraAdventure/main.10.com.Revenko.org.CapybaraAdventure.obb
+I/lx-jni: native first called: invoke(JLjava/lang/Class;Ljava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;
+I/Unity: SystemInfo CPU = ARM64 FP ASIMD AES, Cores = 4, Memory = 15941mb
+
+I/Unity: SystemInfo ARM big.LITTLE configuration: 4 big (mask: 0xf), 0 little (mask: 0x0)
+
+I/Unity: ApplicationInfo com.Revenko.org.CapybaraAdventure version 1.1.4
+
+I/Unity: Built from '2021.3/staging' branch, Version '2021.3.16f1 (4016570cf34f)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Enabled'
+
+I/Unity: Company Name: Revenko.org
+I/Unity: Product Name: Capybara Adventure
+I/lx: Vulkan: the app opened libvulkan.so
+lx: dlsym(libvulkan.so, vkGetInstanceProcAddr) -> found
+lx: dlsym(libvulkan.so, vkGetInstanceProcAddr) -> found
+I/lx: Vulkan: not in this app (no library asked for it), so engines use OpenGL ES
+I/lx: the app asks for OpenGL ES 3.2; iPhones stop at 3.0
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x961db0; 3.50 GB in all
+lx: dlsym glFramebufferTexture3D: not found
+lx: dlsym glGetTexLevelParameterfv: not found
+lx: dlsym glGetTexLevelParameteriv: not found
+lx: dlsym glTexImage2DMultisample: not found
+lx: dlsym glFramebufferTexture: not found
+lx: dlsym glProgramUniform1fv: not found
+lx: dlsym glProgramUniform1iv: not found
+lx: dlsym glProgramUniform2fv: not found
+lx: dlsym glProgramUniform2iv: not found
+lx: dlsym glProgramUniform3fv: not found
+lx: dlsym glProgramUniform3iv: not found
+lx: dlsym glProgramUniform4fv: not found
+lx: dlsym glProgramUniform4iv: not found
+lx: dlsym glProgramUniformMatrix2fv: not found
+lx: dlsym glProgramUniformMatrix3fv: not found
+lx: dlsym glProgramUniformMatrix4fv: not found
+lx: dlsym glProgramUniformMatrix2x3fv: not found
+lx: dlsym glProgramUniformMatrix3x2fv: not found
+lx: dlsym glProgramUniformMatrix2x4fv: not found
+lx: dlsym glProgramUniformMatrix4x2fv: not found
+lx: dlsym glProgramUniformMatrix3x4fv: not found
+lx: dlsym glProgramUniformMatrix4x3fv: not found
+lx: dlsym glProgramUniform1uiv: not found
+lx: dlsym glProgramUniform2uiv: not found
+lx: eglGetProcAddress glDebugMessageControl: not on iPhone
+lx: eglGetProcAddress glDebugMessageCallback: not on iPhone
+lx: eglGetProcAddress glDebugMessageInsert: not on iPhone
+lx: eglGetProcAddress glObjectLabel: not on iPhone
+lx: eglGetProcAddress glGetObjectLabel: not on iPhone
+lx: eglGetProcAddress glPushDebugGroup: not on iPhone
+lx: eglGetProcAddress glPopDebugGroup: not on iPhone
+lx: eglGetProcAddress glTexBuffer: not on iPhone
+lx: eglGetProcAddress glTexImage2DMultisample: not on iPhone
+lx: eglGetProcAddress glTexStorage2DMultisample: not on iPhone
+D/Unity:  GL_OES_standard_derivatives GL_EXT_color_buffer_half_float GL_EXT_debug_label GL_EXT_read_format_bgra GL_EXT_separate_shader_objects GL_EXT_shader_framebuffer_fetch GL_EXT_shadow_samplers GL_EXT_texture_filter_anisotropic
+lx: eglGetProcAddress eglGetNextFrameIdANDROID: not on iPhone
+lx: eglGetProcAddress eglGetFrameTimestampsANDROID: not on iPhone
+I/lx-jni: native first called: fmodGetInfo(I)I
+audio: pcm stream 24000 Hz, 2 ch, buffer 2048 frames
+I/lx-jni: native first called: fmodProcess(Ljava/nio/ByteBuffer;)I
+audio: pcm peak 0.0 after 3 writes
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x961db0; 3.75 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x961db0; 4.00 GB in all
+I/IL2CPP: Locale en
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x961db0; 4.25 GB in all
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x961db0; 4.50 GB in all
+bench: first frame, 2289x1170
+audio: pcm peak 0.0 after 30 writes
+I/lx-jni: native first called: nativeSetInputArea(IIII)V
+I/lx-jni: native first called: nativeSetKeyboardIsVisible(Z)V
+I/lx: mmap: 0.50 GB of addresses reserved in one piece (protection 0, flags 0x22, near (nil)) by libunity.so+0x961db0; 4.75 GB in all
+audio: pcm peak 0.0 after 300 writes
+D/UnityAds: com.unity3d.services.core.misc.Utilities.writeFile() (line:-1) :: Wrote file: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/files/UnityAdsStorage-public-data.json
+D/UnityAds: com.unity3d.services.core.misc.Utilities.writeFile() (line:-1) :: Wrote file: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/files/UnityAdsStorage-private-data.json
+D/UnityAds: com.unity3d.services.core.misc.Utilities.writeFile() (line:-1) :: Wrote file: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/files/UnityAdsStorage-public-data.json
+D/UnityAds: com.unity3d.services.core.device.Storage.sendEvent() (line:-1) :: Couldn't send storage event to WebApp
+D/UnityAds: com.unity3d.services.core.misc.Utilities.writeFile() (line:-1) :: Wrote file: /home/runner/work/apk-to-ipa-lab/apk-to-ipa-lab/out/headless/data/files/UnityAdsStorage-public-data.json
+D/UnityAds: com.unity3d.services.core.device.Storage.sendEvent() (line:-1) :: Couldn't send storage event to WebApp
+D/UnityAds: com.unity3d.services.ads.UnityAdsImplementation.initialize() (line:-1) :: ENTERED METHOD
+D/UnityAds: com.unity3d.services.UnityServices.initialize() (line:-1) :: ENTERED METHOD
+I/lx-jni: native first called: nativeProxyInvoke(JLjava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+I/UnityAds: com.unity3d.services.UnityServices.initialize() (line:-1) :: Initializing Unity Services 4.4.2 (4420) with game id 5253776 in production mode
+I/UnityAds: com.unity3d.services.UnityServices.initialize() (line:-1) :: Unity Services environment check OK
+droid-gms: advertising ID asked for: none on iPhone, answered as a deleted one (zeros, tracking limited)
+I/UnityAds: com.unity3d.services.core.configuration.InitializeThread$InitializeStateConfig.execute() (line:-1) :: Unity Ads init: load configuration from https://configv2.unityads.unity3d.com/webview/4.4.2/release/config.json
+droid-missing: android.net.ConnectivityManager.getBackgroundDataSetting()
+W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+I/UnityAds: com.unity3d.services.core.configuration.InitializeThread$InitializeStateLoadWeb.execute() (line:-1) :: Unity Ads init: loading webapp from https://webview.unityads.unity3d.com/webview_test/4.0.0/a16db2e695545c16680062eb83fb5fa9f59bbc0b/release/index.html
+W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+droid-missing: android.webkit.WebSettings.setLightTouchEnabled()
+W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+I/lx-jni: native first called: nativeInjectEvent(Landroid/view/InputEvent;)Z
+W/UnityAds: com.unity3d.services.core.configuration.ExperimentObject.getAppliedRule() (line:-1) :: Invalid rule current for experiment
+lx: a condition wait has lasted 10 s (thread 3755 "GC Finalizer")
+lx:   from libil2cpp.so+0xd68ffc
+lx:   from libil2cpp.so+0xd68e7c
+lx:   from libil2cpp.so+0xd26424
+lx:   from libil2cpp.so+0xd263bc
+lx:   from libil2cpp.so+0xd6125c (BrotliEncoderVersion+0x31d0)
+lx:   from libil2cpp.so+0xd7de70
+lx:   from libil2cpp.so+0xd2e278 (JNI_OnUnload+0x34dc)
+lx:   from libil2cpp.so+0xd2e258 (JNI_OnUnload+0x34bc)
+I/Unity: Ad's load error: TIMEOUT - [UnityAds] Timeout while loading Rewarded_Android
+
+E/UnityAds: com.unity3d.services.core.configuration.InitializeThread$InitializeStateCreate.execute() (line:-1) :: Unity Ads WebApp creation failed
+E/UnityAds: com.unity3d.services.core.configuration.InitializeThread$InitializeStateError.execute() (line:-1) :: Unity Ads init: halting init in create_webview_timeout: Unity Ads WebApp creation failed
+E/UnityAds: com.unity3d.services.core.configuration.InitializationNotificationCenter.triggerOnSdkInitializationFailed() (line:-1) :: SDK Failed to Initialize due to Unity Ads failed to initialize due to internal error
+I/Unity: Initialization Error: INTERNAL_ERROR - Unity Ads failed to initialize due to internal error
+
+I/Unity: Ad's load error: INITIALIZE_FAILED - [UnityAds] SDK Initialization Failure
+
+droid-watch: step 'wait 60000' running 38 s, heap 65 of 2048 MB; main thread TIMED_WAITING
+	at java.base@17.0.21.1/java.lang.Thread.sleep(Native Method)
+	at lab.droid.headless.HeadlessBackend.runReal(HeadlessBackend.java:163)
+	at lab.droid.headless.HeadlessBackend.run0(HeadlessBackend.java:133)
+	at lab.droid.headless.HeadlessBackend.run(HeadlessBackend.java:127)
+	at lab.droid.headless.Main.main(Main.java:78)
+I/lx-jni: native first called: nativeProxyFinalize(J)V
+droid-watch: step 'wait 60000' running 38 s, heap 32 of 2048 MB; main thread TIMED_WAITING
+	at java.base@17.0.21.1/java.lang.Thread.sleep(Native Method)
+	at lab.droid.headless.HeadlessBackend.runReal(HeadlessBackend.java:163)
+	at lab.droid.headless.HeadlessBackend.run0(HeadlessBackend.java:133)
+	at lab.droid.headless.HeadlessBackend.run(HeadlessBackend.java:127)
+	at lab.droid.headless.Main.main(Main.java:78)
+2026-12-30 07:37:45
+Full thread dump OpenJDK 64-Bit Server VM (17.0.21.1+2 mixed mode, sharing):
+
+Threads class SMR info:
+_java_thread_list=0x0000ffcb143bc180, length=17, elements={
+0x0000ffcb8002bda0, 0x0000ffcb8016d930, 0x0000ffcb8016edb0, 0x0000ffcb80176e00,
+0x0000ffcb80178250, 0x0000ffcb80179690, 0x0000ffcb8017b000, 0x0000ffcb8017c560,
+0x0000ffcb801859f0, 0x0000ffcb801ba9a0, 0x0000ffcb801be920, 0x0000ffcb801cade0,
+0x0000ffcb801cd1a0, 0x0000ffcb803e41b0, 0x0000ffcb80594450, 0x0000ffcade959070,
+0x0000ffcadf540560
+}
+
+"main" #1 prio=5 os_prio=0 cpu=698.38ms elapsed=200.21s tid=0x0000ffcb8002bda0 nid=0xe8b waiting on condition  [0x0000ffcb86d6c000]
+   java.lang.Thread.State: TIMED_WAITING (sleeping)
+	at java.lang.Thread.sleep(java.base@17.0.21.1/Native Method)
+	at lab.droid.headless.HeadlessBackend.runReal(HeadlessBackend.java:163)
+	at lab.droid.headless.HeadlessBackend.run0(HeadlessBackend.java:133)
+	at lab.droid.headless.HeadlessBackend.run(HeadlessBackend.java:127)
+	at lab.droid.headless.Main.main(Main.java:78)
+
+"Reference Handler" #2 daemon prio=10 os_prio=0 cpu=0.37ms elapsed=200.20s tid=0x0000ffcb8016d930 nid=0xe92 waiting on condition  [0x0000ffcb846c9000]
+   java.lang.Thread.State: RUNNABLE
+	at java.lang.ref.Reference.waitForReferencePendingList(java.base@17.0.21.1/Native Method)
+	at java.lang.ref.Reference.processPendingReferences(java.base@17.0.21.1/Reference.java:253)
+	at java.lang.ref.Reference$ReferenceHandler.run(java.base@17.0.21.1/Reference.java:215)
+
+"Finalizer" #3 daemon prio=8 os_prio=0 cpu=0.39ms elapsed=200.20s tid=0x0000ffcb8016edb0 nid=0xe93 in Object.wait()  [0x0000ffcb844cb000]
+   java.lang.Thread.State: WAITING (on object monitor)
+	at java.lang.Object.wait(java.base@17.0.21.1/Native Method)
+	- waiting on <0x0000000080988610> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.ref.ReferenceQueue.remove(java.base@17.0.21.1/ReferenceQueue.java:155)
+	- locked <0x0000000080988610> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.ref.ReferenceQueue.remove(java.base@17.0.21.1/ReferenceQueue.java:176)
+	at java.lang.ref.Finalizer$FinalizerThread.run(java.base@17.0.21.1/Finalizer.java:172)
+
+"Signal Dispatcher" #4 daemon prio=9 os_prio=0 cpu=0.08ms elapsed=200.20s tid=0x0000ffcb80176e00 nid=0xe94 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Service Thread" #5 daemon prio=9 os_prio=0 cpu=0.25ms elapsed=200.20s tid=0x0000ffcb80178250 nid=0xe95 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Monitor Deflation Thread" #6 daemon prio=9 os_prio=0 cpu=4.22ms elapsed=200.20s tid=0x0000ffcb80179690 nid=0xe96 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"C2 CompilerThread0" #7 daemon prio=9 os_prio=0 cpu=428.36ms elapsed=200.20s tid=0x0000ffcb8017b000 nid=0xe97 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+"C1 CompilerThread0" #9 daemon prio=9 os_prio=0 cpu=251.78ms elapsed=200.20s tid=0x0000ffcb8017c560 nid=0xe98 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+"Sweeper thread" #10 daemon prio=9 os_prio=0 cpu=0.03ms elapsed=200.20s tid=0x0000ffcb801859f0 nid=0xe99 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Common-Cleaner" #11 daemon prio=8 os_prio=0 cpu=0.41ms elapsed=200.19s tid=0x0000ffcb801ba9a0 nid=0xe9a in Object.wait()  [0x0000ffcb64407000]
+   java.lang.Thread.State: TIMED_WAITING (on object monitor)
+	at java.lang.Object.wait(java.base@17.0.21.1/Native Method)
+	- waiting on <0x00000000809b4630> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.ref.ReferenceQueue.remove(java.base@17.0.21.1/ReferenceQueue.java:155)
+	- locked <0x00000000809b4630> (a java.lang.ref.ReferenceQueue$Lock)
+	at jdk.internal.ref.CleanerImpl.run(java.base@17.0.21.1/CleanerImpl.java:140)
+	at java.lang.Thread.run(java.base@17.0.21.1/Thread.java:840)
+	at jdk.internal.misc.InnocuousThread.run(java.base@17.0.21.1/InnocuousThread.java:162)
+
+"Notification Thread" #12 daemon prio=9 os_prio=0 cpu=0.04ms elapsed=200.19s tid=0x0000ffcb801be920 nid=0xe9b runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"lab-watchdog" #13 daemon prio=5 os_prio=0 cpu=0.70ms elapsed=200.18s tid=0x0000ffcb801cade0 nid=0xe9d waiting on condition  [0x0000ffcb55def000]
+   java.lang.Thread.State: TIMED_WAITING (sleeping)
+	at java.lang.Thread.sleep(java.base@17.0.21.1/Native Method)
+	at lab.droid.headless.Main$5.run(Main.java:426)
+	at java.lang.Thread.run(java.base@17.0.21.1/Thread.java:840)
+
+"droid-watch" #14 daemon prio=5 os_prio=0 cpu=0.55ms elapsed=200.18s tid=0x0000ffcb801cd1a0 nid=0xe9e waiting on condition  [0x0000ffcb55bf1000]
+   java.lang.Thread.State: TIMED_WAITING (sleeping)
+	at java.lang.Thread.sleep(java.base@17.0.21.1/Native Method)
+	at lab.droid.headless.Main$3.run(Main.java:353)
+	at java.lang.Thread.run(java.base@17.0.21.1/Thread.java:840)
+
+"Java2D Disposer" #16 daemon prio=10 os_prio=0 cpu=0.06ms elapsed=199.61s tid=0x0000ffcb803e41b0 nid=0xea5 in Object.wait()  [0x0000ffcb559f3000]
+   java.lang.Thread.State: WAITING (on object monitor)
+	at java.lang.Object.wait(java.base@17.0.21.1/Native Method)
+	- waiting on <0x000000008ce002f8> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.ref.ReferenceQueue.remove(java.base@17.0.21.1/ReferenceQueue.java:155)
+	- locked <0x000000008ce002f8> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.ref.ReferenceQueue.remove(java.base@17.0.21.1/ReferenceQueue.java:176)
+	at sun.java2d.Disposer.run(java.desktop@17.0.21.1/Disposer.java:145)
+	at java.lang.Thread.run(java.base@17.0.21.1/Thread.java:840)
+
+"UnityMain" #17 prio=5 os_prio=0 cpu=2387.76ms elapsed=199.40s tid=0x0000ffcb80594450 nid=0xea7 runnable  [0x0000ffcb547bf000]
+   java.lang.Thread.State: RUNNABLE
+	at com.unity3d.player.UnityPlayer.nativeRender(Native Method)
+	at com.unity3d.player.UnityPlayer.access$300(Unknown Source)
+	at com.unity3d.player.UnityPlayer$e$1.handleMessage(Unknown Source)
+	at android.os.Handler.dispatchMessage(Handler.java:83)
+	at android.os.Handler$Task.run(Handler.java:38)
+	at android.os.Looper.loop(Looper.java:45)
+	at com.unity3d.player.UnityPlayer$e.run(Unknown Source)
+
+"FMODAudioDevice" #18 prio=10 os_prio=0 cpu=161.25ms elapsed=196.59s tid=0x0000ffcade959070 nid=0xed0 waiting on condition  [0x0000ffcaf026c000]
+   java.lang.Thread.State: TIMED_WAITING (sleeping)
+	at java.lang.Thread.sleep(java.base@17.0.21.1/Native Method)
+	at lab.droid.headless.HeadlessAudio$1.write(HeadlessAudio.java:30)
+	at android.media.AudioTrack.out(AudioTrack.java:113)
+	at android.media.AudioTrack.write(AudioTrack.java:125)
+	at android.media.AudioTrack.write(AudioTrack.java:116)
+	at org.fmod.FMODAudioDevice.run(Unknown Source)
+	at java.lang.Thread.run(java.base@17.0.21.1/Thread.java:840)
+
+"UnityChoreographer" #20 daemon prio=5 os_prio=0 cpu=0.36ms elapsed=194.39s tid=0x0000ffcadf540560 nid=0xed6 waiting on condition  [0x0000ffcad048b000]
+   java.lang.Thread.State: WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@17.0.21.1/Native Method)
+	- parking to wait for  <0x000000008ce01118> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.park(java.base@17.0.21.1/LockSupport.java:341)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(java.base@17.0.21.1/AbstractQueuedSynchronizer.java:506)
+	at java.util.concurrent.ForkJoinPool.unmanagedBlock(java.base@17.0.21.1/ForkJoinPool.java:3465)
+	at java.util.concurrent.ForkJoinPool.managedBlock(java.base@17.0.21.1/ForkJoinPool.java:3436)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(java.base@17.0.21.1/AbstractQueuedSynchronizer.java:1630)
+	at java.util.concurrent.DelayQueue.take(java.base@17.0.21.1/DelayQueue.java:217)
+	at android.os.Looper.loop(Looper.java:45)
+	at android.os.HandlerThread.run(HandlerThread.java:14)
+
+"G1 Refine#1" os_prio=0 cpu=0.13ms elapsed=200.00s tid=0x0000ffcb50000e50 nid=0xea3 runnable  
+
+"GC Thread#3" os_prio=0 cpu=6.40ms elapsed=200.01s tid=0x0000ffcb4c006650 nid=0xea2 runnable  
+
+"GC Thread#2" os_prio=0 cpu=10.54ms elapsed=200.01s tid=0x0000ffcb4c005bf0 nid=0xea1 runnable  
+
+"GC Thread#1" os_prio=0 cpu=8.53ms elapsed=200.01s tid=0x0000ffcb4c005190 nid=0xea0 runnable  
+
+"VM Periodic Task Thread" os_prio=0 cpu=22.05ms elapsed=200.19s tid=0x0000ffcb801bff70 nid=0xe9c waiting on condition  
+
+"VM Thread" os_prio=0 cpu=5.94ms elapsed=200.20s tid=0x0000ffcb801687f0 nid=0xe91 runnable  
+
+"G1 Service" os_prio=0 cpu=11.03ms elapsed=200.21s tid=0x0000ffcb80135300 nid=0xe90 runnable  
+
+"G1 Refine#0" os_prio=0 cpu=2.11ms elapsed=200.21s tid=0x0000ffcb801343e0 nid=0xe8f runnable  
+
+"G1 Conc#0" os_prio=0 cpu=0.03ms elapsed=200.21s tid=0x0000ffcb8007a7c0 nid=0xe8e runnable  
+
+"G1 Main Marker" os_prio=0 cpu=0.05ms elapsed=200.21s tid=0x0000ffcb80079830 nid=0xe8d runnable  
+
+"GC Thread#0" os_prio=0 cpu=9.00ms elapsed=200.21s tid=0x0000ffcb80068390 nid=0xe8c runnable  
+
+JNI global refs: 177, weak refs: 2
+
+Heap
+ garbage-first heap   total 258048K, used 43401K [0x0000000080000000, 0x0000000100000000)
+  region size 1024K, 25 young (25600K), 4 survivors (4096K)
+ Metaspace       used 17251K, committed 17472K, reserved 1114112K
+  class space    used 1946K, committed 2048K, reserved 1048576K
+
+droid-watch: step 'wait 60000' running 38 s, heap 44 of 2048 MB; main thread TIMED_WAITING
+	at java.base@17.0.21.1/java.lang.Thread.sleep(Native Method)
+	at lab.droid.headless.HeadlessBackend.runReal(HeadlessBackend.java:163)
+	at lab.droid.headless.HeadlessBackend.run0(HeadlessBackend.java:133)
+	at lab.droid.headless.HeadlessBackend.run(HeadlessBackend.java:127)
+	at lab.droid.headless.Main.main(Main.java:78)
